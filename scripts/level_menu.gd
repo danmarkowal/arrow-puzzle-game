@@ -1,24 +1,43 @@
-extends PanelContainer
+extends Control
 
 signal level_chosen(scene_index: int)
+signal closed
 
-const MIN_CELL_SIZE = Vector2(55, 55)
+
+const MIN_CELL_SIZE = Vector2(120, 100)
 const LEVEL_LIST = preload("res://resources/main_level_list.tres")
+const JUICY_BUTTON := preload("res://scenes/juicy_button.tscn")
+
 
 @onready var grid = $VBoxContainer/MarginContainer/GridContainer
 
+# set style for level buttons
+func _make_style(bg: Color, border: int = 2, radius: int = 16) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = bg
+	style.set_border_width_all(border)
+	style.border_color = Color.WHITE
+	style.set_corner_radius_all(radius)
+	return style
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	toggle_visibility()
-	var original_width = $VBoxContainer.size.x
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	for i in range(LEVEL_LIST.levels.size()):
-		var button := Button.new()
+		var button: Button = JUICY_BUTTON.instantiate()
 		button.text = "Level " + str(i + 1)
 		button.custom_minimum_size = MIN_CELL_SIZE
 		button.pressed.connect(_on_button_pressed.bind(i))
+		button.add_theme_font_size_override("font_size", 30)
+		button.hover_target = 1.025
+		button.pressed_target = 1.075
+		button.icon = null
+		
+		button.add_theme_stylebox_override("normal", _make_style(Color(0.6, 0.6, 0.6, 1.0)))
+		button.add_theme_stylebox_override("pressed", _make_style(Color(0.19, 0.19, 0.19, 1.0)))
+		button.add_theme_stylebox_override("hover", _make_style(Color(0.38, 0.38, 0.38, 1.0)))
+		
 		grid.add_child(button)
-	await get_tree().process_frame
-	position.x -= abs($VBoxContainer/MarginContainer.size.x - original_width)
 	
 func _on_button_pressed(index: int) -> void:
 	level_chosen.emit(index)
@@ -26,3 +45,11 @@ func _on_button_pressed(index: int) -> void:
 
 func toggle_visibility() -> void:
 	visible = not visible
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("PauseMenuToggle") or event.is_action_pressed("LevelSelectMenuToggle"):
+		closed.emit()
+		get_viewport().set_input_as_handled()
+
+func _on_back_pressed() -> void:
+	closed.emit()

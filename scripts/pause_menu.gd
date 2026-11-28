@@ -1,21 +1,26 @@
 extends Control
-signal resumed
+signal closed
 
-#const LEVEL_SELECT = preload()
+const LEVEL_SELECT = preload("res://scenes/level_menu.tscn")
 const OPTIONS = preload("res://scenes/options_menu.tscn")
 const CONFIRM_DIALOG = preload("res://scenes/confirmation_message.tscn")
 
-#func _unhandled_input(event: InputEvent) -> void:
-#	if event.is_action_pressed("pause") and overlay == null:
-#		resumed.emit()
-#		get_viewport().set_input_as_handled()
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("PauseMenuToggle"):
+		closed.emit()
+		get_viewport().set_input_as_handled()
 
 func _on_continue_pressed() -> void:
-	resumed.emit()
+	closed.emit()
 
 func _on_level_select_pressed() -> void:
-	#_open(LEVEL_SELECT)
-	pass # Replace with function body.
+	var level_menu = _open(LEVEL_SELECT)
+	level_menu.level_chosen.connect(_on_level_chosen)
+	
+func _on_level_chosen(index: int) -> void:
+	GameState.start_level = index
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://scenes/main.tscn")
 
 func _on_options_pressed() -> void:
 	_open(OPTIONS)

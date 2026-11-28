@@ -22,6 +22,7 @@ buses/default_bus_layout="uid://d11bi0f5al78c"
 [autoload]
 
 Constants="*uid://bp5pe5o3nvb61"
+GameState="*uid://bfywkvvn40g5a"
 
 [display]
 

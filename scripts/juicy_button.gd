@@ -1,5 +1,5 @@
 extends Button
-
+class_name JuicyButton
 
 const UI_HOVER_SOUND = preload("res://audio/ui_hover.wav")
 
@@ -7,7 +7,8 @@ const UI_HOVER_SOUND = preload("res://audio/ui_hover.wav")
 @export var m := 0.2
 @export var k := 50.0
 @export var damping := 0.9
-
+@export var hover_target := 1.1
+@export var pressed_target := 1.2
 
 var hover_t := 0.0
 var pressed_t := 0.0
@@ -22,9 +23,9 @@ func _on_mouse_entered() -> void:
 func _process(delta: float) -> void:
 	var target := 1.0
 	if button_pressed:
-		target = 1.2
+		target = pressed_target
 	elif is_hovered():
-		target = 1.1
+		target = hover_target
 	var x = target - offset_transform_scale.x
 	var f = k * x
 	var a = f / m
