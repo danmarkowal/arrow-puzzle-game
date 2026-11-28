@@ -179,8 +179,17 @@ func _ready() -> void:
 	if GameState.start_level >= 0:
 		current_level = GameState.start_level
 		GameState.start_level = -1
-	call_deferred("restart", true)
+	call_deferred("setup")
 
+func setup() -> void:
+	gui.control_bar.play.connect(play)
+	gui.control_bar.pause.connect(pause)
+	gui.control_bar.clear.connect(clear)
+	gui.control_bar.restart.connect(restart.bind(false))
+	gui.level_select.next.connect(next_level)
+	gui.level_select.previous.connect(previous_level)
+	gui.pause_button.pressed.connect(_on_pause_pressed)
+	restart(true)
 
 # Desired facing is an absolute direction
 func is_free(cell: Vector2i, desired_facing: int) -> bool:
