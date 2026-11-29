@@ -2,6 +2,12 @@
 
 [ext_resource type="Script" uid="uid://bhlye7bi8jsek" path="res://scripts/toolbox.gd" id="1_ys8or"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_i4si1"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ys8or"]
 content_margin_left = 4.0
 content_margin_top = 4.0
@@ -12,11 +18,35 @@ border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
 
-[node name="Toolbox" type="PanelContainer" unique_id=1492118507]
-offset_right = 32.0
-offset_bottom = 32.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_ys8or")
+[node name="Toolbox" type="VBoxContainer" unique_id=545963321]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 36.0
+offset_bottom = 36.0
+accessibility_region = true
 script = ExtResource("1_ys8or")
 
-[node name="Buttons" type="HBoxContainer" parent="." unique_id=2097112353]
+[node name="HelpContainer" type="PanelContainer" parent="." unique_id=1472209861]
+visible = false
+layout_mode = 2
+
+[node name="ContextualHelp" type="RichTextLabel" parent="HelpContainer" unique_id=702138774]
+layout_mode = 2
+theme_override_colors/default_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_i4si1")
+bbcode_enabled = true
+text = "[i]1-9[/i] or Click to select blocks
+[i]Left/Right[/i] Click to place/remove
+[i]Shift+Left Click[/i] drag to select"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="ButtonsContainer" type="PanelContainer" parent="." unique_id=1492118507]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_ys8or")
+
+[node name="Buttons" type="HBoxContainer" parent="ButtonsContainer" unique_id=2097112353]
 layout_mode = 2

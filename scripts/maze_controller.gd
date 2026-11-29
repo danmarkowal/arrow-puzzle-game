@@ -177,7 +177,18 @@ var arrows: Array[Arrow] = []
 
 # Called when the node enters the scene tree for the first time
 func _ready() -> void:
-	call_deferred("restart", true)
+	call_deferred("init")
+
+
+func init():
+	# Connect GUI control bar signals
+	gui.control_bar.play.connect(play)
+	gui.control_bar.pause.connect(pause)
+	gui.control_bar.restart.connect(restart.bind(false))
+	gui.control_bar.clear.connect(clear)
+	
+	# Start the level
+	restart(true)
 
 
 # Desired facing is an absolute direction
@@ -543,7 +554,7 @@ func process_selected_blocks() -> void:
 		draw_select_blocks()
 	elif Input.is_action_just_released("SelectBlocks"):
 		$SelectUserLayer.clear_select_rect()
-	elif $SelectUserLayer.is_cells_selected(): 
+	elif $SelectUserLayer.is_cells_selected():
 		if Input.is_action_just_pressed("DeleteBlock", true):
 			$SelectUserLayer.clear_highlighted_cells()
 		elif Input.is_action_just_pressed("PlaceBlock", true):
@@ -763,6 +774,7 @@ func delete_block(cell: Vector2i) -> bool:
 	$UserLayer.erase_cell(cell)
 	gui.toolbox.change_count(placeable_block, 1)
 	return true
+
 	
 func draw_select_blocks() -> void:
 	var highlighted_cells: Array[Rect2]
@@ -773,12 +785,14 @@ func draw_select_blocks() -> void:
 			highlighted_cells.push_back(cell_rect)
 	$SelectUserLayer.set_render_targets(block_select_rect, highlighted_cells)
 
+
 func _open_pause() -> void:
 	pause_menu = PAUSE_MENU.instantiate()
 	ui_layer.add_child(pause_menu)
 	pause_menu.resumed.connect(_resume.bind())
 	get_tree().paused = true
 	get_viewport().set_input_as_handled()
+	
 	
 func _resume() -> void:
 	pause_menu.queue_free()
