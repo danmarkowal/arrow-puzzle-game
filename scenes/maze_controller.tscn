@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://biusobsai88wl" path="res://scripts/maze_controller.gd" id="1_q8g6s"]
 [ext_resource type="Texture2D" uid="uid://glti0m8xgc0v" path="res://textures/cells.png" id="2_q8g6s"]
 [ext_resource type="TileSet" uid="uid://8caent6sdiiw" path="res://resources/maze_tile_set.tres" id="3_yohnu"]
-[ext_resource type="Script" uid="uid://ct3gd8scmt5yl" path="res://scenes/level_annotations.gd" id="4_q28i6"]
+[ext_resource type="Script" uid="uid://ct3gd8scmt5yl" path="res://scripts/level_annotations.gd" id="4_q28i6"]
 [ext_resource type="Script" uid="uid://pv3oq8aohdl5" path="res://scripts/select_user_layer.gd" id="5_yohnu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_q28i6"]
@@ -18,8 +18,6 @@ sources/0 = SubResource("TileSetAtlasSource_q28i6")
 
 [node name="MazeController" type="Node2D" unique_id=1744428019]
 script = ExtResource("1_q8g6s")
-current_level = null
-step_time = null
 
 [node name="BuildAreaLayer" type="TileMapLayer" parent="." unique_id=1654705046]
 tile_set = SubResource("TileSet_njmk0")

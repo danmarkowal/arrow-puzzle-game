@@ -1,37 +1,35 @@
 [gd_scene format=3 uid="uid://dtisaphv41s0o"]
 
 [ext_resource type="Script" uid="uid://bjci56gh7ug56" path="res://scripts/start_menu.gd" id="1_ouf4f"]
+[ext_resource type="PackedScene" uid="uid://gx8yy30vr5sa" path="res://scenes/juicy_button.tscn" id="2_thu50"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ntegx"]
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0, 0, 0, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_thu50"]
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
 corner_radius_top_left = 16
 corner_radius_top_right = 16
 corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ouf4f"]
-bg_color = Color(0.098098494, 0.098098524, 0.098098464, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0, 0, 0, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m7x51"]
+bg_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
 corner_radius_top_left = 16
 corner_radius_top_right = 16
 corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uojun"]
-bg_color = Color(0.3779188, 0.3779189, 0.37791875, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0, 0, 0, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h61rw"]
+bg_color = Color(0.3764706, 0.3764706, 0.3764706, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
 corner_radius_top_left = 16
 corner_radius_top_right = 16
 corner_radius_bottom_right = 16
@@ -74,42 +72,65 @@ offset_right = 229.25
 offset_bottom = 121.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 10
 
-[node name="Play" type="Button" parent="Container" unique_id=857721088]
+[node name="Play" parent="Container" unique_id=1290810490 instance=ExtResource("2_thu50")]
+custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
-size_flags_vertical = 3
 theme_override_font_sizes/font_size = 52
-theme_override_styles/normal = SubResource("StyleBoxFlat_ntegx")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_ouf4f")
-theme_override_styles/hover = SubResource("StyleBoxFlat_uojun")
+theme_override_styles/normal = SubResource("StyleBoxFlat_thu50")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_m7x51")
+theme_override_styles/hover = SubResource("StyleBoxFlat_h61rw")
 text = "Play"
+icon = null
+hover_target = 1.025
+pressed_target = 1.075
 
-[node name="Options" type="Button" parent="Container" unique_id=2103000277]
+[node name="Options" parent="Container" unique_id=7922798 instance=ExtResource("2_thu50")]
+custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
-size_flags_vertical = 3
 theme_override_font_sizes/font_size = 52
-theme_override_styles/normal = SubResource("StyleBoxFlat_ntegx")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_ouf4f")
-theme_override_styles/hover = SubResource("StyleBoxFlat_uojun")
+theme_override_styles/normal = SubResource("StyleBoxFlat_thu50")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_m7x51")
+theme_override_styles/hover = SubResource("StyleBoxFlat_h61rw")
 text = "Options"
+icon = null
+hover_target = 1.025
+pressed_target = 1.075
 
-[node name="Credits" type="Button" parent="Container" unique_id=1558123593]
+[node name="Credits" parent="Container" unique_id=1804201426 instance=ExtResource("2_thu50")]
+custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
-size_flags_vertical = 3
 theme_override_font_sizes/font_size = 52
-theme_override_styles/normal = SubResource("StyleBoxFlat_ntegx")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_ouf4f")
-theme_override_styles/hover = SubResource("StyleBoxFlat_uojun")
+theme_override_styles/normal = SubResource("StyleBoxFlat_thu50")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_m7x51")
+theme_override_styles/hover = SubResource("StyleBoxFlat_h61rw")
 text = "Credits"
+icon = null
+hover_target = 1.025
+pressed_target = 1.075
 
-[node name="Exit" type="Button" parent="Container" unique_id=455894803]
+[node name="Exit" parent="Container" unique_id=753381459 instance=ExtResource("2_thu50")]
+custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
-size_flags_vertical = 3
 theme_override_font_sizes/font_size = 52
-theme_override_styles/normal = SubResource("StyleBoxFlat_ntegx")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_ouf4f")
-theme_override_styles/hover = SubResource("StyleBoxFlat_uojun")
+theme_override_styles/normal = SubResource("StyleBoxFlat_thu50")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_m7x51")
+theme_override_styles/hover = SubResource("StyleBoxFlat_h61rw")
 text = "Exit"
+icon = null
+hover_target = 1.025
+pressed_target = 1.075
+
+[node name="Dim" type="ColorRect" parent="." unique_id=849354273]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.3)
 
 [connection signal="pressed" from="Container/Play" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="Container/Options" to="." method="_on_options_button_pressed"]
