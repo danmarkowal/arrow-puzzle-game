@@ -18,8 +18,8 @@ signal count_changed(block: BlockResource, count: int)
 
 func init(p_block_counts: Dictionary[BlockResource, int]) -> void:
 	selected_block = null
-	for child in $Buttons.get_children():
-		$Buttons.remove_child(child)
+	for child in $ButtonsContainer/Buttons.get_children():
+		$ButtonsContainer/Buttons.remove_child(child)
 		child.queue_free()
 	buttons.clear()
 
@@ -38,7 +38,7 @@ func init(p_block_counts: Dictionary[BlockResource, int]) -> void:
 		button.button_group = button_group
 		button.toggle_mode = true
 		button.block_selected.connect(_on_block_selected)
-		$Buttons.add_child(button)
+		$ButtonsContainer/Buttons.add_child(button)
 		buttons[block] = button
 		button.display_count(remaining[block])
 		
@@ -46,6 +46,13 @@ func init(p_block_counts: Dictionary[BlockResource, int]) -> void:
 		hide()
 	else:
 		show()
+		
+
+func _process(_delta: float) -> void:
+	var hovered = $ButtonsContainer.get_global_rect().has_point(
+		$ButtonsContainer.get_global_mouse_position()
+	)
+	$HelpContainer.visible = hovered
 
 
 func reset() -> void:
@@ -65,7 +72,7 @@ func has_remaining(block: BlockResource) -> bool:
 
 
 func get_buttons() -> Array[Node]:
-	return $Buttons.get_children()
+	return $ButtonsContainer/Buttons.get_children()
 
 
 func select(block: BlockResource) -> void:
@@ -75,6 +82,7 @@ func select(block: BlockResource) -> void:
 
 func deselect() -> void:
 	selected_block = null
+
 	
 func rotate_block(direction: int) -> void:
 	if selected_block == null or not selected_block.rotatable:
@@ -82,6 +90,7 @@ func rotate_block(direction: int) -> void:
 	block_rotation += direction
 	if block_rotation < 0: block_rotation = 3
 	block_rotation %= 4
+
 
 func _on_block_selected(block: BlockResource) -> void:
 	select(block)

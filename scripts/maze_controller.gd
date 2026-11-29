@@ -10,9 +10,8 @@ const PLAY_SOUND = preload("res://audio/play.wav")
 const PAUSE_SOUND = preload("res://audio/pause.wav")
 const RESTART_SOUND = preload("res://audio/restart.wav")
 const CLEAR_SOUND = preload("res://audio/clear.wav")
-
 const PAUSE_MENU = preload("res://scenes/pause_menu.tscn")
-
+const LEVEL_MENU = preload("res://scenes/level_menu.tscn")
 
 @export var current_level: int = 0
 @export var step_time: float = 0.2
@@ -30,9 +29,8 @@ var steps: int = 0
 var action: ActionType = ActionType.NONE
 var level_cell_data: Dictionary[Vector2i, BlockData]
 var start_time: int = 0
-var pause_menu: Control
-var block_select_start: Vector2
 var block_select_rect: Rect2
+var overlay: Control
 
 
 enum ActionType {
@@ -178,8 +176,20 @@ var arrows: Array[Arrow] = []
 
 # Called when the node enters the scene tree for the first time
 func _ready() -> void:
-	call_deferred("restart", true)
+	if GameState.start_level >= 0:
+		current_level = GameState.start_level
+		GameState.start_level = -1
+	call_deferred("setup")
 
+func setup() -> void:
+	gui.control_bar.play.connect(play)
+	gui.control_bar.pause.connect(pause)
+	gui.control_bar.clear.connect(clear)
+	gui.control_bar.restart.connect(restart.bind(false))
+	gui.level_select.next.connect(next_level)
+	gui.level_select.previous.connect(previous_level)
+	gui.pause_button.pressed.connect(_on_pause_pressed)
+	restart(true)
 
 # Desired facing is an absolute direction
 func is_free(cell: Vector2i, desired_facing: int) -> bool:
@@ -544,7 +554,7 @@ func process_selected_blocks() -> void:
 		draw_select_blocks()
 	elif Input.is_action_just_released("SelectBlocks"):
 		$SelectUserLayer.clear_select_rect()
-	elif $SelectUserLayer.is_cells_selected(): 
+	elif $SelectUserLayer.is_cells_selected():
 		if Input.is_action_just_pressed("DeleteBlock", true):
 			$SelectUserLayer.clear_highlighted_cells()
 		elif Input.is_action_just_pressed("PlaceBlock", true):
@@ -661,7 +671,7 @@ func _on_step_timer_timeout() -> void:
 		$LevelSfxPlayer.play()
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	var elapsed := Time.get_ticks_usec() - start_time
 	if playing and elapsed >= 1_000_000 * step_time:
 		_on_step_timer_timeout()
@@ -695,7 +705,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		else:
 			play()
 	elif event.is_action_pressed("PauseMenuToggle"):
-		_open_pause()
+		_open(PAUSE_MENU)
 		return
 	elif event.is_action_pressed("Clear"):
 		clear()
@@ -706,10 +716,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("PrevLevel"):
 		previous_level()
 	elif event.is_action_pressed("LevelSelectMenuToggle"):
-		var level_menu = get_parent().get_node("CanvasLayer/GUI/LevelMenu")
-		level_menu.toggle_visibility()
+		var level_menu := _open(LEVEL_MENU)
+		# lambda function lol
+		level_menu.level_chosen.connect(func(index: int) -> void:
+			_on_level_select_in_menu(index)
+			_resume())
 	elif event.is_action_pressed("PlaceBlock", false, true) and \
-	 not camera.is_dragging() and editable:
+		not camera.is_dragging() and editable:
 		action = ActionType.PLACE_BLOCK
 	elif event.is_action_pressed("DeleteBlock", false, true) and editable:
 		action = ActionType.DELETE_BLOCK
@@ -764,6 +777,7 @@ func delete_block(cell: Vector2i) -> bool:
 	$UserLayer.erase_cell(cell)
 	gui.toolbox.change_count(placeable_block, 1)
 	return true
+
 	
 func draw_select_blocks() -> void:
 	var highlighted_cells: Array[Rect2]
@@ -774,14 +788,22 @@ func draw_select_blocks() -> void:
 			highlighted_cells.push_back(cell_rect)
 	$SelectUserLayer.set_render_targets(block_select_rect, highlighted_cells)
 
-func _open_pause() -> void:
-	pause_menu = PAUSE_MENU.instantiate()
-	ui_layer.add_child(pause_menu)
-	pause_menu.resumed.connect(_resume.bind())
+
+func _open(packed_scene: PackedScene) -> Control:
+	overlay = packed_scene.instantiate()
+	ui_layer.add_child(overlay)
+	overlay.closed.connect(_resume.bind())
 	get_tree().paused = true
 	get_viewport().set_input_as_handled()
+	return overlay
+	
 	
 func _resume() -> void:
-	pause_menu.queue_free()
-	pause_menu = null
 	get_tree().paused = false
+	if overlay:
+		overlay.queue_free()
+		overlay = null
+
+
+func _on_pause_pressed() -> void:
+	_open(PAUSE_MENU)

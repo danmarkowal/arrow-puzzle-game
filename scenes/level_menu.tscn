@@ -1,28 +1,101 @@
 [gd_scene format=3 uid="uid://dp6fm0opsoa47"]
 
 [ext_resource type="Script" uid="uid://14xdjanv2011" path="res://scripts/level_menu.gd" id="1_yl4fo"]
+[ext_resource type="PackedScene" uid="uid://gx8yy30vr5sa" path="res://scenes/juicy_button.tscn" id="2_rj3wb"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yl4fo"]
-bg_color = Color(0.04449059, 0.16432266, 0.18469413, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rj3wb"]
+bg_color = Color(0.07450981, 0.09411765, 0.14901961, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
 
-[node name="LevelMenu" type="PanelContainer" unique_id=1152322149]
-offset_right = 98.0
-offset_bottom = 24.0
-scale = Vector2(2.1599994, 1.9999992)
-theme_override_styles/panel = SubResource("StyleBoxFlat_yl4fo")
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jqwib"]
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7obll"]
+bg_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_teein"]
+bg_color = Color(0.3764706, 0.3764706, 0.3764706, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[node name="LevelMenu" type="Control" unique_id=14868996]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_yl4fo")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1848669979]
-layout_mode = 2
+[node name="Panel" type="PanelContainer" parent="." unique_id=531951838]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -305.0
+offset_right = 450.0
+offset_bottom = 305.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rj3wb")
 
-[node name="Label" type="Label" parent="VBoxContainer" unique_id=1273699433]
-layout_mode = 2
+[node name="Label" type="Label" parent="." unique_id=1678415689]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -447.0
+offset_top = 40.0
+offset_right = 447.0
+offset_bottom = 104.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 64
 text = "Select a level"
 horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_trim_flags = 64
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1848669979]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -49.0
+offset_top = -12.5
+offset_right = 49.0
+offset_bottom = 12.5
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=1347680213]
 layout_mode = 2
@@ -32,4 +105,24 @@ theme_override_constants/margin_bottom = 5
 
 [node name="GridContainer" type="GridContainer" parent="VBoxContainer/MarginContainer" unique_id=1924908032]
 layout_mode = 2
+theme_override_constants/h_separation = 5
+theme_override_constants/v_separation = 5
 columns = 5
+
+[node name="Back" parent="." unique_id=1290810490 instance=ExtResource("2_rj3wb")]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 0
+offset_left = 468.0
+offset_top = 500.0
+offset_right = 668.0
+offset_bottom = 560.0
+theme_override_font_sizes/font_size = 52
+theme_override_styles/normal = SubResource("StyleBoxFlat_jqwib")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_7obll")
+theme_override_styles/hover = SubResource("StyleBoxFlat_teein")
+text = "Back"
+icon = null
+hover_target = 1.025
+pressed_target = 1.075
+
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]

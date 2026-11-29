@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://bmr7a4qkobqy5"]
 
 [ext_resource type="Script" uid="uid://roefymh81lgg" path="res://scripts/pause_menu.gd" id="1_n87rw"]
+[ext_resource type="PackedScene" uid="uid://gx8yy30vr5sa" path="res://scenes/juicy_button.tscn" id="2_myx47"]
+[ext_resource type="PackedScene" uid="uid://get3fmac1tiw" path="res://scenes/level_select.tscn" id="3_kukqi"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n87rw"]
 bg_color = Color(0.07450981, 0.09411765, 0.14901961, 1)
@@ -9,36 +11,33 @@ border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nwcfo"]
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0, 0, 0, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kukqi"]
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
 corner_radius_top_left = 16
 corner_radius_top_right = 16
 corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_05uyy"]
-bg_color = Color(0.098098494, 0.098098524, 0.098098464, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0, 0, 0, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5d2l8"]
+bg_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
 corner_radius_top_left = 16
 corner_radius_top_right = 16
 corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p81d2"]
-bg_color = Color(0.3779188, 0.3779189, 0.37791875, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0, 0, 0, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7l7mv"]
+bg_color = Color(0.3764706, 0.3764706, 0.3764706, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
 corner_radius_top_left = 16
 corner_radius_top_right = 16
 corner_radius_bottom_right = 16
@@ -78,6 +77,22 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_n87rw")
 
+[node name="Label" type="Label" parent="." unique_id=1738916739]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -447.0
+offset_top = 40.0
+offset_right = 447.0
+offset_bottom = 104.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 64
+text = "Paused"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_trim_flags = 64
+
 [node name="Container" type="VBoxContainer" parent="." unique_id=1494619215]
 layout_mode = 1
 anchors_preset = 8
@@ -91,42 +106,65 @@ offset_right = 229.25
 offset_bottom = 121.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 10
 
-[node name="Continue" type="Button" parent="Container" unique_id=858343257]
+[node name="Continue" parent="Container" unique_id=1290810490 instance=ExtResource("2_myx47")]
+custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
-size_flags_vertical = 3
 theme_override_font_sizes/font_size = 52
-theme_override_styles/normal = SubResource("StyleBoxFlat_nwcfo")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_05uyy")
-theme_override_styles/hover = SubResource("StyleBoxFlat_p81d2")
+theme_override_styles/normal = SubResource("StyleBoxFlat_kukqi")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5d2l8")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7l7mv")
 text = "Continue"
+icon = null
+hover_target = 1.025
+pressed_target = 1.075
 
-[node name="LevelSelect" type="Button" parent="Container" unique_id=1838799713]
+[node name="LevelSelect" parent="Container" unique_id=1610693977 instance=ExtResource("2_myx47")]
+custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
-size_flags_vertical = 3
 theme_override_font_sizes/font_size = 52
-theme_override_styles/normal = SubResource("StyleBoxFlat_nwcfo")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_05uyy")
-theme_override_styles/hover = SubResource("StyleBoxFlat_p81d2")
-text = "Level Select"
+theme_override_styles/normal = SubResource("StyleBoxFlat_kukqi")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5d2l8")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7l7mv")
+text = "Select Level"
+icon = null
+hover_target = 1.025
+pressed_target = 1.075
 
-[node name="Options" type="Button" parent="Container" unique_id=1073133128]
+[node name="Options" parent="Container" unique_id=1364644756 instance=ExtResource("2_myx47")]
+custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
-size_flags_vertical = 3
 theme_override_font_sizes/font_size = 52
-theme_override_styles/normal = SubResource("StyleBoxFlat_nwcfo")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_05uyy")
-theme_override_styles/hover = SubResource("StyleBoxFlat_p81d2")
+theme_override_styles/normal = SubResource("StyleBoxFlat_kukqi")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5d2l8")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7l7mv")
 text = "Options"
+icon = null
+hover_target = 1.025
+pressed_target = 1.075
 
-[node name="MainMenu" type="Button" parent="Container" unique_id=1110826036]
+[node name="MainMenu" parent="Container" unique_id=1100570927 instance=ExtResource("2_myx47")]
+custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
-size_flags_vertical = 3
 theme_override_font_sizes/font_size = 52
-theme_override_styles/normal = SubResource("StyleBoxFlat_nwcfo")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_05uyy")
-theme_override_styles/hover = SubResource("StyleBoxFlat_p81d2")
+theme_override_styles/normal = SubResource("StyleBoxFlat_kukqi")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5d2l8")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7l7mv")
 text = "Main Menu"
+icon = null
+hover_target = 1.025
+pressed_target = 1.075
+
+[node name="LevelSelect" parent="." unique_id=1959256031 instance=ExtResource("3_kukqi")]
+visible = false
+layout_mode = 0
+anchors_preset = 0
+anchor_top = 0.0
+anchor_bottom = 0.0
+offset_top = 0.0
+offset_bottom = 40.0
+grow_vertical = 1
 
 [connection signal="pressed" from="Container/Continue" to="." method="_on_continue_pressed"]
 [connection signal="pressed" from="Container/LevelSelect" to="." method="_on_level_select_pressed"]
