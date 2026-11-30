@@ -6,6 +6,11 @@
 [ext_resource type="PackedScene" uid="uid://du3ekpjkopor8" path="res://scenes/stats.tscn" id="5_xki8e"]
 [ext_resource type="PackedScene" uid="uid://gx8yy30vr5sa" path="res://scenes/juicy_button.tscn" id="6_08a8y"]
 [ext_resource type="PackedScene" uid="uid://get3fmac1tiw" path="res://scenes/level_select.tscn" id="6_v3be1"]
+[ext_resource type="Texture2D" uid="uid://glti0m8xgc0v" path="res://textures/cells.png" id="7_7yii4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4yt8u"]
+atlas = ExtResource("7_7yii4")
+region = Rect2(128, 32, 32, 32)
 
 [node name="GUI" type="Control" unique_id=1948907059]
 layout_mode = 3
@@ -56,17 +61,15 @@ offset_top = -48.0
 offset_right = 76.0
 offset_bottom = -8.0
 
-[node name="Pause" parent="." unique_id=1290810490 instance=ExtResource("6_08a8y")]
-custom_minimum_size = Vector2(60, 30)
+[node name="PauseButton" parent="." unique_id=1290810490 instance=ExtResource("6_08a8y")]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -68.0
+offset_left = -58.0
 offset_top = 8.0
 offset_right = -8.0
-offset_bottom = 67.0
+offset_bottom = 58.0
 grow_horizontal = 0
-theme_override_font_sizes/font_size = 38
-text = "☰"
-icon = null
+icon = SubResource("AtlasTexture_4yt8u")
+icon_alignment = 1
