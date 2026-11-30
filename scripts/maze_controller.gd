@@ -29,6 +29,7 @@ var steps: int = 0
 var action: ActionType = ActionType.NONE
 var level_cell_data: Dictionary[Vector2i, BlockData]
 var start_time: int = 0
+var block_select_start: Vector2
 var block_select_rect: Rect2
 var overlay: Control
 

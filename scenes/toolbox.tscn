@@ -35,7 +35,7 @@ layout_mode = 2
 theme_override_colors/default_color = Color(0.8, 0.8, 0.8, 1)
 theme_override_styles/normal = SubResource("StyleBoxEmpty_i4si1")
 bbcode_enabled = true
-text = "[i]1-9[/i] or Click to select blocks
+text = "[i]1-9[/i] or Click to pick a block
 [i]Left/Right[/i] Click to place/remove
 [i]Shift+Left Click[/i] drag to select"
 fit_content = true

@@ -5,12 +5,9 @@
 [ext_resource type="Script" uid="uid://bpxh8v7e5mlnv" path="res://scripts/camera_2d.gd" id="3_tipki"]
 [ext_resource type="PackedScene" uid="uid://bu2vx4l17jq38" path="res://scenes/gui.tscn" id="4_jyhfs"]
 
-
 [node name="Node2D" type="Node2D" unique_id=1963476635]
 
 [node name="MazeController" parent="." unique_id=1744428019 node_paths=PackedStringArray("gui", "camera", "ui_layer") instance=ExtResource("1_eb6dy")]
-current_level = 0
-step_time = 0.2
 level_list = ExtResource("2_o6xl0")
 gui = NodePath("../CanvasLayer/GUI")
 camera = NodePath("../Camera2D")
@@ -25,4 +22,3 @@ zoom_increment = 0.05
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=848897440]
 
 [node name="GUI" parent="CanvasLayer" unique_id=1948907059 instance=ExtResource("4_jyhfs")]
-
