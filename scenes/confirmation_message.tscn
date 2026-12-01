@@ -11,6 +11,7 @@ border_width_right = 3
 border_width_bottom = 3
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dl0jv"]
+bg_color = Color(0.35, 0.35, 0.35, 1)
 border_width_left = 4
 border_width_top = 4
 border_width_right = 4
@@ -21,7 +22,7 @@ corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_45rvm"]
-bg_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+bg_color = Color(0.16, 0.16, 0.16, 1)
 border_width_left = 4
 border_width_top = 4
 border_width_right = 4
@@ -32,7 +33,7 @@ corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_klwdf"]
-bg_color = Color(0.3764706, 0.3764706, 0.3764706, 1)
+bg_color = Color(0.21, 0.21, 0.21, 1)
 border_width_left = 4
 border_width_top = 4
 border_width_right = 4
@@ -114,6 +115,7 @@ theme_override_constants/separation = 110
 [node name="Yes" parent="HBoxContainer" unique_id=1290810490 instance=ExtResource("2_trdhe")]
 custom_minimum_size = Vector2(140, 40)
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 52
 theme_override_styles/normal = SubResource("StyleBoxFlat_dl0jv")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_45rvm")
@@ -126,6 +128,7 @@ pressed_target = 1.075
 [node name="No" parent="HBoxContainer" unique_id=1090056934 instance=ExtResource("2_trdhe")]
 custom_minimum_size = Vector2(140, 50)
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 52
 theme_override_styles/normal = SubResource("StyleBoxFlat_dl0jv")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_45rvm")

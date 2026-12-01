@@ -12,6 +12,7 @@ border_width_right = 3
 border_width_bottom = 3
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3xsyx"]
+bg_color = Color(0.35, 0.35, 0.35, 1)
 border_width_left = 4
 border_width_top = 4
 border_width_right = 4
@@ -22,7 +23,7 @@ corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dhn0l"]
-bg_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+bg_color = Color(0.16, 0.16, 0.16, 1)
 border_width_left = 4
 border_width_top = 4
 border_width_right = 4
@@ -33,7 +34,7 @@ corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k61yy"]
-bg_color = Color(0.3764706, 0.3764706, 0.3764706, 1)
+bg_color = Color(0.21, 0.21, 0.21, 1)
 border_width_left = 4
 border_width_top = 4
 border_width_right = 4
@@ -168,6 +169,7 @@ bus_name = "SFX"
 [node name="Back" parent="Container" unique_id=1290810490 instance=ExtResource("3_hm4m4")]
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 52
 theme_override_styles/normal = SubResource("StyleBoxFlat_3xsyx")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_dhn0l")

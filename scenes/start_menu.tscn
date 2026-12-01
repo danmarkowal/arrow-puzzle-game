@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://gx8yy30vr5sa" path="res://scenes/juicy_button.tscn" id="2_thu50"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_thu50"]
+bg_color = Color(0.34901962, 0.34901962, 0.34901962, 1)
 border_width_left = 4
 border_width_top = 4
 border_width_right = 4
@@ -14,7 +15,7 @@ corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m7x51"]
-bg_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+bg_color = Color(0.16078432, 0.16078432, 0.16078432, 1)
 border_width_left = 4
 border_width_top = 4
 border_width_right = 4
@@ -25,7 +26,7 @@ corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h61rw"]
-bg_color = Color(0.3764706, 0.3764706, 0.3764706, 1)
+bg_color = Color(0.21176471, 0.21176471, 0.21176471, 1)
 border_width_left = 4
 border_width_top = 4
 border_width_right = 4
@@ -77,6 +78,7 @@ theme_override_constants/separation = 10
 [node name="Play" parent="Container" unique_id=1290810490 instance=ExtResource("2_thu50")]
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 52
 theme_override_styles/normal = SubResource("StyleBoxFlat_thu50")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_m7x51")
@@ -89,6 +91,7 @@ pressed_target = 1.075
 [node name="Options" parent="Container" unique_id=7922798 instance=ExtResource("2_thu50")]
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 52
 theme_override_styles/normal = SubResource("StyleBoxFlat_thu50")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_m7x51")
@@ -101,6 +104,7 @@ pressed_target = 1.075
 [node name="Credits" parent="Container" unique_id=1804201426 instance=ExtResource("2_thu50")]
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 52
 theme_override_styles/normal = SubResource("StyleBoxFlat_thu50")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_m7x51")
@@ -113,6 +117,7 @@ pressed_target = 1.075
 [node name="Exit" parent="Container" unique_id=753381459 instance=ExtResource("2_thu50")]
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 52
 theme_override_styles/normal = SubResource("StyleBoxFlat_thu50")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_m7x51")
