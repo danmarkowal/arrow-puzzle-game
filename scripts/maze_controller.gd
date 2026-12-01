@@ -12,6 +12,7 @@ const RESTART_SOUND = preload("res://audio/restart.wav")
 const CLEAR_SOUND = preload("res://audio/clear.wav")
 const PAUSE_MENU = preload("res://scenes/pause_menu.tscn")
 const LEVEL_MENU = preload("res://scenes/level_menu.tscn")
+const LEVEL_COMPLETE_MENU = preload("res://scenes/level_complete_menu.tscn")
 
 @export var current_level: int = 0
 @export var step_time: float = 0.2
@@ -662,6 +663,8 @@ func _on_step_timer_timeout() -> void:
 		print("GOAL!")
 		goal_reached = true
 		pause()
+		show_level_complete_menu()
+		
 	elif arrows.is_empty():
 		print("Game over!")
 		game_over = true
@@ -671,6 +674,19 @@ func _on_step_timer_timeout() -> void:
 		$LevelSfxPlayer.stream = MOVE_SOUND
 		$LevelSfxPlayer.play()
 
+func show_level_complete_menu() -> void:
+	var menu := _open(LEVEL_COMPLETE_MENU)
+	menu.set_steps(steps)
+	menu.set_blocks($UserLayer.get_used_cells().size())
+	menu.next.connect(func() -> void:
+		_resume()
+		next_level())
+	menu.restart.connect(func() -> void:
+		_resume()
+		restart(false))
+	menu.main_menu.connect(func() -> void:
+		get_tree().paused = false
+		get_tree().change_scene_to_file("res://scenes/start_menu.tscn"))
 
 func _process(_delta: float) -> void:
 	var elapsed := Time.get_ticks_usec() - start_time
@@ -793,7 +809,7 @@ func draw_select_blocks() -> void:
 func _open(packed_scene: PackedScene) -> Control:
 	overlay = packed_scene.instantiate()
 	ui_layer.add_child(overlay)
-	overlay.closed.connect(_resume.bind())
+	overlay.closed.connect(_resume)
 	get_tree().paused = true
 	get_viewport().set_input_as_handled()
 	return overlay

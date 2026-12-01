@@ -1,5 +1,9 @@
 [gd_scene format=3 uid="uid://bvcd450x2oiwk"]
 
+[ext_resource type="Script" uid="uid://crgvhn47narcj" path="res://scripts/level_complete_menu.gd" id="1_a3dvx"]
+[ext_resource type="PackedScene" uid="uid://gx8yy30vr5sa" path="res://scenes/juicy_button.tscn" id="1_ubb64"]
+[ext_resource type="Texture2D" uid="uid://glti0m8xgc0v" path="res://textures/cells.png" id="2_a3dvx"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_24ygs"]
 bg_color = Color(0.07450981, 0.09411765, 0.14901961, 1)
 border_width_left = 3
@@ -7,13 +11,52 @@ border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
 
-[node name="Control" type="Control" unique_id=2047006166]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xqvnh"]
+bg_color = Color(0.34901962, 0.34901962, 0.34901962, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h6htj"]
+bg_color = Color(0.16078432, 0.16078432, 0.16078432, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rww2m"]
+bg_color = Color(0.21176471, 0.21176471, 0.21176471, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wk4h2"]
+atlas = ExtResource("2_a3dvx")
+region = Rect2(98, 66, 27, 27)
+
+[node name="LevelCompleteMenu" type="Control" unique_id=2047006166]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_a3dvx")
 
 [node name="Dim" type="ColorRect" parent="." unique_id=94949463]
 layout_mode = 1
@@ -31,10 +74,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -275.0
-offset_top = -214.0
-offset_right = 275.0
-offset_bottom = 214.0
+offset_left = -350.0
+offset_top = -225.0
+offset_right = 350.0
+offset_bottom = 225.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_24ygs")
@@ -47,10 +90,103 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -201.0
-offset_top = -204.0
+offset_top = -196.0
 offset_right = 201.0
-offset_bottom = -145.0
+offset_bottom = -137.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 58
+theme_override_font_sizes/font_size = 64
 text = "Level complete!"
+
+[node name="StepCounter" type="Label" parent="." unique_id=1954198160]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -73.5
+offset_top = -56.0
+offset_right = 73.5
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 45
+text = "Steps"
+horizontal_alignment = 1
+
+[node name="ArrowCounter" type="Label" parent="." unique_id=1176222420]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -87.0
+offset_top = 8.0
+offset_right = 87.0
+offset_bottom = 56.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 45
+text = "Arrows"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="HBoxContainer" parent="." unique_id=1977629248]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -310.0
+offset_top = 130.0
+offset_right = 310.0
+offset_bottom = 190.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 50
+
+[node name="MainMenu" parent="VBoxContainer" unique_id=1290810490 instance=ExtResource("1_ubb64")]
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 52
+theme_override_styles/normal = SubResource("StyleBoxFlat_xqvnh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_h6htj")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rww2m")
+text = "Main menu"
+icon = null
+hover_target = 1.025
+pressed_target = 1.075
+
+[node name="Restart" parent="VBoxContainer" unique_id=11776549 instance=ExtResource("1_ubb64")]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 52
+theme_override_styles/normal = SubResource("StyleBoxFlat_xqvnh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_h6htj")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rww2m")
+icon = SubResource("AtlasTexture_wk4h2")
+icon_alignment = 1
+hover_target = 1.06
+pressed_target = 1.11
+
+[node name="NextLevel" parent="VBoxContainer" unique_id=387742274 instance=ExtResource("1_ubb64")]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 52
+theme_override_styles/normal = SubResource("StyleBoxFlat_xqvnh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_h6htj")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rww2m")
+text = "Next"
+icon = null
+hover_target = 1.04
+pressed_target = 1.09
+
+[connection signal="pressed" from="VBoxContainer/MainMenu" to="." method="_on_main_menu_pressed"]
+[connection signal="pressed" from="VBoxContainer/Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="VBoxContainer/NextLevel" to="." method="_on_next_level_pressed"]
