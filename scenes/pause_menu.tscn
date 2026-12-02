@@ -12,6 +12,7 @@ border_width_right = 3
 border_width_bottom = 3
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kukqi"]
+bg_color = Color(0.35, 0.35, 0.35, 1)
 border_width_left = 4
 border_width_top = 4
 border_width_right = 4
@@ -22,7 +23,7 @@ corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5d2l8"]
-bg_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+bg_color = Color(0.16, 0.16, 0.16, 1)
 border_width_left = 4
 border_width_top = 4
 border_width_right = 4
@@ -33,7 +34,7 @@ corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7l7mv"]
-bg_color = Color(0.3764706, 0.3764706, 0.3764706, 1)
+bg_color = Color(0.21, 0.21, 0.21, 1)
 border_width_left = 4
 border_width_top = 4
 border_width_right = 4
@@ -111,6 +112,7 @@ theme_override_constants/separation = 10
 [node name="Continue" parent="Container" unique_id=1290810490 instance=ExtResource("2_myx47")]
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 52
 theme_override_styles/normal = SubResource("StyleBoxFlat_kukqi")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_5d2l8")
@@ -123,6 +125,7 @@ pressed_target = 1.075
 [node name="LevelSelect" parent="Container" unique_id=1610693977 instance=ExtResource("2_myx47")]
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 52
 theme_override_styles/normal = SubResource("StyleBoxFlat_kukqi")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_5d2l8")
@@ -135,6 +138,7 @@ pressed_target = 1.075
 [node name="Options" parent="Container" unique_id=1364644756 instance=ExtResource("2_myx47")]
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 52
 theme_override_styles/normal = SubResource("StyleBoxFlat_kukqi")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_5d2l8")
@@ -147,6 +151,7 @@ pressed_target = 1.075
 [node name="MainMenu" parent="Container" unique_id=1100570927 instance=ExtResource("2_myx47")]
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 52
 theme_override_styles/normal = SubResource("StyleBoxFlat_kukqi")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_5d2l8")

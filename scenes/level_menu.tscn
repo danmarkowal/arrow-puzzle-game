@@ -11,6 +11,7 @@ border_width_right = 3
 border_width_bottom = 3
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jqwib"]
+bg_color = Color(0.35, 0.35, 0.35, 1)
 border_width_left = 4
 border_width_top = 4
 border_width_right = 4
@@ -21,7 +22,7 @@ corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7obll"]
-bg_color = Color(0.1882353, 0.1882353, 0.1882353, 1)
+bg_color = Color(0.16, 0.16, 0.16, 1)
 border_width_left = 4
 border_width_top = 4
 border_width_right = 4
@@ -32,7 +33,7 @@ corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_teein"]
-bg_color = Color(0.3764706, 0.3764706, 0.3764706, 1)
+bg_color = Color(0.21, 0.21, 0.21, 1)
 border_width_left = 4
 border_width_top = 4
 border_width_right = 4
@@ -116,6 +117,7 @@ offset_left = 468.0
 offset_top = 500.0
 offset_right = 668.0
 offset_bottom = 560.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 52
 theme_override_styles/normal = SubResource("StyleBoxFlat_jqwib")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_7obll")

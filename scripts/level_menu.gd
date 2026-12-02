@@ -29,13 +29,14 @@ func _ready() -> void:
 		button.custom_minimum_size = MIN_CELL_SIZE
 		button.pressed.connect(_on_button_pressed.bind(i))
 		button.add_theme_font_size_override("font_size", 30)
+		button.add_theme_color_override("font_color", Color.WHITE)
 		button.hover_target = 1.025
 		button.pressed_target = 1.075
 		button.icon = null
 		
-		button.add_theme_stylebox_override("normal", _make_style(Color(0.6, 0.6, 0.6, 1.0)))
-		button.add_theme_stylebox_override("pressed", _make_style(Color(0.19, 0.19, 0.19, 1.0)))
-		button.add_theme_stylebox_override("hover", _make_style(Color(0.38, 0.38, 0.38, 1.0)))
+		button.add_theme_stylebox_override("normal", _make_style(Color.from_rgba8(89,89,89,255)))
+		button.add_theme_stylebox_override("pressed", _make_style(Color.from_rgba8(41,41,41,255)))
+		button.add_theme_stylebox_override("hover", _make_style(Color.from_rgba8(54,54,54,255)))
 		
 		grid.add_child(button)
 	
