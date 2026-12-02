@@ -4,44 +4,54 @@ class_name Toolbox
 
 const BLOCK_BUTTON_SCENE := preload("res://scenes/block_button.tscn")
 
-var selected_block: BlockResource = null
-var block_rotation: int = Constants.NORTH
-var initial_counts: Dictionary[BlockResource, int] = {}
-var remaining: Dictionary[BlockResource, int] = {}
-var buttons: Dictionary[BlockResource, Button] = {}
 
+var selected_stack_index: int = -1
+var block_rotation: int = Constants.NORTH
+
+var item_stacks: Array[ItemStack] = []
+var remaining: Array[int] = []
+var buttons: Array[Button] = []
 var button_group := ButtonGroup.new()
 
 
-signal count_changed(block: BlockResource, count: int)
-
-
-func init(p_block_counts: Dictionary[BlockResource, int]) -> void:
-	selected_block = null
+func init(p_item_stacks: Array[ItemStack]) -> void:
+	if len(p_item_stacks) > 9:
+		push_error("Can only have up to 9 item stacks per level")
+	
+	deselect()
+	block_rotation = Constants.NORTH
+	
+	# Remove existing buttons
 	for child in $ButtonsContainer/Buttons.get_children():
 		$ButtonsContainer/Buttons.remove_child(child)
 		child.queue_free()
 	buttons.clear()
 
-	initial_counts = p_block_counts.duplicate()
-	remaining = p_block_counts.duplicate()
-
-	var block_types := p_block_counts.keys()
-	block_types.sort_custom(
-		func(a: BlockResource, b: BlockResource) -> bool:
-			return p_block_counts[a] > p_block_counts[b]
+	item_stacks = p_item_stacks
+	item_stacks.sort_custom(
+		func(a: ItemStack, b: ItemStack):
+			return a.count > b.count
 	)
+	remaining.assign(p_item_stacks.map(func(x): return x.count)) # Converts to typed array
 
-	for block in block_types:
+	# Create new buttons
+	for i in len(item_stacks):
+		var stack := item_stacks[i]
+
+		# Create the button
 		var button = BLOCK_BUTTON_SCENE.instantiate()
-		button.block = block
+		button.item_stack = stack
+		button.index = i
 		button.button_group = button_group
 		button.toggle_mode = true
-		button.block_selected.connect(_on_block_selected)
+		button.stack_selected.connect(_on_stack_selected)
+
+		# Add it
 		$ButtonsContainer/Buttons.add_child(button)
-		buttons[block] = button
-		button.display_count(remaining[block])
-		
+		buttons.push_back(button)
+		button.display_count(remaining[i])
+	
+	# Don't want to show the toolbox if we have no items
 	if buttons.is_empty():
 		hide()
 	else:
@@ -56,41 +66,71 @@ func _process(_delta: float) -> void:
 
 
 func reset() -> void:
-	remaining = initial_counts.duplicate()
-	for block_type in buttons:
-		buttons[block_type].display_count(remaining[block_type])
+	for i in len(item_stacks):
+		remaining[i] = item_stacks[i].count
+		buttons[i].display_count(remaining[i])
 
 
-func change_count(block: BlockResource, delta: int) -> void:
-	remaining[block] += delta
-	buttons[block].display_count(remaining[block])
-	count_changed.emit(block, remaining[block])
+func get_buttons() -> Array[Button]:
+	return buttons
 
 
-func has_remaining(block: BlockResource) -> bool:
-	return remaining.get(block, 0) > 0
+func has_remaining() -> bool:
+	if not is_stack_selected():
+		return false
+	return remaining[selected_stack_index] > 0
 
 
-func get_buttons() -> Array[Node]:
-	return $ButtonsContainer/Buttons.get_children()
+func is_stack_selected() -> bool:
+	return selected_stack_index != -1
 
 
-func select(block: BlockResource) -> void:
-	selected_block = block
+func get_selected_block() -> BlockResource:
+	if not is_stack_selected():
+		return null
+	return item_stacks[selected_stack_index].block
+
+
+func change_count(index: int, delta: int) -> void:
+	if index < 0 or index >= len(remaining):
+		return
+	remaining[index] += delta
+	buttons[index].display_count(remaining[index])
+	
+
+func change_block_count(block: BlockResource, data: Dictionary, delta: int) -> void:
+	# Find the index of the item stack of this block
+	# We also consider the data, such as a portal's tag
+	var index = item_stacks.find_custom(
+		func(stack: ItemStack):
+			return stack.block == block and stack.data == data
+	)
+	if index == -1:
+		return
+	change_count(index, delta)
+
+func change_selected_count(delta: int) -> void:
+	change_count(selected_stack_index, delta)
+
+
+func select(index: int) -> void:
+	selected_stack_index = index
 	block_rotation = Constants.NORTH
 
 
 func deselect() -> void:
-	selected_block = null
+	if is_stack_selected():
+		buttons[selected_stack_index].button_pressed = false
+	selected_stack_index = -1
 
 	
 func rotate_block(direction: int) -> void:
-	if selected_block == null or not selected_block.rotatable:
+	if not is_stack_selected() or not get_selected_block().rotatable:
 		return
 	block_rotation += direction
 	if block_rotation < 0: block_rotation = 3
 	block_rotation %= 4
 
 
-func _on_block_selected(block: BlockResource) -> void:
-	select(block)
+func _on_stack_selected(index: int) -> void:
+	selected_stack_index = index

@@ -450,7 +450,7 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	$ObstacleLayer.clear()
 	deselect_blocks()
 
-	var level = scene.instantiate()
+	var level := scene.instantiate() as Level
 	level.init()
 	var build_area = level.get_node("BuildAreaLayer")
 	var level_layer = level.get_node("LevelLayer")
@@ -478,7 +478,7 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 		$BuildAreaLayer.clear()
 		for cell in build_area.get_used_cells():
 			$BuildAreaLayer.set_cell(cell, 0, Constants.BUILD_AREA)
-		gui.toolbox.init(level.block_counts)
+		gui.toolbox.init(level.item_stacks)
 		# This has to be set after cells are copied so the center is correctly
 		# calculated
 		set_camera_position()
@@ -493,7 +493,6 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 
 	# The instantiated scene is never added to the tree, so we free it
 	level.free()
-
 
 	redraw_arrows()
 	if gui.stats:
@@ -545,9 +544,7 @@ func process_mouse_edit() -> void:
 func process_selected_blocks() -> void:
 	if Input.is_action_just_pressed("SelectBlocks"):
 		# Deselect currently held block when starting to select blocks
-		if gui.toolbox.selected_block != null:
-			gui.toolbox.buttons[gui.toolbox.selected_block].button_pressed = false
-			gui.toolbox.deselect()
+		gui.toolbox.deselect()
 		$SelectUserLayer.clear_highlighted_cells()
 		block_select_start = get_global_mouse_position()
 	elif Input.is_action_pressed("SelectBlocks"):
@@ -609,9 +606,9 @@ func deselect_blocks() -> void:
 	$SelectUserLayer.stop_moving_cells()
 
 func render_ghost_block(cell: Vector2i) -> void:
-	var selected = gui.toolbox.selected_block
-	if selected == null or not gui.toolbox.has_remaining(selected):
+	if not gui.toolbox.has_remaining():
 		return
+	var selected := gui.toolbox.get_selected_block()
 	$GhostUserLayer.set_cell(cell, 0, selected.atlas_coords, gui.toolbox.block_rotation)
 
 
@@ -718,7 +715,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		previous_level()
 	elif event.is_action_pressed("LevelSelectMenuToggle"):
 		var level_menu := _open(LEVEL_MENU)
-		# lambda function lol
 		level_menu.level_chosen.connect(func(index: int) -> void:
 			_on_level_select_in_menu(index)
 			_resume())
@@ -750,10 +746,9 @@ func can_place_block(cell: Vector2i):
 
 
 func place_block(cell: Vector2i) -> bool:
-	var selected = gui.toolbox.selected_block
-	if selected == null or not gui.toolbox.has_remaining(selected):
+	if not gui.toolbox.has_remaining():
 		return false
-
+	var selected = gui.toolbox.get_selected_block()
 	var existing_atlas_coords = $UserLayer.get_cell_atlas_coords(cell)
 	if existing_atlas_coords != Constants.EMPTY:
 		# Only look up the block once we know the cell isn't empty
@@ -763,10 +758,10 @@ func place_block(cell: Vector2i) -> bool:
 		if existing_block == selected and existing_rotation == gui.toolbox.block_rotation:
 			return false
 		# Put back the existing block when replacing it
-		gui.toolbox.change_count(existing_block, 1)
+		gui.toolbox.change_block_count(existing_block, {}, +1)
 
 	$UserLayer.set_cell(cell, 0, selected.atlas_coords, gui.toolbox.block_rotation)
-	gui.toolbox.change_count(selected, -1)
+	gui.toolbox.change_selected_count(-1)
 	return true
 
 
@@ -774,9 +769,9 @@ func delete_block(cell: Vector2i) -> bool:
 	var atlas_coords = $UserLayer.get_cell_atlas_coords(cell)
 	if atlas_coords == Constants.EMPTY:
 		return false
-	var placeable_block = BLOCK_REGISTRY.get_block(atlas_coords)
+	var existing_block = BLOCK_REGISTRY.get_block(atlas_coords)
 	$UserLayer.erase_cell(cell)
-	gui.toolbox.change_count(placeable_block, 1)
+	gui.toolbox.change_block_count(existing_block, {}, +1)
 	return true
 
 	

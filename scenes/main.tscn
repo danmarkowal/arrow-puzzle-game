@@ -8,6 +8,8 @@
 [node name="Node2D" type="Node2D" unique_id=1963476635]
 
 [node name="MazeController" parent="." unique_id=1744428019 node_paths=PackedStringArray("gui", "camera", "ui_layer") instance=ExtResource("1_eb6dy")]
+current_level = null
+step_time = null
 level_list = ExtResource("2_o6xl0")
 gui = NodePath("../CanvasLayer/GUI")
 camera = NodePath("../Camera2D")

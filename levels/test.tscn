@@ -1,21 +1,45 @@
 [gd_scene format=4 uid="uid://cy0oxofu0y5g3"]
 
 [ext_resource type="PackedScene" uid="uid://bsr5glx0iy7f8" path="res://levels/template.tscn" id="1_errlg"]
-[ext_resource type="Script" uid="uid://co5pjp1s1d23k" path="res://resources/block_resource.gd" id="2_pnvjf"]
+[ext_resource type="Script" uid="uid://cqxsxq4qspe8r" path="res://resources/item_stack.gd" id="2_u45fp"]
 [ext_resource type="Resource" uid="uid://668ilnuo8dvi" path="res://resources/blocks/placeable_wall.tres" id="3_6g8e2"]
 [ext_resource type="Resource" uid="uid://bibv1umpk81gg" path="res://resources/blocks/placeable_one_way_wall.tres" id="4_u45fp"]
 [ext_resource type="Resource" uid="uid://b4bi5okr0k5db" path="res://resources/blocks/splitter.tres" id="5_2grjb"]
 [ext_resource type="Resource" uid="uid://ec0gtnsgp1so" path="res://resources/blocks/arrow.tres" id="6_6g8e2"]
 [ext_resource type="Resource" uid="uid://c7r6b7fjt6ty1" path="res://resources/blocks/teleporter.tres" id="7_u45fp"]
 
+[sub_resource type="Resource" id="Resource_mtwht"]
+script = ExtResource("2_u45fp")
+block = ExtResource("3_6g8e2")
+count = 999
+metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
+
+[sub_resource type="Resource" id="Resource_e3hma"]
+script = ExtResource("2_u45fp")
+block = ExtResource("5_2grjb")
+count = 999
+metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
+
+[sub_resource type="Resource" id="Resource_ur0ob"]
+script = ExtResource("2_u45fp")
+block = ExtResource("4_u45fp")
+count = 999
+metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
+
+[sub_resource type="Resource" id="Resource_s3w8a"]
+script = ExtResource("2_u45fp")
+block = ExtResource("6_6g8e2")
+count = 999
+metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
+
+[sub_resource type="Resource" id="Resource_ndwlb"]
+script = ExtResource("2_u45fp")
+block = ExtResource("7_u45fp")
+count = 2
+metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
+
 [node name="Level" unique_id=973170473 instance=ExtResource("1_errlg")]
-block_counts = Dictionary[ExtResource("2_pnvjf"), int]({
-ExtResource("3_6g8e2"): 100,
-ExtResource("4_u45fp"): 100,
-ExtResource("5_2grjb"): 100,
-ExtResource("6_6g8e2"): 100,
-ExtResource("7_u45fp"): 2
-})
+item_stacks = Array[ExtResource("2_u45fp")]([SubResource("Resource_mtwht"), SubResource("Resource_e3hma"), SubResource("Resource_ur0ob"), SubResource("Resource_s3w8a"), SubResource("Resource_ndwlb")])
 notes = "This is a pseudo-level used for testing level ideas and blocks."
 
 [node name="BuildAreaLayer" parent="." index="0" unique_id=1283605932]

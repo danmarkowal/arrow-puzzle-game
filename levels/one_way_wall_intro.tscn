@@ -1,15 +1,24 @@
 [gd_scene format=4 uid="uid://bnd7asapec2p5"]
 
 [ext_resource type="PackedScene" uid="uid://bsr5glx0iy7f8" path="res://levels/template.tscn" id="1_et67m"]
-[ext_resource type="Script" uid="uid://co5pjp1s1d23k" path="res://resources/block_resource.gd" id="2_o0xy2"]
+[ext_resource type="Script" uid="uid://cqxsxq4qspe8r" path="res://resources/item_stack.gd" id="2_mtwht"]
 [ext_resource type="Resource" uid="uid://bibv1umpk81gg" path="res://resources/blocks/placeable_one_way_wall.tres" id="3_mtwht"]
 [ext_resource type="Resource" uid="uid://b4bi5okr0k5db" path="res://resources/blocks/splitter.tres" id="4_mtwht"]
 
+[sub_resource type="Resource" id="Resource_6d1vt"]
+script = ExtResource("2_mtwht")
+block = ExtResource("3_mtwht")
+count = 1
+metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
+
+[sub_resource type="Resource" id="Resource_4wdxu"]
+script = ExtResource("2_mtwht")
+block = ExtResource("4_mtwht")
+count = 1
+metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
+
 [node name="Level" unique_id=973170473 instance=ExtResource("1_et67m")]
-block_counts = Dictionary[ExtResource("2_o0xy2"), int]({
-ExtResource("3_mtwht"): 1,
-ExtResource("4_mtwht"): 1
-})
+item_stacks = Array[ExtResource("2_mtwht")]([SubResource("Resource_6d1vt"), SubResource("Resource_4wdxu")])
 notes = "Here the player is introduced to the one way wall block which allows an arrow to go through only when it matches the direction of the block."
 
 [node name="BuildAreaLayer" parent="." index="0" unique_id=1283605932]

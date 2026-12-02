@@ -2,17 +2,16 @@ extends Node2D
 class_name Level
 
 
-@export var block_counts: Dictionary[BlockResource, int]
+@export var item_stacks: Array[ItemStack]
 @export_multiline var notes: String
 
 
 func init() -> void:
-	for block in block_counts.keys():
-		var count = block_counts[block]
-		if not block.placeable:
-			push_error("Block '", block.name, "' is not placeable by the player")
-		if not is_count_valid(count):
-			push_error("Block '", block.name, "' has an invalid count of ", count)
+	for stack in item_stacks:
+		if not stack.block.placeable:
+			push_error("Block '", stack.block.name, "' is not placeable by the player")
+		if not is_count_valid(stack.count):
+			push_error("Block '", stack.block.name, "' has an invalid count of ", stack.count)
 
 
 func is_count_valid(count: int) -> bool:
