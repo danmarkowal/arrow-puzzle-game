@@ -671,6 +671,7 @@ func _on_step_timer_timeout() -> void:
 		$LevelSfxPlayer.stream = MOVE_SOUND
 		$LevelSfxPlayer.play()
 
+# passes the number of steps and total blocks used; handles buttons on the menu
 func show_level_complete_menu() -> void:
 	var menu := _open(LEVEL_COMPLETE_MENU)
 	menu.set_steps(steps)

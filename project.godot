@@ -24,6 +24,7 @@ buses/default_bus_layout="uid://d11bi0f5al78c"
 Constants="*uid://bp5pe5o3nvb61"
 GameState="*uid://bfywkvvn40g5a"
 MusicPlayer="*uid://b635nsc28uyhb"
+Prefs="*uid://da43sxjmh75h"
 
 [display]
 
