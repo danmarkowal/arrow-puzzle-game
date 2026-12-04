@@ -1,0 +1,53 @@
+[gd_scene format=4 uid="uid://e64j2xtgbdd0"]
+
+[ext_resource type="PackedScene" uid="uid://bsr5glx0iy7f8" path="res://levels/template.tscn" id="1_yysrb"]
+[ext_resource type="Script" uid="uid://cqxsxq4qspe8r" path="res://resources/item_stack.gd" id="2_xjwvl"]
+[ext_resource type="Resource" uid="uid://c7r6b7fjt6ty1" path="res://resources/blocks/teleporter.tres" id="3_qpr04"]
+[ext_resource type="Script" uid="uid://dr1rxp8pig17i" path="res://resources/block_data.gd" id="4_qpr04"]
+[ext_resource type="Script" uid="uid://cji7dync5cfox" path="res://resources/item_stack_data.gd" id="5_jkwg2"]
+
+[sub_resource type="Resource" id="Resource_xjwvl"]
+script = ExtResource("4_qpr04")
+interaction_tag = 1
+metadata/_custom_type_script = "uid://dr1rxp8pig17i"
+
+[sub_resource type="Resource" id="Resource_yysrb"]
+script = ExtResource("2_xjwvl")
+block = ExtResource("3_qpr04")
+count = 1
+data = SubResource("Resource_xjwvl")
+metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
+
+[sub_resource type="Resource" id="Resource_qpr04"]
+script = ExtResource("5_jkwg2")
+interaction_tag = 2
+metadata/_custom_type_script = "uid://cji7dync5cfox"
+
+[sub_resource type="Resource" id="Resource_jkwg2"]
+script = ExtResource("2_xjwvl")
+block = ExtResource("3_qpr04")
+count = 1
+data = SubResource("Resource_qpr04")
+metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
+
+[sub_resource type="Resource" id="Resource_t31wn"]
+script = ExtResource("5_jkwg2")
+interaction_tag = 3
+metadata/_custom_type_script = "uid://cji7dync5cfox"
+
+[sub_resource type="Resource" id="Resource_nqvog"]
+script = ExtResource("2_xjwvl")
+block = ExtResource("3_qpr04")
+count = 1
+data = SubResource("Resource_t31wn")
+metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
+
+[node name="Level" unique_id=973170473 instance=ExtResource("1_yysrb")]
+item_stacks = Array[ExtResource("2_xjwvl")]([SubResource("Resource_yysrb"), SubResource("Resource_jkwg2"), SubResource("Resource_nqvog")])
+notes = "In this level, we reinforce the idea of portals being linked by their interaction tag. The play has to pick the correct portal to get the arrow to the exit."
+
+[node name="BuildAreaLayer" parent="." index="0" unique_id=1283605932]
+tile_map_data = PackedByteArray("AAD+/wEAAQAEAAAAAAD//wEAAQAEAAAAAAAAAAEAAQAEAAAAAAAAAAIAAQAEAAAAAAD//wIAAQAEAAAAAAD+/wIAAQAEAAAAAAD+/wMAAQAEAAAAAAD//wMAAQAEAAAAAAAAAAMAAQAEAAAAAAD+/wQAAQAEAAAAAAD//wQAAQAEAAAAAAAAAAQAAQAEAAAAAAD+/wUAAQAEAAAAAAD//wUAAQAEAAAAAAAAAAUAAQAEAAAAAAD+/wYAAQAEAAAAAAD//wYAAQAEAAAAAAAAAAYAAQAEAAAAAAA=")
+
+[node name="LevelLayer" parent="." index="1" unique_id=1886682121]
+tile_map_data = PackedByteArray("AAD+//3/AAACAAAAAAD+//7/AAACAAAAAAD+////AAACAAAAAAD+//v/AAACAAAAAAD+//z/AAACAAAAAAD+//r/AAACAAAAAAD/////AAACAAAAAAAAAP//AAACAAAAAAAAAP7/AAACAAAAAAAAAP3/AAACAAAAAAAAAPz/AAACAAAAAAAAAPv/AAACAAAAAAAAAPr/AAACAAAAAAACAPr/AAACAAAAAAACAPv/AAACAAAAAAACAPz/AAACAAAAAAACAP3/AAACAAAAAAACAP7/AAACAAAAAAACAP//AAACAAAAAAADAP//AAACAAAAAAAEAP//AAACAAAAAAAEAP7/AAACAAAAAAAEAP3/AAACAAAAAAAEAPz/AAACAAAAAAAEAPv/AAACAAAAAAAEAPr/AAACAAAAAAD6//r/AAACAAAAAAD6//v/AAACAAAAAAD6//z/AAACAAAAAAD6//3/AAACAAAAAAD6//7/AAACAAAAAAD6////AAACAAAAAAD7////AAACAAAAAAD8////AAACAAAAAAD8//7/AAACAAAAAAD8//3/AAACAAAAAAD8//z/AAACAAAAAAD8//v/AAACAAAAAAD8//r/AAACAAAAAAD6//n/AAACAAAAAAD8//n/AAACAAAAAAD+//n/AAACAAAAAAAAAPn/AAACAAAAAAACAPn/AAACAAAAAAAEAPn/AAACAAAAAAD7//7/AAAAAAEAAQD///7/AAAAAAEAAgADAP7/AAAAAAEAAwD7//j/AAAAAAQAAAADAPj/AAAAAAQAAAD///j/AAABAAIAAAD6//j/AAACAAAAAAD6//f/AAACAAAAAAD7//f/AAACAAAAAAD8//f/AAACAAAAAAD8//j/AAACAAAAAAD+//j/AAACAAAAAAD+//f/AAACAAAAAAD///f/AAACAAAAAAAAAPf/AAACAAAAAAAAAPj/AAACAAAAAAACAPj/AAACAAAAAAACAPf/AAACAAAAAAADAPf/AAACAAAAAAAEAPf/AAACAAAAAAAEAPj/AAACAAAAAAD//wgAAAAAAAAAAAA=")

@@ -777,7 +777,7 @@ func place_block(cell: Vector2i) -> bool:
 		if existing_block == selected and existing_rotation == gui.toolbox.block_rotation:
 			return false
 		# Put back the existing block when replacing it
-		gui.toolbox.change_block_count(existing_block, {}, +1)
+		gui.toolbox.change_block_count(existing_block, null, +1)
 
 	$UserLayer.set_cell(cell, 0, selected.atlas_coords, gui.toolbox.block_rotation)
 	gui.toolbox.change_selected_count(-1)
@@ -790,7 +790,7 @@ func delete_block(cell: Vector2i) -> bool:
 		return false
 	var existing_block = BLOCK_REGISTRY.get_block(atlas_coords)
 	$UserLayer.erase_cell(cell)
-	gui.toolbox.change_block_count(existing_block, {}, +1)
+	gui.toolbox.change_block_count(existing_block, null, +1)
 	return true
 
 	
