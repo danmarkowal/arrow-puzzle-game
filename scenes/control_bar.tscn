@@ -22,10 +22,11 @@ content_margin_top = 4.0
 content_margin_right = 4.0
 content_margin_bottom = 4.0
 
-[node name="ControlBar" type="VBoxContainer" unique_id=1412192764]
+[node name="ControlBar" type="VBoxContainer" unique_id=1412192764 node_paths=PackedStringArray("interaction_painter_button")]
 offset_right = 172.0
 offset_bottom = 92.0
 script = ExtResource("1_8o75f")
+interaction_painter_button = NodePath("HBoxContainer/InteractionPainterButton")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=782690899]
 layout_mode = 2
@@ -48,6 +49,13 @@ icon = SubResource("AtlasTexture_1bvp3")
 layout_mode = 2
 tooltip_text = "Clear"
 icon = SubResource("AtlasTexture_8o75f")
+
+[node name="InteractionPainterButton" parent="HBoxContainer" unique_id=495206091 instance=ExtResource("2_4tmid")]
+visible = false
+layout_mode = 2
+text = "Set Interaction
+Tags"
+icon = null
 
 [node name="HelpContainer" type="PanelContainer" parent="." unique_id=134801885]
 visible = false

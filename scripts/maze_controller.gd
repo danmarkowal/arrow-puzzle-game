@@ -26,6 +26,7 @@ var playing: bool = false
 var goal_reached: bool = false
 var game_over: bool = false
 var editable: bool = true
+var curr_level_dev_only: bool = false
 var steps: int = 0
 var action: ActionType = ActionType.NONE
 var level_cell_data: Dictionary[Vector2i, BlockData]
@@ -395,6 +396,7 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	steps = 0
 	pause()
 
+	gui.control_bar.interaction_painter_button.visible = false
 	arrows.clear()
 	$BuildAreaLayer.visible = true
 	$UserLayer.visible = true
@@ -408,6 +410,10 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	var build_area = level.get_node("BuildAreaLayer")
 	var level_layer = level.get_node("LevelLayer")
 	var level_data = level_layer.get_node("LevelData")
+	
+	curr_level_dev_only = level.dev_only
+	if (curr_level_dev_only):
+		gui.control_bar.interaction_painter_button.visible = true
 
 	# Move cells from level into different layers
 	for cell in level_layer.get_used_cells():
@@ -700,11 +706,15 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("RotateBlockCCW"):
 		gui.toolbox.rotate_block(-1)
 	elif event.is_action_pressed("SaveLayer_Dev"):
-		var level_saver := $LevelSaver
+		if not curr_level_dev_only:
+			return
+
+		var level_saver := $LevelSaver as LevelSaver
 		if not level_saver:
 			print("No level saver here.")
 		else:
 			level_saver.save_current_level()
+			print("Saved level to disk.")
 
 
 func can_place_block(cell: Vector2i):
