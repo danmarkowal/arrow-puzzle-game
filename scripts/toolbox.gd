@@ -109,6 +109,7 @@ func change_block_count(block: BlockResource, data: Dictionary, delta: int) -> v
 		return
 	change_count(index, delta)
 
+
 func change_selected_count(delta: int) -> void:
 	change_count(selected_stack_index, delta)
 
@@ -133,4 +134,7 @@ func rotate_block(direction: int) -> void:
 
 
 func _on_stack_selected(index: int) -> void:
-	selected_stack_index = index
+	if selected_stack_index == index:
+		deselect()
+		return
+	select(index)

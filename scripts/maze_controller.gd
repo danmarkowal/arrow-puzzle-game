@@ -3,6 +3,7 @@ extends Node2D
 
 const BLOCK_REGISTRY := preload("res://resources/block_registry.tres") as BlockRegistry
 
+
 const PLACE_BLOCK_SOUND = preload("res://audio/place_block.wav")
 const REMOVE_BLOCK_SOUND = preload("res://audio/remove_block.wav")
 const MOVE_SOUND = preload("res://audio/move.wav")
@@ -13,6 +14,7 @@ const CLEAR_SOUND = preload("res://audio/clear.wav")
 const PAUSE_MENU = preload("res://scenes/pause_menu.tscn")
 const LEVEL_MENU = preload("res://scenes/level_menu.tscn")
 const LEVEL_COMPLETE_MENU = preload("res://scenes/level_complete_menu.tscn")
+
 
 @export var current_level: int = 0
 @export var step_time: float = 0.2
