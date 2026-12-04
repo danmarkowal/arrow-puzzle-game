@@ -699,6 +699,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		gui.toolbox.rotate_block(1)
 	elif event.is_action_pressed("RotateBlockCCW"):
 		gui.toolbox.rotate_block(-1)
+	elif event.is_action_pressed("SaveLayer_Dev"):
+		var level_saver := $LevelSaver
+		if not level_saver:
+			print("No level saver here.")
+		else:
+			level_saver.save_current_level()
 
 
 func can_place_block(cell: Vector2i):

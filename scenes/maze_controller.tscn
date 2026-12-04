@@ -5,6 +5,7 @@
 [ext_resource type="TileSet" uid="uid://8caent6sdiiw" path="res://resources/maze_tile_set.tres" id="3_yohnu"]
 [ext_resource type="Script" uid="uid://ct3gd8scmt5yl" path="res://scripts/level_annotations.gd" id="4_q28i6"]
 [ext_resource type="Script" uid="uid://pv3oq8aohdl5" path="res://scripts/select_user_layer.gd" id="5_yohnu"]
+[ext_resource type="Script" uid="uid://dr1qtrgliaw8a" path="res://levels/leveldata/level_saver.gd" id="6_13yyg"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_q28i6"]
 texture = ExtResource("2_q8g6s")
@@ -66,3 +67,6 @@ bus = &"SFX"
 
 [node name="UiSfxPlayer" type="AudioStreamPlayer" parent="." unique_id=154880403]
 bus = &"SFX"
+
+[node name="LevelSaver" type="Node" parent="." unique_id=706359218]
+script = ExtResource("6_13yyg")

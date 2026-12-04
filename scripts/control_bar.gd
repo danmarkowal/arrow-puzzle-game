@@ -6,7 +6,7 @@ signal play
 signal pause
 signal restart
 signal clear
-
+signal save_level_dev
 
 func _on_play_button_pressed() -> void:
 	play.emit()
@@ -22,6 +22,9 @@ func _on_restart_button_pressed() -> void:
 
 func _on_clear_button_pressed() -> void:
 	clear.emit()
+
+func _on_save_level_button_pressed() -> void:
+	save_level_dev.emit()
 	
 
 func _process(_delta: float) -> void:
