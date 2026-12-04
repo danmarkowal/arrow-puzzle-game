@@ -69,7 +69,12 @@ func reset() -> void:
 	for i in len(item_stacks):
 		remaining[i] = item_stacks[i].count
 		buttons[i].display_count(remaining[i])
-
+		
+func get_num_used_blocks() -> int:
+	var sum: int = 0
+	for i in len(item_stacks):
+		sum += item_stacks[i].count - remaining[i]
+	return sum
 
 func get_buttons() -> Array[Button]:
 	return buttons

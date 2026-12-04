@@ -14,6 +14,7 @@ const CLEAR_SOUND = preload("res://audio/clear.wav")
 const PAUSE_MENU = preload("res://scenes/pause_menu.tscn")
 const LEVEL_MENU = preload("res://scenes/level_menu.tscn")
 const LEVEL_COMPLETE_MENU = preload("res://scenes/level_complete_menu.tscn")
+const SAVE_DATA_PATH = "user://save_data.json"
 
 
 @export var current_level: int = 0
@@ -32,6 +33,7 @@ var steps: int = 0
 var action: ActionType = ActionType.NONE
 var level_cell_data: Dictionary[Vector2i, BlockData]
 var start_time: int = 0
+var save_data = null
 var block_select_start: Vector2
 var block_select_rect: Rect2
 var overlay: Control
@@ -396,7 +398,10 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	editable = true
 	steps = 0
 	pause()
-
+	
+	if save_data == null:
+		load_save_data()
+	
 	arrows.clear()
 	$BuildAreaLayer.visible = true
 	$UserLayer.visible = true
@@ -610,9 +615,12 @@ func _on_step_timer_timeout() -> void:
 		gui.stats.set_arrows(len(arrows))
 
 	# Win/lose is decided once per tick, so order of arrows doesn't matter.
+	# Save data is updated with the user stats for the current level
 	if goal_reached:
 		print("GOAL!")
 		goal_reached = true
+		update_save_data()
+		write_save_data()
 		pause()
 		show_level_complete_menu()
 		
@@ -750,7 +758,51 @@ func draw_select_blocks() -> void:
 			highlighted_cells.push_back(cell_rect)
 	$SelectUserLayer.set_render_targets(block_select_rect, highlighted_cells)
 
-
+func update_save_data() -> void:
+	if save_data == null:
+		push_error("Cannot write level data to save data as current save data is null.")
+		return
+	
+	var key: String = str(current_level)
+	var blocks_used: int = gui.get_child(0).get_num_used_blocks()
+	
+	if save_data.has(key):
+		var current_save_data = save_data[key]
+		save_data[key] = {
+			"min_steps": min(steps, current_save_data["min_steps"]),
+			"min_blocks": min(blocks_used, current_save_data["min_blocks"])
+		}
+	else:
+		save_data[key] = {
+			"min_steps": steps,
+			"min_blocks": blocks_used
+		}
+		
+func load_save_data() -> void:
+	save_data = {}
+	
+	if not FileAccess.file_exists(SAVE_DATA_PATH):
+		return
+		
+	var file := FileAccess.open(SAVE_DATA_PATH, FileAccess.READ)
+	if file == null:
+		push_error("Could not open save file: %s" % FileAccess.get_open_error())
+		return
+	
+	var json = JSON.new()
+	if json.parse(file.get_as_text()) != OK:
+		push_error("JSON parse error at line %d: %s" % [json.get_error_line(), json.get_error_message()])
+		return
+	
+	save_data = json.data
+	
+func write_save_data() -> void:
+	var file := FileAccess.open(SAVE_DATA_PATH, FileAccess.WRITE)
+	if file == null:
+		push_error("Could not open save file: %s" % FileAccess.get_open_error())
+		return
+	file.store_string(JSON.stringify(save_data, "\t"))
+	
 func _open(packed_scene: PackedScene) -> Control:
 	overlay = packed_scene.instantiate()
 	ui_layer.add_child(overlay)
