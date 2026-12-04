@@ -732,11 +732,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		next_level()
 	elif event.is_action_pressed("PrevLevel"):
 		previous_level()
-	elif event.is_action_pressed("LevelSelectMenuToggle"):
-		var level_menu := _open(LEVEL_MENU)
-		level_menu.level_chosen.connect(func(index: int) -> void:
-			_on_level_select_in_menu(index)
-			_resume())
 	elif event.is_action_pressed("PlaceBlock", false, true) and \
 		not camera.is_dragging() and editable:
 		action = ActionType.PLACE_BLOCK
