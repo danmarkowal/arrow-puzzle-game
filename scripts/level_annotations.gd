@@ -42,3 +42,6 @@ func annotate_cells(layer:TileMapLayer) -> void:
 		var y_pos = center[1] + (0.5 * Constants.CELL_SIZE)
 		draw_string(ANNOTATION_FONT, Vector2(x_pos, y_pos), str(data.interaction_tag), HORIZONTAL_ALIGNMENT_CENTER, Constants.CELL_SIZE, ANNOTATION_SIZE, Color.WHITE)
 	
+func update_level_annotations(level_data:LevelData) -> void:
+	cell_data = level_data.level_cell_data
+	queue_redraw()

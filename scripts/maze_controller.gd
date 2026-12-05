@@ -28,13 +28,17 @@ var editable: bool = true
 var curr_level_dev_only: bool = false
 var steps: int = 0
 var action: ActionType = ActionType.NONE
-var level_cell_data: Dictionary[Vector2i, BlockData]
 var start_time: int = 0
 var block_select_start: Vector2
 var block_select_rect: Rect2
 var overlay: Control
+
+@onready
+var level_data: LevelData = $LevelData
+
 var painting_interactions: bool = false
 var painting_interaction_number: int = 0
+
 
 enum ActionType {
 	NONE = -1,
@@ -291,15 +295,16 @@ func split_arrow(arrow: Arrow, spawn: Dictionary) -> void:
 # Performs similar behaviour to a splitter, except the exit is on the other side of the portal
 func teleport_arrow(arrow: Arrow, spawn: Dictionary) -> void:
 	var portal_coords := arrow.position
+	var cell_data := level_data.level_cell_data
 	# Fetch tag of this portal
-	var tag = level_cell_data.get(portal_coords).interaction_tag
+	var tag = cell_data.get(portal_coords).interaction_tag
 
 	# Find its corresponding portal
 	var other_portal_coords = null
 
-	for key in level_cell_data.keys():
-		if level_cell_data[key].cell_type_id == Constants.TELEPORTER:
-			if level_cell_data[key].interaction_tag == tag and key != portal_coords:
+	for key in cell_data.keys():
+		if cell_data[key].cell_type_id == Constants.TELEPORTER:
+			if cell_data[key].interaction_tag == tag and key != portal_coords:
 				# If other portal has already been found, then we have more than 2 portals on the same tag
 				if other_portal_coords != null:
 					push_error("ERROR: More than 2 portals on one tag.")
@@ -412,11 +417,11 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	$ObstacleLayer.clear()
 	deselect_blocks()
 
-	var level := scene.instantiate() as Level
+	var level:Level = scene.instantiate()
 	level.init()
 	var build_area = level.get_node("BuildAreaLayer")
 	var level_layer = level.get_node("LevelLayer")
-	
+
 	curr_level_dev_only = level.dev_only
 	if (level.dev_only):
 		# Make interaction painter ui visible
@@ -452,7 +457,7 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 		# calculated
 		set_camera_position()
 
-		init_level_data()
+		level_data.init_level_data(level)
 
 	# The instantiated scene is never added to the tree, so we free it
 	level.free()
@@ -462,16 +467,13 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 		gui.stats.set_steps(steps)
 		gui.stats.set_arrows(len(arrows))
 
-func init_level_data() -> void:
-	# Initialise interactable cell data
-	level_cell_data = {}
+# func init_level_data(level:Level) -> void:
+# 	# Load cell data from level
+# 	var saved_level_data:LevelData = level.get_node("LevelLayer/LevelData")
+# 	level_cell_data = saved_level_data.level_cell_data.duplicate(true)
 
-	update_level_annotations()
+# 	$LevelLayer/LevelAnnotations.update_level_annotations(level_cell_data)
 
-func update_level_annotations() -> void:
-	# Draw annotations on interactable cells
-	$LevelLayer/LevelAnnotations.cell_data = level_cell_data
-	$LevelLayer/LevelAnnotations.queue_redraw()
 
 func set_camera_position() -> void:
 	var layers = [$LevelLayer, $ObstacleLayer, $ArrowLayer, $BuildAreaLayer]
@@ -514,12 +516,12 @@ func process_mouse_edit() -> void:
 				$EditorSfxPlayer.pitch_scale = 1.0 + randf_range(0.0, 0.1)
 				$EditorSfxPlayer.play()
 		ActionType.PLACE_TAG:
-			if can_place_tag(cell) and place_tag(cell):
+			if level_data.can_place_tag(cell) and level_data.place_tag(cell, painting_interaction_number):
 				print("Painted interaction tag ", painting_interaction_number, " onto cell at ", cell)
-				update_level_annotations()
+				$LevelLayer/LevelAnnotations.update_level_annotations(level_data)
 		ActionType.CLEAR_TAG:
-			clear_tag(cell)
-			update_level_annotations()
+			level_data.clear_tag(cell)
+			$LevelLayer/LevelAnnotations.update_level_annotations(level_data)
 
 func process_selected_blocks() -> void:
 	if Input.is_action_just_pressed("SelectBlocks"):
@@ -744,7 +746,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if not level_saver:
 			print("No level saver here.")
 		else:
-			level_saver.save_current_level(level_cell_data)
+			level_saver.save_current_level(level_data)
 			print("Saved level to disk.")
 
 
@@ -799,49 +801,45 @@ func place_block(cell: Vector2i) -> bool:
 	$UserLayer.set_cell(cell, 0, selected.atlas_coords, gui.toolbox.block_rotation)
 	gui.toolbox.change_selected_count(-1)
 
-	# Update level data dict
-	# Only for linkable blocks (otherwise we have data nothing really depends on)
-	if selected.atlas_coords in Constants.LINKABLE_BLOCKS:
-		# If cell was empty or a different block
-		if ((cell not in level_cell_data) or (level_cell_data[cell].cell_type_id != selected.atlas_coords)):
-			level_cell_data[cell] = BlockData.new()
-			level_cell_data[cell].cell_type_id = selected.atlas_coords
-	return true
-
-# Placing/painting interaction tags - for the level creator
-func can_place_tag(cell: Vector2i) -> bool:
-	# Cell must have a block in it, i.e, cannot be blank.
-	# So must be in one of the layers.
-	var layer: TileMapLayer
-	for potential_layer: TileMapLayer in [$UserLayer, $ObstacleLayer]:
-		if cell in potential_layer.get_used_cells():
-			layer = potential_layer
-
-	# Cell is not used
-	if not layer:
-		print("No block at this cell, can't place tag")
-		return false	
+	# Update level data
+	level_data.process_block_update(cell, LevelData.UPDATE.PLACE, selected.atlas_coords)
 
 	return true
 
-func place_tag(cell: Vector2i) -> bool:
-	# Set level data at that cell to the current interaction tag
+# # Placing/painting interaction tags - for the level creator
+# func can_place_tag(cell: Vector2i) -> bool:
+# 	# Cell must have a block in it, i.e, cannot be blank.
+# 	# So must be in one of the layers.
+# 	var layer: TileMapLayer
+# 	for potential_layer: TileMapLayer in [$UserLayer, $ObstacleLayer]:
+# 		if cell in potential_layer.get_used_cells():
+# 			layer = potential_layer
 
-	# If cell is already the right number, do nothing
-	if level_cell_data[cell].interaction_tag == painting_interaction_number:
-		return false
+# 	# Cell is not used
+# 	if not layer:
+# 		print("No block at this cell, can't place tag")
+# 		return false	
 
-	level_cell_data[cell].interaction_tag = painting_interaction_number
-	return true
+# 	return true
 
-func clear_tag(cell: Vector2i) -> void:
-	if (cell not in level_cell_data) or (level_cell_data[cell].interaction_tag == -1):
-		print("No tag to clear at ", cell)
-		return
+# func place_tag(cell: Vector2i) -> bool:
+# 	# Set level data at that cell to the current interaction tag
+
+# 	# If cell is already the right number, do nothing
+# 	if level_cell_data[cell].interaction_tag == painting_interaction_number:
+# 		return false
+
+# 	level_cell_data[cell].interaction_tag = painting_interaction_number
+# 	return true
+
+# func clear_tag(cell: Vector2i) -> void:
+# 	if (cell not in level_cell_data) or (level_cell_data[cell].interaction_tag == -1):
+# 		print("No tag to clear at ", cell)
+# 		return
 	
-	var currTag: int = level_cell_data[cell].interaction_tag
-	level_cell_data[cell].interaction_tag = -1
-	print("Cleared tag ", currTag, " from", cell)
+# 	var currTag: int = level_cell_data[cell].interaction_tag
+# 	level_cell_data[cell].interaction_tag = -1
+# 	print("Cleared tag ", currTag, " from", cell)
 
 func delete_block(cell: Vector2i) -> bool:
 	var atlas_coords = $UserLayer.get_cell_atlas_coords(cell)
@@ -852,7 +850,7 @@ func delete_block(cell: Vector2i) -> bool:
 	gui.toolbox.change_block_count(existing_block, {}, +1)
 
 	# Remove from cell data
-	level_cell_data.erase(cell)
+	level_data.process_block_update(cell, LevelData.UPDATE.REMOVE, Vector2.ZERO) # The vector passed in for remove doesn't do anything
 	return true
 
 	

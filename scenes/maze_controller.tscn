@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://ct3gd8scmt5yl" path="res://scripts/level_annotations.gd" id="4_q28i6"]
 [ext_resource type="Script" uid="uid://pv3oq8aohdl5" path="res://scripts/select_user_layer.gd" id="5_yohnu"]
 [ext_resource type="Script" uid="uid://dr1qtrgliaw8a" path="res://levels/leveldata/level_saver.gd" id="6_13yyg"]
+[ext_resource type="Script" uid="uid://du0o2us7uxfu7" path="res://levels/leveldata/level_data.gd" id="7_ia5qq"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_q28i6"]
 texture = ExtResource("2_q8g6s")
@@ -70,3 +71,7 @@ bus = &"SFX"
 
 [node name="LevelSaver" type="Node" parent="." unique_id=706359218]
 script = ExtResource("6_13yyg")
+
+[node name="LevelData" type="Node" parent="." unique_id=1347741746]
+script = ExtResource("7_ia5qq")
+metadata/_custom_type_script = "uid://du0o2us7uxfu7"

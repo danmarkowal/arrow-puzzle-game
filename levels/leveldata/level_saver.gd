@@ -3,7 +3,8 @@ class_name LevelSaver
 
 const TEMPLATE_LEVEL: PackedScene = preload("res://levels/template.tscn")
 
-func save_current_level(cell_data: Dictionary[Vector2i, BlockData]) -> void:
+func save_current_level(level_data:LevelData) -> void:
+	var cell_data = level_data.level_cell_data
 	# Need to save the level tilemap and the level data dict
 
 	# Use the template to create a new level instance
