@@ -1,5 +1,6 @@
 @tool
 extends Node
+class_name LevelData
 
 const BLOCK_REGISTRY := preload("res://resources/block_registry.tres") as BlockRegistry
 

@@ -1,6 +1,5 @@
 extends Node2D
 
-
 const BLOCK_REGISTRY := preload("res://resources/block_registry.tres") as BlockRegistry
 
 const PLACE_BLOCK_SOUND = preload("res://audio/place_block.wav")
@@ -34,12 +33,15 @@ var start_time: int = 0
 var block_select_start: Vector2
 var block_select_rect: Rect2
 var overlay: Control
+var painting_interactions: bool = false
+var painting_interaction_number: int = 0
 
 
 enum ActionType {
 	NONE = -1,
 	PLACE_BLOCK,
-	DELETE_BLOCK
+	DELETE_BLOCK,
+	PLACE_TAG
 }
 
 
@@ -82,6 +84,10 @@ func pause() -> void:
 	playing = false
 	$UiSfxPlayer.stream = PAUSE_SOUND
 	$UiSfxPlayer.play()
+
+func toggle_interaction_painter() -> void:
+	painting_interactions = not painting_interactions
+	print("Toggled Interaction Painter to: ", painting_interactions)
 
 
 func restart(first_load: bool) -> void:
@@ -141,6 +147,7 @@ func setup() -> void:
 	gui.control_bar.pause.connect(pause)
 	gui.control_bar.clear.connect(clear)
 	gui.control_bar.restart.connect(restart.bind(false))
+	gui.control_bar.interaction_painter_toggle.connect(toggle_interaction_painter)
 	gui.level_select.next.connect(next_level)
 	gui.level_select.previous.connect(previous_level)
 	gui.pause_button.pressed.connect(_on_pause_pressed)
@@ -409,7 +416,7 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	level.init()
 	var build_area = level.get_node("BuildAreaLayer")
 	var level_layer = level.get_node("LevelLayer")
-	var level_data = level_layer.get_node("LevelData")
+	var level_data: LevelData = level_layer.get_node("LevelData")
 	
 	curr_level_dev_only = level.dev_only
 	if (curr_level_dev_only):
@@ -442,13 +449,7 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 		# calculated
 		set_camera_position()
 
-	# Load interactable cell data into the maze controller
-	level_data.scan_level_layer()
-	level_cell_data = level_data.interactable_cell_data
-
-	# Draw annotations on interactable cells
-	$LevelLayer/LevelAnnotations.cell_data = level_cell_data
-	$LevelLayer/LevelAnnotations.queue_redraw()
+		load_level_data(level_data)
 
 	# The instantiated scene is never added to the tree, so we free it
 	level.free()
@@ -458,6 +459,14 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 		gui.stats.set_steps(steps)
 		gui.stats.set_arrows(len(arrows))
 
+func load_level_data(level_data: LevelData) -> void:
+	# Load interactable cell data into the maze controller
+	level_data.scan_level_layer()
+	level_cell_data = level_data.interactable_cell_data
+
+	# Draw annotations on interactable cells
+	$LevelLayer/LevelAnnotations.cell_data = level_cell_data
+	$LevelLayer/LevelAnnotations.queue_redraw()
 
 func set_camera_position() -> void:
 	var layers = [$LevelLayer, $ObstacleLayer, $ArrowLayer, $BuildAreaLayer]
@@ -499,6 +508,9 @@ func process_mouse_edit() -> void:
 				$EditorSfxPlayer.stream = REMOVE_BLOCK_SOUND
 				$EditorSfxPlayer.pitch_scale = 1.0 + randf_range(0.0, 0.1)
 				$EditorSfxPlayer.play()
+		ActionType.PLACE_TAG:
+			if can_place_tag(cell) and place_tag(cell):
+				print("Painted interaction tag ", painting_interaction_number, " onto cell at ", cell)
 
 func process_selected_blocks() -> void:
 	if Input.is_action_just_pressed("SelectBlocks"):
@@ -693,8 +705,16 @@ func _unhandled_input(event: InputEvent) -> void:
 			_on_level_select_in_menu(index)
 			_resume())
 	elif event.is_action_pressed("PlaceBlock", false, true) and \
-		not camera.is_dragging() and editable:
-		action = ActionType.PLACE_BLOCK
+		not camera.is_dragging() and editable and \
+		not painting_interactions:
+			action = ActionType.PLACE_BLOCK
+
+	# If in interaction painting mode, left click paints interaction tags instead of blocks
+	elif event.is_action_pressed("PlaceBlock", false, true) and \
+		not camera.is_dragging() and editable and \
+		painting_interactions:
+			action = ActionType.PLACE_TAG
+
 	elif event.is_action_pressed("DeleteBlock", false, true) and editable:
 		action = ActionType.DELETE_BLOCK
 	elif event.is_action_released("PlaceBlock") \
@@ -705,6 +725,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		gui.toolbox.rotate_block(1)
 	elif event.is_action_pressed("RotateBlockCCW"):
 		gui.toolbox.rotate_block(-1)
+
+	# Dev levels - level creator, keybind to save level to disk
 	elif event.is_action_pressed("SaveLayer_Dev"):
 		if not curr_level_dev_only:
 			return
@@ -746,8 +768,38 @@ func place_block(cell: Vector2i) -> bool:
 
 	$UserLayer.set_cell(cell, 0, selected.atlas_coords, gui.toolbox.block_rotation)
 	gui.toolbox.change_selected_count(-1)
+
+	# Update level data dict
+	# If cell was empty or a different block
+	if ((cell not in level_cell_data) or (level_cell_data[cell].cell_type_id != selected.atlas_coords)):
+		level_cell_data[cell] = BlockData.new()
+		level_cell_data[cell].cell_type_id = selected.atlas_coords
 	return true
 
+# Placing/painting interaction tags - for the level creator
+func can_place_tag(cell: Vector2i) -> bool:
+	# Cell must have a block in it, i.e, cannot be blank.
+	# So must be in one of the layers.
+	var layer: TileMapLayer
+	for potential_layer: TileMapLayer in [$UserLayer, $ObstacleLayer]:
+		if cell in potential_layer.get_used_cells():
+			layer = potential_layer
+
+	# Cell is not used
+	if not layer:
+		print("No block at this cell, can't place tag")
+		return false	
+
+	return true
+
+func place_tag(cell: Vector2i) -> bool:
+	# Set level data at that cell to the current interaction tag
+	# If cell is already the right number, do nothing
+	if level_cell_data[cell].interaction_tag == painting_interaction_number:
+		return false
+
+	level_cell_data[cell].interaction_tag = painting_interaction_number
+	return true
 
 func delete_block(cell: Vector2i) -> bool:
 	var atlas_coords = $UserLayer.get_cell_atlas_coords(cell)
@@ -756,6 +808,9 @@ func delete_block(cell: Vector2i) -> bool:
 	var existing_block = BLOCK_REGISTRY.get_block(atlas_coords)
 	$UserLayer.erase_cell(cell)
 	gui.toolbox.change_block_count(existing_block, {}, +1)
+
+	# Remove from cell data
+	level_cell_data.erase(cell)
 	return true
 
 	
