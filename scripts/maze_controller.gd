@@ -419,8 +419,12 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	var level_data: LevelData = level_layer.get_node("LevelData")
 	
 	curr_level_dev_only = level.dev_only
-	if (curr_level_dev_only):
+	if (level.dev_only):
+		# Make interaction painter ui visible
 		gui.control_bar.interaction_painter_button.visible = true
+		# Update interaction tag display (to show current painting tag)
+		var tag_display:JuicyButton = gui.control_bar.interaction_painter_button.get_node("TagDisplay")
+		tag_display.set_text("Current Tag: " + str(painting_interaction_number))
 
 	# Move cells from level into different layers
 	for cell in level_layer.get_used_cells():
