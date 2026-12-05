@@ -24,6 +24,7 @@ const LEVEL_COMPLETE_MENU = preload("res://scenes/level_complete_menu.tscn")
 @export var ui_layer: CanvasLayer
 
 
+var arrows: Array[Arrow] = []
 var playing: bool = false
 var goal_reached: bool = false
 var game_over: bool = false
@@ -52,7 +53,6 @@ func add_tiles(src_layer: TileMapLayer):
 		if block.atlas_coords == Constants.ARROW:
 			arrows.push_back(Arrow.new(cell, block_rotation))
 			continue
-		var layer: TileMapLayer
 		if block.has_flags(BlockResource.TypeFlagBits.OBSTACLE):
 			$ObstacleLayer.set_cell(cell, 0, block.atlas_coords, block_rotation)
 		if block.has_flags(BlockResource.TypeFlagBits.INTERACTABLE):
@@ -75,6 +75,7 @@ func play() -> void:
 	start_time = Time.get_ticks_usec()
 	$UiSfxPlayer.stream = PLAY_SOUND
 	$UiSfxPlayer.play()
+
 
 func pause() -> void:
 	if not playing:
@@ -126,8 +127,6 @@ func previous_level() -> void:
 func next_level() -> void:
 	update_level(1)
 
-var arrows: Array[Arrow] = []
-
 
 # Called when the node enters the scene tree for the first time
 func _ready() -> void:
@@ -146,19 +145,24 @@ func setup() -> void:
 	gui.pause_button.pressed.connect(_on_pause_pressed)
 	restart(true)
 
-# Desired facing is an absolute direction
-func is_free(cell: Vector2i, desired_facing: int) -> bool:
-	var cell_type = $ObstacleLayer.get_cell_atlas_coords(cell)
+# Desired facing is a relative direction
+func is_free(arrow: Arrow, relative_dir: int) -> bool:
+	var cell := arrow.look(relative_dir)
+	var desired_facing := arrow.relative_to_cardinal(relative_dir)
+	var cell_type: Vector2i = $ObstacleLayer.get_cell_atlas_coords(cell)
 	# Assume that the cell alternative id corresponds to its cardinal facing
 	# direction
 	var cell_facing = $ObstacleLayer.get_cell_alternative_tile(cell)
 	match cell_type:
 		Constants.ONE_WAY_WALL, Constants.PLACEABLE_ONE_WAY_WALL:
+			# We only want arrow to go through one-way walls if their facing direction is aligned
 			return desired_facing == cell_facing
+		Constants.BREAKABLE_WALL:
+			# We only want arrows to be able to break a wall head-on
+			return relative_dir == Constants.FORWARD
 		Constants.EMPTY:
 			return true
-		_:
-			return false
+	return false
 
 
 func kill_arrow(arrow: Arrow) -> void:
@@ -176,22 +180,22 @@ func redraw_arrows() -> void:
 # Decide facing and destination for this tick. Does not move the arrow yet,
 # so all arrows move simultaneously regardless of processing order
 func plan_move(arrow: Arrow) -> void:
-	if not is_free(arrow.look(Constants.FORWARD), arrow.facing):
+	if not is_free(arrow, Constants.FORWARD):
 		var open_dirs: Array[int] = []
-		for dir in [Constants.RIGHT, Constants.LEFT]:
-			if is_free(arrow.look(dir), arrow.relative_to_cardinal(dir)):
-				open_dirs.append(dir)
+		for relative_dir in [Constants.RIGHT, Constants.LEFT]:
+			if is_free(arrow, relative_dir):
+				open_dirs.append(relative_dir)
 		if len(open_dirs) == 1:
 			arrow.face(open_dirs[0])
-		elif is_free(arrow.look(Constants.BACK), arrow.facing):
+		else:
 			arrow.face(Constants.BACK)
-		# else: completely boxed in, keep facing and stay put
+	# Boxed in: don't move forward if the selected direction is not free
 	var target = arrow.look(Constants.FORWARD)
-	arrow.next_position = arrow.position if not is_free(target, arrow.facing) else target
+	arrow.next_position = target if is_free(arrow, Constants.FORWARD) else arrow.position
 
 
 # Head-on fight: the stronger arrow survives with the absolute difference
-# Equal values destroy both.
+# Equal values destroy both
 func fight(a: Arrow, b: Arrow) -> void:
 	var diff = a.value - b.value
 	if diff > 0:
@@ -265,9 +269,9 @@ func find_head_on_pair(group: Array) -> Array:
 func split_arrow(arrow: Arrow, spawn: Dictionary) -> void:
 	var relative_dirs: Array[int] = [Constants.FORWARD, Constants.LEFT, Constants.RIGHT]
 	for relative_dir in relative_dirs:
-		var pos = arrow.look(relative_dir)
-		if not is_free(pos, arrow.relative_to_cardinal(relative_dir)):
+		if not is_free(arrow, relative_dir):
 			continue
+		var pos = arrow.look(relative_dir)
 		var child = Arrow.new(pos, arrow.relative_to_cardinal(relative_dir), arrow.value)
 		if spawn.has(pos):
 			spawn[pos].absorb(child)
