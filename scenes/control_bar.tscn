@@ -51,7 +51,6 @@ tooltip_text = "Clear"
 icon = SubResource("AtlasTexture_8o75f")
 
 [node name="InteractionPainterButton" parent="HBoxContainer" unique_id=495206091 instance=ExtResource("2_4tmid")]
-visible = false
 layout_mode = 2
 text = "Set Interaction
 Tags"
