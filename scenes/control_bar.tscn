@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://nmwyhfdisjo3" path="res://scripts/control_bar.gd" id="1_8o75f"]
 [ext_resource type="Texture2D" uid="uid://glti0m8xgc0v" path="res://textures/cells.png" id="1_kom4c"]
 [ext_resource type="PackedScene" uid="uid://gx8yy30vr5sa" path="res://scenes/juicy_button.tscn" id="2_4tmid"]
+[ext_resource type="Script" uid="uid://dwnjblsnort4t" path="res://scripts/juicy_button.gd" id="4_tuhh1"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_h2yge"]
 atlas = ExtResource("1_kom4c")
@@ -55,6 +56,17 @@ layout_mode = 2
 text = "Set Interaction
 Tags"
 icon = null
+
+[node name="TagDisplay" type="Button" parent="HBoxContainer/InteractionPainterButton" unique_id=448140593]
+layout_mode = 0
+offset_left = 115.0
+offset_top = 10.0
+offset_right = 215.0
+offset_bottom = 34.0
+disabled = true
+text = "Current Tag: -1"
+script = ExtResource("4_tuhh1")
+metadata/_custom_type_script = "uid://dwnjblsnort4t"
 
 [node name="HelpContainer" type="PanelContainer" parent="." unique_id=134801885]
 visible = false
