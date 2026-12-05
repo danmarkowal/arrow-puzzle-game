@@ -132,6 +132,9 @@ var arrows: Array[Arrow] = []
 
 # Called when the node enters the scene tree for the first time
 func _ready() -> void:
+	if SaveData.save_data == null:
+		SaveData.load_save_data()
+	
 	if GameState.start_level >= 0:
 		current_level = GameState.start_level
 		GameState.start_level = -1
@@ -396,7 +399,10 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	editable = true
 	steps = 0
 	pause()
-
+	
+	if SaveData.save_data == null:
+		SaveData.load_save_data()
+	
 	arrows.clear()
 	$BuildAreaLayer.visible = true
 	$UserLayer.visible = true
@@ -610,9 +616,20 @@ func _on_step_timer_timeout() -> void:
 		gui.stats.set_arrows(len(arrows))
 
 	# Win/lose is decided once per tick, so order of arrows doesn't matter.
+	# Save data is updated with the user stats for the current level
 	if goal_reached:
 		print("GOAL!")
 		goal_reached = true
+		
+		SaveData.update_save_data(
+			str(current_level), 
+			{ 
+				SaveData.MIN_STEPS: steps,
+				SaveData.MIN_BLOCKS: gui.get_child(0).get_num_used_blocks()
+			}
+		)
+		SaveData.write_save_data()
+		
 		pause()
 		show_level_complete_menu()
 		
@@ -749,8 +766,7 @@ func draw_select_blocks() -> void:
 		if block_select_rect.intersects(cell_rect):
 			highlighted_cells.push_back(cell_rect)
 	$SelectUserLayer.set_render_targets(block_select_rect, highlighted_cells)
-
-
+	
 func _open(packed_scene: PackedScene) -> Control:
 	overlay = packed_scene.instantiate()
 	ui_layer.add_child(overlay)
