@@ -36,12 +36,12 @@ var overlay: Control
 var painting_interactions: bool = false
 var painting_interaction_number: int = 0
 
-
 enum ActionType {
 	NONE = -1,
 	PLACE_BLOCK,
 	DELETE_BLOCK,
-	PLACE_TAG
+	PLACE_TAG,
+	CLEAR_TAG
 }
 
 
@@ -511,6 +511,8 @@ func process_mouse_edit() -> void:
 		ActionType.PLACE_TAG:
 			if can_place_tag(cell) and place_tag(cell):
 				print("Painted interaction tag ", painting_interaction_number, " onto cell at ", cell)
+		ActionType.CLEAR_TAG:
+			clear_tag(cell)
 
 func process_selected_blocks() -> void:
 	if Input.is_action_just_pressed("SelectBlocks"):
@@ -715,8 +717,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		painting_interactions:
 			action = ActionType.PLACE_TAG
 
-	elif event.is_action_pressed("DeleteBlock", false, true) and editable:
+	elif event.is_action_pressed("DeleteBlock", false, true) and editable \
+	and not painting_interactions:
 		action = ActionType.DELETE_BLOCK
+	
+	# If in interaction painting mode, left click paints interaction tags instead of blocks
+	elif event.is_action_pressed("DeleteBlock", false, true) and editable \
+	and painting_interactions:
+		action = ActionType.CLEAR_TAG
+
 	elif event.is_action_released("PlaceBlock") \
 		or event.is_action_released("DeleteBlock") \
 		or camera.is_dragging():
@@ -800,6 +809,15 @@ func place_tag(cell: Vector2i) -> bool:
 
 	level_cell_data[cell].interaction_tag = painting_interaction_number
 	return true
+
+func clear_tag(cell: Vector2i) -> void:
+	if (cell not in level_cell_data) or (level_cell_data[cell].interaction_tag == -1):
+		print("No tag to clear at ", cell)
+		return
+	
+	var currTag: int = level_cell_data[cell].interaction_tag
+	level_cell_data[cell].interaction_tag = -1
+	print("Cleared tag ", currTag, " from", cell)
 
 func delete_block(cell: Vector2i) -> bool:
 	var atlas_coords = $UserLayer.get_cell_atlas_coords(cell)
