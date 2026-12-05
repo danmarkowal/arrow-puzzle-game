@@ -467,14 +467,6 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 		gui.stats.set_steps(steps)
 		gui.stats.set_arrows(len(arrows))
 
-# func init_level_data(level:Level) -> void:
-# 	# Load cell data from level
-# 	var saved_level_data:LevelData = level.get_node("LevelLayer/LevelData")
-# 	level_cell_data = saved_level_data.level_cell_data.duplicate(true)
-
-# 	$LevelLayer/LevelAnnotations.update_level_annotations(level_cell_data)
-
-
 func set_camera_position() -> void:
 	var layers = [$LevelLayer, $ObstacleLayer, $ArrowLayer, $BuildAreaLayer]
 	var used_rect = Rect2i()
@@ -805,41 +797,6 @@ func place_block(cell: Vector2i) -> bool:
 	level_data.process_block_update(cell, LevelData.UPDATE.PLACE, selected.atlas_coords)
 
 	return true
-
-# # Placing/painting interaction tags - for the level creator
-# func can_place_tag(cell: Vector2i) -> bool:
-# 	# Cell must have a block in it, i.e, cannot be blank.
-# 	# So must be in one of the layers.
-# 	var layer: TileMapLayer
-# 	for potential_layer: TileMapLayer in [$UserLayer, $ObstacleLayer]:
-# 		if cell in potential_layer.get_used_cells():
-# 			layer = potential_layer
-
-# 	# Cell is not used
-# 	if not layer:
-# 		print("No block at this cell, can't place tag")
-# 		return false	
-
-# 	return true
-
-# func place_tag(cell: Vector2i) -> bool:
-# 	# Set level data at that cell to the current interaction tag
-
-# 	# If cell is already the right number, do nothing
-# 	if level_cell_data[cell].interaction_tag == painting_interaction_number:
-# 		return false
-
-# 	level_cell_data[cell].interaction_tag = painting_interaction_number
-# 	return true
-
-# func clear_tag(cell: Vector2i) -> void:
-# 	if (cell not in level_cell_data) or (level_cell_data[cell].interaction_tag == -1):
-# 		print("No tag to clear at ", cell)
-# 		return
-	
-# 	var currTag: int = level_cell_data[cell].interaction_tag
-# 	level_cell_data[cell].interaction_tag = -1
-# 	print("Cleared tag ", currTag, " from", cell)
 
 func delete_block(cell: Vector2i) -> bool:
 	var atlas_coords = $UserLayer.get_cell_atlas_coords(cell)
