@@ -44,21 +44,20 @@ enum ActionType {
 }
 
 
-func add_user_tiles() -> void:
-	for cell in $UserLayer.get_used_cells():
-		var atlas_coords: Vector2i = $UserLayer.get_cell_atlas_coords(cell)
-		var block_rotation: int = $UserLayer.get_cell_alternative_tile(cell)
+func add_tiles(src_layer: TileMapLayer):
+	for cell in src_layer.get_used_cells():
+		var atlas_coords: Vector2i = src_layer.get_cell_atlas_coords(cell)
+		var block_rotation: int = src_layer.get_cell_alternative_tile(cell)
 		var block := BLOCK_REGISTRY.get_block(atlas_coords)
 		if block.atlas_coords == Constants.ARROW:
 			arrows.push_back(Arrow.new(cell, block_rotation))
 			continue
 		var layer: TileMapLayer
-		match block.type:
-			BlockResource.BlockType.OBSTACLE:
-				layer = $ObstacleLayer
-			BlockResource.BlockType.INTERACTABLE:
-				layer = $LevelLayer
-		layer.set_cell(cell, 0, block.atlas_coords, block_rotation)
+		if block.has_flags(BlockResource.TypeFlagBits.OBSTACLE):
+			$ObstacleLayer.set_cell(cell, 0, block.atlas_coords, block_rotation)
+		if block.has_flags(BlockResource.TypeFlagBits.INTERACTABLE):
+			$InteractableLayer.set_cell(cell, 0, block.atlas_coords, block_rotation)
+		$DisplayLayer.set_cell(cell, 0, block.atlas_coords, block_rotation)
 	redraw_arrows()
 
 
@@ -68,7 +67,7 @@ func play() -> void:
 	deselect_blocks()
 	# Only add the user tiles once, when the user first presses play without a reset
 	if editable:
-		add_user_tiles()
+		add_tiles($UserLayer)
 		editable = false
 		$BuildAreaLayer.visible = false
 		$UserLayer.visible = false
@@ -165,11 +164,6 @@ func is_free(cell: Vector2i, desired_facing: int) -> bool:
 func kill_arrow(arrow: Arrow) -> void:
 	arrow.alive = false
 	arrows.erase(arrow)
-
-
-# Which way the arrow artwork points in the tileset (assumes the
-# cardinals are consecutive clockwise: N, E, S, W)
-var arrow_art_facing: int = Constants.NORTH
 
 
 func redraw_arrows() -> void:
@@ -287,7 +281,6 @@ func teleport_arrow(arrow: Arrow, spawn: Dictionary) -> void:
 	var portal_coords := arrow.position
 	# Fetch tag of this portal
 	var tag = level_cell_data.get(portal_coords).interaction_tag
-
 	# Find its corresponding portal
 	var other_portal_coords = null
 
@@ -303,6 +296,7 @@ func teleport_arrow(arrow: Arrow, spawn: Dictionary) -> void:
 	if other_portal_coords == null:
 		push_error("ERROR: No matching portal found.")
 		return
+
 	# Get arrow facing direction
 	# Get the corresponding cell at the other portal coords
 	# if free, spawn an arrow there
@@ -332,7 +326,6 @@ func teleport_arrow(arrow: Arrow, spawn: Dictionary) -> void:
 		elif (is_free(right_block, arrow.relative_to_cardinal(Constants.RIGHT))):
 			output_block = right_block
 			output_facing = arrow.relative_to_cardinal(Constants.RIGHT)
-
 		else:
 			# Teleporter is surrounded
 			can_teleport = false
@@ -362,7 +355,7 @@ func process_interactions(list: Array[Arrow], is_chain: bool, chain_fired: Dicti
 	for arrow in list:
 		if not arrow.alive:
 			continue
-		var cell_type = $LevelLayer.get_cell_atlas_coords(arrow.position)
+		var cell_type = $InteractableLayer.get_cell_atlas_coords(arrow.position)
 
 		match cell_type:
 			Constants.SPLITTER:
@@ -371,7 +364,7 @@ func process_interactions(list: Array[Arrow], is_chain: bool, chain_fired: Dicti
 						continue
 					chain_fired[arrow.position] = true
 				split_arrow(arrow, spawn)
-			Constants.OBSTACLE:
+			Constants.BREAKABLE_WALL:
 				kill_arrow(arrow)
 				destroyed.append(arrow.position)
 			Constants.DESTROYER:
@@ -397,12 +390,17 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	steps = 0
 	pause()
 
+	# Logical layers
 	arrows.clear()
+	$InteractableLayer.clear()
+	$ObstacleLayer.clear()
+	
+	# Visible layers
 	$BuildAreaLayer.visible = true
 	$UserLayer.visible = true
+	$DisplayLayer.clear()
 	$ArrowLayer.clear()
-	$LevelLayer.clear()
-	$ObstacleLayer.clear()
+
 	deselect_blocks()
 
 	var level := scene.instantiate() as Level
@@ -411,21 +409,7 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	var level_layer = level.get_node("LevelLayer")
 	var level_data = level_layer.get_node("LevelData")
 
-	# Move cells from level into different layers
-	for cell in level_layer.get_used_cells():
-		var atlas_coords: Vector2i = level_layer.get_cell_atlas_coords(cell)
-		var block_rotation: int = level_layer.get_cell_alternative_tile(cell)
-		var block := BLOCK_REGISTRY.get_block(atlas_coords)
-		if block.atlas_coords == Constants.ARROW:
-			arrows.push_back(Arrow.new(cell, block_rotation))
-			continue
-		var layer: TileMapLayer
-		match block.type:
-			BlockResource.BlockType.OBSTACLE:
-				layer = $ObstacleLayer
-			BlockResource.BlockType.INTERACTABLE:
-				layer = $LevelLayer
-		layer.set_cell(cell, 0, block.atlas_coords, block_rotation)
+	add_tiles(level_layer)
 
 	if first_load:
 		# Only clear the user layer if we are starting a fresh level
@@ -443,26 +427,25 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	level_cell_data = level_data.interactable_cell_data
 
 	# Draw annotations on interactable cells
-	$LevelLayer/LevelAnnotations.cell_data = level_cell_data
-	$LevelLayer/LevelAnnotations.queue_redraw()
+	$DisplayLayer/LevelAnnotations.cell_data = level_cell_data
+	$DisplayLayer/LevelAnnotations.queue_redraw()
 
 	# The instantiated scene is never added to the tree, so we free it
 	level.free()
 
-	redraw_arrows()
 	if gui.stats:
 		gui.stats.set_steps(steps)
 		gui.stats.set_arrows(len(arrows))
 
 
 func set_camera_position() -> void:
-	var layers = [$LevelLayer, $ObstacleLayer, $ArrowLayer, $BuildAreaLayer]
+	var layers = [$DisplayLayer, $ArrowLayer, $BuildAreaLayer]
 	var used_rect = Rect2i()
 	for layer in layers:
 		used_rect = used_rect.merge(layer.get_used_rect())
 
 	if camera and used_rect.has_area():
-		var rendered_size = Vector2i($LevelLayer.rendering_quadrant_size, $LevelLayer.rendering_quadrant_size)
+		var rendered_size = Vector2i($InteractableLayer.rendering_quadrant_size, $InteractableLayer.rendering_quadrant_size)
 		used_rect.size *= rendered_size
 		used_rect.position *= rendered_size
 		camera.set_camera(used_rect)
@@ -567,7 +550,7 @@ func render_ghost_block(cell: Vector2i) -> void:
 	$GhostUserLayer.set_cell(cell, 0, selected.atlas_coords, gui.toolbox.block_rotation)
 
 
-func _on_step_timer_timeout() -> void:
+func step() -> void:
 	var moving: Array[Arrow] = []
 	moving.assign(arrows)
 
@@ -600,8 +583,11 @@ func _on_step_timer_timeout() -> void:
 		resolve_collisions()
 		batch = children
 		is_chain = true
+
 	for cell in destroyed:
-		$LevelLayer.erase_cell(cell)
+		$InteractableLayer.erase_cell(cell)
+		$ObstacleLayer.erase_cell(cell)
+		$DisplayLayer.erase_cell(cell)
 
 	steps += 1
 	redraw_arrows()
@@ -643,7 +629,7 @@ func show_level_complete_menu() -> void:
 func _process(_delta: float) -> void:
 	var elapsed := Time.get_ticks_usec() - start_time
 	if playing and elapsed >= 1_000_000 * step_time:
-		_on_step_timer_timeout()
+		step()
 		start_time = Time.get_ticks_usec()
 	process_mouse_edit()
 	
@@ -704,7 +690,7 @@ func can_place_block(cell: Vector2i):
 	if cell not in $BuildAreaLayer.get_used_cells():
 		return false
 	# Player cannot place blocks in occupied cells
-	var layers = [$LevelLayer, $ObstacleLayer, $ArrowLayer]
+	var layers = [$InteractableLayer, $ObstacleLayer, $ArrowLayer]
 	for layer in layers:
 		if layer.get_cell_atlas_coords(cell) != Constants.EMPTY:
 			return false
