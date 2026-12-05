@@ -416,7 +416,6 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	level.init()
 	var build_area = level.get_node("BuildAreaLayer")
 	var level_layer = level.get_node("LevelLayer")
-	var level_data: LevelData = level_layer.get_node("LevelData")
 	
 	curr_level_dev_only = level.dev_only
 	if (level.dev_only):
@@ -453,7 +452,7 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 		# calculated
 		set_camera_position()
 
-		load_level_data(level_data)
+		init_level_data()
 
 	# The instantiated scene is never added to the tree, so we free it
 	level.free()
@@ -463,11 +462,13 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 		gui.stats.set_steps(steps)
 		gui.stats.set_arrows(len(arrows))
 
-func load_level_data(level_data: LevelData) -> void:
-	# Load interactable cell data into the maze controller
-	level_data.scan_level_layer()
-	level_cell_data = level_data.interactable_cell_data
+func init_level_data() -> void:
+	# Initialise interactable cell data
+	level_cell_data = {}
 
+	update_level_annotations()
+
+func update_level_annotations() -> void:
 	# Draw annotations on interactable cells
 	$LevelLayer/LevelAnnotations.cell_data = level_cell_data
 	$LevelLayer/LevelAnnotations.queue_redraw()
@@ -515,8 +516,10 @@ func process_mouse_edit() -> void:
 		ActionType.PLACE_TAG:
 			if can_place_tag(cell) and place_tag(cell):
 				print("Painted interaction tag ", painting_interaction_number, " onto cell at ", cell)
+				update_level_annotations()
 		ActionType.CLEAR_TAG:
 			clear_tag(cell)
+			update_level_annotations()
 
 func process_selected_blocks() -> void:
 	if Input.is_action_just_pressed("SelectBlocks"):
@@ -671,23 +674,16 @@ func _process(_delta: float) -> void:
 	if not camera.is_dragging() and editable:
 		process_selected_blocks()
 
-
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and editable \
 		and event.pressed and not event.echo \
 		and event.keycode >= KEY_0 and event.keycode <= KEY_9:
-		var buttons = gui.toolbox.get_buttons()
-		var index = event.keycode - KEY_1
-		if event.keycode == KEY_0:
-			index = 9
-		if index >= 0 and index < buttons.size():
-			var currently_pressed = buttons[index].button_pressed
-			buttons[index].button_pressed = not currently_pressed
-			if buttons[index].button_pressed:
-				buttons[index].pressed.emit()
+			# Ordinarily hitting 0 - 9 selects block from toolbox
+			# In tag painting mode, it changs tag to paint
+			if (painting_interactions):
+				select_tag_from_keybind(event)
 			else:
-				gui.toolbox.deselect()
-			$SelectUserLayer.clear_highlighted_cells()
+				select_block_from_keybind(event)
 	
 	if event.is_action_pressed("PauseToggle"):
 		if playing:
@@ -744,13 +740,34 @@ func _unhandled_input(event: InputEvent) -> void:
 		if not curr_level_dev_only:
 			return
 
-		var level_saver := $LevelSaver as LevelSaver
+		var level_saver: LevelSaver = $LevelSaver
 		if not level_saver:
 			print("No level saver here.")
 		else:
-			level_saver.save_current_level()
+			level_saver.save_current_level(level_cell_data)
 			print("Saved level to disk.")
 
+
+func select_block_from_keybind(event: InputEvent) -> void:
+	var buttons = gui.toolbox.get_buttons()
+	var index = event.keycode - KEY_1
+	if event.keycode == KEY_0:
+		index = 9
+	if index >= 0 and index < buttons.size():
+		var currently_pressed = buttons[index].button_pressed
+		buttons[index].button_pressed = not currently_pressed
+		if buttons[index].button_pressed:
+			buttons[index].pressed.emit()
+		else:
+			gui.toolbox.deselect()
+		$SelectUserLayer.clear_highlighted_cells()
+
+func select_tag_from_keybind(event: InputEvent) -> void:
+	var selected_tag: int = event.keycode - KEY_0
+	print("Selected tag: ", selected_tag)
+	painting_interaction_number = selected_tag
+
+	gui.control_bar.update_tag_display(selected_tag)
 
 func can_place_block(cell: Vector2i):
 	# Player can only place blocks in the buildable area
@@ -783,10 +800,12 @@ func place_block(cell: Vector2i) -> bool:
 	gui.toolbox.change_selected_count(-1)
 
 	# Update level data dict
-	# If cell was empty or a different block
-	if ((cell not in level_cell_data) or (level_cell_data[cell].cell_type_id != selected.atlas_coords)):
-		level_cell_data[cell] = BlockData.new()
-		level_cell_data[cell].cell_type_id = selected.atlas_coords
+	# Only for linkable blocks (otherwise we have data nothing really depends on)
+	if selected.atlas_coords in Constants.LINKABLE_BLOCKS:
+		# If cell was empty or a different block
+		if ((cell not in level_cell_data) or (level_cell_data[cell].cell_type_id != selected.atlas_coords)):
+			level_cell_data[cell] = BlockData.new()
+			level_cell_data[cell].cell_type_id = selected.atlas_coords
 	return true
 
 # Placing/painting interaction tags - for the level creator
@@ -807,6 +826,7 @@ func can_place_tag(cell: Vector2i) -> bool:
 
 func place_tag(cell: Vector2i) -> bool:
 	# Set level data at that cell to the current interaction tag
+
 	# If cell is already the right number, do nothing
 	if level_cell_data[cell].interaction_tag == painting_interaction_number:
 		return false
