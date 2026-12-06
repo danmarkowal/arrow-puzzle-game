@@ -12,6 +12,9 @@ var interaction_colors:Array[Color] = [Color(223,223,223), Color(0,223,0)]
 var current_tag: int = -1
 var painting_interactions = false
 
+@onready
+var link_mode_button: JuicyButton = $"HBoxContainer/InteractionPainterButton"
+
 
 # Button for devs to toggle on/off interaction tag setting
 @export
@@ -34,12 +37,11 @@ func _on_clear_button_pressed() -> void:
 func _on_interaction_painter_pressed() -> void:
 	interaction_painter_toggle.emit()
 	# Feedback: Green when enabled, normal colour otherwise
-	var button: JuicyButton = $"HBoxContainer/InteractionPainterButton"
 	if painting_interactions: # On -> Off
-		button.set("theme_override_colors/font_color", interaction_colors[0])
+		link_mode_button.set("theme_override_colors/font_color", interaction_colors[0])
 		painting_interactions = false
 	else: # Off -> On
-		button.set("theme_override_colors/font_color", interaction_colors[1])
+		link_mode_button.set("theme_override_colors/font_color", interaction_colors[1])
 		painting_interactions = true
 
 func update_tag_display(new_tag: int):
