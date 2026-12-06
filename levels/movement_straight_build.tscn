@@ -33,6 +33,7 @@ metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
 script = ExtResource("1_ko688")
 item_stacks = Array[ExtResource("4_q4kkn")]([SubResource("Resource_wqbo2")])
 notes = "Introduces the player to the idea of placing a block to help the arrow reach its target."
+control_hints = 2
 
 [node name="BuildAreaLayer" type="TileMapLayer" parent="." unique_id=1283605932]
 tile_map_data = PackedByteArray("AAAAAP7/AQAEAAAAAAABAP7/AQAEAAAAAAACAP7/AQAEAAAAAAACAP3/AQAEAAAAAAABAP3/AQAEAAAAAAAAAP3/AQAEAAAAAAA=")
