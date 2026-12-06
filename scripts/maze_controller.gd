@@ -33,8 +33,6 @@ var steps: int = 0
 var action: ActionType = ActionType.NONE
 var level_cell_data: Dictionary[Vector2i, BlockData]
 var start_time: int = 0
-var block_select_start: Vector2
-var block_select_rect: Rect2
 var overlay: Control
 
 
@@ -64,7 +62,7 @@ func add_tiles(src_layer: TileMapLayer):
 func play() -> void:
 	if playing or goal_reached or game_over:
 		return
-	deselect_blocks()
+	snap_back_selected_cells()
 	# Only add the user tiles once, when the user first presses play without a reset
 	if editable:
 		add_tiles($UserLayer)
@@ -102,7 +100,7 @@ func clear() -> void:
 	# Can't clear or nothing to clear 
 	if not editable or $UserLayer.get_used_cells().size() == 0:
 		return
-	deselect_blocks()
+	snap_back_selected_cells()
 	$UserLayer.clear()
 	gui.toolbox.reset()
 	$UiSfxPlayer.stream = CLEAR_SOUND
@@ -411,8 +409,7 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	$UserLayer.visible = true
 	$DisplayLayer.clear()
 	$ArrowLayer.clear()
-
-	deselect_blocks()
+	snap_back_selected_cells()
 
 	var level := scene.instantiate() as Level
 	level.init()
@@ -470,14 +467,16 @@ func copy_cell(cell: Vector2i, from: TileMapLayer, to: TileMapLayer) -> void:
 
 
 func process_mouse_edit() -> void:
-	$GhostUserLayer.clear()
 	gui.mouse_behavior_recursive = \
 	 Control.MOUSE_BEHAVIOR_DISABLED if camera.is_dragging() else Control.MOUSE_BEHAVIOR_ENABLED
+	var cell = $UserLayer.local_to_map(get_global_mouse_position())
+	var hover: Cell = null
+	if editable and action != ActionType.DELETE_BLOCK and can_place_block(cell) and not camera.is_dragging() \
+		and not $GhostUserLayer.dragging_cells and not Input.is_action_pressed("SelectBlocks"):
+		hover = get_ghost_block(cell)
+	$GhostUserLayer.set_hover_block(hover)
 	if not editable:
 		return
-	var cell = $UserLayer.local_to_map($UserLayer.get_local_mouse_position())
-	if action != ActionType.DELETE_BLOCK and can_place_block(cell) and not camera.is_dragging():
-		render_ghost_block(cell)
 	match action:
 		ActionType.PLACE_BLOCK:
 			if can_place_block(cell) and place_block(cell):
@@ -495,73 +494,56 @@ func process_selected_blocks() -> void:
 	if Input.is_action_just_pressed("SelectBlocks"):
 		# Deselect currently held block when starting to select blocks
 		gui.toolbox.deselect()
-		$SelectUserLayer.clear_highlighted_cells()
-		block_select_start = get_global_mouse_position()
+		$GhostUserLayer.clear_render_targets()
+		$GhostUserLayer.set_select_rect(true)
 	elif Input.is_action_pressed("SelectBlocks"):
-		block_select_rect = Rect2(block_select_start, get_global_mouse_position() - block_select_start).abs()
-		draw_select_blocks()
+		$GhostUserLayer.set_select_rect(false)
+		var intersecting_pos := get_cells_intersecting_select_rect()
+		var intersecting_cells: Array[Cell]
+		for pos in intersecting_pos:
+			var atlas_coords: Vector2i = $UserLayer.get_cell_atlas_coords(pos)
+			var block_rotation: int = $UserLayer.get_cell_alternative_tile(pos)
+			intersecting_cells.append(Cell.new(pos, atlas_coords, block_rotation))
+		$GhostUserLayer.set_ghost_blocks(intersecting_cells)
 	elif Input.is_action_just_released("SelectBlocks"):
-		$SelectUserLayer.clear_select_rect()
-	elif $SelectUserLayer.is_cells_selected():
+		$GhostUserLayer.clear_select_rect()
+	elif $GhostUserLayer.is_ghosts_selected():
 		if Input.is_action_just_pressed("DeleteBlock", true):
-			$SelectUserLayer.clear_highlighted_cells()
+			snap_back_selected_cells()
 		elif Input.is_action_just_pressed("PlaceBlock", true):
 			var mouse_pos = get_global_mouse_position()
-			if $SelectUserLayer.in_selected_cells(mouse_pos):
-				$SelectUserLayer.start_moving_cells(mouse_pos)
+			if $GhostUserLayer.in_ghost_cells(mouse_pos):
+				$GhostUserLayer.start_moving_cells(mouse_pos)
+				for cell_pos in $GhostUserLayer.original_cells:
+					$UserLayer.erase_cell(cell_pos)
 			else:
-				$SelectUserLayer.clear_highlighted_cells()
-		elif Input.is_action_pressed("PlaceBlock", true) and $SelectUserLayer.dragging_cells:
-			var mouse_pos = get_global_mouse_position()
-			var new_cell_data: Array[int]
-			
-			# Save block data to array then erase blocks
-			for pos in $SelectUserLayer.moving_positions:
-				var user_cell = $UserLayer.local_to_map(pos)
-				var atlas_coords = $UserLayer.get_cell_atlas_coords(user_cell)
-				var block_rotation = $UserLayer.get_cell_alternative_tile(user_cell)
-				var new_block_cell = $UserLayer.local_to_map(pos + mouse_pos - $SelectUserLayer.moving_positions_last)
-				new_cell_data.append_array(\
-					[ \
-						new_block_cell.x, new_block_cell.y, \
-						atlas_coords.x, atlas_coords.y, \
-						block_rotation
-					] \
-				)
-				
-				$UserLayer.erase_cell(user_cell)
-			
-			# Now reset blocks in new positions from data
-			for i in range(0, new_cell_data.size(), 5):
-				var new_block_cell = Vector2i(new_cell_data[i], new_cell_data[i + 1])
-				
-				if new_block_cell in $UserLayer.get_used_cells():
-					delete_block(new_block_cell)
-				
-				$UserLayer.set_cell(\
-					new_block_cell, \
-					0, \
-					Vector2i(new_cell_data[i + 2], new_cell_data[i + 3]), \
-					new_cell_data[i + 4] \
-				)
-				
-			$SelectUserLayer.move_selected_cells(mouse_pos)
-		elif Input.is_action_just_released("PlaceBlock", true):
-			deselect_blocks()
+				$GhostUserLayer.stop_moving_cells()
+		elif Input.is_action_pressed("PlaceBlock", true) and $GhostUserLayer.dragging_cells:
+			$GhostUserLayer.move_selected_cells(get_global_mouse_position())
+		elif Input.is_action_just_released("PlaceBlock", true) and $GhostUserLayer.dragging_cells:
+			for cell in $GhostUserLayer.ghost_cells:
+				if can_place_block(cell.position):
+					delete_block(cell.position)
+					$UserLayer.set_cell(cell.position, 0, cell.atlas_coords, cell.block_rotation)
+				else:
+					gui.toolbox.change_block_count(BLOCK_REGISTRY.get_block(cell.atlas_coords), null, +1)
+			$GhostUserLayer.stop_moving_cells()
 
 
-func deselect_blocks() -> void:
-	for cell in $UserLayer.get_used_cells():
-		if not can_place_block(cell):
-			delete_block(cell)
-	$SelectUserLayer.stop_moving_cells()
+func snap_back_selected_cells():
+	if $GhostUserLayer.dragging_cells:
+		for i in $GhostUserLayer.ghost_cells.size():
+			var cell = $GhostUserLayer.ghost_cells[i]
+			var original_pos = $GhostUserLayer.original_cells[i]
+			$UserLayer.set_cell(original_pos, 0, cell.atlas_coords, cell.block_rotation)
+	$GhostUserLayer.stop_moving_cells()
 
 
-func render_ghost_block(cell: Vector2i) -> void:
+func get_ghost_block(cell: Vector2i) -> Cell:
 	if not gui.toolbox.has_remaining():
-		return
+		return null
 	var selected := gui.toolbox.get_selected_block()
-	$GhostUserLayer.set_cell(cell, 0, selected.atlas_coords, gui.toolbox.block_rotation)
+	return Cell.new(cell, selected.atlas_coords, gui.toolbox.block_rotation)
 
 
 func step() -> void:
@@ -697,7 +679,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				buttons[index].pressed.emit()
 			else:
 				gui.toolbox.deselect()
-			$SelectUserLayer.clear_highlighted_cells()
+			snap_back_selected_cells()
 	
 	if event.is_action_pressed("PauseToggle"):
 		if playing:
@@ -772,16 +754,18 @@ func delete_block(cell: Vector2i) -> bool:
 	return true
 
 	
-func draw_select_blocks() -> void:
-	var highlighted_cells: Array[Rect2]
-	var cell_size = Vector2($UserLayer.tile_set.tile_size)
+func get_cells_intersecting_select_rect() -> Array[Vector2i]:
+	var intersect_cells: Array[Vector2i]
+	var cell_size := Vector2($GhostUserLayer.tile_set.tile_size)
 	for cell in $UserLayer.get_used_cells():
 		var cell_rect = Rect2(Vector2(cell) * cell_size, cell_size)
-		if block_select_rect.intersects(cell_rect):
-			highlighted_cells.push_back(cell_rect)
-	$SelectUserLayer.set_render_targets(block_select_rect, highlighted_cells)
+		if $GhostUserLayer.select_rect.intersects(cell_rect):
+			intersect_cells.push_back(cell)
+	return intersect_cells
+	
 	
 func _open(packed_scene: PackedScene) -> Control:
+	snap_back_selected_cells()
 	overlay = packed_scene.instantiate()
 	ui_layer.add_child(overlay)
 	overlay.closed.connect(_resume)
