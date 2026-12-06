@@ -1,12 +1,23 @@
 extends Control
 
 @export var splashes: Array[PackedScene]
+@export var skip_tip_bounce_speed := 1.0
+@export var skip_tip_bounce_amplitude := 16.0
 
 var current := 0
+var skip_tip_anim_t := 0.0
 
 
 func _ready() -> void:
+	$SkipTip/AnimationPlayer.play("slide_in")
 	next_screen()
+	
+	
+func _process(delta: float) -> void:
+	# Bounce the skip tip
+	if not $SkipTip/AnimationPlayer.is_playing():
+		$SkipTip.offset_transform_position.y = -skip_tip_bounce_amplitude * abs(sin(2.0 * PI * skip_tip_bounce_speed * skip_tip_anim_t))
+		skip_tip_anim_t += delta
 	
 
 func next_screen() -> void:
