@@ -94,6 +94,7 @@ func pause() -> void:
 func toggle_linking_mode() -> void:
 	linking_mode = not linking_mode
 	gui.toolbox.deselect()
+	gui.toolbox.visible = not linking_mode
 	print("Toggled Linking Mode to: ", linking_mode)
 
 
