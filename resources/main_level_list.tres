@@ -15,8 +15,9 @@
 [ext_resource type="PackedScene" uid="uid://cy0oxofu0y5g3" path="res://levels/test.tscn" id="12_tolgq"]
 [ext_resource type="PackedScene" uid="uid://bho3oogew10pe" path="res://levels/teleporter_test.tscn" id="13_5o8pe"]
 [ext_resource type="PackedScene" uid="uid://ccpbcqj3fgfdw" path="res://levels/spiral_one_way_splitter.tscn" id="14_rq5tk"]
+[ext_resource type="PackedScene" uid="uid://dvefy46h7evve" path="res://levels/rotate_arrow.tscn" id="15_3lelk"]
 
 [resource]
 script = ExtResource("1_qtxsk")
-levels = Array[PackedScene]([ExtResource("1_qs11q"), ExtResource("2_fcvwk"), ExtResource("3_2rdup"), ExtResource("4_yxkpx"), ExtResource("5_fcvwk"), ExtResource("5_tolgq"), ExtResource("6_5o8pe"), ExtResource("7_yxkpx"), ExtResource("7_rq5tk"), ExtResource("8_3lelk"), ExtResource("10_2rdup"), ExtResource("12_tolgq"), ExtResource("13_5o8pe"), ExtResource("14_rq5tk")])
+levels = Array[PackedScene]([ExtResource("1_qs11q"), ExtResource("2_fcvwk"), ExtResource("3_2rdup"), ExtResource("4_yxkpx"), ExtResource("5_fcvwk"), ExtResource("5_tolgq"), ExtResource("6_5o8pe"), ExtResource("7_yxkpx"), ExtResource("7_rq5tk"), ExtResource("8_3lelk"), ExtResource("10_2rdup"), ExtResource("12_tolgq"), ExtResource("13_5o8pe"), ExtResource("14_rq5tk"), ExtResource("15_3lelk"), ExtResource("15_3lelk")])
 metadata/_custom_type_script = "uid://dklmnu6mnxuvf"
