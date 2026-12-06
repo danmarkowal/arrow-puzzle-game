@@ -210,13 +210,13 @@ func fight(a: Arrow, b: Arrow) -> void:
 
 
 # Two arrows about to swap tiles would pass through each other: that's a head-on hit
-func resolve_swaps(list: Array[Arrow]) -> void:
-	for i in range(len(list)):
-		var a = list[i]
-		for j in range(i + 1, len(list)):
+func resolve_swaps(p_arrows: Array[Arrow]) -> void:
+	for i in range(len(p_arrows)):
+		var a = p_arrows[i]
+		for j in range(i + 1, len(p_arrows)):
 			if not a.alive:
 				break
-			var b = list[j]
+			var b = p_arrows[j]
 			if not b.alive:
 				continue
 			if a.position != a.next_position \
@@ -281,7 +281,10 @@ func split_arrow(arrow: Arrow, spawn: Dictionary) -> void:
 
 # Teleporter
 # Performs similar behaviour to a splitter, except the exit is on the other side of the portal
+# Teleporter
+# Performs similar behaviour to a splitter, except the exit is on the other side of the portal
 func teleport_arrow(arrow: Arrow, spawn: Dictionary) -> void:
+	# We assume that the arrow is inside the teleporter block
 	var portal_coords := arrow.position
 	# Fetch tag of this portal
 	var tag = level_cell_data.get(portal_coords).interaction_tag
@@ -301,42 +304,41 @@ func teleport_arrow(arrow: Arrow, spawn: Dictionary) -> void:
 		push_error("ERROR: No matching portal found.")
 		return
 
-	# Get arrow facing direction
-	# Get the corresponding cell at the other portal coords
-	# if free, spawn an arrow there
-	var output_block = other_portal_coords + Arrow.cardinal_to_offset(arrow.facing)
-	var output_facing := arrow.facing
-	var can_teleport: bool = true
+	# Imaginary arrow sitting on the exit portal, facing the same way as the incoming arrow
+	var exit_arrow := Arrow.new(other_portal_coords, arrow.facing, arrow.value)
 
-	if not (is_free(output_block, arrow.facing)):
-		# Output block is not free
-		# Check if left and right are free
-		var right_block = other_portal_coords + Arrow.cardinal_to_offset(arrow.relative_to_cardinal(Constants.RIGHT))
-		var left_block = other_portal_coords + Arrow.cardinal_to_offset(arrow.relative_to_cardinal(Constants.LEFT))
-		var behind_block = other_portal_coords + Arrow.cardinal_to_offset(arrow.relative_to_cardinal(Constants.BACK))
+	var output_block: Vector2i = exit_arrow.look(Constants.FORWARD)
+	var output_facing: int = exit_arrow.facing
+	var can_teleport := true
 
-		if (is_free(left_block, arrow.relative_to_cardinal(Constants.LEFT)) and is_free(right_block, arrow.relative_to_cardinal(Constants.RIGHT))):
+	if not is_free(exit_arrow, Constants.FORWARD):
+		# Forward is blocked: check left, right and back of the exit portal
+		var left_free := is_free(exit_arrow, Constants.LEFT)
+		var right_free := is_free(exit_arrow, Constants.RIGHT)
+		var back_free := is_free(exit_arrow, Constants.BACK)
+
+		if left_free and right_free:
 			# Left and right free, back free: Bounce
-			if (is_free(behind_block, arrow.relative_to_cardinal(Constants.BACK))):
-				output_block = behind_block
-				output_facing = arrow.relative_to_cardinal(Constants.BACK)
-			# Left and right free, back not free: Dont teleport
+			if back_free:
+				output_block = exit_arrow.look(Constants.BACK)
+				output_facing = exit_arrow.relative_to_cardinal(Constants.BACK)
+			# Left and right free, back not free: Don't teleport
 			else:
 				print("Can't teleport from here, blocked everywhere.")
 				can_teleport = false
-		elif (is_free(left_block, arrow.relative_to_cardinal(Constants.LEFT))):
-			output_block = left_block
-			output_facing = arrow.relative_to_cardinal(Constants.LEFT)
-		elif (is_free(right_block, arrow.relative_to_cardinal(Constants.RIGHT))):
-			output_block = right_block
-			output_facing = arrow.relative_to_cardinal(Constants.RIGHT)
+		elif left_free:
+			output_block = exit_arrow.look(Constants.LEFT)
+			output_facing = exit_arrow.relative_to_cardinal(Constants.LEFT)
+		elif right_free:
+			output_block = exit_arrow.look(Constants.RIGHT)
+			output_facing = exit_arrow.relative_to_cardinal(Constants.RIGHT)
 		else:
 			# Teleporter is surrounded
 			can_teleport = false
 
 	if can_teleport:
 		# Arrow that will be spawned
-		var child = Arrow.new(output_block, output_facing, arrow.value)
+		var child := Arrow.new(output_block, output_facing, arrow.value)
 
 		# Spawn arrow
 		if spawn.has(output_block):
@@ -346,6 +348,7 @@ func teleport_arrow(arrow: Arrow, spawn: Dictionary) -> void:
 
 		kill_arrow(arrow)
 
+
 # Applies tile effects to the given arrows. Obstacle tiles are only queued in
 # `destroyed` so that several arrows hitting the same obstacle on one tick all die.
 # Returns the spawned children (cell -> Arrow) from splitters.
@@ -354,9 +357,9 @@ func teleport_arrow(arrow: Arrow, spawn: Dictionary) -> void:
 # triggered by chain-spawned arrows only once per tick (tracked in `chain_fired`),
 # which keeps loops of splitters from chaining forever. Arrows that reached a
 # splitter by normal movement always split
-func process_interactions(list: Array[Arrow], is_chain: bool, chain_fired: Dictionary, destroyed: Array[Vector2i]) -> Dictionary:
+func process_interactions(p_arrows: Array[Arrow], is_chain: bool, chain_fired: Dictionary, destroyed: Array[Vector2i]) -> Dictionary:
 	var spawn: Dictionary = {}
-	for arrow in list:
+	for arrow in p_arrows:
 		if not arrow.alive:
 			continue
 		var cell_type = $InteractableLayer.get_cell_atlas_coords(arrow.position)
@@ -368,23 +371,21 @@ func process_interactions(list: Array[Arrow], is_chain: bool, chain_fired: Dicti
 						continue
 					chain_fired[arrow.position] = true
 				split_arrow(arrow, spawn)
-			Constants.BREAKABLE_WALL:
-				kill_arrow(arrow)
-				destroyed.append(arrow.position)
-			Constants.DESTROYER:
+			# Whether breakable walls should be destroyed is checked in queue wall breaks
+			Constants.BREAKABLE_WALL, Constants.DESTROYER:
 				kill_arrow(arrow)
 			Constants.TELEPORTER:
 				teleport_arrow(arrow, spawn)
 			Constants.GOAL:
 				goal_reached = true
-			_:
-				pass
 	return spawn
 
-func _on_level_select_in_menu(scene_index: int) -> void:
-	if scene_index >= level_list.levels.size(): return
 
+func _on_level_select_in_menu(scene_index: int) -> void:
+	if scene_index >= level_list.levels.size():
+		return
 	update_level(scene_index - current_level)
+
 
 func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	playing = false
@@ -541,11 +542,13 @@ func process_selected_blocks() -> void:
 		elif Input.is_action_just_released("PlaceBlock", true):
 			deselect_blocks()
 
+
 func deselect_blocks() -> void:
 	for cell in $UserLayer.get_used_cells():
 		if not can_place_block(cell):
 			delete_block(cell)
 	$SelectUserLayer.stop_moving_cells()
+
 
 func render_ghost_block(cell: Vector2i) -> void:
 	if not gui.toolbox.has_remaining():
@@ -567,23 +570,24 @@ func step() -> void:
 	for arrow in moving:
 		if arrow.alive:
 			arrow.position = arrow.next_position
+
+	var destroyed: Array[Vector2i] = []
+	queue_wall_breaks(moving, destroyed)
 	resolve_collisions()
 
-	# Tile effects, in rounds. Splitter children are merged per tile, join
-	# the game, can fight, and then interact with the tile they landed on,
-	# including splitting again (chain splits happen within the same step)
-	var destroyed: Array[Vector2i] = []
 	var chain_fired: Dictionary = {}
 	var batch: Array[Arrow] = moving
 	var is_chain = false
 	while true:
 		var spawned = process_interactions(batch, is_chain, chain_fired, destroyed)
+		drop_spawns_into_fired_splitters(spawned, chain_fired)
 		if spawned.is_empty():
 			break
 		var children: Array[Arrow] = []
 		for child in spawned.values():
 			arrows.push_back(child)
 			children.append(child)
+		queue_wall_breaks(children, destroyed)
 		resolve_collisions()
 		batch = children
 		is_chain = true
@@ -615,7 +619,25 @@ func step() -> void:
 		$LevelSfxPlayer.stream = MOVE_SOUND
 		$LevelSfxPlayer.play()
 
-# passes the number of steps and total blocks used; handles buttons on the menu
+
+func queue_wall_breaks(p_arrows: Array[Arrow], destroyed: Array[Vector2i]) -> void:
+	for arrow in p_arrows:
+		if not arrow.alive:
+			continue
+		if $InteractableLayer.get_cell_atlas_coords(arrow.position) == Constants.BREAKABLE_WALL \
+				and not destroyed.has(arrow.position):
+			destroyed.append(arrow.position)
+
+
+func drop_spawns_into_fired_splitters(spawn: Dictionary, chain_fired: Dictionary) -> void:
+	for cell in spawn.keys():
+		if chain_fired.has(cell) \
+				and $InteractableLayer.get_cell_atlas_coords(cell) == Constants.SPLITTER:
+			spawn.erase(cell)
+			
+
+# Passes the number of steps and total blocks used
+# Handles buttons on the menu
 func show_level_complete_menu() -> void:
 	var menu := _open(LEVEL_COMPLETE_MENU)
 	menu.set_steps(steps)
@@ -629,6 +651,7 @@ func show_level_complete_menu() -> void:
 	menu.main_menu.connect(func() -> void:
 		get_tree().paused = false
 		get_tree().change_scene_to_file("res://scenes/start_menu.tscn"))
+
 
 func _process(_delta: float) -> void:
 	var elapsed := Time.get_ticks_usec() - start_time
