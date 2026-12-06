@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://14xdjanv2011" path="res://scripts/level_menu.gd" id="1_yl4fo"]
 [ext_resource type="PackedScene" uid="uid://gx8yy30vr5sa" path="res://scenes/juicy_button.tscn" id="2_rj3wb"]
+[ext_resource type="Texture2D" uid="uid://glti0m8xgc0v" path="res://textures/cells.png" id="3_jqwib"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rj3wb"]
 bg_color = Color(0.07450981, 0.09411765, 0.14901961, 1)
@@ -43,6 +44,25 @@ corner_radius_top_right = 16
 corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k08aj"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2go0k"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qdp46"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7obll"]
+atlas = ExtResource("3_jqwib")
+region = Rect2(72, 132, 17, 25)
+margin = Rect2(20, 20, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jqwib"]
+atlas = ExtResource("3_jqwib")
+region = Rect2(39, 131, 17, 24)
+margin = Rect2(20, 20, 40, 40)
+
 [node name="LevelMenu" type="Control" unique_id=14868996]
 layout_mode = 3
 anchors_preset = 15
@@ -67,56 +87,26 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_rj3wb")
 
-[node name="Label" type="Label" parent="." unique_id=1678415689]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -447.0
-offset_top = 40.0
-offset_right = 447.0
-offset_bottom = 104.0
-grow_horizontal = 2
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=771364046]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 430
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer" unique_id=1678415689]
+layout_mode = 2
 theme_override_font_sizes/font_size = 64
 text = "Select a level"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_trim_flags = 64
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1848669979]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -49.0
-offset_top = -12.5
-offset_right = 49.0
-offset_bottom = 12.5
-grow_horizontal = 2
-grow_vertical = 2
-alignment = 1
-
-[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=1347680213]
+[node name="Back" parent="Panel/VBoxContainer" unique_id=756467085 instance=ExtResource("2_rj3wb")]
+custom_minimum_size = Vector2(200, 50)
+custom_maximum_size = Vector2(200, 50)
 layout_mode = 2
-theme_override_constants/margin_left = 5
-theme_override_constants/margin_right = 5
-theme_override_constants/margin_bottom = 5
-
-[node name="GridContainer" type="GridContainer" parent="VBoxContainer/MarginContainer" unique_id=1924908032]
-layout_mode = 2
-theme_override_constants/h_separation = 5
-theme_override_constants/v_separation = 5
-columns = 5
-
-[node name="Back" parent="." unique_id=1290810490 instance=ExtResource("2_rj3wb")]
-custom_minimum_size = Vector2(100, 50)
-layout_mode = 0
-offset_left = 468.0
-offset_top = 500.0
-offset_right = 668.0
-offset_bottom = 560.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 52
 theme_override_styles/normal = SubResource("StyleBoxFlat_jqwib")
@@ -127,4 +117,52 @@ icon = null
 hover_target = 1.025
 pressed_target = 1.075
 
-[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]
+[node name="VBoxContainer2" type="VBoxContainer" parent="Panel" unique_id=1848669979]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/VBoxContainer2" unique_id=1347680213]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="GridContainer" type="GridContainer" parent="Panel/VBoxContainer2/MarginContainer" unique_id=1924908032]
+layout_mode = 2
+theme_override_constants/h_separation = 5
+theme_override_constants/v_separation = 5
+columns = 5
+
+[node name="NextButton" parent="Panel" unique_id=2050868179 instance=ExtResource("2_rj3wb")]
+custom_minimum_size = Vector2(110, 200)
+custom_maximum_size = Vector2(200, 200)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+theme_override_styles/normal = SubResource("StyleBoxFlat_k08aj")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2go0k")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qdp46")
+icon = SubResource("AtlasTexture_7obll")
+icon_alignment = 1
+expand_icon = true
+hover_target = 1.2
+pressed_target = 1.3
+
+[node name="PrevButton" parent="Panel" unique_id=1290810490 instance=ExtResource("2_rj3wb")]
+custom_minimum_size = Vector2(110, 200)
+custom_maximum_size = Vector2(200, 200)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_styles/normal = SubResource("StyleBoxFlat_k08aj")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2go0k")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qdp46")
+icon = SubResource("AtlasTexture_jqwib")
+icon_alignment = 1
+expand_icon = true
+hover_target = 1.2
+pressed_target = 1.3
+
+[connection signal="pressed" from="Panel/VBoxContainer/Back" to="." method="_on_back_pressed"]
