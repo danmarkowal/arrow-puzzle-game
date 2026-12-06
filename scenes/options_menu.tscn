@@ -53,7 +53,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ijpji")
 
-[node name="Panel" type="PanelContainer" parent="." unique_id=1772294528]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1772294528]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -68,107 +68,72 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_lfjc7")
 
-[node name="MainLabel" type="Label" parent="." unique_id=1624259968]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -154.0
-offset_top = 40.0
-offset_right = 154.0
-offset_bottom = 104.0
-grow_horizontal = 2
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=410519920]
+propagate_maximum_size = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 50
+
+[node name="MainLabel" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1624259968]
+layout_mode = 2
 theme_override_font_sizes/font_size = 64
 text = "Options"
 horizontal_alignment = 1
 
-[node name="Container" type="VBoxContainer" parent="." unique_id=762457501]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -91.0
-offset_top = -154.0
-offset_right = 91.0
-offset_bottom = 228.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Container" type="VBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=762457501]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+size_flags_horizontal = 4
 theme_override_constants/separation = 58
 alignment = 1
 
-[node name="MasterLabel" type="Label" parent="Container" unique_id=1126814478]
+[node name="MasterContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer/Container" unique_id=615087009]
+layout_mode = 2
+
+[node name="MasterLabel" type="Label" parent="PanelContainer/VBoxContainer/Container/MasterContainer" unique_id=1126814478]
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "Master"
 horizontal_alignment = 1
 
-[node name="MasterVolume" parent="Container/MasterLabel" unique_id=2077058778 instance=ExtResource("1_liyum")]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -243.0
-offset_top = 16.0
-offset_right = 81.99997
-offset_bottom = 45.999985
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(1.5, 1.5)
+[node name="MasterVolume" parent="PanelContainer/VBoxContainer/Container/MasterContainer" unique_id=2077058778 instance=ExtResource("1_liyum")]
+layout_mode = 2
 bus_name = "Master"
 
-[node name="MusicLabel" type="Label" parent="Container" unique_id=1688125717]
+[node name="MusicContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer/Container" unique_id=182624794]
+layout_mode = 2
+
+[node name="MusicLabel" type="Label" parent="PanelContainer/VBoxContainer/Container/MusicContainer" unique_id=1688125717]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 48
 text = "Music"
 horizontal_alignment = 1
 
-[node name="MusicVolume" parent="Container/MusicLabel" unique_id=477496018 instance=ExtResource("1_liyum")]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -243.0
-offset_top = 16.0
-offset_right = 81.99997
-offset_bottom = 46.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(1.5, 1.5)
+[node name="MusicVolume" parent="PanelContainer/VBoxContainer/Container/MusicContainer" unique_id=477496018 instance=ExtResource("1_liyum")]
+layout_mode = 2
 bus_name = "Music"
 
-[node name="SFXLabel" type="Label" parent="Container" unique_id=380842403]
+[node name="SFXContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer/Container" unique_id=1876616246]
+layout_mode = 2
+
+[node name="SFXLabel" type="Label" parent="PanelContainer/VBoxContainer/Container/SFXContainer" unique_id=380842403]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 48
 text = "SFX"
 horizontal_alignment = 1
 
-[node name="SFXVolume" parent="Container/SFXLabel" unique_id=1918859236 instance=ExtResource("1_liyum")]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -243.0
-offset_top = 16.0
-offset_right = 81.99997
-offset_bottom = 46.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(1.5, 1.5)
+[node name="SFXVolume" parent="PanelContainer/VBoxContainer/Container/SFXContainer" unique_id=1918859236 instance=ExtResource("1_liyum")]
+layout_mode = 2
 bus_name = "SFX"
 
-[node name="Back" parent="Container" unique_id=1290810490 instance=ExtResource("3_hm4m4")]
-custom_minimum_size = Vector2(100, 50)
+[node name="Back" parent="PanelContainer/VBoxContainer" unique_id=1290810490 instance=ExtResource("3_hm4m4")]
+custom_minimum_size = Vector2(200, 50)
+custom_maximum_size = Vector2(200, -1)
 layout_mode = 2
+size_flags_horizontal = 4
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 52
 theme_override_styles/normal = SubResource("StyleBoxFlat_3xsyx")
@@ -176,7 +141,8 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_dhn0l")
 theme_override_styles/hover = SubResource("StyleBoxFlat_k61yy")
 text = "Back"
 icon = null
+icon_alignment = 1
 hover_target = 1.025
 pressed_target = 1.075
 
-[connection signal="pressed" from="Container/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/Back" to="." method="_on_back_pressed"]
