@@ -36,6 +36,7 @@ var start_time: int = 0
 var block_select_start: Vector2
 var block_select_rect: Rect2
 var overlay: Control
+var should_pause: bool
 
 
 enum ActionType {
@@ -626,6 +627,7 @@ func step() -> void:
 		SaveData.write_save_data()
 		
 		pause()
+		should_pause = false
 		show_level_complete_menu()
 		
 	elif arrows.is_empty():
@@ -705,6 +707,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		else:
 			play()
 	elif event.is_action_pressed("PauseMenuToggle"):
+		should_pause = true
 		_open(PAUSE_MENU)
 		return
 	elif event.is_action_pressed("Clear"):
@@ -785,7 +788,8 @@ func _open(packed_scene: PackedScene) -> Control:
 	overlay = packed_scene.instantiate()
 	ui_layer.add_child(overlay)
 	overlay.closed.connect(_resume)
-	get_tree().paused = true
+	if should_pause:
+		get_tree().paused = true
 	get_viewport().set_input_as_handled()
 	return overlay
 	
@@ -798,4 +802,5 @@ func _resume() -> void:
 
 
 func _on_pause_pressed() -> void:
+	should_pause = true
 	_open(PAUSE_MENU)

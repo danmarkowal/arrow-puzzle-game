@@ -69,19 +69,15 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_0ctdu")
 
-[node name="Label" type="Label" parent="." unique_id=430031875]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -322.5
-offset_top = -284.0
-offset_right = 322.5
-offset_bottom = 121.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=1302094697]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 140
+alignment = 1
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer" unique_id=430031875]
+layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "This game was developed by:
 
@@ -92,20 +88,11 @@ Andrii Halchuk
 Taiyo Brown"
 horizontal_alignment = 1
 
-[node name="Back" parent="." unique_id=1290810490 instance=ExtResource("2_2ckv8")]
-custom_minimum_size = Vector2(100, 50)
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -100.0
-offset_top = -148.0
-offset_right = 100.0
-offset_bottom = -88.0
-grow_horizontal = 2
-grow_vertical = 0
+[node name="Back" parent="Panel/VBoxContainer" unique_id=1290810490 instance=ExtResource("2_2ckv8")]
+custom_minimum_size = Vector2(200, 50)
+custom_maximum_size = Vector2(200, 50)
+layout_mode = 2
+size_flags_horizontal = 4
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 52
 theme_override_styles/normal = SubResource("StyleBoxFlat_2fbfq")
@@ -113,7 +100,8 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_8gwij")
 theme_override_styles/hover = SubResource("StyleBoxFlat_mah5v")
 text = "Back"
 icon = null
+icon_alignment = 1
 hover_target = 1.025
 pressed_target = 1.075
 
-[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/Back" to="." method="_on_back_pressed"]
