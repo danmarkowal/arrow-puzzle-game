@@ -23,11 +23,10 @@ content_margin_top = 4.0
 content_margin_right = 4.0
 content_margin_bottom = 4.0
 
-[node name="ControlBar" type="VBoxContainer" unique_id=1412192764 node_paths=PackedStringArray("interaction_painter_button")]
+[node name="ControlBar" type="VBoxContainer" unique_id=1412192764]
 offset_right = 172.0
 offset_bottom = 92.0
 script = ExtResource("1_8o75f")
-interaction_painter_button = NodePath("HBoxContainer/InteractionPainterButton")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=782690899]
 layout_mode = 2
@@ -51,13 +50,12 @@ layout_mode = 2
 tooltip_text = "Clear"
 icon = SubResource("AtlasTexture_8o75f")
 
-[node name="InteractionPainterButton" parent="HBoxContainer" unique_id=495206091 instance=ExtResource("2_4tmid")]
+[node name="LinkModeButton" parent="HBoxContainer" unique_id=495206091 instance=ExtResource("2_4tmid")]
 layout_mode = 2
-text = "Set Interaction
-Tags"
+text = "Link Blocks"
 icon = null
 
-[node name="TagDisplay" type="Button" parent="HBoxContainer/InteractionPainterButton" unique_id=448140593]
+[node name="TagDisplay" type="Button" parent="HBoxContainer/LinkModeButton" unique_id=448140593]
 layout_mode = 0
 offset_left = 115.0
 offset_top = 10.0
@@ -88,4 +86,4 @@ horizontal_alignment = 1
 [connection signal="pressed" from="HBoxContainer/PauseButton" to="." method="_on_pause_button_pressed"]
 [connection signal="pressed" from="HBoxContainer/RestartButton" to="." method="_on_restart_button_pressed"]
 [connection signal="pressed" from="HBoxContainer/ClearButton" to="." method="_on_clear_button_pressed"]
-[connection signal="pressed" from="HBoxContainer/InteractionPainterButton" to="." method="_on_interaction_painter_pressed"]
+[connection signal="pressed" from="HBoxContainer/LinkModeButton" to="." method="_on_link_mode_button_pressed"]

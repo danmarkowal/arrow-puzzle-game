@@ -7,7 +7,7 @@ var level_cell_data: Dictionary[Vector2i, BlockData]
 
 # When a child of maze controller, it is a sibling of level layer
 @onready
-var level_annotations: LevelAnnotations = $"../LevelLayer/LevelAnnotations"
+var level_annotations: LevelAnnotations = $"../DisplayLayer/LevelAnnotations"
 
 func init_level_data(level:Level) -> void:
 	# Load cell data from level
@@ -19,7 +19,7 @@ func init_level_data(level:Level) -> void:
 # User tried to place a tag
 func on_place_tag(cell:Vector2i, tag:int) -> void:
 	if can_place_tag(cell) and place_tag(cell, tag):
-		print("Painted interaction tag ", tag, " onto cell at ", cell)
+		print("Placed interaction tag ", tag, " onto cell at ", cell)
 		level_annotations.update_level_annotations(self)
 
 # User tried to clear a tag
@@ -27,17 +27,14 @@ func on_clear_tag(cell:Vector2i) -> void:
 	clear_tag(cell)
 	level_annotations.update_level_annotations(self)
 
-# Placing/painting interaction tags - for the level creator
+# Placing interaction tags - for the level creator right now
 func can_place_tag(cell: Vector2i) -> bool:
 	# Cell must have a block in it, i.e, cannot be blank.
-	# So must be in one of the layers.
-	var layer: TileMapLayer
-	for potential_layer: TileMapLayer in [$"../UserLayer", $"../ObstacleLayer"]: # Maybe need to add LevelLayer to this
-		if cell in potential_layer.get_used_cells():
-			layer = potential_layer
+	# The only things we can link should be things we've placed so we only need to check user layer
+	var user_layer: TileMapLayer = $"../UserLayer"
 
 	# Cell is not used
-	if not layer:
+	if cell not in user_layer.get_used_cells():
 		print("No block at this cell, can't place tag")
 		return false	
 

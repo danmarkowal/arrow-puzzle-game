@@ -39,8 +39,8 @@ var overlay: Control
 @onready
 var level_data: LevelData = $LevelData
 
-var painting_interactions: bool = false
-var painting_interaction_number: int = 0
+var linking_mode: bool = false
+var current_link_tag: int = 0
 
 
 enum ActionType {
@@ -91,10 +91,10 @@ func pause() -> void:
 	$UiSfxPlayer.stream = PAUSE_SOUND
 	$UiSfxPlayer.play()
 
-func toggle_interaction_painter() -> void:
-	painting_interactions = not painting_interactions
+func toggle_linking_mode() -> void:
+	linking_mode = not linking_mode
 	gui.toolbox.deselect()
-	print("Toggled Interaction Painter to: ", painting_interactions)
+	print("Toggled Linking Mode to: ", linking_mode)
 
 
 func restart(first_load: bool) -> void:
@@ -155,7 +155,7 @@ func setup() -> void:
 	gui.control_bar.pause.connect(pause)
 	gui.control_bar.clear.connect(clear)
 	gui.control_bar.restart.connect(restart.bind(false))
-	gui.control_bar.interaction_painter_toggle.connect(toggle_interaction_painter)
+	gui.control_bar.toggle_linking_mode.connect(toggle_linking_mode)
 	gui.level_select.next.connect(next_level)
 	gui.level_select.previous.connect(previous_level)
 	gui.pause_button.pressed.connect(_on_pause_pressed)
@@ -413,7 +413,7 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	steps = 0
 	pause()
 
-	gui.control_bar.interaction_painter_button.visible = false
+	gui.control_bar.link_mode_button.visible = false
 	
 	if SaveData.save_data == null:
 		SaveData.load_save_data()
@@ -438,11 +438,11 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 
 	curr_level_dev_only = level.dev_only
 	if (level.dev_only):
-		# Make interaction painter ui visible
-		gui.control_bar.interaction_painter_button.visible = true
-		# Update interaction tag display (to show current painting tag)
-		var tag_display:JuicyButton = gui.control_bar.interaction_painter_button.get_node("TagDisplay")
-		tag_display.set_text("Current Tag: " + str(painting_interaction_number))
+		# Make link mode button visible
+		gui.control_bar.link_mode_button.visible = true
+		# Update interaction tag display (to show current tag)
+		var tag_display:JuicyButton = gui.control_bar.link_mode_button.get_node("TagDisplay")
+		tag_display.set_text("Current Tag: " + str(current_link_tag))
 
 	add_tiles(level_layer)
 
@@ -507,7 +507,7 @@ func process_mouse_edit() -> void:
 				$EditorSfxPlayer.pitch_scale = 1.0 + randf_range(0.0, 0.1)
 				$EditorSfxPlayer.play()
 		ActionType.PLACE_TAG:
-			level_data.on_place_tag(cell, painting_interaction_number)
+			level_data.on_place_tag(cell, current_link_tag)
 		ActionType.CLEAR_TAG:
 			level_data.on_clear_tag(cell)
 
@@ -707,8 +707,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		and event.pressed and not event.echo \
 		and event.keycode >= KEY_0 and event.keycode <= KEY_9:
 			# Ordinarily hitting 0 - 9 selects block from toolbox
-			# In tag painting mode, it changs tag to paint
-			if (painting_interactions):
+			# In linking mode, it changes linking tag
+			if (linking_mode):
 				select_tag_from_keybind(event)
 			else:
 				select_block_from_keybind(event)
@@ -731,22 +731,22 @@ func _unhandled_input(event: InputEvent) -> void:
 		previous_level()
 	elif event.is_action_pressed("PlaceBlock", false, true) and \
 		not camera.is_dragging() and editable and \
-		not painting_interactions:
+		not linking_mode:
 			action = ActionType.PLACE_BLOCK
 
-	# If in interaction painting mode, left click paints interaction tags instead of blocks
+	# If in linking mode, left click places interaction tags instead of blocks
 	elif event.is_action_pressed("PlaceBlock", false, true) and \
 		not camera.is_dragging() and editable and \
-		painting_interactions:
+		linking_mode:
 			action = ActionType.PLACE_TAG
 
 	elif event.is_action_pressed("DeleteBlock", false, true) and editable \
-	and not painting_interactions:
+	and not linking_mode:
 		action = ActionType.DELETE_BLOCK
 	
-	# If in interaction painting mode, left click paints interaction tags instead of blocks
+	# If in linking mode, right click clears interaction tags instead of blocks
 	elif event.is_action_pressed("DeleteBlock", false, true) and editable \
-	and painting_interactions:
+	and linking_mode:
 		action = ActionType.CLEAR_TAG
 
 	elif event.is_action_released("PlaceBlock") \
@@ -788,7 +788,7 @@ func select_block_from_keybind(event: InputEvent) -> void:
 func select_tag_from_keybind(event: InputEvent) -> void:
 	var selected_tag: int = event.keycode - KEY_0
 	print("Selected tag: ", selected_tag)
-	painting_interaction_number = selected_tag
+	current_link_tag = selected_tag
 
 	gui.control_bar.update_tag_display(selected_tag)
 
