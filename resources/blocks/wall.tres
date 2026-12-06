@@ -6,4 +6,5 @@
 script = ExtResource("1_8db8d")
 atlas_coords = Vector2i(2, 0)
 name = "Wall"
+flags = 1
 metadata/_custom_type_script = "uid://co5pjp1s1d23k"

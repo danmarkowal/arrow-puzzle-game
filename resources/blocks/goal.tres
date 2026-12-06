@@ -6,5 +6,5 @@
 script = ExtResource("1_hepdt")
 atlas_coords = Vector2i(1, 2)
 name = "Goal"
-type = 1
+flags = 2
 metadata/_custom_type_script = "uid://co5pjp1s1d23k"
