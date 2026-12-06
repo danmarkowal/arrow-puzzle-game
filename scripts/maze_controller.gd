@@ -146,7 +146,7 @@ func setup() -> void:
 	restart(true)
 
 # Desired facing is a relative direction
-func is_free(arrow: Arrow, relative_dir: int) -> bool:
+func is_free(arrow: Arrow, relative_dir: int, spawned: bool = false) -> bool:
 	var cell := arrow.look(relative_dir)
 	var desired_facing := arrow.relative_to_cardinal(relative_dir)
 	var cell_type: Vector2i = $ObstacleLayer.get_cell_atlas_coords(cell)
@@ -159,7 +159,7 @@ func is_free(arrow: Arrow, relative_dir: int) -> bool:
 			return desired_facing == cell_facing
 		Constants.BREAKABLE_WALL:
 			# We only want arrows to be able to break a wall head-on
-			return relative_dir == Constants.FORWARD
+			return (not spawned) and relative_dir == Constants.FORWARD
 		Constants.EMPTY:
 			return true
 	return false
@@ -269,7 +269,7 @@ func find_head_on_pair(group: Array) -> Array:
 func split_arrow(arrow: Arrow, spawn: Dictionary) -> void:
 	var relative_dirs: Array[int] = [Constants.FORWARD, Constants.LEFT, Constants.RIGHT]
 	for relative_dir in relative_dirs:
-		if not is_free(arrow, relative_dir):
+		if not is_free(arrow, relative_dir, true):
 			continue
 		var pos = arrow.look(relative_dir)
 		var child = Arrow.new(pos, arrow.relative_to_cardinal(relative_dir), arrow.value)
