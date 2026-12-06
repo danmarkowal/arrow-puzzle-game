@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://th48ytqra158"]
+
+[ext_resource type="Script" uid="uid://c7a3juyaoxse1" path="res://scripts/splash.gd" id="1_86pdq"]
+[ext_resource type="PackedScene" uid="uid://dqf0acho4qhkv" path="res://scenes/ah_ha_splash.tscn" id="2_4rrho"]
+[ext_resource type="PackedScene" uid="uid://5gmkqfgjv7xn" path="res://scenes/stadio_splash.tscn" id="2_10vqf"]
+
+[node name="Splash" type="Control" unique_id=1964820766]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_86pdq")
+splashes = Array[PackedScene]([ExtResource("2_4rrho"), ExtResource("2_10vqf")])
+
+[node name="CurrentSplash" type="Control" parent="." unique_id=1985733222]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SplashTimer" type="Timer" parent="." unique_id=90692536]
+
+[connection signal="timeout" from="SplashTimer" to="." method="_on_splash_timer_timeout"]
