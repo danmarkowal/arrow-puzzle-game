@@ -86,7 +86,7 @@ func _process(delta: float) -> void:
 func process_breathing(delta: float) -> void:
 	if is_highlighted:
 		breathe_time += delta
-		var sine_val: float = (sin(1.25 * breathe_time) * 0.4) ** 2
+		var sine_val: float = (sin(2 * breathe_time) * 0.4) ** 2
 		scale = Vector2(1 + sine_val, 1 + sine_val)
 
 	elif is_resetting:
