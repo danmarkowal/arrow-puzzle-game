@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://gnnuqubvfvx3"
-path="res://.godot/imported/padlock.png-afeab3721b51fbba0575345464015bf7.ctex"
+uid="uid://ytjyie31j5ac"
+path="res://.godot/imported/stadio_logo.png-dae0cdb56cd74c9e832b23438ada7a62.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://resources/padlock.png"
-dest_files=["res://.godot/imported/padlock.png-afeab3721b51fbba0575345464015bf7.ctex"]
+source_file="res://textures/stadio_logo.png"
+dest_files=["res://.godot/imported/stadio_logo.png-dae0cdb56cd74c9e832b23438ada7a62.ctex"]
 
 [params]
 

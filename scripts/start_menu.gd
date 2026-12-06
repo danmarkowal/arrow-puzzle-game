@@ -4,6 +4,8 @@ const LEVEL_SELECT = preload("res://scenes/level_menu.tscn")
 const OPTIONS = preload("res://scenes/options_menu.tscn")
 const CREDITS = preload("res://scenes/credits.tscn")
 
+func _ready() -> void:
+	MusicPlayer.play()
 
 func _on_play_button_pressed() -> void:
 	var level_menu = _open(LEVEL_SELECT)

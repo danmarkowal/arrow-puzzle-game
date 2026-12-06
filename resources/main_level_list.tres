@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="LevelList" format=3 uid="uid://cfytl4b1dms3h"]
+[gd_resource type="Resource" script_class="LevelList" format=4 uid="uid://cfytl4b1dms3h"]
 
 [ext_resource type="PackedScene" uid="uid://jpl7v642vyuu" path="res://levels/movement_straight.tscn" id="1_qs11q"]
 [ext_resource type="Script" uid="uid://dklmnu6mnxuvf" path="res://resources/level_list.gd" id="1_qtxsk"]
@@ -16,10 +16,65 @@
 [ext_resource type="PackedScene" uid="uid://cy0oxofu0y5g3" path="res://levels/test.tscn" id="12_tolgq"]
 [ext_resource type="PackedScene" uid="uid://e64j2xtgbdd0" path="res://levels/teleporter_multiplexer.tscn" id="14_dcx18"]
 [ext_resource type="PackedScene" uid="uid://ccpbcqj3fgfdw" path="res://levels/spiral_one_way_splitter.tscn" id="14_rq5tk"]
+[ext_resource type="PackedScene" uid="uid://bsr5glx0iy7f8" path="res://levels/template.tscn" id="14_wqbo2"]
+[ext_resource type="Script" uid="uid://dr1rxp8pig17i" path="res://resources/block_data.gd" id="15_8nokc"]
 [ext_resource type="PackedScene" uid="uid://dgrtxn854c50m" path="res://levels/teleport_through_wall.tscn" id="15_ulrhb"]
 [ext_resource type="PackedScene" uid="uid://dr10klxuruns1" path="res://levels/breakable_wall_test.tscn" id="18_u627g"]
 
+[sub_resource type="Resource" id="Resource_kg802"]
+script = ExtResource("15_8nokc")
+cell_type_id = Vector2i(0, 1)
+interaction_tag = 0
+
+[sub_resource type="Resource" id="Resource_veud7"]
+script = ExtResource("15_8nokc")
+cell_type_id = Vector2i(0, 1)
+interaction_tag = 1
+
+[sub_resource type="Resource" id="Resource_ynsjt"]
+script = ExtResource("15_8nokc")
+cell_type_id = Vector2i(0, 1)
+interaction_tag = 0
+
+[sub_resource type="Resource" id="Resource_32wa3"]
+script = ExtResource("15_8nokc")
+cell_type_id = Vector2i(0, 1)
+interaction_tag = 1
+
+[sub_resource type="Resource" id="Resource_4tuod"]
+script = ExtResource("15_8nokc")
+cell_type_id = Vector2i(0, 1)
+interaction_tag = 2
+
+[sub_resource type="Resource" id="Resource_ec21f"]
+script = ExtResource("15_8nokc")
+cell_type_id = Vector2i(0, 1)
+interaction_tag = 2
+
+[sub_resource type="PackedScene" id="PackedScene_bx4mj"]
+_bundled = {
+"base_scene": 0,
+"conn_count": 0,
+"conns": PackedInt32Array(),
+"editable_instances": [],
+"id_paths": [PackedInt32Array(), PackedInt32Array()],
+"names": PackedStringArray("Level", "LevelLayer", "tile_map_data", "LevelData", "interactable_cell_data"),
+"node_count": 3,
+"node_ids": PackedInt32Array(973170473, 1886682121, 1813487893),
+"node_paths": [NodePath("."), NodePath("./LevelLayer")],
+"nodes": PackedInt32Array(-1, -1, 2147483647, 0, -1, 0, 0, 1073741824, -1, 2147483647, 524289, -1, 1, 2, 1, 0, 1073741825, -1, 2147483647, 262147, -1, 1, 4, 2, 0),
+"variants": [ExtResource("14_wqbo2"), PackedByteArray("AAD//wEAAAACAAAAAAD//wAAAAACAAAAAAD/////AAACAAAAAAAAAP//AAACAAAAAAABAP//AAACAAAAAAACAP//AAACAAAAAAADAP//AAACAAAAAAAEAP//AAACAAAAAAAFAP//AAACAAAAAAAGAP//AAACAAAAAAAHAP//AAACAAAAAAAIAP//AAACAAAAAAAAAAEAAAACAAAAAAABAAEAAAACAAAAAAACAAEAAAACAAAAAAADAAEAAAACAAAAAAAEAAEAAAACAAAAAAAFAAEAAAACAAAAAAAGAAEAAAACAAAAAAAHAAEAAAACAAAAAAAIAAEAAAACAAAAAAAJAAEAAAACAAAAAAAKAAEAAAACAAAAAAALAAEAAAACAAAAAAAMAAEAAAACAAAAAAAMAAAAAAABAAIAAAAMAP//AAACAAAAAAALAP//AAACAAAAAAAKAP//AAACAAAAAAAJAP//AAACAAAAAAAFAAAAAAACAAAAAAD///7/AAACAAAAAAD///3/AAACAAAAAAAAAP3/AAACAAAAAAABAP3/AAACAAAAAAACAP3/AAACAAAAAAADAP3/AAACAAAAAAAEAP3/AAACAAAAAAAFAP3/AAACAAAAAAAAAAAAAAAAAAAAAQAAAP7/AAAAAAAAAQD//wIAAAACAAAAAAD//wMAAAACAAAAAAAAAAIAAAAAAAAAAQAAAAMAAAACAAAAAAADAAMAAAACAAAAAAAFAAIAAAACAAAAAAAFAAMAAAACAAAAAAAGAAQAAAACAAAAAAAGAAUAAAACAAAAAAAGAAYAAAACAAAAAAAHAAYAAAACAAAAAAAIAAIAAAACAAAAAAAIAAMAAAACAAAAAAAIAAQAAAACAAAAAAAIAAUAAAACAAAAAAAIAAYAAAACAAAAAAABAAMAAAACAAAAAAACAAMAAAACAAAAAAAEAAMAAAACAAAAAAAGAAMAAAACAAAAAAAHAAUAAAAAAAQAAAAFAP7/AAACAAAAAAAGAP7/AAACAAAAAAAHAP7/AAACAAAAAAAIAP7/AAACAAAAAAAJAP7/AAACAAAAAAAKAP7/AAACAAAAAAALAP7/AAACAAAAAAAEAP7/AAAAAAEAAAAEAAAAAAAAAAEAAAAEAAIAAAAAAAEAAAAGAAAAAAAAAAEAAAAGAAIAAAAAAAEAAAAGAPz/AAACAAAAAAAGAP3/AAAAAAQAAAAHAPz/AAACAAAAAAAKAP3/AAAAAAEAAAALAPz/AAACAAAAAAALAP3/AAACAAAAAAAFAPz/AAACAAAAAAAIAPz/AAACAAAAAAAJAPz/AAACAAAAAAAKAPz/AAACAAAAAAANAP//AAACAAAAAAANAAAAAAACAAAAAAANAAEAAAACAAAAAAA="), Dictionary[Vector2i, ExtResource("15_8nokc")]({
+Vector2i(4, -2): SubResource("Resource_kg802"),
+Vector2i(4, 0): SubResource("Resource_veud7"),
+Vector2i(4, 2): SubResource("Resource_ynsjt"),
+Vector2i(6, 0): SubResource("Resource_32wa3"),
+Vector2i(6, 2): SubResource("Resource_4tuod"),
+Vector2i(10, -3): SubResource("Resource_ec21f")
+})],
+"version": 3
+}
+
 [resource]
 script = ExtResource("1_qtxsk")
-levels = Array[PackedScene]([ExtResource("1_qs11q"), ExtResource("2_fcvwk"), ExtResource("3_2rdup"), ExtResource("4_yxkpx"), ExtResource("6_ulrhb"), ExtResource("5_fcvwk"), ExtResource("5_tolgq"), ExtResource("6_5o8pe"), ExtResource("7_yxkpx"), ExtResource("7_rq5tk"), ExtResource("8_3lelk"), ExtResource("10_2rdup"), ExtResource("14_rq5tk"), ExtResource("14_dcx18"), ExtResource("15_ulrhb"), ExtResource("12_tolgq"), ExtResource("18_u627g")])
+levels = Array[PackedScene]([ExtResource("1_qs11q"), ExtResource("2_fcvwk"), ExtResource("3_2rdup"), ExtResource("4_yxkpx"), ExtResource("6_ulrhb"), ExtResource("5_fcvwk"), ExtResource("5_tolgq"), ExtResource("6_5o8pe"), ExtResource("7_yxkpx"), ExtResource("7_rq5tk"), ExtResource("8_3lelk"), ExtResource("10_2rdup"), ExtResource("14_rq5tk"), SubResource("PackedScene_bx4mj"), ExtResource("14_dcx18"), ExtResource("15_ulrhb"), ExtResource("12_tolgq"), ExtResource("18_u627g")])
 metadata/_custom_type_script = "uid://dklmnu6mnxuvf"
