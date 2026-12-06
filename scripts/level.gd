@@ -4,7 +4,8 @@ class_name Level
 
 @export var item_stacks: Array[ItemStack]
 @export_multiline var notes: String
-@export var dev_only:bool = false
+@export var dev_only: bool = false
+@export var control_hints: GUI.HINT_TYPES = GUI.HINT_TYPES.NONE
 
 func init() -> void:
 	for stack in item_stacks:
