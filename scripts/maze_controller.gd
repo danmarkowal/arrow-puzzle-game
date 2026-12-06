@@ -3,6 +3,7 @@ extends Node2D
 
 const BLOCK_REGISTRY := preload("res://resources/block_registry.tres") as BlockRegistry
 
+
 const PLACE_BLOCK_SOUND = preload("res://audio/place_block.wav")
 const REMOVE_BLOCK_SOUND = preload("res://audio/remove_block.wav")
 const MOVE_SOUND = preload("res://audio/move.wav")
@@ -14,6 +15,7 @@ const PAUSE_MENU = preload("res://scenes/pause_menu.tscn")
 const LEVEL_MENU = preload("res://scenes/level_menu.tscn")
 const LEVEL_COMPLETE_MENU = preload("res://scenes/level_complete_menu.tscn")
 
+
 @export var current_level: int = 0
 @export var step_time: float = 0.2
 @export var level_list: LevelList
@@ -22,6 +24,7 @@ const LEVEL_COMPLETE_MENU = preload("res://scenes/level_complete_menu.tscn")
 @export var ui_layer: CanvasLayer
 
 
+var arrows: Array[Arrow] = []
 var playing: bool = false
 var goal_reached: bool = false
 var game_over: bool = false
@@ -43,21 +46,19 @@ enum ActionType {
 }
 
 
-func add_user_tiles() -> void:
-	for cell in $UserLayer.get_used_cells():
-		var atlas_coords: Vector2i = $UserLayer.get_cell_atlas_coords(cell)
-		var block_rotation: int = $UserLayer.get_cell_alternative_tile(cell)
+func add_tiles(src_layer: TileMapLayer):
+	for cell in src_layer.get_used_cells():
+		var atlas_coords: Vector2i = src_layer.get_cell_atlas_coords(cell)
+		var block_rotation: int = src_layer.get_cell_alternative_tile(cell)
 		var block := BLOCK_REGISTRY.get_block(atlas_coords)
 		if block.atlas_coords == Constants.ARROW:
 			arrows.push_back(Arrow.new(cell, block_rotation))
 			continue
-		var layer: TileMapLayer
-		match block.type:
-			BlockResource.BlockType.OBSTACLE:
-				layer = $ObstacleLayer
-			BlockResource.BlockType.INTERACTABLE:
-				layer = $LevelLayer
-		layer.set_cell(cell, 0, block.atlas_coords, block_rotation)
+		if block.has_flags(BlockResource.TypeFlagBits.OBSTACLE):
+			$ObstacleLayer.set_cell(cell, 0, block.atlas_coords, block_rotation)
+		if block.has_flags(BlockResource.TypeFlagBits.INTERACTABLE):
+			$InteractableLayer.set_cell(cell, 0, block.atlas_coords, block_rotation)
+		$DisplayLayer.set_cell(cell, 0, block.atlas_coords, block_rotation)
 	redraw_arrows()
 
 
@@ -67,7 +68,7 @@ func play() -> void:
 	deselect_blocks()
 	# Only add the user tiles once, when the user first presses play without a reset
 	if editable:
-		add_user_tiles()
+		add_tiles($UserLayer)
 		editable = false
 		$BuildAreaLayer.visible = false
 		$UserLayer.visible = false
@@ -75,6 +76,7 @@ func play() -> void:
 	start_time = Time.get_ticks_usec()
 	$UiSfxPlayer.stream = PLAY_SOUND
 	$UiSfxPlayer.play()
+
 
 func pause() -> void:
 	if not playing:
@@ -127,58 +129,11 @@ func next_level() -> void:
 	update_level(1)
 
 
-class Arrow:
-	var position: Vector2i
-	var next_position: Vector2i
-	# NESW
-	var facing: int
-	var value: int
-	var alive: bool = true
-
-	func _init(p_position: Vector2i = Vector2i.ZERO, p_facing: int = Constants.NORTH, p_value: int = 1) -> void:
-		position = p_position
-		next_position = p_position
-		facing = p_facing
-		value = p_value
-
-	static func cardinal_to_offset(cardinal_dir: int) -> Vector2i:
-		if cardinal_dir == Constants.NORTH:
-			return Vector2i(0, -1)
-		elif cardinal_dir == Constants.EAST:
-			return Vector2i(1, 0)
-		elif cardinal_dir == Constants.SOUTH:
-			return Vector2i(0, 1)
-		else:
-			return Vector2i(-1, 0)
-
-	static func get_opposite(dir: int) -> int:
-		return posmod(dir + 2, 4)
-
-	func relative_to_cardinal(relative_dir: int) -> int:
-		# posmod: GDScript's % keeps the sign, so a negative relative_dir
-		# (e.g. LEFT = -1) would give a negative direction.
-		return posmod(facing + relative_dir, 4)
-
-	func look(relative_dir: int = Constants.FORWARD) -> Vector2i:
-		var cardinal_dir = relative_to_cardinal(relative_dir)
-		return position + cardinal_to_offset(cardinal_dir)
-
-	func face(relative_dir: int = Constants.FORWARD) -> void:
-		facing = relative_to_cardinal(relative_dir)
-
-	# Merge another arrow (spawned onto the same tile) into this one.
-	# Values add up; the facing of the stronger contributor wins (ties keep ours)
-	func absorb(other: Arrow) -> void:
-		if other.value > value:
-			facing = other.facing
-		value += other.value
-
-
-var arrows: Array[Arrow] = []
-
-
 # Called when the node enters the scene tree for the first time
 func _ready() -> void:
+	if SaveData.save_data == null:
+		SaveData.load_save_data()
+	
 	if GameState.start_level >= 0:
 		current_level = GameState.start_level
 		GameState.start_level = -1
@@ -194,29 +149,29 @@ func setup() -> void:
 	gui.pause_button.pressed.connect(_on_pause_pressed)
 	restart(true)
 
-# Desired facing is an absolute direction
-func is_free(cell: Vector2i, desired_facing: int) -> bool:
-	var cell_type = $ObstacleLayer.get_cell_atlas_coords(cell)
+# Desired facing is a relative direction
+func is_free(arrow: Arrow, relative_dir: int, spawned: bool = false) -> bool:
+	var cell := arrow.look(relative_dir)
+	var desired_facing := arrow.relative_to_cardinal(relative_dir)
+	var cell_type: Vector2i = $ObstacleLayer.get_cell_atlas_coords(cell)
 	# Assume that the cell alternative id corresponds to its cardinal facing
 	# direction
 	var cell_facing = $ObstacleLayer.get_cell_alternative_tile(cell)
 	match cell_type:
 		Constants.ONE_WAY_WALL, Constants.PLACEABLE_ONE_WAY_WALL:
+			# We only want arrow to go through one-way walls if their facing direction is aligned
 			return desired_facing == cell_facing
+		Constants.BREAKABLE_WALL:
+			# We only want arrows to be able to break a wall head-on
+			return (not spawned) and relative_dir == Constants.FORWARD
 		Constants.EMPTY:
 			return true
-		_:
-			return false
+	return false
 
 
 func kill_arrow(arrow: Arrow) -> void:
 	arrow.alive = false
 	arrows.erase(arrow)
-
-
-# Which way the arrow artwork points in the tileset (assumes the
-# cardinals are consecutive clockwise: N, E, S, W)
-var arrow_art_facing: int = Constants.NORTH
 
 
 func redraw_arrows() -> void:
@@ -229,22 +184,22 @@ func redraw_arrows() -> void:
 # Decide facing and destination for this tick. Does not move the arrow yet,
 # so all arrows move simultaneously regardless of processing order
 func plan_move(arrow: Arrow) -> void:
-	if not is_free(arrow.look(Constants.FORWARD), arrow.facing):
+	if not is_free(arrow, Constants.FORWARD):
 		var open_dirs: Array[int] = []
-		for dir in [Constants.RIGHT, Constants.LEFT]:
-			if is_free(arrow.look(dir), arrow.relative_to_cardinal(dir)):
-				open_dirs.append(dir)
+		for relative_dir in [Constants.RIGHT, Constants.LEFT]:
+			if is_free(arrow, relative_dir):
+				open_dirs.append(relative_dir)
 		if len(open_dirs) == 1:
 			arrow.face(open_dirs[0])
-		elif is_free(arrow.look(Constants.BACK), arrow.facing):
+		else:
 			arrow.face(Constants.BACK)
-		# else: completely boxed in, keep facing and stay put
+	# Boxed in: don't move forward if the selected direction is not free
 	var target = arrow.look(Constants.FORWARD)
-	arrow.next_position = arrow.position if not is_free(target, arrow.facing) else target
+	arrow.next_position = target if is_free(arrow, Constants.FORWARD) else arrow.position
 
 
 # Head-on fight: the stronger arrow survives with the absolute difference
-# Equal values destroy both.
+# Equal values destroy both
 func fight(a: Arrow, b: Arrow) -> void:
 	var diff = a.value - b.value
 	if diff > 0:
@@ -259,13 +214,13 @@ func fight(a: Arrow, b: Arrow) -> void:
 
 
 # Two arrows about to swap tiles would pass through each other: that's a head-on hit
-func resolve_swaps(list: Array[Arrow]) -> void:
-	for i in range(len(list)):
-		var a = list[i]
-		for j in range(i + 1, len(list)):
+func resolve_swaps(p_arrows: Array[Arrow]) -> void:
+	for i in range(len(p_arrows)):
+		var a = p_arrows[i]
+		for j in range(i + 1, len(p_arrows)):
 			if not a.alive:
 				break
-			var b = list[j]
+			var b = p_arrows[j]
 			if not b.alive:
 				continue
 			if a.position != a.next_position \
@@ -318,9 +273,9 @@ func find_head_on_pair(group: Array) -> Array:
 func split_arrow(arrow: Arrow, spawn: Dictionary) -> void:
 	var relative_dirs: Array[int] = [Constants.FORWARD, Constants.LEFT, Constants.RIGHT]
 	for relative_dir in relative_dirs:
-		var pos = arrow.look(relative_dir)
-		if not is_free(pos, arrow.relative_to_cardinal(relative_dir)):
+		if not is_free(arrow, relative_dir, true):
 			continue
+		var pos = arrow.look(relative_dir)
 		var child = Arrow.new(pos, arrow.relative_to_cardinal(relative_dir), arrow.value)
 		if spawn.has(pos):
 			spawn[pos].absorb(child)
@@ -330,11 +285,13 @@ func split_arrow(arrow: Arrow, spawn: Dictionary) -> void:
 
 # Teleporter
 # Performs similar behaviour to a splitter, except the exit is on the other side of the portal
+# Teleporter
+# Performs similar behaviour to a splitter, except the exit is on the other side of the portal
 func teleport_arrow(arrow: Arrow, spawn: Dictionary) -> void:
+	# We assume that the arrow is inside the teleporter block
 	var portal_coords := arrow.position
 	# Fetch tag of this portal
 	var tag = level_cell_data.get(portal_coords).interaction_tag
-
 	# Find its corresponding portal
 	var other_portal_coords = null
 
@@ -350,43 +307,42 @@ func teleport_arrow(arrow: Arrow, spawn: Dictionary) -> void:
 	if other_portal_coords == null:
 		push_error("ERROR: No matching portal found.")
 		return
-	# Get arrow facing direction
-	# Get the corresponding cell at the other portal coords
-	# if free, spawn an arrow there
-	var output_block = other_portal_coords + Arrow.cardinal_to_offset(arrow.facing)
-	var output_facing := arrow.facing
-	var can_teleport: bool = true
 
-	if not (is_free(output_block, arrow.facing)):
-		# Output block is not free
-		# Check if left and right are free
-		var right_block = other_portal_coords + Arrow.cardinal_to_offset(arrow.relative_to_cardinal(Constants.RIGHT))
-		var left_block = other_portal_coords + Arrow.cardinal_to_offset(arrow.relative_to_cardinal(Constants.LEFT))
-		var behind_block = other_portal_coords + Arrow.cardinal_to_offset(arrow.relative_to_cardinal(Constants.BACK))
+	# Imaginary arrow sitting on the exit portal, facing the same way as the incoming arrow
+	var exit_arrow := Arrow.new(other_portal_coords, arrow.facing, arrow.value)
 
-		if (is_free(left_block, arrow.relative_to_cardinal(Constants.LEFT)) and is_free(right_block, arrow.relative_to_cardinal(Constants.RIGHT))):
+	var output_block: Vector2i = exit_arrow.look(Constants.FORWARD)
+	var output_facing: int = exit_arrow.facing
+	var can_teleport := true
+
+	if not is_free(exit_arrow, Constants.FORWARD, true):
+		# Forward is blocked: check left, right and back of the exit portal
+		var left_free := is_free(exit_arrow, Constants.LEFT, true)
+		var right_free := is_free(exit_arrow, Constants.RIGHT, true)
+		var back_free := is_free(exit_arrow, Constants.BACK, true)
+
+		if left_free and right_free:
 			# Left and right free, back free: Bounce
-			if (is_free(behind_block, arrow.relative_to_cardinal(Constants.BACK))):
-				output_block = behind_block
-				output_facing = arrow.relative_to_cardinal(Constants.BACK)
-			# Left and right free, back not free: Dont teleport
+			if back_free:
+				output_block = exit_arrow.look(Constants.BACK)
+				output_facing = exit_arrow.relative_to_cardinal(Constants.BACK)
+			# Left and right free, back not free: Don't teleport
 			else:
 				print("Can't teleport from here, blocked everywhere.")
 				can_teleport = false
-		elif (is_free(left_block, arrow.relative_to_cardinal(Constants.LEFT))):
-			output_block = left_block
-			output_facing = arrow.relative_to_cardinal(Constants.LEFT)
-		elif (is_free(right_block, arrow.relative_to_cardinal(Constants.RIGHT))):
-			output_block = right_block
-			output_facing = arrow.relative_to_cardinal(Constants.RIGHT)
-
+		elif left_free:
+			output_block = exit_arrow.look(Constants.LEFT)
+			output_facing = exit_arrow.relative_to_cardinal(Constants.LEFT)
+		elif right_free:
+			output_block = exit_arrow.look(Constants.RIGHT)
+			output_facing = exit_arrow.relative_to_cardinal(Constants.RIGHT)
 		else:
 			# Teleporter is surrounded
 			can_teleport = false
 
 	if can_teleport:
 		# Arrow that will be spawned
-		var child = Arrow.new(output_block, output_facing, arrow.value)
+		var child := Arrow.new(output_block, output_facing, arrow.value)
 
 		# Spawn arrow
 		if spawn.has(output_block):
@@ -396,6 +352,7 @@ func teleport_arrow(arrow: Arrow, spawn: Dictionary) -> void:
 
 		kill_arrow(arrow)
 
+
 # Applies tile effects to the given arrows. Obstacle tiles are only queued in
 # `destroyed` so that several arrows hitting the same obstacle on one tick all die.
 # Returns the spawned children (cell -> Arrow) from splitters.
@@ -404,12 +361,12 @@ func teleport_arrow(arrow: Arrow, spawn: Dictionary) -> void:
 # triggered by chain-spawned arrows only once per tick (tracked in `chain_fired`),
 # which keeps loops of splitters from chaining forever. Arrows that reached a
 # splitter by normal movement always split
-func process_interactions(list: Array[Arrow], is_chain: bool, chain_fired: Dictionary, destroyed: Array[Vector2i]) -> Dictionary:
+func process_interactions(p_arrows: Array[Arrow], is_chain: bool, chain_fired: Dictionary, destroyed: Array[Vector2i]) -> Dictionary:
 	var spawn: Dictionary = {}
-	for arrow in list:
+	for arrow in p_arrows:
 		if not arrow.alive:
 			continue
-		var cell_type = $LevelLayer.get_cell_atlas_coords(arrow.position)
+		var cell_type = $InteractableLayer.get_cell_atlas_coords(arrow.position)
 
 		match cell_type:
 			Constants.SPLITTER:
@@ -418,23 +375,21 @@ func process_interactions(list: Array[Arrow], is_chain: bool, chain_fired: Dicti
 						continue
 					chain_fired[arrow.position] = true
 				split_arrow(arrow, spawn)
-			Constants.OBSTACLE:
-				kill_arrow(arrow)
-				destroyed.append(arrow.position)
-			Constants.DESTROYER:
+			# Whether breakable walls should be destroyed is checked in queue wall breaks
+			Constants.BREAKABLE_WALL, Constants.DESTROYER:
 				kill_arrow(arrow)
 			Constants.TELEPORTER:
 				teleport_arrow(arrow, spawn)
 			Constants.GOAL:
 				goal_reached = true
-			_:
-				pass
 	return spawn
 
-func _on_level_select_in_menu(scene_index: int) -> void:
-	if scene_index >= level_list.levels.size(): return
 
+func _on_level_select_in_menu(scene_index: int) -> void:
+	if scene_index >= level_list.levels.size():
+		return
 	update_level(scene_index - current_level)
+
 
 func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	playing = false
@@ -443,13 +398,21 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	editable = true
 	steps = 0
 	pause()
-
+	
+	if SaveData.save_data == null:
+		SaveData.load_save_data()
+	
+	# Logical layers
 	arrows.clear()
+	$InteractableLayer.clear()
+	$ObstacleLayer.clear()
+	
+	# Visible layers
 	$BuildAreaLayer.visible = true
 	$UserLayer.visible = true
+	$DisplayLayer.clear()
 	$ArrowLayer.clear()
-	$LevelLayer.clear()
-	$ObstacleLayer.clear()
+
 	deselect_blocks()
 
 	var level := scene.instantiate() as Level
@@ -458,21 +421,7 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	var level_layer = level.get_node("LevelLayer")
 	var level_data = level_layer.get_node("LevelData")
 
-	# Move cells from level into different layers
-	for cell in level_layer.get_used_cells():
-		var atlas_coords: Vector2i = level_layer.get_cell_atlas_coords(cell)
-		var block_rotation: int = level_layer.get_cell_alternative_tile(cell)
-		var block := BLOCK_REGISTRY.get_block(atlas_coords)
-		if block.atlas_coords == Constants.ARROW:
-			arrows.push_back(Arrow.new(cell, block_rotation))
-			continue
-		var layer: TileMapLayer
-		match block.type:
-			BlockResource.BlockType.OBSTACLE:
-				layer = $ObstacleLayer
-			BlockResource.BlockType.INTERACTABLE:
-				layer = $LevelLayer
-		layer.set_cell(cell, 0, block.atlas_coords, block_rotation)
+	add_tiles(level_layer)
 
 	if first_load:
 		# Only clear the user layer if we are starting a fresh level
@@ -490,26 +439,25 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	level_cell_data = level_data.interactable_cell_data
 
 	# Draw annotations on interactable cells
-	$LevelLayer/LevelAnnotations.cell_data = level_cell_data
-	$LevelLayer/LevelAnnotations.queue_redraw()
+	$DisplayLayer/LevelAnnotations.cell_data = level_cell_data
+	$DisplayLayer/LevelAnnotations.queue_redraw()
 
 	# The instantiated scene is never added to the tree, so we free it
 	level.free()
 
-	redraw_arrows()
 	if gui.stats:
 		gui.stats.set_steps(steps)
 		gui.stats.set_arrows(len(arrows))
 
 
 func set_camera_position() -> void:
-	var layers = [$LevelLayer, $ObstacleLayer, $ArrowLayer, $BuildAreaLayer]
+	var layers = [$DisplayLayer, $ArrowLayer, $BuildAreaLayer]
 	var used_rect = Rect2i()
 	for layer in layers:
 		used_rect = used_rect.merge(layer.get_used_rect())
 
 	if camera and used_rect.has_area():
-		var rendered_size = Vector2i($LevelLayer.rendering_quadrant_size, $LevelLayer.rendering_quadrant_size)
+		var rendered_size = Vector2i($InteractableLayer.rendering_quadrant_size, $InteractableLayer.rendering_quadrant_size)
 		used_rect.size *= rendered_size
 		used_rect.position *= rendered_size
 		camera.set_camera(used_rect)
@@ -542,6 +490,7 @@ func process_mouse_edit() -> void:
 				$EditorSfxPlayer.stream = REMOVE_BLOCK_SOUND
 				$EditorSfxPlayer.pitch_scale = 1.0 + randf_range(0.0, 0.1)
 				$EditorSfxPlayer.play()
+
 
 func process_selected_blocks() -> void:
 	if Input.is_action_just_pressed("SelectBlocks"):
@@ -601,11 +550,13 @@ func process_selected_blocks() -> void:
 		elif Input.is_action_just_released("PlaceBlock", true):
 			deselect_blocks()
 
+
 func deselect_blocks() -> void:
 	for cell in $UserLayer.get_used_cells():
 		if not can_place_block(cell):
 			delete_block(cell)
 	$SelectUserLayer.stop_moving_cells()
+
 
 func render_ghost_block(cell: Vector2i) -> void:
 	if not gui.toolbox.has_remaining():
@@ -614,7 +565,7 @@ func render_ghost_block(cell: Vector2i) -> void:
 	$GhostUserLayer.set_cell(cell, 0, selected.atlas_coords, gui.toolbox.block_rotation)
 
 
-func _on_step_timer_timeout() -> void:
+func step() -> void:
 	var moving: Array[Arrow] = []
 	moving.assign(arrows)
 
@@ -627,28 +578,32 @@ func _on_step_timer_timeout() -> void:
 	for arrow in moving:
 		if arrow.alive:
 			arrow.position = arrow.next_position
+
+	var destroyed: Array[Vector2i] = []
+	queue_wall_breaks(moving, destroyed)
 	resolve_collisions()
 
-	# Tile effects, in rounds. Splitter children are merged per tile, join
-	# the game, can fight, and then interact with the tile they landed on,
-	# including splitting again (chain splits happen within the same step)
-	var destroyed: Array[Vector2i] = []
 	var chain_fired: Dictionary = {}
 	var batch: Array[Arrow] = moving
 	var is_chain = false
 	while true:
 		var spawned = process_interactions(batch, is_chain, chain_fired, destroyed)
+		drop_spawns_into_fired_splitters(spawned, chain_fired)
 		if spawned.is_empty():
 			break
 		var children: Array[Arrow] = []
 		for child in spawned.values():
 			arrows.push_back(child)
 			children.append(child)
+		queue_wall_breaks(children, destroyed)
 		resolve_collisions()
 		batch = children
 		is_chain = true
+
 	for cell in destroyed:
-		$LevelLayer.erase_cell(cell)
+		$InteractableLayer.erase_cell(cell)
+		$ObstacleLayer.erase_cell(cell)
+		$DisplayLayer.erase_cell(cell)
 
 	steps += 1
 	redraw_arrows()
@@ -657,9 +612,20 @@ func _on_step_timer_timeout() -> void:
 		gui.stats.set_arrows(len(arrows))
 
 	# Win/lose is decided once per tick, so order of arrows doesn't matter.
+	# Save data is updated with the user stats for the current level
 	if goal_reached:
 		print("GOAL!")
 		goal_reached = true
+		
+		SaveData.update_save_data(
+			str(current_level),
+			{
+				SaveData.MIN_STEPS: steps,
+				SaveData.MIN_BLOCKS: gui.get_child(0).get_num_used_blocks()
+			}
+		)
+		SaveData.write_save_data()
+		
 		pause()
 		should_pause = false
 		show_level_complete_menu()
@@ -673,7 +639,25 @@ func _on_step_timer_timeout() -> void:
 		$LevelSfxPlayer.stream = MOVE_SOUND
 		$LevelSfxPlayer.play()
 
-# passes the number of steps and total blocks used; handles buttons on the menu
+
+func queue_wall_breaks(p_arrows: Array[Arrow], destroyed: Array[Vector2i]) -> void:
+	for arrow in p_arrows:
+		if not arrow.alive:
+			continue
+		if $InteractableLayer.get_cell_atlas_coords(arrow.position) == Constants.BREAKABLE_WALL \
+				and not destroyed.has(arrow.position):
+			destroyed.append(arrow.position)
+
+
+func drop_spawns_into_fired_splitters(spawn: Dictionary, chain_fired: Dictionary) -> void:
+	for cell in spawn.keys():
+		if chain_fired.has(cell) \
+				and $InteractableLayer.get_cell_atlas_coords(cell) == Constants.SPLITTER:
+			spawn.erase(cell)
+			
+
+# Passes the number of steps and total blocks used
+# Handles buttons on the menu
 func show_level_complete_menu() -> void:
 	var menu := _open(LEVEL_COMPLETE_MENU)
 	menu.set_steps(steps)
@@ -688,10 +672,11 @@ func show_level_complete_menu() -> void:
 		get_tree().paused = false
 		get_tree().change_scene_to_file("res://scenes/start_menu.tscn"))
 
+
 func _process(_delta: float) -> void:
 	var elapsed := Time.get_ticks_usec() - start_time
 	if playing and elapsed >= 1_000_000 * step_time:
-		_on_step_timer_timeout()
+		step()
 		start_time = Time.get_ticks_usec()
 	process_mouse_edit()
 	
@@ -733,12 +718,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		next_level()
 	elif event.is_action_pressed("PrevLevel"):
 		previous_level()
-	elif event.is_action_pressed("LevelSelectMenuToggle"):
-		should_pause = true
-		var level_menu := _open(LEVEL_MENU)
-		level_menu.level_chosen.connect(func(index: int) -> void:
-			_on_level_select_in_menu(index)
-			_resume())
 	elif event.is_action_pressed("PlaceBlock", false, true) and \
 		not camera.is_dragging() and editable:
 		action = ActionType.PLACE_BLOCK
@@ -759,7 +738,7 @@ func can_place_block(cell: Vector2i):
 	if cell not in $BuildAreaLayer.get_used_cells():
 		return false
 	# Player cannot place blocks in occupied cells
-	var layers = [$LevelLayer, $ObstacleLayer, $ArrowLayer]
+	var layers = [$InteractableLayer, $ObstacleLayer, $ArrowLayer]
 	for layer in layers:
 		if layer.get_cell_atlas_coords(cell) != Constants.EMPTY:
 			return false
@@ -779,7 +758,7 @@ func place_block(cell: Vector2i) -> bool:
 		if existing_block == selected and existing_rotation == gui.toolbox.block_rotation:
 			return false
 		# Put back the existing block when replacing it
-		gui.toolbox.change_block_count(existing_block, {}, +1)
+		gui.toolbox.change_block_count(existing_block, null, +1)
 
 	$UserLayer.set_cell(cell, 0, selected.atlas_coords, gui.toolbox.block_rotation)
 	gui.toolbox.change_selected_count(-1)
@@ -792,7 +771,7 @@ func delete_block(cell: Vector2i) -> bool:
 		return false
 	var existing_block = BLOCK_REGISTRY.get_block(atlas_coords)
 	$UserLayer.erase_cell(cell)
-	gui.toolbox.change_block_count(existing_block, {}, +1)
+	gui.toolbox.change_block_count(existing_block, null, +1)
 	return true
 
 	
@@ -804,8 +783,7 @@ func draw_select_blocks() -> void:
 		if block_select_rect.intersects(cell_rect):
 			highlighted_cells.push_back(cell_rect)
 	$SelectUserLayer.set_render_targets(block_select_rect, highlighted_cells)
-
-
+	
 func _open(packed_scene: PackedScene) -> Control:
 	overlay = packed_scene.instantiate()
 	ui_layer.add_child(overlay)

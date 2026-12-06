@@ -6,6 +6,7 @@
 script = ExtResource("1_kwvur")
 atlas_coords = Vector2i(3, 4)
 name = "One Way Wall"
+flags = 1
 placeable = true
 rotatable = true
 metadata/_custom_type_script = "uid://co5pjp1s1d23k"

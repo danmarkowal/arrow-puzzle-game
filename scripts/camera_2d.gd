@@ -8,7 +8,7 @@ class_name InputCam
 
 var start_camera_pos: Vector2
 var last_mouse_pos: Vector2
-var zoom_start : Vector2
+var zoom_start: Vector2
 var min_margin: Vector2
 var max_margin: Vector2
 var scroll_length := 0.0

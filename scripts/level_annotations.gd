@@ -3,15 +3,6 @@ extends Node2D
 
 # tag -> [portal1Coords, portal2Coords]
 var cell_data: Dictionary[Vector2i, BlockData]
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
 	
 func _draw() -> void:
 	var layer := get_parent() as TileMapLayer

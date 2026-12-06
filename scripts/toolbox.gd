@@ -69,7 +69,12 @@ func reset() -> void:
 	for i in len(item_stacks):
 		remaining[i] = item_stacks[i].count
 		buttons[i].display_count(remaining[i])
-
+		
+func get_num_used_blocks() -> int:
+	var sum: int = 0
+	for i in len(item_stacks):
+		sum += item_stacks[i].count - remaining[i]
+	return sum
 
 func get_buttons() -> Array[Button]:
 	return buttons
@@ -98,16 +103,22 @@ func change_count(index: int, delta: int) -> void:
 	buttons[index].display_count(remaining[index])
 	
 
-func change_block_count(block: BlockResource, data: Dictionary, delta: int) -> void:
+func change_block_count(block: BlockResource, data: ItemStackData, delta: int) -> void:
 	# Find the index of the item stack of this block
 	# We also consider the data, such as a portal's tag
 	var index = item_stacks.find_custom(
 		func(stack: ItemStack):
-			return stack.block == block and stack.data == data
+			# Firstly, the blocks must match
+			if stack.block != block:
+				return false
+			# If both the stack data and block data are null, we have a match (most blocks)
+			# We also match if the stack data is the same (portals and such)
+			return (stack.data == null and data == null) or stack.data.equals(data)
 	)
 	if index == -1:
 		return
 	change_count(index, delta)
+
 
 func change_selected_count(delta: int) -> void:
 	change_count(selected_stack_index, delta)
@@ -133,4 +144,7 @@ func rotate_block(direction: int) -> void:
 
 
 func _on_stack_selected(index: int) -> void:
-	selected_stack_index = index
+	if selected_stack_index == index:
+		deselect()
+		return
+	select(index)
