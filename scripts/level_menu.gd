@@ -4,7 +4,8 @@ signal level_chosen(scene_index: int)
 signal closed
 
 
-const MIN_CELL_SIZE = Vector2(120, 100)
+const MIN_CELL_SIZE = Vector2(100, 80)
+const PADLOCK_ICON: Texture2D = preload("res://resources/padlock.png")
 const LEVEL_LIST = preload("res://resources/main_level_list.tres")
 const JUICY_BUTTON := preload("res://scenes/juicy_button.tscn")
 
@@ -22,9 +23,29 @@ func _make_style(bg: Color, border: int = 2, radius: int = 16) -> StyleBoxFlat:
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	if SaveData.save_data == null:
+		SaveData.load_save_data()
+		
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	for i in range(LEVEL_LIST.levels.size()):
 		var button: Button = JUICY_BUTTON.instantiate()
+		
+		if i > 0 and not SaveData.save_data.has(str(i - 1)):
+			button.disabled = true
+			var tr := TextureRect.new()
+			tr.name = "PadlockOverlay"
+			tr.texture = PADLOCK_ICON
+			tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			button.add_child(tr)
+			tr.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		elif SaveData.save_data.has(str(i)): # Completed level
+			var level_data = SaveData.save_data[str(i)]
+			button.tooltip_text = "Least steps needed: " + str(int(level_data[SaveData.MIN_STEPS])) \
+			+ "\nLeast blocks used: " + str(int(level_data[SaveData.MIN_BLOCKS]))
+		else: # Fromtier level
+			button.tooltip_text = "No completions"
 		button.text = "Level " + str(i + 1)
 		button.custom_minimum_size = MIN_CELL_SIZE
 		button.pressed.connect(_on_button_pressed.bind(i))
@@ -41,8 +62,9 @@ func _ready() -> void:
 		grid.add_child(button)
 	
 func _on_button_pressed(index: int) -> void:
-	level_chosen.emit(index)
-	toggle_visibility()
+	if index == 0 or SaveData.save_data.has(str(index - 1)):
+		level_chosen.emit(index)
+		toggle_visibility()
 
 func toggle_visibility() -> void:
 	visible = not visible
