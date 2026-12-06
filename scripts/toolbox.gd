@@ -13,6 +13,21 @@ var remaining: Array[int] = []
 var buttons: Array[Button] = []
 var button_group := ButtonGroup.new()
 
+# For control hints
+var is_highlighted: bool = false
+var breathe_time: float = 0.0
+var is_resetting: bool = false
+
+var reset_speed: float = 2.0
+
+@export var default_panel_style: StyleBoxFlat
+@export var highlighted_panel_style: StyleBoxFlat
+
+@export var panel_container: PanelContainer
+
+@export var buttons_container: PanelContainer
+@export var buttons_parent: HBoxContainer
+@export var help_container: PanelContainer
 
 func init(p_item_stacks: Array[ItemStack]) -> void:
 	if len(p_item_stacks) > 9:
@@ -22,8 +37,8 @@ func init(p_item_stacks: Array[ItemStack]) -> void:
 	block_rotation = Constants.NORTH
 	
 	# Remove existing buttons
-	for child in $ButtonsContainer/Buttons.get_children():
-		$ButtonsContainer/Buttons.remove_child(child)
+	for child in buttons_parent.get_children():
+		buttons_parent.remove_child(child)
 		child.queue_free()
 	buttons.clear()
 
@@ -47,7 +62,7 @@ func init(p_item_stacks: Array[ItemStack]) -> void:
 		button.stack_selected.connect(_on_stack_selected)
 
 		# Add it
-		$ButtonsContainer/Buttons.add_child(button)
+		buttons_parent.add_child(button)
 		buttons.push_back(button)
 		button.display_count(remaining[i])
 	
@@ -58,11 +73,44 @@ func init(p_item_stacks: Array[ItemStack]) -> void:
 		show()
 		
 
-func _process(_delta: float) -> void:
-	var hovered = $ButtonsContainer.get_global_rect().has_point(
-		$ButtonsContainer.get_global_mouse_position()
+func _process(delta: float) -> void:
+	var hovered = buttons_container.get_global_rect().has_point(
+		buttons_container.get_global_mouse_position()
 	)
-	$HelpContainer.visible = hovered
+	if hovered and is_highlighted:
+		set_highlight(false)
+	help_container.visible = hovered
+
+	process_breathing(delta)
+
+func process_breathing(delta: float) -> void:
+	if is_highlighted:
+		breathe_time += delta
+		var sine_val: float = (sin(1.25 * breathe_time) * 0.4) ** 2
+		scale = Vector2(1 + sine_val, 1 + sine_val)
+
+	elif is_resetting:
+		if scale.x > 1.0:
+			var scale_val = move_toward(scale.x, 1.0, reset_speed * delta)
+			scale = Vector2(scale_val, scale_val)
+		else:
+			reset_highlight_style()
+
+
+func set_highlight(new_value:bool) -> void:
+	if new_value:
+		is_highlighted = true
+		panel_container.add_theme_stylebox_override("panel", highlighted_panel_style)	
+	else:
+		is_highlighted = false
+		is_resetting = true
+
+func reset_highlight_style() -> void:
+	is_highlighted = false
+	is_resetting = false
+	breathe_time = 0.0
+
+	panel_container.add_theme_stylebox_override("panel", default_panel_style)
 
 
 func reset() -> void:

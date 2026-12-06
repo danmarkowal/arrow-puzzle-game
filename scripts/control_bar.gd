@@ -25,6 +25,7 @@ var reset_speed: float = 2.0
 @export var link_mode_button: JuicyButton
 @export var buttons_container: HBoxContainer
 @export var panel_container: PanelContainer
+@export var help_container: PanelContainer
 
 func _on_play_button_pressed() -> void:
 	play.emit()
@@ -66,6 +67,9 @@ func _process(delta: float) -> void:
 		set_highlight(false)
 	$HelpContainer.visible = hovered
 
+	process_breathing(delta)
+
+func process_breathing(delta: float) -> void:
 	if is_highlighted:
 		breathe_time += delta
 		var sine_val: float = (sin(1.25 * breathe_time) * 0.4) ** 2
@@ -77,6 +81,7 @@ func _process(delta: float) -> void:
 			scale = Vector2(scale_val, scale_val)
 		else:
 			reset_highlight_style()
+
 
 func set_highlight(new_value:bool) -> void:
 	if new_value:

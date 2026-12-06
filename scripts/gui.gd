@@ -22,18 +22,17 @@ func trigger_control_hints(level: Level) -> void:
 			set_control_bar_hints(false)
 		HINT_TYPES.BUILD:
 			set_build_hints(true)
+			set_control_bar_hints(false)
 		HINT_TYPES.CONTROL_BAR:
 			set_control_bar_hints(true)
+			set_build_hints(false)
 		_:
 			pass
 	
 func set_build_hints(value:bool) -> void:
-	print("TEMP: Build hints enabled for this level")
-	pass
+	toolbox.set_highlight(value)
 
 func set_control_bar_hints(value:bool) -> void:
-	print("TEMP: Control bar hints enabled for this level")
 	control_bar.set_highlight(value)
-	pass
 
 	
