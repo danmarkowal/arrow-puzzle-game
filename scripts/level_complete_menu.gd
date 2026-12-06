@@ -5,9 +5,10 @@ signal next
 signal restart
 signal main_menu
 
+
 func set_steps(steps: int) -> void:
 	$StepCounter.text = "Steps advanced: %s" % steps
-	
+
 func set_blocks(blocks: int) -> void:
 	$ArrowCounter.text = "Blocks used: %s" % blocks
 

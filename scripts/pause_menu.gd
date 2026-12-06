@@ -1,9 +1,13 @@
 extends Control
+
 signal closed
 
 const LEVEL_SELECT = preload("res://scenes/level_menu.tscn")
 const OPTIONS = preload("res://scenes/options_menu.tscn")
 const CONFIRM_DIALOG = preload("res://scenes/confirmation_message.tscn")
+
+@onready var button_container = $Panel/VBoxContainer/Container
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("PauseMenuToggle"):
@@ -16,7 +20,7 @@ func _on_continue_pressed() -> void:
 func _on_level_select_pressed() -> void:
 	var level_menu = _open(LEVEL_SELECT)
 	level_menu.level_chosen.connect(_on_level_chosen)
-	
+
 func _on_level_chosen(index: int) -> void:
 	GameState.start_level = index
 	get_tree().paused = false
@@ -36,11 +40,10 @@ func _on_main_menu_confirmed() -> void:
 func _open(scene: PackedScene) -> Control:
 	var overlay: Control = scene.instantiate()
 	add_child(overlay)
-	$Panel/VBoxContainer/Container.process_mode = Node.PROCESS_MODE_DISABLED
 	overlay.closed.connect(_close.bind(overlay))
 	return overlay
-	
+
 func _close(overlay: Control) -> void:
 	overlay.queue_free()
 	overlay = null
-	$Panel/VBoxContainer/Container.process_mode = Node.PROCESS_MODE_INHERIT 
+	button_container.process_mode = Node.PROCESS_MODE_INHERIT 

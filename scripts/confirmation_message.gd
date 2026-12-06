@@ -1,6 +1,8 @@
 extends Control
+
 signal closed
 signal confirmed
+
 
 func _on_yes_pressed() -> void:
 	confirmed.emit()

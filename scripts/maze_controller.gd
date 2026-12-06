@@ -20,6 +20,7 @@ const LEVEL_COMPLETE_MENU = preload("res://scenes/level_complete_menu.tscn")
 @export var gui: GUI
 @export var camera: InputCam
 @export var ui_layer: CanvasLayer
+@export var not_in_main_menu: bool
 
 
 var playing: bool = false
@@ -182,7 +183,10 @@ func _ready() -> void:
 	if GameState.start_level >= 0:
 		current_level = GameState.start_level
 		GameState.start_level = -1
-	call_deferred("setup")
+	if not_in_main_menu:
+		call_deferred("setup")
+	else:
+		call_deferred("start_showcase")
 
 func setup() -> void:
 	gui.control_bar.play.connect(play)
@@ -193,6 +197,23 @@ func setup() -> void:
 	gui.level_select.previous.connect(previous_level)
 	gui.pause_button.pressed.connect(_on_pause_pressed)
 	restart(true)
+
+
+# Equivalent of setup for start menu
+func start_showcase() -> void:
+	current_level = 0
+	$BuildAreaLayer.visible = false
+	restart(true)
+	play()
+
+
+func advance_showcase() -> void:
+	if not is_inside_tree():
+		return
+	current_level = (current_level + 1) % level_list.levels.size()
+	restart(true)
+	play()
+
 
 # Desired facing is an absolute direction
 func is_free(cell: Vector2i, desired_facing: int) -> bool:
@@ -480,7 +501,8 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 		$BuildAreaLayer.clear()
 		for cell in build_area.get_used_cells():
 			$BuildAreaLayer.set_cell(cell, 0, Constants.BUILD_AREA)
-		gui.toolbox.init(level.item_stacks)
+		if not_in_main_menu:
+			gui.toolbox.init(level.item_stacks)
 		# This has to be set after cells are copied so the center is correctly
 		# calculated
 		set_camera_position()
@@ -497,7 +519,7 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	level.free()
 
 	redraw_arrows()
-	if gui.stats:
+	if gui and gui.stats:
 		gui.stats.set_steps(steps)
 		gui.stats.set_arrows(len(arrows))
 
@@ -652,7 +674,7 @@ func _on_step_timer_timeout() -> void:
 
 	steps += 1
 	redraw_arrows()
-	if gui.stats:
+	if gui and gui.stats:
 		gui.stats.set_steps(steps)
 		gui.stats.set_arrows(len(arrows))
 
@@ -662,12 +684,19 @@ func _on_step_timer_timeout() -> void:
 		goal_reached = true
 		pause()
 		should_pause = false
-		show_level_complete_menu()
+		if not_in_main_menu:
+			show_level_complete_menu()
+		else:
+			advance_showcase()
 		
 	elif arrows.is_empty():
 		print("Game over!")
 		game_over = true
 		pause()
+		if not_in_main_menu:
+			pass
+		else:
+			advance_showcase()
 		
 	if not game_over:
 		$LevelSfxPlayer.stream = MOVE_SOUND
@@ -693,65 +722,67 @@ func _process(_delta: float) -> void:
 	if playing and elapsed >= 1_000_000 * step_time:
 		_on_step_timer_timeout()
 		start_time = Time.get_ticks_usec()
-	process_mouse_edit()
+	if not_in_main_menu:
+		process_mouse_edit()
 	
-	if not camera.is_dragging() and editable:
-		process_selected_blocks()
+		if not camera.is_dragging() and editable:
+			process_selected_blocks()
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and editable \
-		and event.pressed and not event.echo \
-		and event.keycode >= KEY_0 and event.keycode <= KEY_9:
-		var buttons = gui.toolbox.get_buttons()
-		var index = event.keycode - KEY_1
-		if event.keycode == KEY_0:
-			index = 9
-		if index >= 0 and index < buttons.size():
-			var currently_pressed = buttons[index].button_pressed
-			buttons[index].button_pressed = not currently_pressed
-			if buttons[index].button_pressed:
-				buttons[index].pressed.emit()
+	if not_in_main_menu:
+		if event is InputEventKey and editable \
+			and event.pressed and not event.echo \
+			and event.keycode >= KEY_0 and event.keycode <= KEY_9:
+			var buttons = gui.toolbox.get_buttons()
+			var index = event.keycode - KEY_1
+			if event.keycode == KEY_0:
+				index = 9
+			if index >= 0 and index < buttons.size():
+				var currently_pressed = buttons[index].button_pressed
+				buttons[index].button_pressed = not currently_pressed
+				if buttons[index].button_pressed:
+					buttons[index].pressed.emit()
+				else:
+					gui.toolbox.deselect()
+				$SelectUserLayer.clear_highlighted_cells()
+		
+		if event.is_action_pressed("PauseToggle"):
+			if playing:
+				pause()
 			else:
-				gui.toolbox.deselect()
-			$SelectUserLayer.clear_highlighted_cells()
-	
-	if event.is_action_pressed("PauseToggle"):
-		if playing:
-			pause()
-		else:
-			play()
-	elif event.is_action_pressed("PauseMenuToggle"):
-		should_pause = true
-		_open(PAUSE_MENU)
-		return
-	elif event.is_action_pressed("Clear"):
-		clear()
-	elif event.is_action_pressed("Restart"):
-		restart(false)
-	elif event.is_action_pressed("NextLevel"):
-		next_level()
-	elif event.is_action_pressed("PrevLevel"):
-		previous_level()
-	elif event.is_action_pressed("LevelSelectMenuToggle"):
-		should_pause = true
-		var level_menu := _open(LEVEL_MENU)
-		level_menu.level_chosen.connect(func(index: int) -> void:
-			_on_level_select_in_menu(index)
-			_resume())
-	elif event.is_action_pressed("PlaceBlock", false, true) and \
-		not camera.is_dragging() and editable:
-		action = ActionType.PLACE_BLOCK
-	elif event.is_action_pressed("DeleteBlock", false, true) and editable:
-		action = ActionType.DELETE_BLOCK
-	elif event.is_action_released("PlaceBlock") \
-		or event.is_action_released("DeleteBlock") \
-		or camera.is_dragging():
-		action = ActionType.NONE
-	elif event.is_action_pressed("RotateBlockCW"):
-		gui.toolbox.rotate_block(1)
-	elif event.is_action_pressed("RotateBlockCCW"):
-		gui.toolbox.rotate_block(-1)
+				play()
+		elif event.is_action_pressed("PauseMenuToggle"):
+			should_pause = true
+			_open(PAUSE_MENU)
+			return
+		elif event.is_action_pressed("Clear"):
+			clear()
+		elif event.is_action_pressed("Restart"):
+			restart(false)
+		elif event.is_action_pressed("NextLevel"):
+			next_level()
+		elif event.is_action_pressed("PrevLevel"):
+			previous_level()
+		elif event.is_action_pressed("LevelSelectMenuToggle"):
+			should_pause = true
+			var level_menu := _open(LEVEL_MENU)
+			level_menu.level_chosen.connect(func(index: int) -> void:
+				_on_level_select_in_menu(index)
+				_resume())
+		elif event.is_action_pressed("PlaceBlock", false, true) and \
+			not camera.is_dragging() and editable:
+			action = ActionType.PLACE_BLOCK
+		elif event.is_action_pressed("DeleteBlock", false, true) and editable:
+			action = ActionType.DELETE_BLOCK
+		elif event.is_action_released("PlaceBlock") \
+			or event.is_action_released("DeleteBlock") \
+			or camera.is_dragging():
+			action = ActionType.NONE
+		elif event.is_action_pressed("RotateBlockCW"):
+			gui.toolbox.rotate_block(1)
+		elif event.is_action_pressed("RotateBlockCCW"):
+			gui.toolbox.rotate_block(-1)
 
 
 func can_place_block(cell: Vector2i):

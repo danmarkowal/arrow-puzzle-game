@@ -3,7 +3,6 @@ class_name JuicyButton
 
 const UI_HOVER_SOUND = preload("res://audio/ui_hover.wav")
 
-
 @export var m := 0.2
 @export var k := 50.0
 @export var damping := 0.9
