@@ -21,28 +21,33 @@ sources/0 = SubResource("TileSetAtlasSource_q28i6")
 [node name="MazeController" type="Node2D" unique_id=1744428019]
 script = ExtResource("1_q8g6s")
 
-[node name="BuildAreaLayer" type="TileMapLayer" parent="." unique_id=1654705046]
-tile_set = SubResource("TileSet_njmk0")
-
-[node name="ArrowLayer" type="TileMapLayer" parent="." unique_id=440632675]
+[node name="InteractableLayer" type="TileMapLayer" parent="." unique_id=424133224]
+visible = false
 texture_filter = 1
 tile_set = ExtResource("3_yohnu")
 rendering_quadrant_size = 32
+
+[node name="ObstacleLayer" type="TileMapLayer" parent="." unique_id=1720063179]
+visible = false
+texture_filter = 1
+tile_set = ExtResource("3_yohnu")
+rendering_quadrant_size = 32
+
+[node name="BuildAreaLayer" type="TileMapLayer" parent="." unique_id=1654705046]
+tile_set = SubResource("TileSet_njmk0")
 
 [node name="UserLayer" type="TileMapLayer" parent="." unique_id=285707901]
 texture_filter = 1
 tile_set = ExtResource("3_yohnu")
 rendering_quadrant_size = 32
 
-[node name="LevelLayer" type="TileMapLayer" parent="." unique_id=424133224]
-texture_filter = 1
+[node name="DisplayLayer" type="TileMapLayer" parent="." unique_id=1478525146]
 tile_set = ExtResource("3_yohnu")
-rendering_quadrant_size = 32
 
-[node name="LevelAnnotations" type="Node2D" parent="LevelLayer" unique_id=172682916]
+[node name="LevelAnnotations" type="Node2D" parent="DisplayLayer" unique_id=172682916]
 script = ExtResource("4_q28i6")
 
-[node name="ObstacleLayer" type="TileMapLayer" parent="." unique_id=1720063179]
+[node name="ArrowLayer" type="TileMapLayer" parent="." unique_id=440632675]
 texture_filter = 1
 tile_set = ExtResource("3_yohnu")
 rendering_quadrant_size = 32

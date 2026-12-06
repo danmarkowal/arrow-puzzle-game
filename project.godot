@@ -11,9 +11,9 @@ config_version=5
 [application]
 
 config/name="Arrow Puzzle Game"
-run/main_scene="uid://b356kefmsr6mb"
+run/main_scene="uid://dtisaphv41s0o"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="uid://b00ahlrt87q05"
 
 [audio]
 
@@ -24,6 +24,7 @@ buses/default_bus_layout="uid://d11bi0f5al78c"
 Constants="*uid://bp5pe5o3nvb61"
 GameState="*uid://bfywkvvn40g5a"
 MusicPlayer="*uid://b635nsc28uyhb"
+Prefs="*uid://da43sxjmh75h"
 
 [display]
 

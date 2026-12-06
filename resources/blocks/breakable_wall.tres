@@ -6,5 +6,5 @@
 script = ExtResource("1_pv353")
 atlas_coords = Vector2i(1, 0)
 name = "Breakable Wall"
-type = 1
+flags = 3
 metadata/_custom_type_script = "uid://co5pjp1s1d23k"
