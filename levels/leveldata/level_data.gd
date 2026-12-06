@@ -1,4 +1,3 @@
-@tool
 extends Node
 class_name LevelData
 
@@ -6,12 +5,27 @@ class_name LevelData
 @export
 var level_cell_data: Dictionary[Vector2i, BlockData]
 
+# When a child of maze controller, it is a sibling of level layer
+@onready
+var level_annotations: LevelAnnotations = $"../LevelLayer/LevelAnnotations"
+
 func init_level_data(level:Level) -> void:
 	# Load cell data from level
 	var saved_level_data:LevelData = level.get_node("LevelLayer/LevelData")
 	level_cell_data = saved_level_data.level_cell_data.duplicate(true)
 
-	$"../LevelLayer/LevelAnnotations".update_level_annotations(self)
+	level_annotations.update_level_annotations(self)
+
+# User tried to place a tag
+func on_place_tag(cell:Vector2i, tag:int) -> void:
+	if can_place_tag(cell) and place_tag(cell, tag):
+		print("Painted interaction tag ", tag, " onto cell at ", cell)
+		level_annotations.update_level_annotations(self)
+
+# User tried to clear a tag
+func on_clear_tag(cell:Vector2i) -> void:
+	clear_tag(cell)
+	level_annotations.update_level_annotations(self)
 
 # Placing/painting interaction tags - for the level creator
 func can_place_tag(cell: Vector2i) -> bool:
@@ -53,13 +67,21 @@ enum UPDATE {
 	REMOVE
 }
 
-func process_block_update(cell:Vector2i, update:UPDATE, new_block_type:Vector2i) -> void:
+func process_block_update(cell:Vector2i, update:UPDATE, old_block_type:Vector2i, new_block_type:Vector2i) -> void:
 	match update:
 		UPDATE.PLACE:
+			# If block type is unchanged, do nothing
+			if (old_block_type == new_block_type):
+				return
+				
+			# If old cell was in the level data, remove it
+			if (cell in level_cell_data):
+				level_cell_data.erase(cell)
+				
+			# Add new to level data if linkable
 			if new_block_type in Constants.LINKABLE_BLOCKS:
-				# If cell was empty or a different block
-				if ((cell not in level_cell_data) or (level_cell_data[cell].cell_type_id != new_block_type)):
-					level_cell_data[cell] = BlockData.new()
-					level_cell_data[cell].cell_type_id = new_block_type
+				level_cell_data[cell] = BlockData.new()
+				level_cell_data[cell].cell_type_id = new_block_type
 		UPDATE.REMOVE:
 			level_cell_data.erase(cell)
+	level_annotations.update_level_annotations(self)

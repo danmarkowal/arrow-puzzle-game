@@ -22,7 +22,7 @@ func save_current_level(level_data:LevelData) -> void:
 	template_level_layer.tile_map_data = layer_to_save.tile_map_data
 
 	# Copy level data
-	template_level_data.interactable_cell_data = cell_data.duplicate(true)
+	template_level_data.level_cell_data = cell_data.duplicate(true)
 
 	# Scene that the layer will be saved into
 	var destination_scene = PackedScene.new()

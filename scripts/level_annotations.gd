@@ -1,5 +1,6 @@
 @tool
 extends Node2D
+class_name LevelAnnotations
 
 const CELLS_ATLAS := preload("res://resources/cells_atlas.tres") as AtlasTexture
 const CELLS_TILE_SET := preload("res://resources/maze_tile_set.tres") as TileSet

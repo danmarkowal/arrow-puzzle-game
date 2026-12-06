@@ -91,6 +91,7 @@ func pause() -> void:
 
 func toggle_interaction_painter() -> void:
 	painting_interactions = not painting_interactions
+	gui.toolbox.deselect()
 	print("Toggled Interaction Painter to: ", painting_interactions)
 
 
@@ -508,12 +509,9 @@ func process_mouse_edit() -> void:
 				$EditorSfxPlayer.pitch_scale = 1.0 + randf_range(0.0, 0.1)
 				$EditorSfxPlayer.play()
 		ActionType.PLACE_TAG:
-			if level_data.can_place_tag(cell) and level_data.place_tag(cell, painting_interaction_number):
-				print("Painted interaction tag ", painting_interaction_number, " onto cell at ", cell)
-				$LevelLayer/LevelAnnotations.update_level_annotations(level_data)
+			level_data.on_place_tag(cell, painting_interaction_number)
 		ActionType.CLEAR_TAG:
-			level_data.clear_tag(cell)
-			$LevelLayer/LevelAnnotations.update_level_annotations(level_data)
+			level_data.on_clear_tag(cell)
 
 func process_selected_blocks() -> void:
 	if Input.is_action_just_pressed("SelectBlocks"):
@@ -768,6 +766,7 @@ func can_place_block(cell: Vector2i):
 	if cell not in $BuildAreaLayer.get_used_cells():
 		return false
 	# Player cannot place blocks in occupied cells
+	# Doesn't check the user layer - players CAN overwrite their own blocks to replace them.
 	var layers = [$LevelLayer, $ObstacleLayer, $ArrowLayer]
 	for layer in layers:
 		if layer.get_cell_atlas_coords(cell) != Constants.EMPTY:
@@ -794,7 +793,7 @@ func place_block(cell: Vector2i) -> bool:
 	gui.toolbox.change_selected_count(-1)
 
 	# Update level data
-	level_data.process_block_update(cell, LevelData.UPDATE.PLACE, selected.atlas_coords)
+	level_data.process_block_update(cell, LevelData.UPDATE.PLACE, existing_atlas_coords, selected.atlas_coords)
 
 	return true
 
@@ -807,7 +806,7 @@ func delete_block(cell: Vector2i) -> bool:
 	gui.toolbox.change_block_count(existing_block, {}, +1)
 
 	# Remove from cell data
-	level_data.process_block_update(cell, LevelData.UPDATE.REMOVE, Vector2.ZERO) # The vector passed in for remove doesn't do anything
+	level_data.process_block_update(cell, LevelData.UPDATE.REMOVE, Vector2.ZERO, Vector2.ZERO) # The vector passed in for remove doesn't do anything
 	return true
 
 	
