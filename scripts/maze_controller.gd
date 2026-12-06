@@ -311,11 +311,11 @@ func teleport_arrow(arrow: Arrow, spawn: Dictionary) -> void:
 	var output_facing: int = exit_arrow.facing
 	var can_teleport := true
 
-	if not is_free(exit_arrow, Constants.FORWARD):
+	if not is_free(exit_arrow, Constants.FORWARD, true):
 		# Forward is blocked: check left, right and back of the exit portal
-		var left_free := is_free(exit_arrow, Constants.LEFT)
-		var right_free := is_free(exit_arrow, Constants.RIGHT)
-		var back_free := is_free(exit_arrow, Constants.BACK)
+		var left_free := is_free(exit_arrow, Constants.LEFT, true)
+		var right_free := is_free(exit_arrow, Constants.RIGHT, true)
+		var back_free := is_free(exit_arrow, Constants.BACK, true)
 
 		if left_free and right_free:
 			# Left and right free, back free: Bounce
@@ -483,6 +483,7 @@ func process_mouse_edit() -> void:
 				$EditorSfxPlayer.stream = REMOVE_BLOCK_SOUND
 				$EditorSfxPlayer.pitch_scale = 1.0 + randf_range(0.0, 0.1)
 				$EditorSfxPlayer.play()
+
 
 func process_selected_blocks() -> void:
 	if Input.is_action_just_pressed("SelectBlocks"):
