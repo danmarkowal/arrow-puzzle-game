@@ -71,9 +71,9 @@ func add_tiles(src_layer: TileMapLayer):
 func play() -> void:
 	if playing or goal_reached or game_over:
 		return
-	deselect_blocks()
 	# Only add the user tiles once, when the user first presses play without a reset
 	if editable:
+		deselect_blocks()
 		add_tiles($UserLayer)
 		editable = false
 		$BuildAreaLayer.visible = false
@@ -116,6 +116,7 @@ func clear() -> void:
 		return
 	deselect_blocks()
 	$UserLayer.clear()
+	level_data.reset_level_data()
 	gui.toolbox.reset()
 	$UiSfxPlayer.stream = CLEAR_SOUND
 	$UiSfxPlayer.play()

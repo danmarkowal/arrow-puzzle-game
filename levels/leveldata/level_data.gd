@@ -2,8 +2,12 @@ extends Node
 class_name LevelData
 
 # Persisted to disk and loaded into the maze controller
-@export
 var level_cell_data: Dictionary[Vector2i, BlockData]
+
+# In-game, the level can be modified by the user. 
+# Then, when they hit the clear button, the level data should be reset to the initial.
+# This gets setup by init_level_data so it can be restored at any point.
+var initial_level_data: Dictionary[Vector2i, BlockData]
 
 # When a child of maze controller, it is a sibling of level layer
 @onready
@@ -13,7 +17,12 @@ func init_level_data(level:Level) -> void:
 	# Load cell data from level
 	var saved_level_data:LevelData = level.get_node("LevelLayer/LevelData")
 	level_cell_data = saved_level_data.level_cell_data.duplicate(true)
+	initial_level_data = saved_level_data.level_cell_data.duplicate(true)
 
+	level_annotations.update_level_annotations(self)
+
+func reset_level_data() -> void:
+	level_cell_data = initial_level_data.duplicate(true)
 	level_annotations.update_level_annotations(self)
 
 # User tried to place a tag
