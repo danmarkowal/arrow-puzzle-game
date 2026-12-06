@@ -1,12 +1,14 @@
 extends Node
-
 class_name SaveData
+
 
 const SAVE_DATA_PATH = "user://save_data.json"
 const MIN_BLOCKS = "min_blocks"
 const MIN_STEPS = "min_steps"
 
+
 static var save_data = null
+
 
 static func update_save_data(key: String, dict: Dictionary) -> void:
 	if save_data == null:
@@ -24,6 +26,7 @@ static func update_save_data(key: String, dict: Dictionary) -> void:
 			MIN_STEPS: dict[MIN_STEPS],
 			MIN_BLOCKS: dict[MIN_BLOCKS]
 		}
+
 		
 static func load_save_data() -> void:
 	save_data = {}
@@ -42,6 +45,7 @@ static func load_save_data() -> void:
 		return
 	
 	save_data = json.data
+
 	
 static func write_save_data() -> void:
 	var file := FileAccess.open(SAVE_DATA_PATH, FileAccess.WRITE)
