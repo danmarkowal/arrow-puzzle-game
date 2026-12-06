@@ -30,5 +30,5 @@ func _on_splash_timer_timeout() -> void:
 	
 	
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.is_pressed():
+	if (event is InputEventKey or event is InputEventMouseButton) and event.is_pressed():
 		next_screen()
