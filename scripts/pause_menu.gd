@@ -36,11 +36,11 @@ func _on_main_menu_confirmed() -> void:
 func _open(scene: PackedScene) -> Control:
 	var overlay: Control = scene.instantiate()
 	add_child(overlay)
-	$Container.process_mode = Node.PROCESS_MODE_DISABLED
+	$Panel/VBoxContainer/Container.process_mode = Node.PROCESS_MODE_DISABLED
 	overlay.closed.connect(_close.bind(overlay))
 	return overlay
 	
 func _close(overlay: Control) -> void:
 	overlay.queue_free()
 	overlay = null
-	$Container.process_mode = Node.PROCESS_MODE_INHERIT 
+	$Panel/VBoxContainer/Container.process_mode = Node.PROCESS_MODE_INHERIT 

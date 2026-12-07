@@ -34,9 +34,11 @@ func _on_link_mode_button_pressed() -> void:
 	# Feedback: Green when enabled, normal colour otherwise
 	if linking_mode: # On -> Off
 		link_mode_button.set("theme_override_colors/font_color", interaction_colors[0])
+		link_mode_button.set("theme_override_colors/font_hover_color", interaction_colors[0])
 		linking_mode = false
 	else: # Off -> On
 		link_mode_button.set("theme_override_colors/font_color", interaction_colors[1])
+		link_mode_button.set("theme_override_colors/font_hover_color", interaction_colors[1])
 		linking_mode = true
 
 func update_tag_display(new_tag: int):
