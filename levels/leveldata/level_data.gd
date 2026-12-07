@@ -77,6 +77,13 @@ func get_tag_at(cell:Vector2i) -> int:
 	else:
 		return level_cell_data[cell].interaction_tag
 
+func get_linked_block_type_at(cell: Vector2i) -> Vector2i:
+	if cell not in level_cell_data:
+		push_error("Linked cell not in level data")
+		return Vector2.ZERO
+	else:
+		return level_cell_data[cell].links_to
+
 func get_block_data_at(cell:Vector2i) -> BlockData:
 	if cell not in level_cell_data:
 		return null
@@ -112,7 +119,15 @@ func process_block_place(cell:Vector2i, old_block_type:Vector2i, selected_stack:
 	# Add new to level data if linkable
 	if selected_block_type in Constants.LINKABLE_BLOCKS:
 		var new_data := BlockData.new(selected_block_type, selected_tag)
-
+		# For a portal, it always links to a portal
+		# For other linkable blocks, the stack will determine what it links to
+		match selected_block_type:
+			Constants.TELEPORTER:
+				new_data.links_to = Constants.TELEPORTER
+			Constants.BUTTON:
+				new_data.links_to = selected_stack.get_links_to()
+			_:
+				push_error("Unknown linkable")
 		level_cell_data[cell] = new_data
 
 	level_annotations.update_level_annotations(self)
@@ -130,3 +145,21 @@ func process_block_move(cell_info:Cell, new_pos:Vector2i) -> void:
 		level_cell_data[new_pos] = cell_info.block_data
 
 	level_annotations.update_level_annotations(self)
+
+# Given a cell type, searches level data to find all blocks in the level with that cell type
+# Returns a list of cell positions that match
+func find_blocks_of_type(cell_type:Vector2i) -> Array[Vector2i]:
+	var result: Array[Vector2i] = []
+	for key in level_cell_data.keys():
+		if level_cell_data[key].cell_type_id == cell_type:
+			result.append(key)
+	return result
+
+# Given a cell type and desired tag, searches level data to find all blocks in the level with that cell type and tag
+# Returns a list of cell positions that match
+func find_blocks_of_type_and_tag(cell_type:Vector2i, tag:int) -> Array[Vector2i]:
+	var result: Array[Vector2i] = []
+	for key in level_cell_data.keys():
+		if (level_cell_data[key].cell_type_id == cell_type) and (level_cell_data[key].interaction_tag == tag):
+			result.append(key)
+	return result

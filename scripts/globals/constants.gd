@@ -14,7 +14,7 @@ const DEATH = Vector2i(1, 3)
 const BUILD_AREA = Vector2i(4, 0)
 const DESTROYER = Vector2i(0, 4)
 const ONE_WAY_WALL = Vector2i(2, 3)
-
+const DISAPPEARING_WALL = Vector2i(-5, -5) #TEMP : Don't know how to create a new block type.
 # Placeable variants
 const PLACEABLE_WALL = Vector2i(0, 3)
 const PLACEABLE_ONE_WAY_WALL = Vector2i(3, 4)

@@ -113,6 +113,8 @@ func process_interactions(p_arrows: Array[Arrow], is_chain: bool, chain_fired: D
 				teleport_arrow(arrow, spawn)
 			Constants.GOAL:
 				goal_reached.emit()
+			Constants.BUTTON:
+				handle_button_interaction(arrow.position)
 	return spawn
 
 
@@ -333,3 +335,21 @@ func cell_occupied(cell:Vector2i) -> bool:
 			return true
 
 	return false
+
+func handle_button_interaction(cell:Vector2i) -> void:
+	# Need to: Find its corresponding linked block
+	# Then trigger that block
+	var tag = level_data.get_tag_at(cell)
+	var linked_block_type = level_data.get_linked_block_type_at(cell)
+	print("This button links to: ", BLOCK_REGISTRY.get_block(linked_block_type).name, " with tag ", tag)
+	var matching_blocks: Array[Vector2i] = level_data.find_blocks_of_type_and_tag(linked_block_type, tag)
+
+	if not matching_blocks:
+		push_error("Button at position ", cell, " has no matching linked blocks (of type ", BLOCK_REGISTRY.get_block(linked_block_type).name, ").")
+	else:
+		# There could be multiple blocks linked to the button, trigger them all
+		for block_pos in matching_blocks:
+			trigger_linked_block(block_pos)
+
+func trigger_linked_block(cell:Vector2i) -> void:
+	print("Activated the block at position ", cell)
