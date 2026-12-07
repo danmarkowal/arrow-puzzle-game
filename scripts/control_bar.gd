@@ -59,41 +59,8 @@ func update_tag_display(new_tag: int):
 	var tag_display: JuicyButton = link_mode_button.get_node("TagDisplay")
 	tag_display.set_text("Current Tag: " + str(current_tag))
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	var hovered = buttons_container.get_global_rect().has_point(
 		buttons_container.get_global_mouse_position()
 	)
-	if hovered and is_highlighted:
-		set_highlight(false)
-	$HelpContainer.visible = hovered
-
-	process_breathing(delta)
-
-func process_breathing(delta: float) -> void:
-	if is_highlighted:
-		breathe_time += delta
-		var sine_val: float = (sin(2 * breathe_time) * 0.4) ** 2
-		scale = Vector2(1 + sine_val, 1 + sine_val)
-
-	elif is_resetting:
-		if scale.x > 1.0:
-			var scale_val = move_toward(scale.x, 1.0, reset_speed * delta)
-			scale = Vector2(scale_val, scale_val)
-		else:
-			reset_highlight_style()
-
-
-func set_highlight(new_value:bool) -> void:
-	if new_value:
-		is_highlighted = true
-		panel_container.add_theme_stylebox_override("panel", highlighted_panel_style)	
-	else:
-		is_highlighted = false
-		is_resetting = true
-
-func reset_highlight_style() -> void:
-	is_highlighted = false
-	is_resetting = false
-	breathe_time = 0.0
-
-	panel_container.add_theme_stylebox_override("panel", default_panel_style)
+	help_container.visible = hovered

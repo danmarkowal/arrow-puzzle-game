@@ -6,6 +6,7 @@
 [ext_resource type="StyleBox" uid="uid://dv1eb83e7nbuh" path="res://resources/ui/control_bar_border_default.tres" id="2_8bwto"]
 [ext_resource type="StyleBox" uid="uid://4te8340dt22p" path="res://resources/ui/control_bar_border_highlighted.tres" id="2_glv4h"]
 [ext_resource type="Script" uid="uid://dwnjblsnort4t" path="res://scripts/juicy_button.gd" id="4_tuhh1"]
+[ext_resource type="PackedScene" uid="uid://bqm741fotk56t" path="res://scenes/ui_hints.tscn" id="7_ijuc3"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_h2yge"]
 atlas = ExtResource("1_kom4c")
@@ -36,6 +37,10 @@ link_mode_button = NodePath("ControlButtonsPanel/ControlButtonsContainer/LinkMod
 buttons_container = NodePath("ControlButtonsPanel/ControlButtonsContainer")
 panel_container = NodePath("ControlButtonsPanel")
 help_container = NodePath("HelpContainer")
+
+[node name="UIHints" parent="." unique_id=1219351319 node_paths=PackedStringArray("panel_container", "hover_container") instance=ExtResource("7_ijuc3")]
+panel_container = NodePath("../ControlButtonsPanel")
+hover_container = NodePath("../ControlButtonsPanel/ControlButtonsContainer")
 
 [node name="ControlButtonsPanel" type="PanelContainer" parent="." unique_id=498083277]
 layout_mode = 2

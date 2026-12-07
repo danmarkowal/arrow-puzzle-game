@@ -30,9 +30,11 @@ func trigger_control_hints(level: Level) -> void:
 			pass
 	
 func set_build_hints(value:bool) -> void:
-	toolbox.set_highlight(value)
+	var toolbox_hints:UIHints = toolbox.get_node("UIHints")
+	toolbox_hints.set_highlight(value)
 
 func set_control_bar_hints(value:bool) -> void:
-	control_bar.set_highlight(value)
+	var control_bar_hints:UIHints = control_bar.get_node("UIHints")
+	control_bar_hints.set_highlight(value)
 
 	
