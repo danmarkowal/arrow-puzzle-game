@@ -68,11 +68,20 @@ func clear_tag(cell: Vector2i) -> void:
 	level_cell_data[cell].interaction_tag = -1
 	print("Cleared tag ", currTag, " from", cell)
 
+func clear_data_at(cell:Vector2i) -> void:
+	level_cell_data.erase(cell)
+
 func get_tag_at(cell:Vector2i) -> int:
 	if cell not in level_cell_data:
 		return -1
 	else:
 		return level_cell_data[cell].interaction_tag
+
+func get_block_data_at(cell:Vector2i) -> BlockData:
+	if cell not in level_cell_data:
+		return null
+	else:
+		return level_cell_data[cell]
 
 # When a placed block is removed, we need to know which stack data to update based on the tag at that cell.
 # This method "reverse-engineers" the stack data
@@ -110,4 +119,14 @@ func process_block_place(cell:Vector2i, old_block_type:Vector2i, selected_stack:
 
 func process_block_remove(cell:Vector2i) -> void:
 	level_cell_data.erase(cell)
+	level_annotations.update_level_annotations(self)
+
+func process_block_move(cell_info:Cell, new_pos:Vector2i) -> void:
+	# Clear destination data
+	level_cell_data.erase(new_pos)
+
+	# Move original data to destination if there is any to write
+	if cell_info.block_data:
+		level_cell_data[new_pos] = cell_info.block_data
+
 	level_annotations.update_level_annotations(self)
