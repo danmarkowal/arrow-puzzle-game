@@ -19,10 +19,17 @@ block = ExtResource("3_d7fkr")
 count = 999
 metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
 
+[sub_resource type="Resource" id="Resource_dycdj"]
+script = ExtResource("12_lo2tx")
+interaction_tag = 1
+links_to = ExtResource("11_l1lit")
+metadata/_custom_type_script = "uid://cji7dync5cfox"
+
 [sub_resource type="Resource" id="Resource_e3hma"]
 script = ExtResource("2_lx6j7")
 block = ExtResource("4_fpkgs")
 count = 999
+data = SubResource("Resource_dycdj")
 metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
 
 [sub_resource type="Resource" id="Resource_ur0ob"]
@@ -43,7 +50,7 @@ block = ExtResource("7_dycdj")
 count = 999
 metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
 
-[sub_resource type="Resource" id="Resource_dycdj"]
+[sub_resource type="Resource" id="Resource_0pmbe"]
 script = ExtResource("2_lx6j7")
 block = ExtResource("8_fpkgs")
 count = 999
@@ -75,7 +82,7 @@ data = SubResource("Resource_08o8u")
 metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
 
 [node name="Level" unique_id=973170473 instance=ExtResource("1_suf2y")]
-item_stacks = Array[ExtResource("2_lx6j7")]([SubResource("Resource_mtwht"), SubResource("Resource_e3hma"), SubResource("Resource_ur0ob"), SubResource("Resource_s3w8a"), SubResource("Resource_ndwlb"), SubResource("Resource_dycdj"), SubResource("Resource_lco7e"), SubResource("Resource_b2icv"), SubResource("Resource_lo2tx")])
+item_stacks = Array[ExtResource("2_lx6j7")]([SubResource("Resource_mtwht"), SubResource("Resource_e3hma"), SubResource("Resource_ur0ob"), SubResource("Resource_s3w8a"), SubResource("Resource_ndwlb"), SubResource("Resource_0pmbe"), SubResource("Resource_lco7e"), SubResource("Resource_b2icv"), SubResource("Resource_lo2tx")])
 notes = "This is a pseudo-level used for testing level ideas and blocks."
 dev_only = true
 

@@ -7,6 +7,10 @@ class_name BlockData
 # eg two portals with interaction tag 1, 2, 3, ...
 @export var interaction_tag:int = -1 # -1 represents no interaction_tag 
 
+# Different buttons might link to different things
+# A portal will always link to a portal
+@export var links_to: Vector2i 
+
 # Could be helpful
 @export var placed_by_user:bool = false
 

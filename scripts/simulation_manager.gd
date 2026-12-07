@@ -345,7 +345,7 @@ func handle_button_interaction(cell:Vector2i) -> void:
 	var matching_blocks: Array[Vector2i] = level_data.find_blocks_of_type_and_tag(linked_block_type, tag)
 
 	if not matching_blocks:
-		push_error("Button at position ", cell, " has no matching linked blocks (of type ", BLOCK_REGISTRY.get_block(linked_block_type).name, ").")
+		push_error("Button at position ", cell, " has no matching linked blocks (of type ", BLOCK_REGISTRY.get_block(linked_block_type).name, ", with tag ", tag, ").")
 	else:
 		# There could be multiple blocks linked to the button, trigger them all
 		for block_pos in matching_blocks:
@@ -353,3 +353,7 @@ func handle_button_interaction(cell:Vector2i) -> void:
 
 func trigger_linked_block(cell:Vector2i) -> void:
 	print("Activated the block at position ", cell)
+	var cell_type:Vector2i = level_data.get_block_data_at(cell).cell_type_id
+	match cell_type:
+		Constants.DISAPPEARING_WALL:
+			print("zoop")

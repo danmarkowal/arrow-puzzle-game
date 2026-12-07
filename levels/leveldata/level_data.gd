@@ -70,6 +70,7 @@ func clear_tag(cell: Vector2i) -> void:
 
 func clear_data_at(cell:Vector2i) -> void:
 	level_cell_data.erase(cell)
+	level_annotations.update_level_annotations(self)
 
 func get_tag_at(cell:Vector2i) -> int:
 	if cell not in level_cell_data:
@@ -124,10 +125,9 @@ func process_block_place(cell:Vector2i, old_block_type:Vector2i, selected_stack:
 		match selected_block_type:
 			Constants.TELEPORTER:
 				new_data.links_to = Constants.TELEPORTER
-			Constants.BUTTON:
-				new_data.links_to = selected_stack.get_links_to()
 			_:
-				push_error("Unknown linkable")
+				new_data.links_to = selected_stack.get_links_to()
+
 		level_cell_data[cell] = new_data
 
 	level_annotations.update_level_annotations(self)
