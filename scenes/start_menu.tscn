@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cx4flba2t76wr" path="res://scenes/maze_controller.tscn" id="3_h61rw"]
 [ext_resource type="Script" uid="uid://bpxh8v7e5mlnv" path="res://scripts/camera_2d.gd" id="4_fcv5n"]
 [ext_resource type="Resource" uid="uid://ci2fb0n8koqy2" path="res://resources/main_menu_levels.tres" id="4_h61rw"]
+[ext_resource type="Theme" uid="uid://dodwsrkvt1rlu" path="res://resources/menu_button_theme.tres" id="5_nxjfj"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ntegx"]
 bg_color = Color(0.07450981, 0.09411765, 0.14901961, 1)
@@ -41,6 +42,29 @@ corner_radius_top_left = 16
 corner_radius_top_right = 16
 corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_pj3q8"]
+load_path = "res://.godot/imported/cells.png-5063d6a1bcf2391560f5420d654cbf33.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4v6gu"]
+atlas = SubResource("CompressedTexture2D_pj3q8")
+region = Rect2(2, 3, 25, 26)
+margin = Rect2(0, 0, 20, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nxjfj"]
+atlas = SubResource("CompressedTexture2D_pj3q8")
+region = Rect2(35, 34, 25, 27)
+margin = Rect2(0, 0, 20, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u4qax"]
+atlas = SubResource("CompressedTexture2D_pj3q8")
+region = Rect2(35, 68, 28, 24)
+margin = Rect2(0, 0, 20, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5byqq"]
+atlas = SubResource("CompressedTexture2D_pj3q8")
+region = Rect2(1, 130, 29, 28)
+margin = Rect2(0, 0, 20, 0)
 
 [node name="StartMenu" type="Control" unique_id=482898431]
 layout_mode = 3
@@ -94,6 +118,7 @@ metadata/_edit_use_anchors_ = true
 [node name="Container" type="VBoxContainer" parent="CanvasLayer/VBoxContainer/PanelContainer" unique_id=1679647075]
 custom_maximum_size = Vector2(350, -1)
 layout_mode = 2
+theme = ExtResource("5_nxjfj")
 theme_override_constants/separation = 10
 
 [node name="Play" parent="CanvasLayer/VBoxContainer/PanelContainer/Container" unique_id=1290810490 instance=ExtResource("2_thu50")]
@@ -104,8 +129,9 @@ theme_override_font_sizes/font_size = 52
 theme_override_styles/normal = SubResource("StyleBoxFlat_thu50")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_m7x51")
 theme_override_styles/hover = SubResource("StyleBoxFlat_h61rw")
-text = "Play"
-icon = null
+text = "   Play"
+icon = SubResource("AtlasTexture_4v6gu")
+icon_alignment = 2
 hover_target = 1.025
 pressed_target = 1.075
 
@@ -117,8 +143,9 @@ theme_override_font_sizes/font_size = 52
 theme_override_styles/normal = SubResource("StyleBoxFlat_thu50")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_m7x51")
 theme_override_styles/hover = SubResource("StyleBoxFlat_h61rw")
-text = "Options"
-icon = null
+text = "   Options"
+icon = SubResource("AtlasTexture_nxjfj")
+icon_alignment = 2
 hover_target = 1.025
 pressed_target = 1.075
 
@@ -130,8 +157,9 @@ theme_override_font_sizes/font_size = 52
 theme_override_styles/normal = SubResource("StyleBoxFlat_thu50")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_m7x51")
 theme_override_styles/hover = SubResource("StyleBoxFlat_h61rw")
-text = "Credits"
-icon = null
+text = "   Credits"
+icon = SubResource("AtlasTexture_u4qax")
+icon_alignment = 2
 hover_target = 1.025
 pressed_target = 1.075
 
@@ -143,8 +171,9 @@ theme_override_font_sizes/font_size = 52
 theme_override_styles/normal = SubResource("StyleBoxFlat_thu50")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_m7x51")
 theme_override_styles/hover = SubResource("StyleBoxFlat_h61rw")
-text = "Exit"
-icon = null
+text = "    Exit"
+icon = SubResource("AtlasTexture_5byqq")
+icon_alignment = 2
 hover_target = 1.025
 pressed_target = 1.075
 

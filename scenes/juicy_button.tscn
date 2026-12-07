@@ -5,7 +5,7 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0xm2m"]
 atlas = ExtResource("1_d6rxh")
-region = Rect2(96, 0, 32, 32)
+region = Rect2(103, 4, 20, 24)
 
 [node name="JuicyButton" type="Button" unique_id=1290810490]
 offset_transform_enabled = true

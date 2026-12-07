@@ -82,73 +82,42 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_24ygs")
 
-[node name="Label" type="Label" parent="." unique_id=19164384]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -201.0
-offset_top = -196.0
-offset_right = 201.0
-offset_bottom = -137.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=1395247112]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 55
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer" unique_id=19164384]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 1
 theme_override_font_sizes/font_size = 64
 text = "Level complete!"
 
-[node name="StepCounter" type="Label" parent="." unique_id=1954198160]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -73.5
-offset_top = -56.0
-offset_right = 73.5
-offset_bottom = -8.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="StepCounter" type="Label" parent="Panel/VBoxContainer" unique_id=1954198160]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 1
 theme_override_font_sizes/font_size = 45
 text = "Steps"
 horizontal_alignment = 1
 
-[node name="ArrowCounter" type="Label" parent="." unique_id=1176222420]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -87.0
-offset_top = 8.0
-offset_right = 87.0
-offset_bottom = 56.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="ArrowCounter" type="Label" parent="Panel/VBoxContainer" unique_id=1176222420]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 1
 theme_override_font_sizes/font_size = 45
 text = "Arrows"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="VBoxContainer" type="HBoxContainer" parent="." unique_id=1977629248]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -310.0
-offset_top = 130.0
-offset_right = 310.0
-offset_bottom = 190.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="VBoxContainer" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=1977629248]
+layout_mode = 2
+size_flags_horizontal = 4
 theme_override_constants/separation = 50
 
-[node name="MainMenu" parent="VBoxContainer" unique_id=1290810490 instance=ExtResource("1_ubb64")]
+[node name="MainMenu" parent="Panel/VBoxContainer/VBoxContainer" unique_id=1290810490 instance=ExtResource("1_ubb64")]
 custom_minimum_size = Vector2(300, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -161,7 +130,7 @@ icon = null
 hover_target = 1.025
 pressed_target = 1.075
 
-[node name="Restart" parent="VBoxContainer" unique_id=11776549 instance=ExtResource("1_ubb64")]
+[node name="Restart" parent="Panel/VBoxContainer/VBoxContainer" unique_id=11776549 instance=ExtResource("1_ubb64")]
 custom_minimum_size = Vector2(70, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -174,7 +143,7 @@ icon_alignment = 1
 hover_target = 1.06
 pressed_target = 1.11
 
-[node name="NextLevel" parent="VBoxContainer" unique_id=387742274 instance=ExtResource("1_ubb64")]
+[node name="NextLevel" parent="Panel/VBoxContainer/VBoxContainer" unique_id=387742274 instance=ExtResource("1_ubb64")]
 custom_minimum_size = Vector2(150, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -187,6 +156,6 @@ icon = null
 hover_target = 1.04
 pressed_target = 1.09
 
-[connection signal="pressed" from="VBoxContainer/MainMenu" to="." method="_on_main_menu_pressed"]
-[connection signal="pressed" from="VBoxContainer/Restart" to="." method="_on_restart_pressed"]
-[connection signal="pressed" from="VBoxContainer/NextLevel" to="." method="_on_next_level_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/VBoxContainer/MainMenu" to="." method="_on_main_menu_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/VBoxContainer/Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/VBoxContainer/NextLevel" to="." method="_on_next_level_pressed"]

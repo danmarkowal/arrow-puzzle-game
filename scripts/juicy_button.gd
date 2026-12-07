@@ -17,7 +17,7 @@ var v := 0.0
 func _on_mouse_entered() -> void:
 	$SfxPlayer.stream = UI_HOVER_SOUND
 	$SfxPlayer.play()
-	
+
 
 func _process(delta: float) -> void:
 	var target := 1.0

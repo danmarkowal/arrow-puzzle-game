@@ -5,4 +5,5 @@ load_path = "res://.godot/imported/cells.png-5063d6a1bcf2391560f5420d654cbf33.ct
 
 [resource]
 atlas = SubResource("CompressedTexture2D_pj3q8")
-region = Rect2(0, 0, 32, 32)
+region = Rect2(1, 130, 29, 28)
+margin = Rect2(0, 0, 20, 0)
