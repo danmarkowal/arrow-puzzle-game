@@ -90,6 +90,12 @@ func is_stack_selected() -> bool:
 	return selected_stack_index != -1
 
 
+func get_selected_stack() -> ItemStack:
+	if not is_stack_selected():
+		return null
+	return item_stacks[selected_stack_index]
+
+
 func get_selected_block() -> BlockResource:
 	if not is_stack_selected():
 		return null

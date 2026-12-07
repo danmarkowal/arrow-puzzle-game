@@ -813,7 +813,7 @@ func place_block(cell: Vector2i) -> bool:
 	gui.toolbox.change_selected_count(-1)
 
 	# Update level data
-	level_data.process_block_update(cell, LevelData.UPDATE.PLACE, existing_atlas_coords, selected.atlas_coords)
+	level_data.process_block_place(cell, existing_atlas_coords, gui.toolbox.get_selected_stack())
 
 	return true
 
@@ -826,7 +826,7 @@ func delete_block(cell: Vector2i) -> bool:
 	gui.toolbox.change_block_count(existing_block, null, +1)
 
 	# Remove from cell data
-	level_data.process_block_update(cell, LevelData.UPDATE.REMOVE, Vector2.ZERO, Vector2.ZERO) # The vector passed in for remove doesn't do anything
+	level_data.process_block_remove(cell)
 	return true
 
 	
