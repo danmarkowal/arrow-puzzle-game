@@ -102,10 +102,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	and ghost_layer.is_ghosts_selected():
 		for cell in ghost_layer.ghost_cells:
 			if not ghost_layer.dragging_cells:
-				user_layer.erase_cell(cell.position)
-			gui.toolbox.change_block_count(\
-					BLOCK_REGISTRY.get_block(cell.atlas_coords), null, +1 \
-				)
+				delete_block(cell.position)
 		ghost_layer.stop_moving_cells()
 	
 	elif event.is_action_pressed("UndoChange") and \
