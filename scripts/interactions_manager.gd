@@ -1,0 +1,293 @@
+extends Node2D
+class_name InteractionsManager
+
+signal goal_reached
+
+var arrows: Array[Arrow] = []
+
+@export var level_data: LevelData
+
+@export var obstacle_layer: TileMapLayer
+@export var interactable_layer: TileMapLayer
+@export var display_layer: TileMapLayer
+
+func process_step() -> void:
+	var moving: Array[Arrow] = []
+	moving.assign(arrows)
+
+	# Everyone decides where to go, then head-on swaps are resolved
+	for arrow in moving:
+		plan_move(arrow)
+	resolve_swaps(moving)
+
+	# Everyone moves at once, then arrows meeting on a tile collide
+	for arrow in moving:
+		if arrow.alive:
+			arrow.position = arrow.next_position
+
+	var destroyed: Array[Vector2i] = []
+	queue_wall_breaks(moving, destroyed)
+	resolve_collisions()
+
+	var chain_fired: Dictionary = {}
+	var batch: Array[Arrow] = moving
+	var is_chain = false
+	while true:
+		var spawned = process_interactions(batch, is_chain, chain_fired, destroyed)
+		drop_spawns_into_fired_splitters(spawned, chain_fired)
+		if spawned.is_empty():
+			break
+		var children: Array[Arrow] = []
+		for child in spawned.values():
+			arrows.push_back(child)
+			children.append(child)
+		queue_wall_breaks(children, destroyed)
+		resolve_collisions()
+		batch = children
+		is_chain = true
+
+	for cell in destroyed:
+		interactable_layer.erase_cell(cell)
+		obstacle_layer.erase_cell(cell)
+		display_layer.erase_cell(cell)
+
+
+# Applies tile effects to the given arrows. Obstacle tiles are only queued in
+# `destroyed` so that several arrows hitting the same obstacle on one tick all die.
+# Returns the spawned children (cell -> Arrow) from splitters.
+#
+# `is_chain` marks arrows spawned by a splitter this tick. A splitter may be
+# triggered by chain-spawned arrows only once per tick (tracked in `chain_fired`),
+# which keeps loops of splitters from chaining forever. Arrows that reached a
+# splitter by normal movement always split
+func process_interactions(p_arrows: Array[Arrow], is_chain: bool, chain_fired: Dictionary, destroyed: Array[Vector2i]) -> Dictionary:
+	var spawn: Dictionary = {}
+	for arrow in p_arrows:
+		if not arrow.alive:
+			continue
+		var cell_type = interactable_layer.get_cell_atlas_coords(arrow.position)
+
+		match cell_type:
+			Constants.SPLITTER:
+				if is_chain:
+					if chain_fired.has(arrow.position):
+						continue
+					chain_fired[arrow.position] = true
+				split_arrow(arrow, spawn)
+			# Whether breakable walls should be destroyed is checked in queue wall breaks
+			Constants.BREAKABLE_WALL, Constants.DESTROYER:
+				kill_arrow(arrow)
+			Constants.TELEPORTER:
+				teleport_arrow(arrow, spawn)
+			Constants.GOAL:
+				goal_reached.emit()
+	return spawn
+
+
+# Decide facing and destination for this tick. Does not move the arrow yet,
+# so all arrows move simultaneously regardless of processing order
+func plan_move(arrow: Arrow) -> void:
+	if not is_free(arrow, Constants.FORWARD):
+		var open_dirs: Array[int] = []
+		for relative_dir in [Constants.RIGHT, Constants.LEFT]:
+			if is_free(arrow, relative_dir):
+				open_dirs.append(relative_dir)
+		if len(open_dirs) == 1:
+			arrow.face(open_dirs[0])
+		else:
+			arrow.face(Constants.BACK)
+	# Boxed in: don't move forward if the selected direction is not free
+	var target = arrow.look(Constants.FORWARD)
+	arrow.next_position = target if is_free(arrow, Constants.FORWARD) else arrow.position
+
+# Desired facing is a relative direction
+func is_free(arrow: Arrow, relative_dir: int, spawned: bool = false) -> bool:
+	var cell := arrow.look(relative_dir)
+	var desired_facing := arrow.relative_to_cardinal(relative_dir)
+	var cell_type: Vector2i = obstacle_layer.get_cell_atlas_coords(cell)
+	# Assume that the cell alternative id corresponds to its cardinal facing
+	# direction
+	var cell_facing = obstacle_layer.get_cell_alternative_tile(cell)
+	match cell_type:
+		Constants.ONE_WAY_WALL, Constants.PLACEABLE_ONE_WAY_WALL:
+			# We only want arrow to go through one-way walls if their facing direction is aligned
+			return desired_facing == cell_facing
+		Constants.BREAKABLE_WALL:
+			# We only want arrows to be able to break a wall head-on
+			return (not spawned) and relative_dir == Constants.FORWARD
+		Constants.EMPTY:
+			return true
+	return false
+
+# Arrows sharing a tile collide. Head-on pairs (opposite facings) fight, and the
+# stronger survives with the difference. Any arrows still sharing the tile after
+# that (side-on, same direction, or a survivor meeting a third arrow) are all
+# destroyed, so no two arrows ever end up on the same tile
+func resolve_collisions() -> void:
+	var by_cell: Dictionary = {}
+	for arrow in arrows:
+		if not by_cell.has(arrow.position):
+			by_cell[arrow.position] = []
+		by_cell[arrow.position].append(arrow)
+	for group in by_cell.values():
+		if len(group) < 2:
+			continue
+		var pair = find_head_on_pair(group)
+		while not pair.is_empty():
+			fight(pair[0], pair[1])
+			pair = find_head_on_pair(group)
+		var remaining: Array[Arrow] = []
+		for arrow in group:
+			if arrow.alive:
+				remaining.append(arrow)
+		if len(remaining) > 1:
+			for arrow in remaining:
+				kill_arrow(arrow)
+
+
+func find_head_on_pair(group: Array) -> Array:
+	for i in range(len(group)):
+		var a: Arrow = group[i]
+		if not a.alive:
+			continue
+		for j in range(i + 1, len(group)):
+			var b: Arrow = group[j]
+			if b.alive and b.facing == Arrow.get_opposite(a.facing):
+				return [a, b]
+	return []
+
+
+# Head-on fight: the stronger arrow survives with the absolute difference
+# Equal values destroy both
+func fight(a: Arrow, b: Arrow) -> void:
+	var diff = a.value - b.value
+	if diff > 0:
+		a.value = diff
+		kill_arrow(b)
+	elif diff < 0:
+		b.value = - diff
+		kill_arrow(a)
+	else:
+		kill_arrow(a)
+		kill_arrow(b)
+
+
+# Two arrows about to swap tiles would pass through each other: that's a head-on hit
+func resolve_swaps(p_arrows: Array[Arrow]) -> void:
+	for i in range(len(p_arrows)):
+		var a = p_arrows[i]
+		for j in range(i + 1, len(p_arrows)):
+			if not a.alive:
+				break
+			var b = p_arrows[j]
+			if not b.alive:
+				continue
+			if a.position != a.next_position \
+					and a.next_position == b.position \
+					and b.next_position == a.position:
+				fight(a, b)
+
+
+# Removes the splitting arrow and records its children in `spawn`
+# (cell -> Arrow). Children landing on the same tile are combined into one arrow
+# whose value is the sum of theirs. Children inherit the parent's value
+func split_arrow(arrow: Arrow, spawn: Dictionary) -> void:
+	var relative_dirs: Array[int] = [Constants.FORWARD, Constants.LEFT, Constants.RIGHT]
+	for relative_dir in relative_dirs:
+		if not is_free(arrow, relative_dir, true):
+			continue
+		var pos = arrow.look(relative_dir)
+		var child = Arrow.new(pos, arrow.relative_to_cardinal(relative_dir), arrow.value)
+		if spawn.has(pos):
+			spawn[pos].absorb(child)
+		else:
+			spawn[pos] = child
+	kill_arrow(arrow)
+
+func kill_arrow(arrow: Arrow) -> void:
+	arrow.alive = false
+	arrows.erase(arrow)
+
+
+# Performs similar behaviour to a splitter, except the exit is on the other side of the portal
+func teleport_arrow(arrow: Arrow, spawn: Dictionary) -> void:
+	# We assume that the arrow is inside the teleporter block
+	var portal_coords := arrow.position
+	var cell_data := level_data.level_cell_data
+	# Fetch tag of this portal
+	var tag = cell_data.get(portal_coords).interaction_tag
+
+	# Find its corresponding portal
+	var other_portal_coords = null
+
+	for key in cell_data.keys():
+		if cell_data[key].cell_type_id == Constants.TELEPORTER:
+			if cell_data[key].interaction_tag == tag and key != portal_coords:
+				# If other portal has already been found, then we have more than 2 portals on the same tag
+				if other_portal_coords != null:
+					push_error("ERROR: More than 2 portals on one tag.")
+				else:
+					other_portal_coords = key
+
+	if other_portal_coords == null:
+		push_error("ERROR: No matching portal found.")
+		return
+
+	# Imaginary arrow sitting on the exit portal, facing the same way as the incoming arrow
+	var exit_arrow := Arrow.new(other_portal_coords, arrow.facing, arrow.value)
+
+	var output_block: Vector2i = exit_arrow.look(Constants.FORWARD)
+	var output_facing: int = exit_arrow.facing
+	var can_teleport := true
+
+	if not is_free(exit_arrow, Constants.FORWARD, true):
+		# Forward is blocked: check left, right and back of the exit portal
+		var left_free := is_free(exit_arrow, Constants.LEFT, true)
+		var right_free := is_free(exit_arrow, Constants.RIGHT, true)
+		var back_free := is_free(exit_arrow, Constants.BACK, true)
+
+		if left_free and right_free:
+			# Left and right free, back free: Bounce
+			if back_free:
+				output_block = exit_arrow.look(Constants.BACK)
+				output_facing = exit_arrow.relative_to_cardinal(Constants.BACK)
+			# Left and right free, back not free: Don't teleport
+			else:
+				print("Can't teleport from here, blocked everywhere.")
+				can_teleport = false
+		elif left_free:
+			output_block = exit_arrow.look(Constants.LEFT)
+			output_facing = exit_arrow.relative_to_cardinal(Constants.LEFT)
+		elif right_free:
+			output_block = exit_arrow.look(Constants.RIGHT)
+			output_facing = exit_arrow.relative_to_cardinal(Constants.RIGHT)
+		else:
+			# Teleporter is surrounded
+			can_teleport = false
+
+	if can_teleport:
+		# Arrow that will be spawned
+		var child := Arrow.new(output_block, output_facing, arrow.value)
+
+		# Spawn arrow
+		if spawn.has(output_block):
+			spawn[output_block].absorb(child)
+		else:
+			spawn[output_block] = child
+
+		kill_arrow(arrow)
+
+func queue_wall_breaks(p_arrows: Array[Arrow], destroyed: Array[Vector2i]) -> void:
+	for arrow in p_arrows:
+		if not arrow.alive:
+			continue
+		if interactable_layer.get_cell_atlas_coords(arrow.position) == Constants.BREAKABLE_WALL \
+				and not destroyed.has(arrow.position):
+			destroyed.append(arrow.position)
+
+
+func drop_spawns_into_fired_splitters(spawn: Dictionary, chain_fired: Dictionary) -> void:
+	for cell in spawn.keys():
+		if chain_fired.has(cell) \
+				and interactable_layer.get_cell_atlas_coords(cell) == Constants.SPLITTER:
+			spawn.erase(cell)

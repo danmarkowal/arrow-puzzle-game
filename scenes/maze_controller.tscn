@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://diodd6npx526h" path="res://scenes/level_saver.tscn" id="6_6157v"]
 [ext_resource type="PackedScene" uid="uid://2j1tsbd2n2p0" path="res://scenes/level_data.tscn" id="7_jadns"]
 [ext_resource type="PackedScene" uid="uid://lgas0654dkhj" path="res://scenes/build_manager.tscn" id="8_6157v"]
+[ext_resource type="PackedScene" uid="uid://dqjph5b2nac71" path="res://scenes/interactions_manager.tscn" id="9_gppjb"]
+[ext_resource type="Script" uid="uid://bd372vy5aijhw" path="res://scripts/interactions_manager.gd" id="10_4xuln"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_q28i6"]
 texture = ExtResource("2_q8g6s")
@@ -82,3 +84,10 @@ build_area_layer = NodePath("../BuildAreaLayer")
 user_layer = NodePath("../UserLayer")
 interactable_layer = NodePath("../InteractableLayer")
 arrow_layer = NodePath("../ArrowLayer")
+
+[node name="InteractionsManager" parent="." unique_id=982884260 node_paths=PackedStringArray("level_data", "obstacle_layer", "interactable_layer", "display_layer") instance=ExtResource("9_gppjb")]
+script = ExtResource("10_4xuln")
+level_data = NodePath("../LevelData")
+obstacle_layer = NodePath("../ObstacleLayer")
+interactable_layer = NodePath("../InteractableLayer")
+display_layer = NodePath("../DisplayLayer")

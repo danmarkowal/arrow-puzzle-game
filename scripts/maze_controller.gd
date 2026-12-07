@@ -14,7 +14,6 @@ const PAUSE_MENU = preload("res://scenes/pause_menu.tscn")
 const LEVEL_MENU = preload("res://scenes/level_menu.tscn")
 const LEVEL_COMPLETE_MENU = preload("res://scenes/level_complete_menu.tscn")
 
-
 @export var current_level: int = 0
 @export var step_time: float = 0.2
 @export var level_list: LevelList
@@ -22,13 +21,10 @@ const LEVEL_COMPLETE_MENU = preload("res://scenes/level_complete_menu.tscn")
 @export var camera: InputCam
 @export var ui_layer: CanvasLayer
 
-
-var arrows: Array[Arrow] = []
 var playing: bool = false
 var goal_reached: bool = false
 var game_over: bool = false
 
-# var editable: bool = true
 var curr_level_dev_only: bool = false
 
 var steps: int = 0
@@ -36,8 +32,13 @@ var start_time: int = 0
 var overlay: Control
 var should_pause: bool
 
+@onready var level_sfx_player: AudioStreamPlayer = $LevelSfxPlayer
+@onready var ui_sfx_player: AudioStreamPlayer = $UiSfxPlayer
+
 @onready var level_data: LevelData = $LevelData
+@onready var level_saver: LevelSaver = $LevelSaver
 @onready var build_manager: BuildManager = $BuildManager
+@onready var interactions_manager: InteractionsManager = $InteractionsManager
 
 @onready var obstacle_layer: TileMapLayer = $ObstacleLayer
 @onready var build_area_layer: TileMapLayer = $BuildAreaLayer
@@ -45,6 +46,7 @@ var should_pause: bool
 
 @onready var interactable_layer: TileMapLayer = $InteractableLayer
 @onready var display_layer: TileMapLayer = $DisplayLayer
+@onready var arrow_layer: TileMapLayer = $ArrowLayer
 
 
 func add_tiles(src_layer: TileMapLayer):
@@ -53,7 +55,7 @@ func add_tiles(src_layer: TileMapLayer):
 		var block_rotation: int = src_layer.get_cell_alternative_tile(cell)
 		var block := BLOCK_REGISTRY.get_block(atlas_coords)
 		if block.atlas_coords == Constants.ARROW:
-			arrows.push_back(Arrow.new(cell, block_rotation))
+			interactions_manager.arrows.push_back(Arrow.new(cell, block_rotation))
 			continue
 		if block.has_flags(BlockResource.TypeFlagBits.OBSTACLE):
 			obstacle_layer.set_cell(cell, 0, block.atlas_coords, block_rotation)
@@ -74,16 +76,16 @@ func play() -> void:
 
 	playing = true
 	start_time = Time.get_ticks_usec()
-	$UiSfxPlayer.stream = PLAY_SOUND
-	$UiSfxPlayer.play()
+	ui_sfx_player.stream = PLAY_SOUND
+	ui_sfx_player.play()
 
 
 func pause() -> void:
 	if not playing:
 		return
 	playing = false
-	$UiSfxPlayer.stream = PAUSE_SOUND
-	$UiSfxPlayer.play()
+	ui_sfx_player.stream = PAUSE_SOUND
+	ui_sfx_player.play()
 
 func restart(first_load: bool) -> void:
 	if level_list.levels.is_empty():
@@ -94,8 +96,8 @@ func restart(first_load: bool) -> void:
 		return
 	load_level_from_scene(level_list.levels[current_level], first_load)
 	if not first_load:
-		$UiSfxPlayer.stream = RESTART_SOUND
-		$UiSfxPlayer.play()
+		ui_sfx_player.stream = RESTART_SOUND
+		ui_sfx_player.play()
 
 func update_level(offset: int) -> void:
 	if current_level + offset < 0:
@@ -114,6 +116,8 @@ func previous_level() -> void:
 func next_level() -> void:
 	update_level(1)
 
+func _on_goal_reached() -> void:
+	goal_reached = true
 
 # Called when the node enters the scene tree for the first time
 func _ready() -> void:
@@ -138,244 +142,16 @@ func setup() -> void:
 	gui.level_select.next.connect(next_level)
 	gui.level_select.previous.connect(previous_level)
 	gui.pause_button.pressed.connect(_on_pause_pressed)
+
+	interactions_manager.goal_reached.connect(_on_goal_reached)
 	restart(true)
-
-# Desired facing is a relative direction
-func is_free(arrow: Arrow, relative_dir: int, spawned: bool = false) -> bool:
-	var cell := arrow.look(relative_dir)
-	var desired_facing := arrow.relative_to_cardinal(relative_dir)
-	var cell_type: Vector2i = obstacle_layer.get_cell_atlas_coords(cell)
-	# Assume that the cell alternative id corresponds to its cardinal facing
-	# direction
-	var cell_facing = obstacle_layer.get_cell_alternative_tile(cell)
-	match cell_type:
-		Constants.ONE_WAY_WALL, Constants.PLACEABLE_ONE_WAY_WALL:
-			# We only want arrow to go through one-way walls if their facing direction is aligned
-			return desired_facing == cell_facing
-		Constants.BREAKABLE_WALL:
-			# We only want arrows to be able to break a wall head-on
-			return (not spawned) and relative_dir == Constants.FORWARD
-		Constants.EMPTY:
-			return true
-	return false
-
-
-func kill_arrow(arrow: Arrow) -> void:
-	arrow.alive = false
-	arrows.erase(arrow)
 
 
 func redraw_arrows() -> void:
 	# Redrawing from the arrow list avoids erasing a tile another arrow is on
-	$ArrowLayer.clear()
-	for arrow in arrows:
-		$ArrowLayer.set_cell(arrow.position, 0, Constants.ARROW, arrow.facing)
-
-
-# Decide facing and destination for this tick. Does not move the arrow yet,
-# so all arrows move simultaneously regardless of processing order
-func plan_move(arrow: Arrow) -> void:
-	if not is_free(arrow, Constants.FORWARD):
-		var open_dirs: Array[int] = []
-		for relative_dir in [Constants.RIGHT, Constants.LEFT]:
-			if is_free(arrow, relative_dir):
-				open_dirs.append(relative_dir)
-		if len(open_dirs) == 1:
-			arrow.face(open_dirs[0])
-		else:
-			arrow.face(Constants.BACK)
-	# Boxed in: don't move forward if the selected direction is not free
-	var target = arrow.look(Constants.FORWARD)
-	arrow.next_position = target if is_free(arrow, Constants.FORWARD) else arrow.position
-
-
-# Head-on fight: the stronger arrow survives with the absolute difference
-# Equal values destroy both
-func fight(a: Arrow, b: Arrow) -> void:
-	var diff = a.value - b.value
-	if diff > 0:
-		a.value = diff
-		kill_arrow(b)
-	elif diff < 0:
-		b.value = - diff
-		kill_arrow(a)
-	else:
-		kill_arrow(a)
-		kill_arrow(b)
-
-
-# Two arrows about to swap tiles would pass through each other: that's a head-on hit
-func resolve_swaps(p_arrows: Array[Arrow]) -> void:
-	for i in range(len(p_arrows)):
-		var a = p_arrows[i]
-		for j in range(i + 1, len(p_arrows)):
-			if not a.alive:
-				break
-			var b = p_arrows[j]
-			if not b.alive:
-				continue
-			if a.position != a.next_position \
-					and a.next_position == b.position \
-					and b.next_position == a.position:
-				fight(a, b)
-
-
-# Arrows sharing a tile collide. Head-on pairs (opposite facings) fight, and the
-# stronger survives with the difference. Any arrows still sharing the tile after
-# that (side-on, same direction, or a survivor meeting a third arrow) are all
-# destroyed, so no two arrows ever end up on the same tile
-func resolve_collisions() -> void:
-	var by_cell: Dictionary = {}
-	for arrow in arrows:
-		if not by_cell.has(arrow.position):
-			by_cell[arrow.position] = []
-		by_cell[arrow.position].append(arrow)
-	for group in by_cell.values():
-		if len(group) < 2:
-			continue
-		var pair = find_head_on_pair(group)
-		while not pair.is_empty():
-			fight(pair[0], pair[1])
-			pair = find_head_on_pair(group)
-		var remaining: Array[Arrow] = []
-		for arrow in group:
-			if arrow.alive:
-				remaining.append(arrow)
-		if len(remaining) > 1:
-			for arrow in remaining:
-				kill_arrow(arrow)
-
-
-func find_head_on_pair(group: Array) -> Array:
-	for i in range(len(group)):
-		var a: Arrow = group[i]
-		if not a.alive:
-			continue
-		for j in range(i + 1, len(group)):
-			var b: Arrow = group[j]
-			if b.alive and b.facing == Arrow.get_opposite(a.facing):
-				return [a, b]
-	return []
-
-
-# Removes the splitting arrow and records its children in `spawn`
-# (cell -> Arrow). Children landing on the same tile are combined into one arrow
-# whose value is the sum of theirs. Children inherit the parent's value
-func split_arrow(arrow: Arrow, spawn: Dictionary) -> void:
-	var relative_dirs: Array[int] = [Constants.FORWARD, Constants.LEFT, Constants.RIGHT]
-	for relative_dir in relative_dirs:
-		if not is_free(arrow, relative_dir, true):
-			continue
-		var pos = arrow.look(relative_dir)
-		var child = Arrow.new(pos, arrow.relative_to_cardinal(relative_dir), arrow.value)
-		if spawn.has(pos):
-			spawn[pos].absorb(child)
-		else:
-			spawn[pos] = child
-	kill_arrow(arrow)
-
-# Teleporter
-# Performs similar behaviour to a splitter, except the exit is on the other side of the portal
-# Teleporter
-# Performs similar behaviour to a splitter, except the exit is on the other side of the portal
-func teleport_arrow(arrow: Arrow, spawn: Dictionary) -> void:
-	# We assume that the arrow is inside the teleporter block
-	var portal_coords := arrow.position
-	var cell_data := level_data.level_cell_data
-	# Fetch tag of this portal
-	var tag = cell_data.get(portal_coords).interaction_tag
-
-	# Find its corresponding portal
-	var other_portal_coords = null
-
-	for key in cell_data.keys():
-		if cell_data[key].cell_type_id == Constants.TELEPORTER:
-			if cell_data[key].interaction_tag == tag and key != portal_coords:
-				# If other portal has already been found, then we have more than 2 portals on the same tag
-				if other_portal_coords != null:
-					push_error("ERROR: More than 2 portals on one tag.")
-				else:
-					other_portal_coords = key
-
-	if other_portal_coords == null:
-		push_error("ERROR: No matching portal found.")
-		return
-
-	# Imaginary arrow sitting on the exit portal, facing the same way as the incoming arrow
-	var exit_arrow := Arrow.new(other_portal_coords, arrow.facing, arrow.value)
-
-	var output_block: Vector2i = exit_arrow.look(Constants.FORWARD)
-	var output_facing: int = exit_arrow.facing
-	var can_teleport := true
-
-	if not is_free(exit_arrow, Constants.FORWARD, true):
-		# Forward is blocked: check left, right and back of the exit portal
-		var left_free := is_free(exit_arrow, Constants.LEFT, true)
-		var right_free := is_free(exit_arrow, Constants.RIGHT, true)
-		var back_free := is_free(exit_arrow, Constants.BACK, true)
-
-		if left_free and right_free:
-			# Left and right free, back free: Bounce
-			if back_free:
-				output_block = exit_arrow.look(Constants.BACK)
-				output_facing = exit_arrow.relative_to_cardinal(Constants.BACK)
-			# Left and right free, back not free: Don't teleport
-			else:
-				print("Can't teleport from here, blocked everywhere.")
-				can_teleport = false
-		elif left_free:
-			output_block = exit_arrow.look(Constants.LEFT)
-			output_facing = exit_arrow.relative_to_cardinal(Constants.LEFT)
-		elif right_free:
-			output_block = exit_arrow.look(Constants.RIGHT)
-			output_facing = exit_arrow.relative_to_cardinal(Constants.RIGHT)
-		else:
-			# Teleporter is surrounded
-			can_teleport = false
-
-	if can_teleport:
-		# Arrow that will be spawned
-		var child := Arrow.new(output_block, output_facing, arrow.value)
-
-		# Spawn arrow
-		if spawn.has(output_block):
-			spawn[output_block].absorb(child)
-		else:
-			spawn[output_block] = child
-
-		kill_arrow(arrow)
-
-
-# Applies tile effects to the given arrows. Obstacle tiles are only queued in
-# `destroyed` so that several arrows hitting the same obstacle on one tick all die.
-# Returns the spawned children (cell -> Arrow) from splitters.
-#
-# `is_chain` marks arrows spawned by a splitter this tick. A splitter may be
-# triggered by chain-spawned arrows only once per tick (tracked in `chain_fired`),
-# which keeps loops of splitters from chaining forever. Arrows that reached a
-# splitter by normal movement always split
-func process_interactions(p_arrows: Array[Arrow], is_chain: bool, chain_fired: Dictionary, destroyed: Array[Vector2i]) -> Dictionary:
-	var spawn: Dictionary = {}
-	for arrow in p_arrows:
-		if not arrow.alive:
-			continue
-		var cell_type = $InteractableLayer.get_cell_atlas_coords(arrow.position)
-
-		match cell_type:
-			Constants.SPLITTER:
-				if is_chain:
-					if chain_fired.has(arrow.position):
-						continue
-					chain_fired[arrow.position] = true
-				split_arrow(arrow, spawn)
-			# Whether breakable walls should be destroyed is checked in queue wall breaks
-			Constants.BREAKABLE_WALL, Constants.DESTROYER:
-				kill_arrow(arrow)
-			Constants.TELEPORTER:
-				teleport_arrow(arrow, spawn)
-			Constants.GOAL:
-				goal_reached = true
-	return spawn
+	arrow_layer.clear()
+	for arrow in interactions_manager.arrows:
+		arrow_layer.set_cell(arrow.position, 0, Constants.ARROW, arrow.facing)
 
 
 func _on_level_select_in_menu(scene_index: int) -> void:
@@ -399,15 +175,15 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 		SaveData.load_save_data()
 	
 	# Logical layers
-	arrows.clear()
-	$InteractableLayer.clear()
+	interactions_manager.arrows.clear()
+	interactable_layer.clear()
 	obstacle_layer.clear()
 	
 	# Visible layers
 	build_area_layer.visible = true
 	user_layer.visible = true
-	$DisplayLayer.clear()
-	$ArrowLayer.clear()
+	display_layer.clear()
+	arrow_layer.clear()
 	build_manager.snap_back_selected_cells()
 
 	var level: Level = scene.instantiate()
@@ -445,16 +221,16 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 
 	if gui.stats:
 		gui.stats.set_steps(steps)
-		gui.stats.set_arrows(len(arrows))
+		gui.stats.set_arrows(len(interactions_manager.arrows))
 
 func set_camera_position() -> void:
-	var layers = [$DisplayLayer, $ArrowLayer, build_area_layer]
+	var layers = [display_layer, arrow_layer, build_area_layer]
 	var used_rect = Rect2i()
 	for layer in layers:
 		used_rect = used_rect.merge(layer.get_used_rect())
 
 	if camera and used_rect.has_area():
-		var rendered_size = Vector2i($InteractableLayer.rendering_quadrant_size, $InteractableLayer.rendering_quadrant_size)
+		var rendered_size = Vector2i(interactable_layer.rendering_quadrant_size, interactable_layer.rendering_quadrant_size)
 		used_rect.size *= rendered_size
 		used_rect.position *= rendered_size
 		camera.set_camera(used_rect)
@@ -468,50 +244,13 @@ func copy_cell(cell: Vector2i, from: TileMapLayer, to: TileMapLayer) -> void:
 
 
 func step() -> void:
-	var moving: Array[Arrow] = []
-	moving.assign(arrows)
-
-	# Everyone decides where to go, then head-on swaps are resolved
-	for arrow in moving:
-		plan_move(arrow)
-	resolve_swaps(moving)
-
-	# Everyone moves at once, then arrows meeting on a tile collide
-	for arrow in moving:
-		if arrow.alive:
-			arrow.position = arrow.next_position
-
-	var destroyed: Array[Vector2i] = []
-	queue_wall_breaks(moving, destroyed)
-	resolve_collisions()
-
-	var chain_fired: Dictionary = {}
-	var batch: Array[Arrow] = moving
-	var is_chain = false
-	while true:
-		var spawned = process_interactions(batch, is_chain, chain_fired, destroyed)
-		drop_spawns_into_fired_splitters(spawned, chain_fired)
-		if spawned.is_empty():
-			break
-		var children: Array[Arrow] = []
-		for child in spawned.values():
-			arrows.push_back(child)
-			children.append(child)
-		queue_wall_breaks(children, destroyed)
-		resolve_collisions()
-		batch = children
-		is_chain = true
-
-	for cell in destroyed:
-		$InteractableLayer.erase_cell(cell)
-		obstacle_layer.erase_cell(cell)
-		$DisplayLayer.erase_cell(cell)
+	interactions_manager.process_step()
 
 	steps += 1
 	redraw_arrows()
 	if gui.stats:
 		gui.stats.set_steps(steps)
-		gui.stats.set_arrows(len(arrows))
+		gui.stats.set_arrows(len(interactions_manager.arrows))
 
 	# Win/lose is decided once per tick, so order of arrows doesn't matter.
 	# Save data is updated with the user stats for the current level
@@ -530,30 +269,14 @@ func step() -> void:
 		should_pause = false
 		show_level_complete_menu()
 		
-	elif arrows.is_empty():
+	elif interactions_manager.arrows.is_empty():
 		print("Game over!")
 		game_over = true
 		pause()
 		
 	if not game_over:
-		$LevelSfxPlayer.stream = MOVE_SOUND
-		$LevelSfxPlayer.play()
-
-
-func queue_wall_breaks(p_arrows: Array[Arrow], destroyed: Array[Vector2i]) -> void:
-	for arrow in p_arrows:
-		if not arrow.alive:
-			continue
-		if $InteractableLayer.get_cell_atlas_coords(arrow.position) == Constants.BREAKABLE_WALL \
-				and not destroyed.has(arrow.position):
-			destroyed.append(arrow.position)
-
-
-func drop_spawns_into_fired_splitters(spawn: Dictionary, chain_fired: Dictionary) -> void:
-	for cell in spawn.keys():
-		if chain_fired.has(cell) \
-				and $InteractableLayer.get_cell_atlas_coords(cell) == Constants.SPLITTER:
-			spawn.erase(cell)
+		level_sfx_player.stream = MOVE_SOUND
+		level_sfx_player.play()
 			
 
 # Passes the number of steps and total blocks used
@@ -605,12 +328,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		if not curr_level_dev_only:
 			return
 
-		var level_saver: LevelSaver = $LevelSaver
-		if not level_saver:
-			print("No level saver here.")
-		else:
-			level_saver.save_current_level(level_data)
-			print("Saved level to disk.")
+		level_saver.save_current_level(level_data)
+		print("Saved level to disk.")
 	
 func _open(packed_scene: PackedScene) -> Control:
 	build_manager.snap_back_selected_cells()

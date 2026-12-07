@@ -36,6 +36,9 @@ enum ActionType {
 	CLEAR_TAG
 }
 
+func _on_load_from_scene() -> void:
+	pass
+
 func initialise(p_gui: GUI, p_camera: InputCam):
 	gui = p_gui
 	camera = p_camera
