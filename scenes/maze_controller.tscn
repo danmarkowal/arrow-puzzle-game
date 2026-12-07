@@ -7,6 +7,8 @@
 [ext_resource type="Script" uid="uid://pv3oq8aohdl5" path="res://scripts/select_user_layer.gd" id="5_yohnu"]
 [ext_resource type="PackedScene" uid="uid://diodd6npx526h" path="res://scenes/level_saver.tscn" id="6_6157v"]
 [ext_resource type="PackedScene" uid="uid://2j1tsbd2n2p0" path="res://scenes/level_data.tscn" id="7_jadns"]
+[ext_resource type="Script" uid="uid://ct3gd8scmt5yl" path="res://scripts/level_annotations.gd" id="4_q28i6"]
+[ext_resource type="Script" uid="uid://pv3oq8aohdl5" path="res://scripts/ghost_user_layer.gd" id="5_yohnu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_q28i6"]
 texture = ExtResource("2_q8g6s")
@@ -52,12 +54,6 @@ tile_set = ExtResource("3_yohnu")
 rendering_quadrant_size = 32
 
 [node name="GhostUserLayer" type="TileMapLayer" parent="." unique_id=180754355]
-modulate = Color(1, 1, 1, 0.49019608)
-texture_filter = 1
-tile_set = ExtResource("3_yohnu")
-rendering_quadrant_size = 32
-
-[node name="SelectUserLayer" type="TileMapLayer" parent="." unique_id=1398843389]
 modulate = Color(1, 1, 1, 0.49019608)
 texture_filter = 1
 tile_set = ExtResource("3_yohnu")
