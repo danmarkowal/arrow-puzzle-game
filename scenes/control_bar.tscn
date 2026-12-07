@@ -3,7 +3,10 @@
 [ext_resource type="Script" uid="uid://nmwyhfdisjo3" path="res://scripts/control_bar.gd" id="1_8o75f"]
 [ext_resource type="Texture2D" uid="uid://glti0m8xgc0v" path="res://textures/cells.png" id="1_kom4c"]
 [ext_resource type="PackedScene" uid="uid://gx8yy30vr5sa" path="res://scenes/juicy_button.tscn" id="2_4tmid"]
+[ext_resource type="StyleBox" uid="uid://dv1eb83e7nbuh" path="res://resources/ui/control_bar_border_default.tres" id="2_8bwto"]
+[ext_resource type="StyleBox" uid="uid://4te8340dt22p" path="res://resources/ui/control_bar_border_highlighted.tres" id="2_glv4h"]
 [ext_resource type="Script" uid="uid://dwnjblsnort4t" path="res://scripts/juicy_button.gd" id="4_tuhh1"]
+[ext_resource type="PackedScene" uid="uid://bqm741fotk56t" path="res://scenes/ui_hints.tscn" id="7_ijuc3"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_h2yge"]
 atlas = ExtResource("1_kom4c")
@@ -23,39 +26,54 @@ content_margin_top = 4.0
 content_margin_right = 4.0
 content_margin_bottom = 4.0
 
-[node name="ControlBar" type="VBoxContainer" unique_id=1412192764]
+[node name="ControlBar" type="VBoxContainer" unique_id=1412192764 node_paths=PackedStringArray("link_mode_button", "buttons_container", "panel_container", "help_container")]
 offset_right = 172.0
 offset_bottom = 92.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
 script = ExtResource("1_8o75f")
+default_panel_style = ExtResource("2_8bwto")
+highlighted_panel_style = ExtResource("2_glv4h")
+link_mode_button = NodePath("ControlButtonsPanel/ControlButtonsContainer/LinkModeButton")
+buttons_container = NodePath("ControlButtonsPanel/ControlButtonsContainer")
+panel_container = NodePath("ControlButtonsPanel")
+help_container = NodePath("HelpContainer")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=782690899]
+[node name="UIHints" parent="." unique_id=1219351319 node_paths=PackedStringArray("panel_container", "hover_container") instance=ExtResource("7_ijuc3")]
+panel_container = NodePath("../ControlButtonsPanel")
+hover_container = NodePath("../ControlButtonsPanel/ControlButtonsContainer")
+
+[node name="ControlButtonsPanel" type="PanelContainer" parent="." unique_id=498083277]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_glv4h")
+
+[node name="ControlButtonsContainer" type="HBoxContainer" parent="ControlButtonsPanel" unique_id=782690899]
 layout_mode = 2
 alignment = 1
 
-[node name="PlayButton" parent="HBoxContainer" unique_id=1290810490 instance=ExtResource("2_4tmid")]
+[node name="PlayButton" parent="ControlButtonsPanel/ControlButtonsContainer" unique_id=1290810490 instance=ExtResource("2_4tmid")]
 layout_mode = 2
 
-[node name="PauseButton" parent="HBoxContainer" unique_id=1437695982 instance=ExtResource("2_4tmid")]
+[node name="PauseButton" parent="ControlButtonsPanel/ControlButtonsContainer" unique_id=1437695982 instance=ExtResource("2_4tmid")]
 layout_mode = 2
 tooltip_text = "Pause"
 icon = SubResource("AtlasTexture_h2yge")
 
-[node name="RestartButton" parent="HBoxContainer" unique_id=247275486 instance=ExtResource("2_4tmid")]
+[node name="RestartButton" parent="ControlButtonsPanel/ControlButtonsContainer" unique_id=247275486 instance=ExtResource("2_4tmid")]
 layout_mode = 2
 tooltip_text = "Restart"
 icon = SubResource("AtlasTexture_1bvp3")
 
-[node name="ClearButton" parent="HBoxContainer" unique_id=473139324 instance=ExtResource("2_4tmid")]
+[node name="ClearButton" parent="ControlButtonsPanel/ControlButtonsContainer" unique_id=473139324 instance=ExtResource("2_4tmid")]
 layout_mode = 2
 tooltip_text = "Clear"
 icon = SubResource("AtlasTexture_8o75f")
 
-[node name="LinkModeButton" parent="HBoxContainer" unique_id=495206091 instance=ExtResource("2_4tmid")]
+[node name="LinkModeButton" parent="ControlButtonsPanel/ControlButtonsContainer" unique_id=495206091 instance=ExtResource("2_4tmid")]
 layout_mode = 2
 text = "Link Blocks"
 icon = null
 
-[node name="TagDisplay" type="Button" parent="HBoxContainer/LinkModeButton" unique_id=448140593]
+[node name="TagDisplay" type="Button" parent="ControlButtonsPanel/ControlButtonsContainer/LinkModeButton" unique_id=448140593]
 layout_mode = 0
 offset_left = 115.0
 offset_top = 10.0
@@ -82,8 +100,11 @@ fit_content = true
 autowrap_mode = 0
 horizontal_alignment = 1
 
-[connection signal="pressed" from="HBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
-[connection signal="pressed" from="HBoxContainer/PauseButton" to="." method="_on_pause_button_pressed"]
-[connection signal="pressed" from="HBoxContainer/RestartButton" to="." method="_on_restart_button_pressed"]
-[connection signal="pressed" from="HBoxContainer/ClearButton" to="." method="_on_clear_button_pressed"]
-[connection signal="pressed" from="HBoxContainer/LinkModeButton" to="." method="_on_link_mode_button_pressed"]
+[node name="GrowthTimer" type="Timer" parent="." unique_id=575712410]
+wait_time = 2.0
+
+[connection signal="pressed" from="ControlButtonsPanel/ControlButtonsContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="ControlButtonsPanel/ControlButtonsContainer/PauseButton" to="." method="_on_pause_button_pressed"]
+[connection signal="pressed" from="ControlButtonsPanel/ControlButtonsContainer/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="ControlButtonsPanel/ControlButtonsContainer/ClearButton" to="." method="_on_clear_button_pressed"]
+[connection signal="pressed" from="ControlButtonsPanel/ControlButtonsContainer/LinkModeButton" to="." method="_on_link_mode_button_pressed"]

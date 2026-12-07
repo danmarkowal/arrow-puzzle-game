@@ -19,6 +19,21 @@ func _ready() -> void:
 		var stack := item_stacks[i]
 		if stack.block.atlas_coords in Constants.LINKABLE_BLOCKS and stack.get_interaction_tag() == -1:
 			push_error("Error: Toolbox has a linked block with no tag set. Index: ", i, ", type: ", stack.block.name)
+# For control hints
+var is_highlighted: bool = false
+var breathe_time: float = 0.0
+var is_resetting: bool = false
+
+var reset_speed: float = 2.0
+
+@export var default_panel_style: StyleBoxFlat
+@export var highlighted_panel_style: StyleBoxFlat
+
+@export var panel_container: PanelContainer
+
+@export var buttons_container: PanelContainer
+@export var buttons_parent: HBoxContainer
+@export var help_container: PanelContainer
 
 func init(p_item_stacks: Array[ItemStack]) -> void:
 	if len(p_item_stacks) > 9:
@@ -28,8 +43,8 @@ func init(p_item_stacks: Array[ItemStack]) -> void:
 	block_rotation = Constants.NORTH
 	
 	# Remove existing buttons
-	for child in $ButtonsContainer/Buttons.get_children():
-		$ButtonsContainer/Buttons.remove_child(child)
+	for child in buttons_parent.get_children():
+		buttons_parent.remove_child(child)
 		child.queue_free()
 	buttons.clear()
 
@@ -53,7 +68,7 @@ func init(p_item_stacks: Array[ItemStack]) -> void:
 		button.stack_selected.connect(_on_stack_selected)
 
 		# Add it
-		$ButtonsContainer/Buttons.add_child(button)
+		buttons_parent.add_child(button)
 		buttons.push_back(button)
 		button.display_count(remaining[i])
 	
@@ -65,10 +80,10 @@ func init(p_item_stacks: Array[ItemStack]) -> void:
 		
 
 func _process(_delta: float) -> void:
-	var hovered = $ButtonsContainer.get_global_rect().has_point(
-		$ButtonsContainer.get_global_mouse_position()
+	var hovered = buttons_container.get_global_rect().has_point(
+		buttons_container.get_global_mouse_position()
 	)
-	$HelpContainer.visible = hovered
+	help_container.visible = hovered
 
 
 func reset() -> void:
