@@ -710,6 +710,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		gui.toolbox.rotate_block(1)
 	elif event.is_action_pressed("RotateBlockCCW"):
 		gui.toolbox.rotate_block(-1)
+	elif event.is_action_pressed("SelectBlocksDelete") \
+	and $GhostUserLayer.is_ghosts_selected():
+		for cell in $GhostUserLayer.ghost_cells:
+			if not $GhostUserLayer.dragging_cells:
+				$UserLayer.erase_cell(cell.position)
+			gui.toolbox.change_block_count( \
+					BLOCK_REGISTRY.get_block(cell.atlas_coords), null, +1 \
+				)
+		$GhostUserLayer.stop_moving_cells()
 
 
 func can_place_block(cell: Vector2i):
