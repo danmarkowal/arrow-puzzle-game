@@ -4,10 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://gx8yy30vr5sa" path="res://scenes/juicy_button.tscn" id="2_trdhe"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n87rw"]
-content_margin_left = 8.0
-content_margin_top = 8.0
-content_margin_right = 8.0
-content_margin_bottom = 8.0
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
 bg_color = Color(0.07450981, 0.09411765, 0.14901961, 1)
 border_width_left = 4
 border_width_top = 4
@@ -105,9 +105,9 @@ fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HBoxContainer" type="HFlowContainer" parent="PanelContainer/VBoxContainer" unique_id=585339595]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=1511421898]
 layout_mode = 2
-theme_override_constants/h_separation = 48
+theme_override_constants/separation = 32
 alignment = 1
 
 [node name="Yes" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=1290810490 instance=ExtResource("2_trdhe")]
