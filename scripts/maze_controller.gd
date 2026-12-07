@@ -1,7 +1,7 @@
 extends Node2D
 
-const BLOCK_REGISTRY := preload("res://resources/block_registry.tres") as BlockRegistry
 
+const BLOCK_REGISTRY := preload("res://resources/block_registry.tres") as BlockRegistry
 
 const PLACE_BLOCK_SOUND = preload("res://audio/place_block.wav")
 const REMOVE_BLOCK_SOUND = preload("res://audio/remove_block.wav")
@@ -126,7 +126,6 @@ func update_level(offset: int) -> void:
 	if current_level + offset < 0:
 		return
 	if current_level + offset >= len(level_list.levels):
-		print("Well done! All levels completed!")
 		pause()
 		return
 	current_level += offset
@@ -432,7 +431,7 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	$ArrowLayer.clear()
 	snap_back_selected_cells()
 
-	var level:Level = scene.instantiate()
+	var level: Level = scene.instantiate()
 	level.init()
 	var build_area = level.get_node("BuildAreaLayer")
 	var level_layer = level.get_node("LevelLayer")
@@ -444,7 +443,7 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 		# Make link mode button visible
 		gui.control_bar.link_mode_button.visible = true
 		# Update interaction tag display (to show current tag)
-		var tag_display:JuicyButton = gui.control_bar.link_mode_button.get_node("TagDisplay")
+		var tag_display: JuicyButton = gui.control_bar.link_mode_button.get_node("TagDisplay")
 		tag_display.set_text("Current Tag: " + str(current_link_tag))
 
 	add_tiles(level_layer)
@@ -621,9 +620,7 @@ func step() -> void:
 	# Win/lose is decided once per tick, so order of arrows doesn't matter.
 	# Save data is updated with the user stats for the current level
 	if goal_reached:
-		print("GOAL!")
 		goal_reached = true
-		
 		SaveData.update_save_data(
 			str(current_level),
 			{
@@ -696,11 +693,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		and event.keycode >= KEY_0 and event.keycode <= KEY_9:
 			# Ordinarily hitting 0 - 9 selects block from toolbox
 			# In linking mode, it changes linking tag
-			if (linking_mode):
+			if linking_mode:
 				select_tag_from_keybind(event)
 			else:
 				select_block_from_keybind(event)
-				gui.toolbox.deselect()
 			snap_back_selected_cells()
 	
 	if event.is_action_pressed("PauseToggle"):
@@ -753,7 +749,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		for cell in $GhostUserLayer.ghost_cells:
 			if not $GhostUserLayer.dragging_cells:
 				$UserLayer.erase_cell(cell.position)
-			gui.toolbox.change_block_count( \
+			gui.toolbox.change_block_count(\
 					BLOCK_REGISTRY.get_block(cell.atlas_coords), null, +1 \
 				)
 		$GhostUserLayer.stop_moving_cells()
@@ -783,7 +779,8 @@ func select_block_from_keybind(event: InputEvent) -> void:
 			buttons[index].pressed.emit()
 		else:
 			gui.toolbox.deselect()
-		$SelectUserLayer.clear_highlighted_cells()
+		$GhostUserLayer.clear_ghost_blocks()
+
 
 func select_tag_from_keybind(event: InputEvent) -> void:
 	var selected_tag: int = event.keycode - KEY_0
