@@ -1,6 +1,5 @@
 extends Node2D
 
-
 const BLOCK_REGISTRY := preload("res://resources/block_registry.tres") as BlockRegistry
 
 
@@ -29,18 +28,26 @@ var playing: bool = false
 var goal_reached: bool = false
 var game_over: bool = false
 var editable: bool = true
+var curr_level_dev_only: bool = false
 var steps: int = 0
 var action: ActionType = ActionType.NONE
-var level_cell_data: Dictionary[Vector2i, BlockData]
 var start_time: int = 0
 var overlay: Control
 var should_pause: bool
+
+@onready
+var level_data: LevelData = $LevelData
+
+var linking_mode: bool = false
+var current_link_tag: int = 0
 
 
 enum ActionType {
 	NONE = -1,
 	PLACE_BLOCK,
-	DELETE_BLOCK
+	DELETE_BLOCK,
+	PLACE_TAG,
+	CLEAR_TAG
 }
 
 
@@ -83,6 +90,12 @@ func pause() -> void:
 	$UiSfxPlayer.stream = PAUSE_SOUND
 	$UiSfxPlayer.play()
 
+func toggle_linking_mode() -> void:
+	linking_mode = not linking_mode
+	gui.toolbox.deselect()
+	gui.toolbox.visible = not linking_mode
+	print("Toggled Linking Mode to: ", linking_mode)
+
 
 func restart(first_load: bool) -> void:
 	if level_list.levels.is_empty():
@@ -103,6 +116,7 @@ func clear() -> void:
 		return
 	snap_back_selected_cells()
 	$UserLayer.clear()
+	level_data.reset_level_data()
 	gui.toolbox.reset()
 	$UiSfxPlayer.stream = CLEAR_SOUND
 	$UiSfxPlayer.play()
@@ -142,6 +156,7 @@ func setup() -> void:
 	gui.control_bar.pause.connect(pause)
 	gui.control_bar.clear.connect(clear)
 	gui.control_bar.restart.connect(restart.bind(false))
+	gui.control_bar.toggle_linking_mode.connect(toggle_linking_mode)
 	gui.level_select.next.connect(next_level)
 	gui.level_select.previous.connect(previous_level)
 	gui.pause_button.pressed.connect(_on_pause_pressed)
@@ -288,14 +303,16 @@ func split_arrow(arrow: Arrow, spawn: Dictionary) -> void:
 func teleport_arrow(arrow: Arrow, spawn: Dictionary) -> void:
 	# We assume that the arrow is inside the teleporter block
 	var portal_coords := arrow.position
+	var cell_data := level_data.level_cell_data
 	# Fetch tag of this portal
-	var tag = level_cell_data.get(portal_coords).interaction_tag
+	var tag = cell_data.get(portal_coords).interaction_tag
+
 	# Find its corresponding portal
 	var other_portal_coords = null
 
-	for key in level_cell_data.keys():
-		if level_cell_data[key].cell_type_id == Constants.TELEPORTER:
-			if level_cell_data[key].interaction_tag == tag and key != portal_coords:
+	for key in cell_data.keys():
+		if cell_data[key].cell_type_id == Constants.TELEPORTER:
+			if cell_data[key].interaction_tag == tag and key != portal_coords:
 				# If other portal has already been found, then we have more than 2 portals on the same tag
 				if other_portal_coords != null:
 					push_error("ERROR: More than 2 portals on one tag.")
@@ -396,6 +413,8 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	editable = true
 	steps = 0
 	pause()
+
+	gui.control_bar.link_mode_button.visible = false
 	
 	if SaveData.save_data == null:
 		SaveData.load_save_data()
@@ -412,11 +431,18 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	$ArrowLayer.clear()
 	snap_back_selected_cells()
 
-	var level := scene.instantiate() as Level
+	var level:Level = scene.instantiate()
 	level.init()
 	var build_area = level.get_node("BuildAreaLayer")
 	var level_layer = level.get_node("LevelLayer")
-	var level_data = level_layer.get_node("LevelData")
+
+	curr_level_dev_only = level.dev_only
+	if (level.dev_only):
+		# Make link mode button visible
+		gui.control_bar.link_mode_button.visible = true
+		# Update interaction tag display (to show current tag)
+		var tag_display:JuicyButton = gui.control_bar.link_mode_button.get_node("TagDisplay")
+		tag_display.set_text("Current Tag: " + str(current_link_tag))
 
 	add_tiles(level_layer)
 
@@ -431,13 +457,7 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 		# calculated
 		set_camera_position()
 
-	# Load interactable cell data into the maze controller
-	level_data.scan_level_layer()
-	level_cell_data = level_data.interactable_cell_data
-
-	# Draw annotations on interactable cells
-	$DisplayLayer/LevelAnnotations.cell_data = level_cell_data
-	$DisplayLayer/LevelAnnotations.queue_redraw()
+		level_data.init_level_data(level)
 
 	# The instantiated scene is never added to the tree, so we free it
 	level.free()
@@ -445,7 +465,6 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	if gui.stats:
 		gui.stats.set_steps(steps)
 		gui.stats.set_arrows(len(arrows))
-
 
 func set_camera_position() -> void:
 	var layers = [$DisplayLayer, $ArrowLayer, $BuildAreaLayer]
@@ -489,6 +508,10 @@ func process_mouse_edit() -> void:
 				$EditorSfxPlayer.stream = REMOVE_BLOCK_SOUND
 				$EditorSfxPlayer.pitch_scale = 1.0 + randf_range(0.0, 0.1)
 				$EditorSfxPlayer.play()
+		ActionType.PLACE_TAG:
+			level_data.on_place_tag(cell, current_link_tag)
+		ActionType.CLEAR_TAG:
+			level_data.on_clear_tag(cell)
 
 
 func process_selected_blocks() -> void:
@@ -665,21 +688,16 @@ func _process(_delta: float) -> void:
 	if not camera.is_dragging() and editable:
 		process_selected_blocks()
 
-
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and editable \
 		and event.pressed and not event.echo \
 		and event.keycode >= KEY_0 and event.keycode <= KEY_9:
-		var buttons = gui.toolbox.get_buttons()
-		var index = event.keycode - KEY_1
-		if event.keycode == KEY_0:
-			index = 9
-		if index >= 0 and index < buttons.size():
-			var currently_pressed = buttons[index].button_pressed
-			buttons[index].button_pressed = not currently_pressed
-			if buttons[index].button_pressed:
-				buttons[index].pressed.emit()
+			# Ordinarily hitting 0 - 9 selects block from toolbox
+			# In linking mode, it changes linking tag
+			if (linking_mode):
+				select_tag_from_keybind(event)
 			else:
+				select_block_from_keybind(event)
 				gui.toolbox.deselect()
 			snap_back_selected_cells()
 	
@@ -701,10 +719,25 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("PrevLevel"):
 		previous_level()
 	elif event.is_action_pressed("PlaceBlock", false, true) and \
-		not camera.is_dragging() and editable:
-		action = ActionType.PLACE_BLOCK
-	elif event.is_action_pressed("DeleteBlock", false, true) and editable:
+		not camera.is_dragging() and editable and \
+		not linking_mode:
+			action = ActionType.PLACE_BLOCK
+
+	# If in linking mode, left click places interaction tags instead of blocks
+	elif event.is_action_pressed("PlaceBlock", false, true) and \
+		not camera.is_dragging() and editable and \
+		linking_mode:
+			action = ActionType.PLACE_TAG
+
+	elif event.is_action_pressed("DeleteBlock", false, true) and editable \
+	and not linking_mode:
 		action = ActionType.DELETE_BLOCK
+	
+	# If in linking mode, right click clears interaction tags instead of blocks
+	elif event.is_action_pressed("DeleteBlock", false, true) and editable \
+	and linking_mode:
+		action = ActionType.CLEAR_TAG
+
 	elif event.is_action_released("PlaceBlock") \
 		or event.is_action_released("DeleteBlock") \
 		or camera.is_dragging():
@@ -723,12 +756,46 @@ func _unhandled_input(event: InputEvent) -> void:
 				)
 		$GhostUserLayer.stop_moving_cells()
 
+	# Dev levels - level creator, keybind to save level to disk
+	elif event.is_action_pressed("SaveLayer_Dev"):
+		if not curr_level_dev_only:
+			return
+
+		var level_saver: LevelSaver = $LevelSaver
+		if not level_saver:
+			print("No level saver here.")
+		else:
+			level_saver.save_current_level(level_data)
+			print("Saved level to disk.")
+
+
+func select_block_from_keybind(event: InputEvent) -> void:
+	var buttons = gui.toolbox.get_buttons()
+	var index = event.keycode - KEY_1
+	if event.keycode == KEY_0:
+		index = 9
+	if index >= 0 and index < buttons.size():
+		var currently_pressed = buttons[index].button_pressed
+		buttons[index].button_pressed = not currently_pressed
+		if buttons[index].button_pressed:
+			buttons[index].pressed.emit()
+		else:
+			gui.toolbox.deselect()
+		$SelectUserLayer.clear_highlighted_cells()
+
+func select_tag_from_keybind(event: InputEvent) -> void:
+	var selected_tag: int = event.keycode - KEY_0
+	print("Selected tag: ", selected_tag)
+	current_link_tag = selected_tag
+
+	gui.control_bar.update_tag_display(selected_tag)
 
 func can_place_block(cell: Vector2i):
 	# Player can only place blocks in the buildable area
 	if cell not in $BuildAreaLayer.get_used_cells():
 		return false
 	# Player cannot place blocks in occupied cells
+	# Doesn't check the user layer - players CAN overwrite their own blocks to replace them.
 	var layers = [$InteractableLayer, $ObstacleLayer, $ArrowLayer]
 	for layer in layers:
 		if layer.get_cell_atlas_coords(cell) != Constants.EMPTY:
@@ -753,8 +820,11 @@ func place_block(cell: Vector2i) -> bool:
 
 	$UserLayer.set_cell(cell, 0, selected.atlas_coords, gui.toolbox.block_rotation)
 	gui.toolbox.change_selected_count(-1)
-	return true
 
+	# Update level data
+	level_data.process_block_update(cell, LevelData.UPDATE.PLACE, existing_atlas_coords, selected.atlas_coords)
+
+	return true
 
 func delete_block(cell: Vector2i) -> bool:
 	var atlas_coords = $UserLayer.get_cell_atlas_coords(cell)
@@ -763,6 +833,9 @@ func delete_block(cell: Vector2i) -> bool:
 	var existing_block = BLOCK_REGISTRY.get_block(atlas_coords)
 	$UserLayer.erase_cell(cell)
 	gui.toolbox.change_block_count(existing_block, null, +1)
+
+	# Remove from cell data
+	level_data.process_block_update(cell, LevelData.UPDATE.REMOVE, Vector2.ZERO, Vector2.ZERO) # The vector passed in for remove doesn't do anything
 	return true
 
 	

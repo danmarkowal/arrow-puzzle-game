@@ -3,6 +3,10 @@
 [ext_resource type="Script" uid="uid://biusobsai88wl" path="res://scripts/maze_controller.gd" id="1_q8g6s"]
 [ext_resource type="Texture2D" uid="uid://glti0m8xgc0v" path="res://textures/cells.png" id="2_q8g6s"]
 [ext_resource type="TileSet" uid="uid://8caent6sdiiw" path="res://resources/maze_tile_set.tres" id="3_yohnu"]
+[ext_resource type="PackedScene" uid="uid://k4a7l1jfcc8s" path="res://scenes/level_annotations.tscn" id="4_ia5qq"]
+[ext_resource type="Script" uid="uid://pv3oq8aohdl5" path="res://scripts/select_user_layer.gd" id="5_yohnu"]
+[ext_resource type="PackedScene" uid="uid://diodd6npx526h" path="res://scenes/level_saver.tscn" id="6_6157v"]
+[ext_resource type="PackedScene" uid="uid://2j1tsbd2n2p0" path="res://scenes/level_data.tscn" id="7_jadns"]
 [ext_resource type="Script" uid="uid://ct3gd8scmt5yl" path="res://scripts/level_annotations.gd" id="4_q28i6"]
 [ext_resource type="Script" uid="uid://pv3oq8aohdl5" path="res://scripts/ghost_user_layer.gd" id="5_yohnu"]
 
@@ -42,8 +46,7 @@ rendering_quadrant_size = 32
 [node name="DisplayLayer" type="TileMapLayer" parent="." unique_id=1478525146]
 tile_set = ExtResource("3_yohnu")
 
-[node name="LevelAnnotations" type="Node2D" parent="DisplayLayer" unique_id=172682916]
-script = ExtResource("4_q28i6")
+[node name="LevelAnnotations" parent="DisplayLayer" unique_id=1514462791 instance=ExtResource("4_ia5qq")]
 
 [node name="ArrowLayer" type="TileMapLayer" parent="." unique_id=440632675]
 texture_filter = 1
@@ -65,3 +68,7 @@ bus = &"SFX"
 
 [node name="UiSfxPlayer" type="AudioStreamPlayer" parent="." unique_id=154880403]
 bus = &"SFX"
+
+[node name="LevelSaver" parent="." unique_id=2026655882 instance=ExtResource("6_6157v")]
+
+[node name="LevelData" parent="." unique_id=2049980690 instance=ExtResource("7_jadns")]
