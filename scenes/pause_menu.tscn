@@ -112,7 +112,7 @@ icon = null
 hover_target = 1.025
 pressed_target = 1.075
 
-[node name="LevelSelect" parent="Panel/VBoxContainer/Container" unique_id=1610693977 instance=ExtResource("2_myx47")]
+[node name="SelectLevel" parent="Panel/VBoxContainer/Container" unique_id=1610693977 instance=ExtResource("2_myx47")]
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -151,7 +151,16 @@ icon = null
 hover_target = 1.025
 pressed_target = 1.075
 
+[node name="Overlays" type="Control" parent="." unique_id=903203574]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
 [connection signal="pressed" from="Panel/VBoxContainer/Container/Continue" to="." method="_on_continue_pressed"]
-[connection signal="pressed" from="Panel/VBoxContainer/Container/LevelSelect" to="." method="_on_level_select_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/Container/SelectLevel" to="." method="_on_level_select_pressed"]
 [connection signal="pressed" from="Panel/VBoxContainer/Container/Options" to="." method="_on_options_pressed"]
 [connection signal="pressed" from="Panel/VBoxContainer/Container/MainMenu" to="." method="_on_main_menu_pressed"]

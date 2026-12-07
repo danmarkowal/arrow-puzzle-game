@@ -89,11 +89,6 @@ func make_button(i: int) -> Button:
 func _on_button_pressed(index: int) -> void:
 	if index == 0 or SaveData.save_data.has(str(index - 1)):
 		level_chosen.emit(index)
-		toggle_visibility()
-
-
-func toggle_visibility() -> void:
-	visible = not visible
 
 
 func _unhandled_input(event: InputEvent) -> void:
