@@ -27,32 +27,24 @@ var arrows: Array[Arrow] = []
 var playing: bool = false
 var goal_reached: bool = false
 var game_over: bool = false
-var editable: bool = true
+
+# var editable: bool = true
 var curr_level_dev_only: bool = false
+
 var steps: int = 0
-var action: ActionType = ActionType.NONE
 var start_time: int = 0
 var overlay: Control
 var should_pause: bool
 
-@onready
-var level_data: LevelData = $LevelData
+@onready var level_data: LevelData = $LevelData
+@onready var build_manager: BuildManager = $BuildManager
 
-@onready
-var ghost_layer: GhostUserLayer = $GhostUserLayer
+@onready var obstacle_layer: TileMapLayer = $ObstacleLayer
+@onready var build_area_layer: TileMapLayer = $BuildAreaLayer
+@onready var user_layer: TileMapLayer = $UserLayer
 
-
-var linking_mode: bool = false
-var current_link_tag: int = 0
-
-
-enum ActionType {
-	NONE = -1,
-	PLACE_BLOCK,
-	DELETE_BLOCK,
-	PLACE_TAG,
-	CLEAR_TAG
-}
+@onready var interactable_layer: TileMapLayer = $InteractableLayer
+@onready var display_layer: TileMapLayer = $DisplayLayer
 
 
 func add_tiles(src_layer: TileMapLayer):
@@ -64,23 +56,22 @@ func add_tiles(src_layer: TileMapLayer):
 			arrows.push_back(Arrow.new(cell, block_rotation))
 			continue
 		if block.has_flags(BlockResource.TypeFlagBits.OBSTACLE):
-			$ObstacleLayer.set_cell(cell, 0, block.atlas_coords, block_rotation)
+			obstacle_layer.set_cell(cell, 0, block.atlas_coords, block_rotation)
 		if block.has_flags(BlockResource.TypeFlagBits.INTERACTABLE):
-			$InteractableLayer.set_cell(cell, 0, block.atlas_coords, block_rotation)
-		$DisplayLayer.set_cell(cell, 0, block.atlas_coords, block_rotation)
+			interactable_layer.set_cell(cell, 0, block.atlas_coords, block_rotation)
+		display_layer.set_cell(cell, 0, block.atlas_coords, block_rotation)
 	redraw_arrows()
 
 
 func play() -> void:
 	if playing or goal_reached or game_over:
 		return
-	snap_back_selected_cells()
+	build_manager.snap_back_selected_cells()
 	# Only add the user tiles once, when the user first presses play without a reset
-	if editable:
-		add_tiles($UserLayer)
-		editable = false
-		$BuildAreaLayer.visible = false
-		$UserLayer.visible = false
+	if build_manager.editable:
+		add_tiles(build_manager.user_layer)
+		build_manager.play()
+
 	playing = true
 	start_time = Time.get_ticks_usec()
 	$UiSfxPlayer.stream = PLAY_SOUND
@@ -94,37 +85,17 @@ func pause() -> void:
 	$UiSfxPlayer.stream = PAUSE_SOUND
 	$UiSfxPlayer.play()
 
-func toggle_linking_mode() -> void:
-	linking_mode = not linking_mode
-	gui.toolbox.deselect()
-	gui.toolbox.visible = not linking_mode
-	print("Toggled Linking Mode to: ", linking_mode)
-
-
 func restart(first_load: bool) -> void:
 	if level_list.levels.is_empty():
 		push_warning("No level scenes assigned.")
 		return
-	if not first_load and editable:
+	if not first_load and build_manager.editable:
 		# No need to restart in this case
 		return
 	load_level_from_scene(level_list.levels[current_level], first_load)
 	if not first_load:
 		$UiSfxPlayer.stream = RESTART_SOUND
 		$UiSfxPlayer.play()
-
-
-func clear() -> void:
-	# Can't clear or nothing to clear 
-	if not editable or $UserLayer.get_used_cells().size() == 0:
-		return
-	snap_back_selected_cells()
-	$UserLayer.clear()
-	level_data.reset_level_data()
-	gui.toolbox.reset()
-	$UiSfxPlayer.stream = CLEAR_SOUND
-	$UiSfxPlayer.play()
-
 
 func update_level(offset: int) -> void:
 	if current_level + offset < 0:
@@ -152,14 +123,18 @@ func _ready() -> void:
 	if GameState.start_level >= 0:
 		current_level = GameState.start_level
 		GameState.start_level = -1
+
+	# Initialise build manager
+	build_manager.initialise(gui, camera)
+
 	call_deferred("setup")
 
 func setup() -> void:
 	gui.control_bar.play.connect(play)
 	gui.control_bar.pause.connect(pause)
-	gui.control_bar.clear.connect(clear)
+	gui.control_bar.clear.connect(build_manager.clear)
 	gui.control_bar.restart.connect(restart.bind(false))
-	gui.control_bar.toggle_linking_mode.connect(toggle_linking_mode)
+	gui.control_bar.toggle_linking_mode.connect(build_manager.toggle_linking_mode)
 	gui.level_select.next.connect(next_level)
 	gui.level_select.previous.connect(previous_level)
 	gui.pause_button.pressed.connect(_on_pause_pressed)
@@ -169,10 +144,10 @@ func setup() -> void:
 func is_free(arrow: Arrow, relative_dir: int, spawned: bool = false) -> bool:
 	var cell := arrow.look(relative_dir)
 	var desired_facing := arrow.relative_to_cardinal(relative_dir)
-	var cell_type: Vector2i = $ObstacleLayer.get_cell_atlas_coords(cell)
+	var cell_type: Vector2i = obstacle_layer.get_cell_atlas_coords(cell)
 	# Assume that the cell alternative id corresponds to its cardinal facing
 	# direction
-	var cell_facing = $ObstacleLayer.get_cell_alternative_tile(cell)
+	var cell_facing = obstacle_layer.get_cell_alternative_tile(cell)
 	match cell_type:
 		Constants.ONE_WAY_WALL, Constants.PLACEABLE_ONE_WAY_WALL:
 			# We only want arrow to go through one-way walls if their facing direction is aligned
@@ -413,7 +388,7 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	playing = false
 	goal_reached = false
 	game_over = false
-	editable = true
+	build_manager.editable = true
 	steps = 0
 	pause()
 
@@ -426,14 +401,14 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	# Logical layers
 	arrows.clear()
 	$InteractableLayer.clear()
-	$ObstacleLayer.clear()
+	obstacle_layer.clear()
 	
 	# Visible layers
-	$BuildAreaLayer.visible = true
-	$UserLayer.visible = true
+	build_area_layer.visible = true
+	user_layer.visible = true
 	$DisplayLayer.clear()
 	$ArrowLayer.clear()
-	snap_back_selected_cells()
+	build_manager.snap_back_selected_cells()
 
 	var level: Level = scene.instantiate()
 	level.init()
@@ -448,16 +423,16 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 		gui.control_bar.link_mode_button.visible = true
 		# Update interaction tag display (to show current tag)
 		var tag_display: JuicyButton = gui.control_bar.link_mode_button.get_node("TagDisplay")
-		tag_display.set_text("Current Tag: " + str(current_link_tag))
+		tag_display.set_text("Current Tag: " + str(build_manager.current_link_tag))
 
 	add_tiles(level_layer)
 
 	if first_load:
 		# Only clear the user layer if we are starting a fresh level
-		$UserLayer.clear()
-		$BuildAreaLayer.clear()
+		user_layer.clear()
+		build_area_layer.clear()
 		for cell in build_area.get_used_cells():
-			$BuildAreaLayer.set_cell(cell, 0, Constants.BUILD_AREA)
+			build_area_layer.set_cell(cell, 0, Constants.BUILD_AREA)
 		gui.toolbox.init(level.item_stacks)
 		# This has to be set after cells are copied so the center is correctly
 		# calculated
@@ -473,7 +448,7 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 		gui.stats.set_arrows(len(arrows))
 
 func set_camera_position() -> void:
-	var layers = [$DisplayLayer, $ArrowLayer, $BuildAreaLayer]
+	var layers = [$DisplayLayer, $ArrowLayer, build_area_layer]
 	var used_rect = Rect2i()
 	for layer in layers:
 		used_rect = used_rect.merge(layer.get_used_rect())
@@ -490,104 +465,6 @@ func copy_cell(cell: Vector2i, from: TileMapLayer, to: TileMapLayer) -> void:
 		from.get_cell_source_id(cell),
 		from.get_cell_atlas_coords(cell),
 		from.get_cell_alternative_tile(cell))
-
-
-func process_mouse_edit() -> void:
-	gui.mouse_behavior_recursive = \
-	 Control.MOUSE_BEHAVIOR_DISABLED if camera.is_dragging() else Control.MOUSE_BEHAVIOR_ENABLED
-	var cell = $UserLayer.local_to_map(get_global_mouse_position())
-	var hover: Cell = null
-	if editable and action != ActionType.DELETE_BLOCK and can_place_block(cell) and not camera.is_dragging() \
-		and not ghost_layer.dragging_cells and not Input.is_action_pressed("SelectBlocks"):
-		hover = get_ghost_block(cell)
-	ghost_layer.set_hover_block(hover)
-	if not editable:
-		return
-	match action:
-		ActionType.PLACE_BLOCK:
-			if can_place_block(cell) and place_block(cell):
-				$EditorSfxPlayer.stream = PLACE_BLOCK_SOUND
-				$EditorSfxPlayer.pitch_scale = 1.0 + randf_range(0.0, 0.1)
-				$EditorSfxPlayer.play()
-		ActionType.DELETE_BLOCK:
-			if delete_block(cell):
-				$EditorSfxPlayer.stream = REMOVE_BLOCK_SOUND
-				$EditorSfxPlayer.pitch_scale = 1.0 + randf_range(0.0, 0.1)
-				$EditorSfxPlayer.play()
-		ActionType.PLACE_TAG:
-			level_data.on_place_tag(cell, current_link_tag)
-		ActionType.CLEAR_TAG:
-			level_data.on_clear_tag(cell)
-
-
-func process_selected_blocks() -> void:
-	if Input.is_action_just_pressed("SelectBlocks"):
-		# Deselect currently held block when starting to select blocks
-		gui.toolbox.deselect()
-		ghost_layer.clear_render_targets()
-		ghost_layer.set_select_rect(true)
-	elif Input.is_action_pressed("SelectBlocks"):
-		ghost_layer.set_select_rect(false)
-		var intersecting_pos := get_cells_intersecting_select_rect()
-		var intersecting_cells: Array[Cell]
-		for pos in intersecting_pos:
-			var atlas_coords: Vector2i = $UserLayer.get_cell_atlas_coords(pos)
-			var block_rotation: int = $UserLayer.get_cell_alternative_tile(pos)
-			var block_data: BlockData = level_data.get_block_data_at(pos)
-			intersecting_cells.append(Cell.new(pos, atlas_coords, block_rotation, block_data))
-		ghost_layer.set_ghost_blocks(intersecting_cells)
-	elif Input.is_action_just_released("SelectBlocks"):
-		ghost_layer.clear_select_rect()
-	elif ghost_layer.is_ghosts_selected():
-		if Input.is_action_just_pressed("DeleteBlock", true):
-			snap_back_selected_cells()
-		elif Input.is_action_just_pressed("PlaceBlock", true):
-			var mouse_pos = get_global_mouse_position()
-			if ghost_layer.in_ghost_cells(mouse_pos):
-				ghost_layer.start_moving_cells(mouse_pos)
-				for cell_pos in ghost_layer.original_cells:
-					$UserLayer.erase_cell(cell_pos)
-			else:
-				ghost_layer.stop_moving_cells()
-		elif Input.is_action_pressed("PlaceBlock", true) and ghost_layer.dragging_cells:
-			ghost_layer.move_selected_cells(get_global_mouse_position())
-		elif Input.is_action_just_released("PlaceBlock", true) and ghost_layer.dragging_cells:
-			release_ghost_blocks()
-
-func release_ghost_blocks() -> void:
-	# Everything must be placeable, otherwise it's a partially illegal place - then we snap back
-	if not (ghost_layer.ghost_cells.all(
-			( func (cell: Cell): return can_place_block(cell.position)))
-		):
-		snap_back_selected_cells()
-		return
-
-	# Clear the data from the old positions of all cells
-	for old_pos in ghost_layer.original_cells:
-		level_data.clear_data_at(old_pos)
-
-	for i in range(len(ghost_layer.ghost_cells)):
-		var cell: Cell = ghost_layer.ghost_cells[i]
-		delete_block(cell.position)
-		level_data.process_block_move(cell, cell.position)
-
-		$UserLayer.set_cell(cell.position, 0, cell.atlas_coords, cell.block_rotation)
-	ghost_layer.stop_moving_cells()
-
-func snap_back_selected_cells():
-	if ghost_layer.dragging_cells:
-		for i in ghost_layer.ghost_cells.size():
-			var cell = ghost_layer.ghost_cells[i]
-			var original_pos = ghost_layer.original_cells[i]
-			$UserLayer.set_cell(original_pos, 0, cell.atlas_coords, cell.block_rotation)
-	ghost_layer.stop_moving_cells()
-
-
-func get_ghost_block(cell: Vector2i) -> Cell:
-	if not gui.toolbox.has_remaining():
-		return null
-	var selected := gui.toolbox.get_selected_block()
-	return Cell.new(cell, selected.atlas_coords, gui.toolbox.block_rotation)
 
 
 func step() -> void:
@@ -627,7 +504,7 @@ func step() -> void:
 
 	for cell in destroyed:
 		$InteractableLayer.erase_cell(cell)
-		$ObstacleLayer.erase_cell(cell)
+		obstacle_layer.erase_cell(cell)
 		$DisplayLayer.erase_cell(cell)
 
 	steps += 1
@@ -684,7 +561,7 @@ func drop_spawns_into_fired_splitters(spawn: Dictionary, chain_fired: Dictionary
 func show_level_complete_menu() -> void:
 	var menu := _open(LEVEL_COMPLETE_MENU)
 	menu.set_steps(steps)
-	menu.set_blocks($UserLayer.get_used_cells().size())
+	menu.set_blocks(user_layer.get_used_cells().size())
 	menu.next.connect(func() -> void:
 		_resume()
 		next_level())
@@ -701,77 +578,27 @@ func _process(_delta: float) -> void:
 	if playing and elapsed >= 1_000_000 * step_time:
 		step()
 		start_time = Time.get_ticks_usec()
-	process_mouse_edit()
-	
-	if not camera.is_dragging() and editable:
-		process_selected_blocks()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and editable \
-		and event.pressed and not event.echo \
-		and event.keycode >= KEY_0 and event.keycode <= KEY_9:
-			# Ordinarily hitting 0 - 9 selects block from toolbox
-			# In linking mode, it changes linking tag
-			if linking_mode:
-				select_tag_from_keybind(event)
-			else:
-				select_block_from_keybind(event)
-			snap_back_selected_cells()
-	
 	if event.is_action_pressed("PauseToggle"):
 		if playing:
 			pause()
 		else:
 			play()
+
 	elif event.is_action_pressed("PauseMenuToggle"):
 		should_pause = true
 		_open(PAUSE_MENU)
 		return
-	elif event.is_action_pressed("Clear"):
-		clear()
+
 	elif event.is_action_pressed("Restart"):
 		restart(false)
+
 	elif event.is_action_pressed("NextLevel"):
 		next_level()
+
 	elif event.is_action_pressed("PrevLevel"):
 		previous_level()
-	elif event.is_action_pressed("PlaceBlock", false, true) and \
-		not camera.is_dragging() and editable and \
-		not linking_mode:
-			action = ActionType.PLACE_BLOCK
-
-	# If in linking mode, left click places interaction tags instead of blocks
-	elif event.is_action_pressed("PlaceBlock", false, true) and \
-		not camera.is_dragging() and editable and \
-		linking_mode:
-			action = ActionType.PLACE_TAG
-
-	elif event.is_action_pressed("DeleteBlock", false, true) and editable \
-	and not linking_mode:
-		action = ActionType.DELETE_BLOCK
-	
-	# If in linking mode, right click clears interaction tags instead of blocks
-	elif event.is_action_pressed("DeleteBlock", false, true) and editable \
-	and linking_mode:
-		action = ActionType.CLEAR_TAG
-
-	elif event.is_action_released("PlaceBlock") \
-		or event.is_action_released("DeleteBlock") \
-		or camera.is_dragging():
-		action = ActionType.NONE
-	elif event.is_action_pressed("RotateBlockCW"):
-		gui.toolbox.rotate_block(1)
-	elif event.is_action_pressed("RotateBlockCCW"):
-		gui.toolbox.rotate_block(-1)
-	elif event.is_action_pressed("SelectBlocksDelete") \
-	and ghost_layer.is_ghosts_selected():
-		for cell in ghost_layer.ghost_cells:
-			if not ghost_layer.dragging_cells:
-				$UserLayer.erase_cell(cell.position)
-			gui.toolbox.change_block_count(\
-					BLOCK_REGISTRY.get_block(cell.atlas_coords), null, +1 \
-				)
-		ghost_layer.stop_moving_cells()
 
 	# Dev levels - level creator, keybind to save level to disk
 	elif event.is_action_pressed("SaveLayer_Dev"):
@@ -784,97 +611,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		else:
 			level_saver.save_current_level(level_data)
 			print("Saved level to disk.")
-
-
-func select_block_from_keybind(event: InputEvent) -> void:
-	var buttons = gui.toolbox.get_buttons()
-	var index = event.keycode - KEY_1
-	if event.keycode == KEY_0:
-		index = 9
-	if index >= 0 and index < buttons.size():
-		var currently_pressed = buttons[index].button_pressed
-		buttons[index].button_pressed = not currently_pressed
-		if buttons[index].button_pressed:
-			buttons[index].pressed.emit()
-		else:
-			gui.toolbox.deselect()
-		$GhostUserLayer.clear_ghost_blocks()
-
-
-func select_tag_from_keybind(event: InputEvent) -> void:
-	var selected_tag: int = event.keycode - KEY_0
-	print("Selected tag: ", selected_tag)
-	current_link_tag = selected_tag
-
-	gui.control_bar.update_tag_display(selected_tag)
-
-func can_place_block(cell: Vector2i):
-	# Player can only place blocks in the buildable area
-	if cell not in $BuildAreaLayer.get_used_cells():
-		return false
-	# Player cannot place blocks in occupied cells
-	# Doesn't check the user layer - players CAN overwrite their own blocks to replace them.
-	var layers = [$InteractableLayer, $ObstacleLayer, $ArrowLayer]
-	for layer in layers:
-		if layer.get_cell_atlas_coords(cell) != Constants.EMPTY:
-			return false
-	return true
-
-
-func place_block(cell: Vector2i) -> bool:
-	if not gui.toolbox.has_remaining():
-		return false
-	var selected = gui.toolbox.get_selected_block()
-	var existing_atlas_coords = $UserLayer.get_cell_atlas_coords(cell)
-	if existing_atlas_coords != Constants.EMPTY:
-		# Only look up the block once we know the cell isn't empty
-		var existing_block = BLOCK_REGISTRY.get_block(existing_atlas_coords)
-		var existing_rotation = $UserLayer.get_cell_alternative_tile(cell)
-		# Do not replace with the same block as useless
-		if existing_block == selected and existing_rotation == gui.toolbox.block_rotation:
-			return false
-		# Put back the existing block when replacing it
-		var placed_stack_data:ItemStackData = level_data.get_stack_data_at(cell)
-		gui.toolbox.change_block_count(existing_block, placed_stack_data, +1)
-
-	$UserLayer.set_cell(cell, 0, selected.atlas_coords, gui.toolbox.block_rotation)
-	gui.toolbox.change_selected_count(-1)
-
-	# Update level data
-	level_data.process_block_place(cell, existing_atlas_coords, gui.toolbox.get_selected_stack())
-
-	return true
-
-func delete_block(cell: Vector2i) -> bool:
-	var atlas_coords = $UserLayer.get_cell_atlas_coords(cell)
-	if atlas_coords == Constants.EMPTY:
-		return false
-	var existing_block = BLOCK_REGISTRY.get_block(atlas_coords)
-	$UserLayer.erase_cell(cell)
-
-	# Get interaction tag at that cell so we can update the right stack item
-	var placed_stack_data:ItemStackData = level_data.get_stack_data_at(cell)
-
-	gui.toolbox.change_block_count(existing_block, placed_stack_data, +1)
-
-	# Remove from cell data
-	level_data.process_block_remove(cell)
-	return true
-
-
-
-func get_cells_intersecting_select_rect() -> Array[Vector2i]:
-	var intersect_cells: Array[Vector2i]
-	var cell_size := Vector2(ghost_layer.tile_set.tile_size)
-	for cell in $UserLayer.get_used_cells():
-		var cell_rect = Rect2(Vector2(cell) * cell_size, cell_size)
-		if ghost_layer.select_rect.intersects(cell_rect):
-			intersect_cells.push_back(cell)
-	return intersect_cells
-	
 	
 func _open(packed_scene: PackedScene) -> Control:
-	snap_back_selected_cells()
+	build_manager.snap_back_selected_cells()
 	overlay = packed_scene.instantiate()
 	ui_layer.add_child(overlay)
 	overlay.closed.connect(_resume)
