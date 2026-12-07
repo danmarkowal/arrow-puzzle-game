@@ -4,7 +4,7 @@ signal level_chosen(scene_index: int)
 signal closed
 
 const MIN_CELL_SIZE = Vector2(120, 100)
-const PADLOCK_ICON: Texture2D = preload("res://resources/padlock.png")
+const PADLOCK_ICON: Texture2D = preload("res://textures/padlock.png")
 const LEVEL_LIST = preload("res://resources/main_level_list.tres")
 const JUICY_BUTTON = preload("res://scenes/juicy_button.tscn")
 const LEVELS_PER_PAGE = 15
