@@ -478,14 +478,22 @@ func process_mouse_edit() -> void:
 	$GhostUserLayer.set_hover_block(hover)
 	if not editable:
 		return
+		
+	var process_cell := Cell.new(cell, $UserLayer.get_cell_atlas_coords(cell), $UserLayer.get_cell_alternative_tile(cell))
 	match action:
 		ActionType.PLACE_BLOCK:
 			if can_place_block(cell) and place_block(cell):
+				ChangeTracker.push_change(
+					ChangeTracker.new([process_cell], [])
+				)
 				$EditorSfxPlayer.stream = PLACE_BLOCK_SOUND
 				$EditorSfxPlayer.pitch_scale = 1.0 + randf_range(0.0, 0.1)
 				$EditorSfxPlayer.play()
 		ActionType.DELETE_BLOCK:
 			if delete_block(cell):
+				ChangeTracker.push_change(
+					ChangeTracker.new([], [process_cell])
+				)
 				$EditorSfxPlayer.stream = REMOVE_BLOCK_SOUND
 				$EditorSfxPlayer.pitch_scale = 1.0 + randf_range(0.0, 0.1)
 				$EditorSfxPlayer.play()
@@ -520,14 +528,21 @@ func process_selected_blocks() -> void:
 			else:
 				$GhostUserLayer.stop_moving_cells()
 		elif Input.is_action_pressed("PlaceBlock", true) and $GhostUserLayer.dragging_cells:
-			$GhostUserLayer.move_selected_cells(get_global_mouse_position())
+			$GhostUserLayer.move_selected_cells()
 		elif Input.is_action_just_released("PlaceBlock", true) and $GhostUserLayer.dragging_cells:
-			for cell in $GhostUserLayer.ghost_cells:
+			var added: Array[Cell]
+			var removed: Array[Cell]
+			for i in $GhostUserLayer.ghost_cells.size():
+				var cell = $GhostUserLayer.ghost_cells[i]
 				if can_place_block(cell.position):
 					delete_block(cell.position)
 					$UserLayer.set_cell(cell.position, 0, cell.atlas_coords, cell.block_rotation)
+					added.append(cell)
 				else:
 					gui.toolbox.change_block_count(BLOCK_REGISTRY.get_block(cell.atlas_coords), null, +1)
+				var original_cell = Cell.new($GhostUserLayer.original_cells[i], cell.atlas_coords, cell.block_rotation)
+				removed.append(original_cell)
+			ChangeTracker.push_change(ChangeTracker.new(added, removed))
 			$GhostUserLayer.stop_moving_cells()
 
 
@@ -722,7 +737,16 @@ func _unhandled_input(event: InputEvent) -> void:
 					BLOCK_REGISTRY.get_block(cell.atlas_coords), null, +1 \
 				)
 		$GhostUserLayer.stop_moving_cells()
-
+	elif event.is_action_pressed("UndoChange") and \
+	not $GhostUserLayer.dragging_cells and editable:
+		var last_change = ChangeTracker.pop_change()
+		if last_change != null:
+			for cell in last_change.added:
+				delete_block(cell.position)
+			for cell in last_change.removed:
+				$UserLayer.set_cell(cell.position, 0, cell.atlas_coords, cell.block_rotation)
+				gui.toolbox.change_block_count(BLOCK_REGISTRY.get_block(cell.atlas_coords), null, -1)
+				
 
 func can_place_block(cell: Vector2i):
 	# Player can only place blocks in the buildable area

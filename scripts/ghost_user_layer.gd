@@ -8,7 +8,7 @@ var select_rect: Rect2
 var ghost_cells: Array[Cell]
 var original_cells: Array[Vector2i]
 var drag_start_cell: Vector2i
-var dragging_cells : bool = false
+var dragging_cells: bool = false
 var hover_cell: Cell = null
 
 
@@ -74,8 +74,8 @@ func start_moving_cells(start: Vector2) -> void:
 	_refresh()
 
 
-func move_selected_cells(mouse_pos: Vector2) -> void:
-	var offset := local_to_map(mouse_pos) - drag_start_cell
+func move_selected_cells() -> void:
+	var offset := local_to_map(get_global_mouse_position()) - drag_start_cell
 	for i in ghost_cells.size():
 		ghost_cells[i].position = original_cells[i] + offset
 	_refresh()
@@ -84,8 +84,8 @@ func move_selected_cells(mouse_pos: Vector2) -> void:
 func stop_moving_cells() -> void:
 	dragging_cells = false
 	clear_render_targets()
-
-
+	
+	
 func _refresh() -> void:
 	clear()
 	if dragging_cells:
