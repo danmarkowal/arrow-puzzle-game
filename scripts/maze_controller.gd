@@ -84,6 +84,16 @@ func pause() -> void:
 	$UiSfxPlayer.play()
 
 
+func undo() -> void:
+	var last_change = ChangeTracker.pop_change()
+	if last_change != null:
+		for cell in last_change.added:
+			delete_block(cell.position)
+		for cell in last_change.removed:
+			$UserLayer.set_cell(cell.position, 0, cell.atlas_coords, cell.block_rotation)
+			gui.toolbox.change_block_count(BLOCK_REGISTRY.get_block(cell.atlas_coords), null, -1)
+
+
 func restart(first_load: bool) -> void:
 	if level_list.levels.is_empty():
 		push_warning("No level scenes assigned.")
@@ -140,6 +150,7 @@ func _ready() -> void:
 func setup() -> void:
 	gui.control_bar.play.connect(play)
 	gui.control_bar.pause.connect(pause)
+	gui.control_bar.undo.connect(undo)
 	gui.control_bar.clear.connect(clear)
 	gui.control_bar.restart.connect(restart.bind(false))
 	gui.level_select.next.connect(next_level)
@@ -739,13 +750,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		$GhostUserLayer.stop_moving_cells()
 	elif event.is_action_pressed("UndoChange") and \
 	not $GhostUserLayer.dragging_cells and editable:
-		var last_change = ChangeTracker.pop_change()
-		if last_change != null:
-			for cell in last_change.added:
-				delete_block(cell.position)
-			for cell in last_change.removed:
-				$UserLayer.set_cell(cell.position, 0, cell.atlas_coords, cell.block_rotation)
-				gui.toolbox.change_block_count(BLOCK_REGISTRY.get_block(cell.atlas_coords), null, -1)
+		undo()
 				
 
 func can_place_block(cell: Vector2i):
