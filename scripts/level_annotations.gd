@@ -1,29 +1,48 @@
 @tool
 extends Node2D
+class_name LevelAnnotations
 
-# tag -> [portal1Coords, portal2Coords]
+const CELLS_ATLAS := preload("res://resources/cells_atlas.tres") as AtlasTexture
+const CELLS_TILE_SET := preload("res://resources/maze_tile_set.tres") as TileSet
+
 var cell_data: Dictionary[Vector2i, BlockData]
-	
+
+var ANNOTATION_FONT: Font = ThemeDB.fallback_font
+const ANNOTATION_SIZE: int = 14
+
+# Get portal texture from atlas
+var tile_set_atlas: TileSetAtlasSource = CELLS_TILE_SET.get_source(0)
+var portal_texture := tile_set_atlas.get_tile_texture_region(Constants.TELEPORTER)
+
 func _draw() -> void:
 	var layer := get_parent() as TileMapLayer
 	if layer == null:
 		return
+	annotate_cells(layer)
 	
-	var ANNOTATION_FONT: Font = ThemeDB.fallback_font
-	const ANNOTATION_SIZE: int = 14
-	annotate_teleporters(layer, ANNOTATION_FONT, ANNOTATION_SIZE)
-	
-func annotate_teleporters(layer:TileMapLayer, font:Font, font_size:int) -> void:
+# Draw tag annotations on cells whose tag is not default (-1)
+func annotate_cells(layer:TileMapLayer) -> void:
 	for coords in cell_data:
 		var data:BlockData = cell_data[coords]
-		if data.cell_type_id != Constants.TELEPORTER or data.interaction_tag < 1:
+		if data.interaction_tag == -1:
 			continue
 		
-		# Set colour
-		layer.set_cell(coords, 0, data.cell_type_id, data.interaction_tag - 1)
+		# Center of block for annotations
+		var center:Vector2 = layer.map_to_local(coords)
+
+		# For portals, color their colour
+		if data.cell_type_id == Constants.TELEPORTER:
+			# Takes in a rectangular region, so we have to make the bounds from the center
+			var bound:Vector2 = (Vector2.ONE * Constants.CELL_SIZE / 2)
+			var top_left_corner:Vector2 = Vector2(center[0] - (bound[0]), center[1] - bound[1])
+
+			draw_texture_rect_region(tile_set_atlas.texture, Rect2(top_left_corner, 2 * bound), portal_texture, Constants.PORTAL_COLOURS[data.interaction_tag])
+
 		# Draw label
-		var center = layer.map_to_local(coords)
 		var x_pos = center[0] 
 		var y_pos = center[1] + (0.5 * Constants.CELL_SIZE)
-		draw_string(font, Vector2i(x_pos, y_pos), str(data.interaction_tag), HORIZONTAL_ALIGNMENT_CENTER, Constants.CELL_SIZE, font_size, Color.WHITE)
+		draw_string(ANNOTATION_FONT, Vector2(x_pos, y_pos), str(data.interaction_tag), HORIZONTAL_ALIGNMENT_CENTER, Constants.CELL_SIZE, ANNOTATION_SIZE, Color.WHITE)
 	
+func update_level_annotations(level_data:LevelData) -> void:
+	cell_data = level_data.level_cell_data
+	queue_redraw()
