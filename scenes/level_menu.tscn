@@ -103,7 +103,6 @@ autowrap_trim_flags = 64
 
 [node name="Back" parent="Panel/VBoxContainer" unique_id=756467085 instance=ExtResource("2_rj3wb")]
 custom_minimum_size = Vector2(200, 50)
-custom_maximum_size = Vector2(200, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
