@@ -74,6 +74,15 @@ func get_tag_at(cell:Vector2i) -> int:
 	else:
 		return level_cell_data[cell].interaction_tag
 
+# When a placed block is removed, we need to know which stack data to update based on the tag at that cell.
+# This method "reverse-engineers" the stack data
+func get_stack_data_at(cell:Vector2i) -> ItemStackData:
+	# Get interaction tag at that cell so we can update the right stack item
+	var stack_data:ItemStackData = null
+	if cell in level_cell_data and level_cell_data[cell].interaction_tag != -1:
+		stack_data = ItemStackData.new(get_tag_at(cell))
+	return stack_data
+
 enum UPDATE {
 	PLACE,
 	REMOVE
