@@ -1,7 +1,10 @@
 extends Node2D
-class_name InteractionsManager
+class_name SimulationManager
 
 signal goal_reached
+signal all_arrows_dead
+
+const BLOCK_REGISTRY := preload("res://resources/block_registry.tres") as BlockRegistry
 
 var arrows: Array[Arrow] = []
 
@@ -10,7 +13,22 @@ var arrows: Array[Arrow] = []
 @export var obstacle_layer: TileMapLayer
 @export var interactable_layer: TileMapLayer
 @export var display_layer: TileMapLayer
+@export var arrow_layer: TileMapLayer
 
+func load_layer(src_layer: TileMapLayer) -> void:
+	for cell in src_layer.get_used_cells():
+		var atlas_coords: Vector2i = src_layer.get_cell_atlas_coords(cell)
+		var block_rotation: int = src_layer.get_cell_alternative_tile(cell)
+		var block := BLOCK_REGISTRY.get_block(atlas_coords)
+		if block.atlas_coords == Constants.ARROW:
+			arrows.push_back(Arrow.new(cell, block_rotation))
+			continue
+		if block.has_flags(BlockResource.TypeFlagBits.OBSTACLE):
+			obstacle_layer.set_cell(cell, 0, block.atlas_coords, block_rotation)
+		if block.has_flags(BlockResource.TypeFlagBits.INTERACTABLE):
+			interactable_layer.set_cell(cell, 0, block.atlas_coords, block_rotation)
+		display_layer.set_cell(cell, 0, block.atlas_coords, block_rotation)
+	
 func process_step() -> void:
 	var moving: Array[Arrow] = []
 	moving.assign(arrows)
@@ -50,8 +68,22 @@ func process_step() -> void:
 		interactable_layer.erase_cell(cell)
 		obstacle_layer.erase_cell(cell)
 		display_layer.erase_cell(cell)
+	
+	if arrows.is_empty():
+		all_arrows_dead.emit()
 
+func on_load_from_scene() -> void:
+	arrows.clear()
+	clear_layers()
 
+func clear_layers() -> void:
+	# Logical layers
+	interactable_layer.clear()
+	obstacle_layer.clear()
+	
+	# Visible layers
+	display_layer.clear()
+	arrow_layer.clear()
 # Applies tile effects to the given arrows. Obstacle tiles are only queued in
 # `destroyed` so that several arrows hitting the same obstacle on one tick all die.
 # Returns the spawned children (cell -> Arrow) from splitters.
@@ -291,3 +323,13 @@ func drop_spawns_into_fired_splitters(spawn: Dictionary, chain_fired: Dictionary
 		if chain_fired.has(cell) \
 				and interactable_layer.get_cell_atlas_coords(cell) == Constants.SPLITTER:
 			spawn.erase(cell)
+
+func cell_occupied(cell:Vector2i) -> bool:
+	# Player cannot place blocks in occupied cells
+	# Doesn't check the user layer - players CAN overwrite their own blocks to replace them.
+	var layers = [interactable_layer, obstacle_layer, arrow_layer]
+	for layer in layers:
+		if layer.get_cell_atlas_coords(cell) != Constants.EMPTY:
+			return true
+
+	return false

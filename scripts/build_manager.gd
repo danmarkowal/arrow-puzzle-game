@@ -19,14 +19,13 @@ var action: ActionType = ActionType.NONE
 var linking_mode: bool = false
 var current_link_tag: int = 0
 
-@export var ghost_layer: GhostUserLayer
-@export var level_data: LevelData
 
-@export var obstacle_layer: TileMapLayer
+@export var level_data: LevelData
+@export var simulation_manager: SimulationManager
+
+@export var ghost_layer: GhostUserLayer
 @export var build_area_layer: TileMapLayer
 @export var user_layer: TileMapLayer
-@export var interactable_layer: TileMapLayer
-@export var arrow_layer: TileMapLayer
 
 enum ActionType {
 	NONE = -1,
@@ -36,8 +35,12 @@ enum ActionType {
 	CLEAR_TAG
 }
 
-func _on_load_from_scene() -> void:
-	pass
+func on_load_from_scene() -> void:
+	editable = true
+	snap_back_selected_cells()
+	
+	build_area_layer.visible = true
+	user_layer.visible = true
 
 func initialise(p_gui: GUI, p_camera: InputCam):
 	gui = p_gui
@@ -230,13 +233,9 @@ func can_place_block(cell: Vector2i):
 	# Player can only place blocks in the buildable area
 	if cell not in build_area_layer.get_used_cells():
 		return false
-	# Player cannot place blocks in occupied cells
-	# Doesn't check the user layer - players CAN overwrite their own blocks to replace them.
-	var layers = [interactable_layer, obstacle_layer, arrow_layer]
-	for layer in layers:
-		if layer.get_cell_atlas_coords(cell) != Constants.EMPTY:
-			return false
-	return true
+
+	# Players can't place blocks on cells occupied by simulation layers (obstacle, interactable, arrow)
+	return not (simulation_manager.cell_occupied(cell))
 
 
 func place_block(cell: Vector2i) -> bool:

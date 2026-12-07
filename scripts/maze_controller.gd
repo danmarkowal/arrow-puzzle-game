@@ -38,7 +38,7 @@ var should_pause: bool
 @onready var level_data: LevelData = $LevelData
 @onready var level_saver: LevelSaver = $LevelSaver
 @onready var build_manager: BuildManager = $BuildManager
-@onready var interactions_manager: InteractionsManager = $InteractionsManager
+@onready var simulation_manager: SimulationManager = $SimulationManager
 
 @onready var obstacle_layer: TileMapLayer = $ObstacleLayer
 @onready var build_area_layer: TileMapLayer = $BuildAreaLayer
@@ -48,22 +48,9 @@ var should_pause: bool
 @onready var display_layer: TileMapLayer = $DisplayLayer
 @onready var arrow_layer: TileMapLayer = $ArrowLayer
 
-
 func add_tiles(src_layer: TileMapLayer):
-	for cell in src_layer.get_used_cells():
-		var atlas_coords: Vector2i = src_layer.get_cell_atlas_coords(cell)
-		var block_rotation: int = src_layer.get_cell_alternative_tile(cell)
-		var block := BLOCK_REGISTRY.get_block(atlas_coords)
-		if block.atlas_coords == Constants.ARROW:
-			interactions_manager.arrows.push_back(Arrow.new(cell, block_rotation))
-			continue
-		if block.has_flags(BlockResource.TypeFlagBits.OBSTACLE):
-			obstacle_layer.set_cell(cell, 0, block.atlas_coords, block_rotation)
-		if block.has_flags(BlockResource.TypeFlagBits.INTERACTABLE):
-			interactable_layer.set_cell(cell, 0, block.atlas_coords, block_rotation)
-		display_layer.set_cell(cell, 0, block.atlas_coords, block_rotation)
+	simulation_manager.load_layer(src_layer)
 	redraw_arrows()
-
 
 func play() -> void:
 	if playing or goal_reached or game_over:
@@ -78,7 +65,6 @@ func play() -> void:
 	start_time = Time.get_ticks_usec()
 	ui_sfx_player.stream = PLAY_SOUND
 	ui_sfx_player.play()
-
 
 func pause() -> void:
 	if not playing:
@@ -119,6 +105,9 @@ func next_level() -> void:
 func _on_goal_reached() -> void:
 	goal_reached = true
 
+func _on_all_arrows_dead() -> void:
+	game_over = true
+
 # Called when the node enters the scene tree for the first time
 func _ready() -> void:
 	if SaveData.save_data == null:
@@ -143,14 +132,15 @@ func setup() -> void:
 	gui.level_select.previous.connect(previous_level)
 	gui.pause_button.pressed.connect(_on_pause_pressed)
 
-	interactions_manager.goal_reached.connect(_on_goal_reached)
+	simulation_manager.goal_reached.connect(_on_goal_reached)
+	simulation_manager.all_arrows_dead.connect(_on_all_arrows_dead)
 	restart(true)
 
 
 func redraw_arrows() -> void:
 	# Redrawing from the arrow list avoids erasing a tile another arrow is on
 	arrow_layer.clear()
-	for arrow in interactions_manager.arrows:
+	for arrow in simulation_manager.arrows:
 		arrow_layer.set_cell(arrow.position, 0, Constants.ARROW, arrow.facing)
 
 
@@ -161,35 +151,20 @@ func _on_level_select_in_menu(scene_index: int) -> void:
 
 
 func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
-	playing = false
-	goal_reached = false
-	game_over = false
-	build_manager.editable = true
-	steps = 0
-	pause()
+	var level: Level = scene.instantiate()
+	level.init()
+	var imported_build_area = level.get_node("BuildAreaLayer")
+	var imported_level_layer = level.get_node("LevelLayer")
 
-	# Initialise GUI things
-	gui.control_bar.link_mode_button.visible = false
+	initialise_game_state()
+
+	gui.control_bar.on_load_from_scene()
 	
 	if SaveData.save_data == null:
 		SaveData.load_save_data()
 	
-	# Logical layers
-	interactions_manager.arrows.clear()
-	interactable_layer.clear()
-	obstacle_layer.clear()
-	
-	# Visible layers
-	build_area_layer.visible = true
-	user_layer.visible = true
-	display_layer.clear()
-	arrow_layer.clear()
-	build_manager.snap_back_selected_cells()
-
-	var level: Level = scene.instantiate()
-	level.init()
-	var build_area = level.get_node("BuildAreaLayer")
-	var level_layer = level.get_node("LevelLayer")
+	simulation_manager.on_load_from_scene()
+	build_manager.on_load_from_scene()
 
 	gui.trigger_control_hints(level)
 
@@ -201,13 +176,13 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 		var tag_display: JuicyButton = gui.control_bar.link_mode_button.get_node("TagDisplay")
 		tag_display.set_text("Current Tag: " + str(build_manager.current_link_tag))
 
-	add_tiles(level_layer)
+	add_tiles(imported_level_layer)
 
 	if first_load:
 		# Only clear the user layer if we are starting a fresh level
 		user_layer.clear()
 		build_area_layer.clear()
-		for cell in build_area.get_used_cells():
+		for cell in imported_build_area.get_used_cells():
 			build_area_layer.set_cell(cell, 0, Constants.BUILD_AREA)
 		gui.toolbox.init(level.item_stacks)
 		# This has to be set after cells are copied so the center is correctly
@@ -221,7 +196,15 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 
 	if gui.stats:
 		gui.stats.set_steps(steps)
-		gui.stats.set_arrows(len(interactions_manager.arrows))
+		gui.stats.set_arrows(len(simulation_manager.arrows))
+
+func initialise_game_state() -> void:
+	playing = false
+	goal_reached = false
+	game_over = false
+	steps = 0
+	pause()
+
 
 func set_camera_position() -> void:
 	var layers = [display_layer, arrow_layer, build_area_layer]
@@ -244,13 +227,13 @@ func copy_cell(cell: Vector2i, from: TileMapLayer, to: TileMapLayer) -> void:
 
 
 func step() -> void:
-	interactions_manager.process_step()
+	simulation_manager.process_step()
 
 	steps += 1
 	redraw_arrows()
 	if gui.stats:
 		gui.stats.set_steps(steps)
-		gui.stats.set_arrows(len(interactions_manager.arrows))
+		gui.stats.set_arrows(len(simulation_manager.arrows))
 
 	# Win/lose is decided once per tick, so order of arrows doesn't matter.
 	# Save data is updated with the user stats for the current level
@@ -269,9 +252,8 @@ func step() -> void:
 		should_pause = false
 		show_level_complete_menu()
 		
-	elif interactions_manager.arrows.is_empty():
+	elif game_over:
 		print("Game over!")
-		game_over = true
 		pause()
 		
 	if not game_over:
