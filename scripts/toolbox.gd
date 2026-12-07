@@ -119,7 +119,7 @@ func change_block_count(block: BlockResource, data: ItemStackData, delta: int) -
 				return false
 			# If both the stack data and block data are null, we have a match (most blocks)
 			# We also match if the stack data is the same (portals and such)
-			return (stack.data == null and data == null) or stack.data.equals(data)
+			return ((not stack.data) and (not data)) or stack.data.equals(data)
 	)
 	if index == -1:
 		return

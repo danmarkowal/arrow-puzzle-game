@@ -823,7 +823,14 @@ func delete_block(cell: Vector2i) -> bool:
 		return false
 	var existing_block = BLOCK_REGISTRY.get_block(atlas_coords)
 	$UserLayer.erase_cell(cell)
-	gui.toolbox.change_block_count(existing_block, null, +1)
+
+	# Get interaction tag at that cell so we can update the right stack item
+	var stack_data:ItemStackData = null
+	if cell in level_data.level_cell_data:
+		var tag = level_data.get_tag_at(cell)
+		stack_data = ItemStackData.new(tag)
+
+	gui.toolbox.change_block_count(existing_block, stack_data, +1)
 
 	# Remove from cell data
 	level_data.process_block_remove(cell)

@@ -68,11 +68,16 @@ func clear_tag(cell: Vector2i) -> void:
 	level_cell_data[cell].interaction_tag = -1
 	print("Cleared tag ", currTag, " from", cell)
 
+func get_tag_at(cell:Vector2i) -> int:
+	if cell not in level_cell_data:
+		return -1
+	else:
+		return level_cell_data[cell].interaction_tag
+
 enum UPDATE {
 	PLACE,
 	REMOVE
 }
-
 
 func process_block_place(cell:Vector2i, old_block_type:Vector2i, selected_stack:ItemStack) -> void:
 	var selected_block_type = selected_stack.block.atlas_coords
@@ -89,13 +94,11 @@ func process_block_place(cell:Vector2i, old_block_type:Vector2i, selected_stack:
 	# Add new to level data if linkable
 	if selected_block_type in Constants.LINKABLE_BLOCKS:
 		var new_data := BlockData.new(selected_block_type, selected_tag)
-		print("Testing constructor: new_data.tag:", new_data.interaction_tag, ", block type ", new_data.cell_type_id)
-		# new_data.cell_type_id = selected_block_type
-		# new_data.interaction_tag = selected_tag
 
 		level_cell_data[cell] = new_data
 
 	level_annotations.update_level_annotations(self)
+
 func process_block_remove(cell:Vector2i) -> void:
 	level_cell_data.erase(cell)
 	level_annotations.update_level_annotations(self)
