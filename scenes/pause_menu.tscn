@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://roefymh81lgg" path="res://scripts/pause_menu.gd" id="1_n87rw"]
 [ext_resource type="PackedScene" uid="uid://gx8yy30vr5sa" path="res://scenes/juicy_button.tscn" id="2_myx47"]
-[ext_resource type="PackedScene" uid="uid://get3fmac1tiw" path="res://scenes/level_select.tscn" id="3_kukqi"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n87rw"]
 bg_color = Color(0.07450981, 0.09411765, 0.14901961, 1)
@@ -78,38 +77,29 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_n87rw")
 
-[node name="Label" type="Label" parent="." unique_id=1738916739]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -447.0
-offset_top = 40.0
-offset_right = 447.0
-offset_bottom = 104.0
-grow_horizontal = 2
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=138564589]
+layout_mode = 2
+size_flags_horizontal = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 33)
+offset_transform_visual_only = false
+theme_override_constants/separation = 70
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer" unique_id=1738916739]
+layout_mode = 2
 theme_override_font_sizes/font_size = 64
 text = "Paused"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_trim_flags = 64
 
-[node name="Container" type="VBoxContainer" parent="." unique_id=1494619215]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -229.25
-offset_top = -121.0
-offset_right = 229.25
-offset_bottom = 121.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Container" type="VBoxContainer" parent="Panel/VBoxContainer" unique_id=1494619215]
+custom_minimum_size = Vector2(400, 0)
+custom_maximum_size = Vector2(400, -1)
+layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Continue" parent="Container" unique_id=1290810490 instance=ExtResource("2_myx47")]
+[node name="Continue" parent="Panel/VBoxContainer/Container" unique_id=1290810490 instance=ExtResource("2_myx47")]
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -122,7 +112,7 @@ icon = null
 hover_target = 1.025
 pressed_target = 1.075
 
-[node name="LevelSelect" parent="Container" unique_id=1610693977 instance=ExtResource("2_myx47")]
+[node name="LevelSelect" parent="Panel/VBoxContainer/Container" unique_id=1610693977 instance=ExtResource("2_myx47")]
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -135,7 +125,7 @@ icon = null
 hover_target = 1.025
 pressed_target = 1.075
 
-[node name="Options" parent="Container" unique_id=1364644756 instance=ExtResource("2_myx47")]
+[node name="Options" parent="Panel/VBoxContainer/Container" unique_id=1364644756 instance=ExtResource("2_myx47")]
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -148,7 +138,7 @@ icon = null
 hover_target = 1.025
 pressed_target = 1.075
 
-[node name="MainMenu" parent="Container" unique_id=1100570927 instance=ExtResource("2_myx47")]
+[node name="MainMenu" parent="Panel/VBoxContainer/Container" unique_id=1100570927 instance=ExtResource("2_myx47")]
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -161,17 +151,7 @@ icon = null
 hover_target = 1.025
 pressed_target = 1.075
 
-[node name="LevelSelect" parent="." unique_id=1959256031 instance=ExtResource("3_kukqi")]
-visible = false
-layout_mode = 0
-anchors_preset = 0
-anchor_top = 0.0
-anchor_bottom = 0.0
-offset_top = 0.0
-offset_bottom = 40.0
-grow_vertical = 1
-
-[connection signal="pressed" from="Container/Continue" to="." method="_on_continue_pressed"]
-[connection signal="pressed" from="Container/LevelSelect" to="." method="_on_level_select_pressed"]
-[connection signal="pressed" from="Container/Options" to="." method="_on_options_pressed"]
-[connection signal="pressed" from="Container/MainMenu" to="." method="_on_main_menu_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/Container/Continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/Container/LevelSelect" to="." method="_on_level_select_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/Container/Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/Container/MainMenu" to="." method="_on_main_menu_pressed"]
