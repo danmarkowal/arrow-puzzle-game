@@ -73,7 +73,6 @@ func play() -> void:
 	snap_back_selected_cells()
 	# Only add the user tiles once, when the user first presses play without a reset
 	if editable:
-		deselect_blocks()
 		add_tiles($UserLayer)
 		editable = false
 		$BuildAreaLayer.visible = false
