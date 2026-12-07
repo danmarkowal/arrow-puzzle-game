@@ -1,43 +1,132 @@
-@tool
 extends Node
+class_name LevelData
 
-@export_tool_button("Scan level data") var scan_cells = scan_level_layer
+# Persisted to disk and loaded into the maze controller
+var level_cell_data: Dictionary[Vector2i, BlockData]
 
-# Per-cell data
-@export
-var interactable_cell_data: Dictionary[Vector2i, BlockData]
+# In-game, the level can be modified by the user. 
+# Then, when they hit the clear button, the level data should be reset to the initial.
+# This gets setup by init_level_data so it can be restored at any point.
+var initial_level_data: Dictionary[Vector2i, BlockData]
 
-func scan_level_layer() -> void:
-	# TODO: Verify non-safe function
-	var layer := get_parent() as TileMapLayer
-	if layer == null:
-		push_error("LevelData must be a child of a TileMapLayer")
+# When a child of maze controller, it is a sibling of level layer
+@onready
+var level_annotations: LevelAnnotations = $"../DisplayLayer/LevelAnnotations"
+
+func init_level_data(level:Level) -> void:
+	# Load cell data from level
+	var saved_level_data:LevelData = level.get_node("LevelLayer/LevelData")
+	level_cell_data = saved_level_data.level_cell_data.duplicate(true)
+	initial_level_data = saved_level_data.level_cell_data.duplicate(true)
+
+	level_annotations.update_level_annotations(self)
+
+func reset_level_data() -> void:
+	level_cell_data = initial_level_data.duplicate(true)
+	level_annotations.update_level_annotations(self)
+
+# User tried to place a tag
+func on_place_tag(cell:Vector2i, tag:int) -> void:
+	if can_place_tag(cell) and place_tag(cell, tag):
+		print("Placed interaction tag ", tag, " onto cell at ", cell)
+		level_annotations.update_level_annotations(self)
+
+# User tried to clear a tag
+func on_clear_tag(cell:Vector2i) -> void:
+	clear_tag(cell)
+	level_annotations.update_level_annotations(self)
+
+# Placing interaction tags - for the level creator right now
+func can_place_tag(cell: Vector2i) -> bool:
+	# Cell must have a block in it, i.e, cannot be blank.
+	# The only things we can link should be things we've placed so we only need to check user layer
+	var user_layer: TileMapLayer = $"../UserLayer"
+
+	# Cell is not used
+	if cell not in user_layer.get_used_cells():
+		print("No block at this cell, can't place tag")
+		return false	
+
+	return true
+
+func place_tag(cell: Vector2i, tag:int) -> bool:
+	# Set level data at that cell to the current interaction tag
+
+	# If cell is already the right number, do nothing
+	if level_cell_data[cell].interaction_tag == tag:
+		return false
+
+	level_cell_data[cell].interaction_tag = tag
+	return true
+
+func clear_tag(cell: Vector2i) -> void:
+	if (cell not in level_cell_data) or (level_cell_data[cell].interaction_tag == -1):
+		print("No tag to clear at ", cell)
 		return
-		
-	# We have to make a new dict and then replace for godot to realise the property changed
-	var new_dict: Dictionary[Vector2i, BlockData] = {}
 	
-	for tile_coords in layer.get_used_cells():
-		var atlas_coords := layer.get_cell_atlas_coords(tile_coords)
-		# Skip non-interactable blocks - TODO: Make this a list
-		if not (atlas_coords == Constants.TELEPORTER or atlas_coords == Constants.BUTTON):
-			continue
-		
-		var existing_data:BlockData = interactable_cell_data.get(tile_coords)
-		if (existing_data != null and atlas_coords == existing_data.cell_type_id):
-			# Unchanged block
-			new_dict[tile_coords] = existing_data
-		else:
-			# New/changed block
-			var block = BlockData.new()
-			block.cell_type_id = atlas_coords
-			block.interaction_tag = -1
-			new_dict[tile_coords] = block
-			
-	
-	interactable_cell_data = new_dict
-	
-	# Refresh in inspector
-	if Engine.is_editor_hint():
-		notify_property_list_changed()
-		EditorInterface.mark_scene_as_unsaved()
+	var currTag: int = level_cell_data[cell].interaction_tag
+	level_cell_data[cell].interaction_tag = -1
+	print("Cleared tag ", currTag, " from", cell)
+
+func clear_data_at(cell:Vector2i) -> void:
+	level_cell_data.erase(cell)
+
+func get_tag_at(cell:Vector2i) -> int:
+	if cell not in level_cell_data:
+		return -1
+	else:
+		return level_cell_data[cell].interaction_tag
+
+func get_block_data_at(cell:Vector2i) -> BlockData:
+	if cell not in level_cell_data:
+		return null
+	else:
+		return level_cell_data[cell]
+
+# When a placed block is removed, we need to know which stack data to update based on the tag at that cell.
+# This method "reverse-engineers" the stack data
+func get_stack_data_at(cell:Vector2i) -> ItemStackData:
+	# Get interaction tag at that cell so we can update the right stack item
+	var stack_data:ItemStackData = null
+	if cell in level_cell_data and level_cell_data[cell].interaction_tag != -1:
+		stack_data = ItemStackData.new(get_tag_at(cell))
+	return stack_data
+
+enum UPDATE {
+	PLACE,
+	REMOVE
+}
+
+func process_block_place(cell:Vector2i, old_block_type:Vector2i, selected_stack:ItemStack) -> void:
+	var selected_block_type = selected_stack.block.atlas_coords
+	var selected_tag = selected_stack.get_interaction_tag()
+
+	# If block type is unchanged, do nothing
+	if (old_block_type == selected_block_type):
+		return
+
+	# If old cell was in the level data, remove it
+	if (cell in level_cell_data):
+		level_cell_data.erase(cell)
+
+	# Add new to level data if linkable
+	if selected_block_type in Constants.LINKABLE_BLOCKS:
+		var new_data := BlockData.new(selected_block_type, selected_tag)
+
+		level_cell_data[cell] = new_data
+
+	level_annotations.update_level_annotations(self)
+
+func process_block_remove(cell:Vector2i) -> void:
+	level_cell_data.erase(cell)
+	level_annotations.update_level_annotations(self)
+
+func process_block_move(cell_info:Cell, new_pos:Vector2i) -> void:
+	# Clear destination data
+	level_cell_data.erase(new_pos)
+
+	# Move original data to destination if there is any to write
+	if cell_info.block_data:
+		level_cell_data[new_pos] = cell_info.block_data
+
+	level_annotations.update_level_annotations(self)

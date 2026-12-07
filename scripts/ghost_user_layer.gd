@@ -1,4 +1,5 @@
 extends TileMapLayer
+class_name GhostUserLayer
 
 @export var select_window_colour = Color(0.15294118,0.83137255,0.92156863,0.5)
 @export var highlight_block_colour = Color(1,1,1,0.5)
@@ -79,7 +80,6 @@ func move_selected_cells() -> void:
 	for i in ghost_cells.size():
 		ghost_cells[i].position = original_cells[i] + offset
 	_refresh()
-
 
 func stop_moving_cells() -> void:
 	dragging_cells = false

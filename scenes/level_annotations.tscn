@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://k4a7l1jfcc8s"]
+
+[ext_resource type="Script" uid="uid://ct3gd8scmt5yl" path="res://scripts/level_annotations.gd" id="1_nsd2v"]
+
+[node name="LevelAnnotations" type="Node2D" unique_id=1514462791]
+script = ExtResource("1_nsd2v")

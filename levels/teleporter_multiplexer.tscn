@@ -3,19 +3,18 @@
 [ext_resource type="PackedScene" uid="uid://bsr5glx0iy7f8" path="res://levels/template.tscn" id="1_yysrb"]
 [ext_resource type="Script" uid="uid://cqxsxq4qspe8r" path="res://resources/item_stack.gd" id="2_xjwvl"]
 [ext_resource type="Resource" uid="uid://c7r6b7fjt6ty1" path="res://resources/blocks/teleporter.tres" id="3_qpr04"]
-[ext_resource type="Script" uid="uid://dr1rxp8pig17i" path="res://resources/block_data.gd" id="4_qpr04"]
 [ext_resource type="Script" uid="uid://cji7dync5cfox" path="res://resources/item_stack_data.gd" id="5_jkwg2"]
 
-[sub_resource type="Resource" id="Resource_xjwvl"]
-script = ExtResource("4_qpr04")
+[sub_resource type="Resource" id="Resource_t0si5"]
+script = ExtResource("5_jkwg2")
 interaction_tag = 1
-metadata/_custom_type_script = "uid://dr1rxp8pig17i"
+metadata/_custom_type_script = "uid://cji7dync5cfox"
 
 [sub_resource type="Resource" id="Resource_yysrb"]
 script = ExtResource("2_xjwvl")
 block = ExtResource("3_qpr04")
 count = 1
-data = SubResource("Resource_xjwvl")
+data = SubResource("Resource_t0si5")
 metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
 
 [sub_resource type="Resource" id="Resource_qpr04"]
