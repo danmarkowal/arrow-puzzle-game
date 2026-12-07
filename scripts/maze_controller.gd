@@ -137,7 +137,7 @@ func previous_level() -> void:
 
 
 func next_level() -> void:
-	update_level(1)
+	update_level(+1)
 
 
 # Called when the node enters the scene tree for the first time
