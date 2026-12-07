@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dqjph5b2nac71"]
+
+[ext_resource type="Script" uid="uid://bd372vy5aijhw" path="res://scripts/simulation_manager.gd" id="1_0fs7j"]
+
+[node name="SimulationManager" type="Node2D" unique_id=982884260]
+script = ExtResource("1_0fs7j")
