@@ -206,7 +206,7 @@ func start_showcase() -> void:
 	restart(true)
 	play()
 
-
+# lets levels start and "loop" at the start menu
 func advance_showcase() -> void:
 	if not is_inside_tree():
 		return
