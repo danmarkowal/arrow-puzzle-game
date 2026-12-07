@@ -126,7 +126,6 @@ func update_level(offset: int) -> void:
 	if current_level + offset < 0:
 		return
 	if current_level + offset >= len(level_list.levels):
-		print("Well done! All levels completed!")
 		pause()
 		return
 	current_level += offset
