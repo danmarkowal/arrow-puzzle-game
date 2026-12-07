@@ -13,6 +13,12 @@ var remaining: Array[int] = []
 var buttons: Array[Button] = []
 var button_group := ButtonGroup.new()
 
+func _ready() -> void:
+	# Check for invalid stacks -> a linked block with no tag right now
+	for i in range(len(item_stacks)):
+		var stack := item_stacks[i]
+		if stack.block.atlas_coords in Constants.LINKABLE_BLOCKS and stack.get_interaction_tag() == -1:
+			push_error("Error: Toolbox has a linked block with no tag set. Index: ", i, ", type: ", stack.block.name)
 
 func init(p_item_stacks: Array[ItemStack]) -> void:
 	if len(p_item_stacks) > 9:

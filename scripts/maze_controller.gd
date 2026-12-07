@@ -553,7 +553,6 @@ func process_selected_blocks() -> void:
 					gui.toolbox.change_block_count(BLOCK_REGISTRY.get_block(cell.atlas_coords), null, +1)
 			$GhostUserLayer.stop_moving_cells()
 
-
 func snap_back_selected_cells():
 	if $GhostUserLayer.dragging_cells:
 		for i in $GhostUserLayer.ghost_cells.size():
@@ -807,7 +806,8 @@ func place_block(cell: Vector2i) -> bool:
 		if existing_block == selected and existing_rotation == gui.toolbox.block_rotation:
 			return false
 		# Put back the existing block when replacing it
-		gui.toolbox.change_block_count(existing_block, null, +1)
+		var placed_stack_data:ItemStackData = level_data.get_stack_data_at(cell)
+		gui.toolbox.change_block_count(existing_block, placed_stack_data, +1)
 
 	$UserLayer.set_cell(cell, 0, selected.atlas_coords, gui.toolbox.block_rotation)
 	gui.toolbox.change_selected_count(-1)
@@ -825,12 +825,9 @@ func delete_block(cell: Vector2i) -> bool:
 	$UserLayer.erase_cell(cell)
 
 	# Get interaction tag at that cell so we can update the right stack item
-	var stack_data:ItemStackData = null
-	if cell in level_data.level_cell_data:
-		var tag = level_data.get_tag_at(cell)
-		stack_data = ItemStackData.new(tag)
+	var placed_stack_data:ItemStackData = level_data.get_stack_data_at(cell)
 
-	gui.toolbox.change_block_count(existing_block, stack_data, +1)
+	gui.toolbox.change_block_count(existing_block, placed_stack_data, +1)
 
 	# Remove from cell data
 	level_data.process_block_remove(cell)
