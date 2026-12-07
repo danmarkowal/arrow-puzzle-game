@@ -159,7 +159,6 @@ func rotate_block(direction: int) -> void:
 
 
 func _on_stack_selected(index: int) -> void:
-	print(index)
 	if selected_stack_index == index:
 		deselect()
 		return
