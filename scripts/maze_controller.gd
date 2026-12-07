@@ -414,6 +414,7 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	steps = 0
 	pause()
 
+	# Initialise GUI things
 	gui.control_bar.link_mode_button.visible = false
 	
 	if SaveData.save_data == null:
@@ -435,6 +436,8 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	level.init()
 	var build_area = level.get_node("BuildAreaLayer")
 	var level_layer = level.get_node("LevelLayer")
+
+	gui.trigger_control_hints(level)
 
 	curr_level_dev_only = level.dev_only
 	if (level.dev_only):

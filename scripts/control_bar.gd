@@ -8,12 +8,24 @@ signal clear
 signal toggle_linking_mode
 
 # White: Off, Green: On
-var interaction_colors:Array[Color] = [Color(223,223,223), Color(0,223,0)]
+var interaction_colors: Array[Color] = [Color(223,223,223), Color(0,223,0)]
 var current_tag: int = -1
-var linking_mode = false
+var linking_mode: bool = false
 
-@onready
-var link_mode_button: JuicyButton = $"HBoxContainer/LinkModeButton"
+# For control hints
+var is_highlighted: bool = false
+var breathe_time: float = 0.0
+var is_resetting: bool = false
+
+var reset_speed: float = 2.0
+
+@export var default_panel_style: StyleBoxFlat
+@export var highlighted_panel_style: StyleBoxFlat
+
+@export var link_mode_button: JuicyButton
+@export var buttons_container: HBoxContainer
+@export var panel_container: PanelContainer
+@export var help_container: PanelContainer
 
 func _on_play_button_pressed() -> void:
 	play.emit()
@@ -48,7 +60,7 @@ func update_tag_display(new_tag: int):
 	tag_display.set_text("Current Tag: " + str(current_tag))
 
 func _process(_delta: float) -> void:
-	var hovered = $HBoxContainer.get_global_rect().has_point(
-		$HBoxContainer.get_global_mouse_position()
+	var hovered = buttons_container.get_global_rect().has_point(
+		buttons_container.get_global_mouse_position()
 	)
-	$HelpContainer.visible = hovered
+	help_container.visible = hovered
