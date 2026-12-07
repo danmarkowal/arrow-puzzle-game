@@ -14,27 +14,29 @@ const ANNOTATION_SIZE: int = 14
 var tile_set_atlas: TileSetAtlasSource = CELLS_TILE_SET.get_source(0)
 var portal_texture := tile_set_atlas.get_tile_texture_region(Constants.TELEPORTER)
 
+
 func _draw() -> void:
 	var layer := get_parent() as TileMapLayer
 	if layer == null:
 		return
 	annotate_cells(layer)
+
 	
 # Draw tag annotations on cells whose tag is not default (-1)
-func annotate_cells(layer:TileMapLayer) -> void:
+func annotate_cells(layer: TileMapLayer) -> void:
 	for coords in cell_data:
 		var data:BlockData = cell_data[coords]
 		if data.interaction_tag == -1:
 			continue
 		
 		# Center of block for annotations
-		var center:Vector2 = layer.map_to_local(coords)
+		var center: Vector2 = layer.map_to_local(coords)
 
 		# For portals, color their colour
 		if data.cell_type_id == Constants.TELEPORTER:
 			# Takes in a rectangular region, so we have to make the bounds from the center
 			var bound:Vector2 = (Vector2.ONE * Constants.CELL_SIZE / 2)
-			var top_left_corner:Vector2 = Vector2(center[0] - (bound[0]), center[1] - bound[1])
+			var top_left_corner: Vector2 = Vector2(center[0] - (bound[0]), center[1] - bound[1])
 
 			draw_texture_rect_region(tile_set_atlas.texture, Rect2(top_left_corner, 2 * bound), portal_texture, Constants.PORTAL_COLOURS[data.interaction_tag])
 
@@ -42,7 +44,8 @@ func annotate_cells(layer:TileMapLayer) -> void:
 		var x_pos = center[0] 
 		var y_pos = center[1] + (0.5 * Constants.CELL_SIZE)
 		draw_string(ANNOTATION_FONT, Vector2(x_pos, y_pos), str(data.interaction_tag), HORIZONTAL_ALIGNMENT_CENTER, Constants.CELL_SIZE, ANNOTATION_SIZE, Color.WHITE)
+
 	
-func update_level_annotations(level_data:LevelData) -> void:
+func update_level_annotations(level_data: LevelData) -> void:
 	cell_data = level_data.level_cell_data
 	queue_redraw()
