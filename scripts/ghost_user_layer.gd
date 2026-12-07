@@ -83,7 +83,6 @@ func move_selected_cells(mouse_pos: Vector2) -> void:
 
 func stop_moving_cells() -> void:
 	dragging_cells = false
-	original_cells.clear()
 	clear_render_targets()
 
 
