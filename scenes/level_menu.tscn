@@ -1,8 +1,14 @@
 [gd_scene format=3 uid="uid://dp6fm0opsoa47"]
 
 [ext_resource type="Script" uid="uid://14xdjanv2011" path="res://scripts/level_menu.gd" id="1_yl4fo"]
+[ext_resource type="Shader" uid="uid://dg1jedmtg84ti" path="res://shaders/background_blur.gdshader" id="2_7obll"]
 [ext_resource type="PackedScene" uid="uid://gx8yy30vr5sa" path="res://scenes/juicy_button.tscn" id="2_rj3wb"]
 [ext_resource type="Texture2D" uid="uid://glti0m8xgc0v" path="res://textures/cells.png" id="3_jqwib"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7obll"]
+shader = ExtResource("2_7obll")
+shader_parameter/blur_amount = 2.0
+shader_parameter/tint = Color(0, 0, 0, 0.25)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rj3wb"]
 bg_color = Color(0.07450981, 0.09411765, 0.14901961, 1)
@@ -71,6 +77,16 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_yl4fo")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=279505999]
+material = SubResource("ShaderMaterial_7obll")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.2509804)
 
 [node name="Panel" type="PanelContainer" parent="." unique_id=531951838]
 layout_mode = 1
