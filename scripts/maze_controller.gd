@@ -73,6 +73,7 @@ func pause() -> void:
 	ui_sfx_player.stream = PAUSE_SOUND
 	ui_sfx_player.play()
 
+
 func restart(first_load: bool) -> void:
 	if level_list.levels.is_empty():
 		push_warning("No level scenes assigned.")
@@ -125,6 +126,7 @@ func _ready() -> void:
 func setup() -> void:
 	gui.control_bar.play.connect(play)
 	gui.control_bar.pause.connect(pause)
+	gui.control_bar.undo.connect(build_manager.undo)
 	gui.control_bar.clear.connect(build_manager.clear)
 	gui.control_bar.restart.connect(restart.bind(false))
 	gui.control_bar.toggle_linking_mode.connect(build_manager.toggle_linking_mode)

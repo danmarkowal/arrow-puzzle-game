@@ -107,6 +107,10 @@ func _unhandled_input(event: InputEvent) -> void:
 					BLOCK_REGISTRY.get_block(cell.atlas_coords), null, +1 \
 				)
 		ghost_layer.stop_moving_cells()
+	
+	elif event.is_action_pressed("UndoChange") and \
+	not ghost_layer.dragging_cells and editable:
+		undo()
 
 func play() -> void:
 	editable = false
@@ -141,14 +145,25 @@ func process_mouse_edit() -> void:
 	ghost_layer.set_hover_block(hover)
 	if not editable:
 		return
+
+	var process_cell := Cell.new(cell, user_layer.get_cell_atlas_coords(cell), user_layer.get_cell_alternative_tile(cell), level_data.get_block_data_at(cell))
 	match action:
 		ActionType.PLACE_BLOCK:
 			if can_place_block(cell) and place_block(cell):
+
+				ChangeTracker.push_change(
+					ChangeTracker.new([process_cell], [])
+				)
+
 				editor_sfx_player.stream = PLACE_BLOCK_SOUND
 				editor_sfx_player.pitch_scale = 1.0 + randf_range(0.0, 0.1)
 				editor_sfx_player.play()
 		ActionType.DELETE_BLOCK:
 			if delete_block(cell):
+				ChangeTracker.push_change(
+					ChangeTracker.new([], [process_cell])
+				)
+
 				editor_sfx_player.stream = REMOVE_BLOCK_SOUND
 				editor_sfx_player.pitch_scale = 1.0 + randf_range(0.0, 0.1)
 				editor_sfx_player.play()
@@ -187,12 +202,14 @@ func process_selected_blocks() -> void:
 			else:
 				ghost_layer.stop_moving_cells()
 		elif Input.is_action_pressed("PlaceBlock", true) and ghost_layer.dragging_cells:
-			ghost_layer.move_selected_cells(get_global_mouse_position())
+			ghost_layer.move_selected_cells()
 		elif Input.is_action_just_released("PlaceBlock", true) and ghost_layer.dragging_cells:
 			release_ghost_blocks()
 
 
 func release_ghost_blocks() -> void:
+	var added: Array[Cell]
+	var removed: Array[Cell]
 	# Everything must be placeable, otherwise it's a partially illegal place - then we snap back
 	if not (ghost_layer.ghost_cells.all(
 			( func (cell: Cell): return can_place_block(cell.position)))
@@ -210,6 +227,12 @@ func release_ghost_blocks() -> void:
 		level_data.process_block_move(cell, cell.position)
 
 		user_layer.set_cell(cell.position, 0, cell.atlas_coords, cell.block_rotation)
+		added.append(cell)
+
+		var original_cell = Cell.new(ghost_layer.original_cells[i], cell.atlas_coords, cell.block_rotation, cell.block_data)
+		removed.append(original_cell)
+
+	ChangeTracker.push_change(ChangeTracker.new(added, removed))
 	ghost_layer.stop_moving_cells()
 
 
@@ -311,4 +334,13 @@ func get_cells_intersecting_select_rect() -> Array[Vector2i]:
 			intersect_cells.push_back(cell)
 	return intersect_cells
 	
-	
+func undo() -> void:
+	var last_change = ChangeTracker.pop_change()
+	if last_change != null:
+		for cell in last_change.added:
+			delete_block(cell.position)
+		for cell in last_change.removed:
+			user_layer.set_cell(cell.position, 0, cell.atlas_coords, cell.block_rotation)
+			level_data.process_block_move(cell, cell.position)
+
+			gui.toolbox.change_block_count(BLOCK_REGISTRY.get_block(cell.atlas_coords), level_data.get_stack_data_at(cell.position), -1)

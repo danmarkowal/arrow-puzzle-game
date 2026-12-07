@@ -3,6 +3,7 @@ class_name ControlBar
 
 signal play
 signal pause
+signal undo
 signal restart
 signal clear
 signal toggle_linking_mode
@@ -32,8 +33,12 @@ func _on_play_button_pressed() -> void:
 
 func _on_pause_button_pressed() -> void:
 	pause.emit()
-	
-	
+
+
+func _on_undo_button_pressed() -> void:
+	undo.emit()
+
+
 func _on_restart_button_pressed() -> void:
 	restart.emit()
 

@@ -10,7 +10,11 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_h2yge"]
 atlas = ExtResource("1_kom4c")
-region = Rect2(96, 32, 32, 32)
+region = Rect2(96, 32, 32, 29.600002)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4tmid"]
+atlas = ExtResource("1_kom4c")
+region = Rect2(130, 97, 32, 29.600002)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1bvp3"]
 atlas = ExtResource("1_kom4c")
@@ -58,6 +62,11 @@ layout_mode = 2
 tooltip_text = "Pause"
 icon = SubResource("AtlasTexture_h2yge")
 
+[node name="UndoButton" parent="ControlButtonsPanel/ControlButtonsContainer" unique_id=951536764 instance=ExtResource("2_4tmid")]
+layout_mode = 2
+tooltip_text = "Undo"
+icon = SubResource("AtlasTexture_4tmid")
+
 [node name="RestartButton" parent="ControlButtonsPanel/ControlButtonsContainer" unique_id=247275486 instance=ExtResource("2_4tmid")]
 layout_mode = 2
 tooltip_text = "Restart"
@@ -100,11 +109,9 @@ fit_content = true
 autowrap_mode = 0
 horizontal_alignment = 1
 
-[node name="GrowthTimer" type="Timer" parent="." unique_id=575712410]
-wait_time = 2.0
-
 [connection signal="pressed" from="ControlButtonsPanel/ControlButtonsContainer/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="ControlButtonsPanel/ControlButtonsContainer/PauseButton" to="." method="_on_pause_button_pressed"]
+[connection signal="pressed" from="ControlButtonsPanel/ControlButtonsContainer/UndoButton" to="." method="_on_undo_button_pressed"]
 [connection signal="pressed" from="ControlButtonsPanel/ControlButtonsContainer/RestartButton" to="." method="_on_restart_button_pressed"]
 [connection signal="pressed" from="ControlButtonsPanel/ControlButtonsContainer/ClearButton" to="." method="_on_clear_button_pressed"]
 [connection signal="pressed" from="ControlButtonsPanel/ControlButtonsContainer/LinkModeButton" to="." method="_on_link_mode_button_pressed"]
