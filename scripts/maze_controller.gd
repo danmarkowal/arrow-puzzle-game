@@ -128,8 +128,6 @@ func _ready() -> void:
 	# Initialise build manager
 	build_manager.initialise(gui, camera)
 
-	call_deferred("setup")
-
 func setup() -> void:
 	gui.control_bar.play.connect(play)
 	gui.control_bar.pause.connect(pause)
@@ -161,6 +159,12 @@ func advance_showcase() -> void:
 	restart(true)
 	play()
 
+func redraw_arrows() -> void:
+	# Redrawing from the arrow list avoids erasing a tile another arrow is on
+	arrow_layer.clear()
+	for arrow in simulation_manager.arrows:
+		arrow_layer.set_cell(arrow.position, 0, Constants.ARROW, arrow.facing)
+	
 
 func _on_level_select_in_menu(scene_index: int) -> void:
 	if scene_index >= level_list.levels.size():
@@ -176,7 +180,8 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 
 	initialise_game_state()
 
-	gui.control_bar.on_load_from_scene()
+	if gui:
+		gui.control_bar.on_load_from_scene()
 	
 	if SaveData.save_data == null:
 		SaveData.load_save_data()
@@ -184,10 +189,11 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	simulation_manager.on_load_from_scene()
 	build_manager.on_load_from_scene()
 
-	gui.trigger_control_hints(level)
+	if gui:
+		gui.trigger_control_hints(level)
 
 	curr_level_dev_only = level.dev_only
-	if (level.dev_only):
+	if (level.dev_only) and gui:
 		# Make link mode button visible
 		gui.control_bar.link_mode_button.visible = true
 		# Update interaction tag display (to show current tag)
@@ -258,14 +264,15 @@ func step() -> void:
 	# Save data is updated with the user stats for the current level
 	if goal_reached:
 		goal_reached = true
-		SaveData.update_save_data(
-			str(current_level),
-			{
-				SaveData.MIN_STEPS: steps,
-				SaveData.MIN_BLOCKS: gui.get_child(0).get_num_used_blocks()
-			}
-		)
-		SaveData.write_save_data()
+		if not in_main_menu:
+			SaveData.update_save_data(
+				str(current_level),
+				{
+					SaveData.MIN_STEPS: steps,
+					SaveData.MIN_BLOCKS: gui.toolbox.get_num_used_blocks()
+				}
+			)
+			SaveData.write_save_data()
 		
 		pause()
 		should_pause = false

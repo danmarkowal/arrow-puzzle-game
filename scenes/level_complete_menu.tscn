@@ -48,7 +48,7 @@ corner_radius_bottom_left = 16
 atlas = ExtResource("2_a3dvx")
 region = Rect2(96, 64, 32, 32)
 
-[node name="LevelCompleteMenu" type="Control" unique_id=2047006166]
+[node name="LevelCompleteMenu" type="Control" unique_id=2047006166 node_paths=PackedStringArray("step_counter", "arrow_counter")]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
@@ -57,6 +57,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_a3dvx")
+step_counter = NodePath("Panel/VBoxContainer/StepCounter")
+arrow_counter = NodePath("Panel/VBoxContainer/ArrowCounter")
 
 [node name="Dim" type="ColorRect" parent="." unique_id=94949463]
 layout_mode = 1

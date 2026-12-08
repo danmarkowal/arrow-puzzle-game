@@ -1,4 +1,5 @@
 extends Control
+class_name ControlBar
 
 signal play
 signal pause

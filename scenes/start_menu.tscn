@@ -77,8 +77,8 @@ script = ExtResource("1_ouf4f")
 
 [node name="MazeController" parent="." unique_id=1744428019 node_paths=PackedStringArray("camera") instance=ExtResource("3_h61rw")]
 level_list = ExtResource("4_h61rw")
-camera = NodePath("../Camera2D")
 in_main_menu = true
+camera = NodePath("../Camera2D")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=21581768]
 script = ExtResource("4_fcv5n")
