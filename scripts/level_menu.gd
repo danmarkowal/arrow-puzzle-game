@@ -5,11 +5,13 @@ signal level_chosen(scene_index: int)
 signal closed
 
 
-const MIN_CELL_SIZE = Vector2(120, 100)
 const PADLOCK_ICON: Texture2D = preload("res://textures/padlock.png")
-const LEVEL_LIST = preload("res://resources/main_level_list.tres")
-const LEVEL_SELECT_BUTTON = preload("res://scenes/level_select_button.tscn")
-const LEVELS_PER_PAGE = 15
+const LEVEL_LIST: LevelList = preload("res://resources/main_level_list.tres")
+const LEVEL_SELECT_BUTTON: PackedScene = preload("res://scenes/level_select_button.tscn")
+
+
+@export var min_button_size := Vector2(120, 100)
+@export var levels_per_page := 15
 
 
 @onready var grid = $Panel/VBoxContainer2/MarginContainer/GridContainer
@@ -41,14 +43,14 @@ func _ready() -> void:
 	
 # Displays 15 levels per page
 func change_page(delta: int) -> void:
-	var last_page = max(0, ceili(float(grid.get_child_count()) / LEVELS_PER_PAGE) - 1)
+	var last_page = max(0, ceili(float(grid.get_child_count()) / levels_per_page) - 1)
 	current_page = clampi(current_page + delta, 0, last_page)
-	var first = current_page * LEVELS_PER_PAGE
+	var first = current_page * levels_per_page
 	var buttons: Array = grid.get_children()
 	for i in buttons.size():
-		buttons[i].visible = i >= first and i < first + LEVELS_PER_PAGE
+		buttons[i].visible = i >= first and i < first + levels_per_page
 	prev_button.visible = current_page > 0
-	next_button.visible = buttons.size() > first + LEVELS_PER_PAGE
+	next_button.visible = buttons.size() > first + levels_per_page
 
 
 # Set style for level buttons
@@ -65,7 +67,7 @@ func make_style(bg: Color, border: int = 2, radius: int = 16) -> StyleBoxFlat:
 # Locked otherwise
 func make_button(index: int) -> Button:
 	var level_button: LevelSelectButton = LEVEL_SELECT_BUTTON.instantiate()
-	level_button.custom_minimum_size = MIN_CELL_SIZE
+	level_button.custom_minimum_size = min_button_size
 	level_button.level_index = index
 
 	var is_first: bool = index == 0
