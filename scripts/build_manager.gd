@@ -9,22 +9,20 @@ const REMOVE_BLOCK_SOUND = preload("res://audio/remove_block.wav")
 const CLEAR_SOUND = preload("res://audio/clear.wav")
 
 
-@export var ui_sfx_player: AudioStreamPlayer
-@export var editor_sfx_player: AudioStreamPlayer
-
-@export var gui: GUI
-var editable: bool = true
-@export var camera: InputCam
-
 var action: ActionType = ActionType.NONE
 var linking_mode: bool = false
 var current_link_tag: int = 0
 var in_main_menu: bool = false
+var editable: bool = true
+var gui: GUI
+var camera: InputCam
 
+
+@export var sfx_player: SfxPlayer
 @export var level_data: LevelData
 @export var simulation_manager: SimulationManager
 
-@export var ghost_layer: SelectionLayer
+@export var selection_layer: SelectionLayer
 @export var build_area_layer: TileMapLayer
 @export var user_layer: TileMapLayer
 
@@ -106,14 +104,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		gui.toolbox.rotate_block(-1)
 
 	elif event.is_action_pressed("DeleteSelectedBlocks") \
-	and ghost_layer.is_ghosts_selected():
-		for cell in ghost_layer.ghost_cells:
-			if not ghost_layer.dragging_cells:
+	and selection_layer.is_ghosts_selected():
+		for cell in selection_layer.ghost_cells:
+			if not selection_layer.dragging_cells:
 				delete_block(cell.position)
-		ghost_layer.stop_moving_cells()
+		selection_layer.stop_moving_cells()
 	
 	elif event.is_action_pressed("UndoChange") and \
-	not ghost_layer.dragging_cells and editable:
+	not selection_layer.dragging_cells and editable:
 		undo()
 
 func play() -> void:
@@ -129,8 +127,7 @@ func clear() -> void:
 	user_layer.clear()
 	level_data.reset_level_data()
 	gui.toolbox.reset()
-	ui_sfx_player.stream = CLEAR_SOUND
-	ui_sfx_player.play()
+	sfx_player.play_sound(SfxPlayer.SoundType.UI, CLEAR_SOUND)
 
 func toggle_linking_mode() -> void:
 	linking_mode = not linking_mode
@@ -144,9 +141,9 @@ func process_mouse_edit() -> void:
 	var cell = user_layer.local_to_map(get_global_mouse_position())
 	var hover: Cell = null
 	if editable and action != ActionType.DELETE_BLOCK and can_place_block(cell) and not camera.is_dragging() \
-		and not ghost_layer.dragging_cells and not Input.is_action_pressed("SelectBlocks"):
+		and not selection_layer.dragging_cells and not Input.is_action_pressed("SelectBlocks"):
 		hover = get_ghost_block(cell)
-	ghost_layer.set_hover_block(hover)
+	selection_layer.set_hover_block(hover)
 	if not editable:
 		return
 
@@ -154,23 +151,18 @@ func process_mouse_edit() -> void:
 	match action:
 		ActionType.PLACE_BLOCK:
 			if can_place_block(cell) and place_block(cell):
-
 				ChangeTracker.push_change(
 					ChangeTracker.new([process_cell], [])
 				)
 
-				editor_sfx_player.stream = PLACE_BLOCK_SOUND
-				editor_sfx_player.pitch_scale = 1.0 + randf_range(0.0, 0.1)
-				editor_sfx_player.play()
+				sfx_player.play_sound(SfxPlayer.SoundType.EDITOR, PLACE_BLOCK_SOUND, 0.2)
 		ActionType.DELETE_BLOCK:
 			if delete_block(cell):
 				ChangeTracker.push_change(
 					ChangeTracker.new([], [process_cell])
 				)
 
-				editor_sfx_player.stream = REMOVE_BLOCK_SOUND
-				editor_sfx_player.pitch_scale = 1.0 + randf_range(0.0, 0.1)
-				editor_sfx_player.play()
+				sfx_player.play_sound(SfxPlayer.SoundType.EDITOR, REMOVE_BLOCK_SOUND, 0.2)
 		ActionType.PLACE_TAG:
 			level_data.on_place_tag(cell, current_link_tag)
 		ActionType.CLEAR_TAG:
@@ -180,10 +172,10 @@ func process_selected_blocks() -> void:
 	if Input.is_action_just_pressed("SelectBlocks"):
 		# Deselect currently held block when starting to select blocks
 		gui.toolbox.deselect()
-		ghost_layer.clear_render_targets()
-		ghost_layer.set_select_rect(true)
+		selection_layer.clear_render_targets()
+		selection_layer.set_select_rect(true)
 	elif Input.is_action_pressed("SelectBlocks"):
-		ghost_layer.set_select_rect(false)
+		selection_layer.set_select_rect(false)
 		var intersecting_pos := get_cells_intersecting_select_rect()
 		var intersecting_cells: Array[Cell]
 		for pos in intersecting_pos:
@@ -191,23 +183,23 @@ func process_selected_blocks() -> void:
 			var block_rotation: int = user_layer.get_cell_alternative_tile(pos)
 			var block_data: BlockData = level_data.get_block_data_at(pos)
 			intersecting_cells.append(Cell.new(pos, atlas_coords, block_rotation, block_data))
-		ghost_layer.set_ghost_blocks(intersecting_cells)
+		selection_layer.set_ghost_blocks(intersecting_cells)
 	elif Input.is_action_just_released("SelectBlocks"):
-		ghost_layer.clear_select_rect()
-	elif ghost_layer.is_ghosts_selected():
+		selection_layer.clear_select_rect()
+	elif selection_layer.is_ghosts_selected():
 		if Input.is_action_just_pressed("DeleteBlock", true):
 			snap_back_selected_cells()
 		elif Input.is_action_just_pressed("PlaceBlock", true):
 			var mouse_pos = get_global_mouse_position()
-			if ghost_layer.in_ghost_cells(mouse_pos):
-				ghost_layer.start_moving_cells(mouse_pos)
-				for cell_pos in ghost_layer.original_cells:
+			if selection_layer.in_ghost_cells(mouse_pos):
+				selection_layer.start_moving_cells(mouse_pos)
+				for cell_pos in selection_layer.original_cells:
 					user_layer.erase_cell(cell_pos)
 			else:
-				ghost_layer.stop_moving_cells()
-		elif Input.is_action_pressed("PlaceBlock", true) and ghost_layer.dragging_cells:
-			ghost_layer.move_selected_cells(get_global_mouse_position())
-		elif Input.is_action_just_released("PlaceBlock", true) and ghost_layer.dragging_cells:
+				selection_layer.stop_moving_cells()
+		elif Input.is_action_pressed("PlaceBlock", true) and selection_layer.dragging_cells:
+			selection_layer.move_selected_cells(get_global_mouse_position())
+		elif Input.is_action_just_released("PlaceBlock", true) and selection_layer.dragging_cells:
 			release_ghost_blocks()
 
 
@@ -215,38 +207,38 @@ func release_ghost_blocks() -> void:
 	var added: Array[Cell]
 	var removed: Array[Cell]
 	# Everything must be placeable, otherwise it's a partially illegal place - then we snap back
-	if not (ghost_layer.ghost_cells.all(
-			( func (cell: Cell): return can_place_block(cell.position)))
+	if not (selection_layer.ghost_cells.all(
+			(func(cell: Cell): return can_place_block(cell.position)))
 		):
 		snap_back_selected_cells()
 		return
 
 	# Clear the data from the old positions of all cells
-	for old_pos in ghost_layer.original_cells:
+	for old_pos in selection_layer.original_cells:
 		level_data.clear_data_at(old_pos)
 
-	for i in range(len(ghost_layer.ghost_cells)):
-		var cell: Cell = ghost_layer.ghost_cells[i]
+	for i in range(len(selection_layer.ghost_cells)):
+		var cell: Cell = selection_layer.ghost_cells[i]
 		delete_block(cell.position)
 		level_data.process_block_move(cell, cell.position)
 
 		user_layer.set_cell(cell.position, 0, cell.atlas_coords, cell.block_rotation)
 		added.append(cell)
 
-		var original_cell = Cell.new(ghost_layer.original_cells[i], cell.atlas_coords, cell.block_rotation, cell.block_data)
+		var original_cell = Cell.new(selection_layer.original_cells[i], cell.atlas_coords, cell.block_rotation, cell.block_data)
 		removed.append(original_cell)
 
 	ChangeTracker.push_change(ChangeTracker.new(added, removed))
-	ghost_layer.stop_moving_cells()
+	selection_layer.stop_moving_cells()
 
 
 func snap_back_selected_cells():
-	if ghost_layer.dragging_cells:
-		for i in ghost_layer.ghost_cells.size():
-			var cell = ghost_layer.ghost_cells[i]
-			var original_pos = ghost_layer.original_cells[i]
+	if selection_layer.dragging_cells:
+		for i in selection_layer.ghost_cells.size():
+			var cell = selection_layer.ghost_cells[i]
+			var original_pos = selection_layer.original_cells[i]
 			user_layer.set_cell(original_pos, 0, cell.atlas_coords, cell.block_rotation)
-	ghost_layer.stop_moving_cells()
+	selection_layer.stop_moving_cells()
 
 
 func get_ghost_block(cell: Vector2i) -> Cell:
@@ -278,7 +270,7 @@ func place_block(cell: Vector2i) -> bool:
 		if existing_block == selected and existing_rotation == gui.toolbox.block_rotation:
 			return false
 		# Put back the existing block when replacing it
-		var placed_stack_data:ItemStackData = level_data.get_stack_data_at(cell)
+		var placed_stack_data: ItemStackData = level_data.get_stack_data_at(cell)
 		gui.toolbox.change_block_count(existing_block, placed_stack_data, +1)
 
 	user_layer.set_cell(cell, 0, selected.atlas_coords, gui.toolbox.block_rotation)
@@ -297,7 +289,7 @@ func delete_block(cell: Vector2i) -> bool:
 	user_layer.erase_cell(cell)
 
 	# Get interaction tag at that cell so we can update the right stack item
-	var placed_stack_data:ItemStackData = level_data.get_stack_data_at(cell)
+	var placed_stack_data: ItemStackData = level_data.get_stack_data_at(cell)
 
 	gui.toolbox.change_block_count(existing_block, placed_stack_data, +1)
 
@@ -318,7 +310,7 @@ func select_block_from_keybind(event: InputEvent) -> void:
 			buttons[index].pressed.emit()
 		else:
 			gui.toolbox.deselect()
-		ghost_layer.clear_ghost_blocks()
+		selection_layer.clear_ghost_blocks()
 
 
 func select_tag_from_keybind(event: InputEvent) -> void:
@@ -334,7 +326,7 @@ func get_cells_intersecting_select_rect() -> Array[Vector2i]:
 	var cell_size := Vector2(MAZE_TILE_SET.tile_size)
 	for cell in user_layer.get_used_cells():
 		var cell_rect = Rect2(Vector2(cell) * cell_size, cell_size)
-		if ghost_layer.select_rect.intersects(cell_rect):
+		if selection_layer.select_rect.intersects(cell_rect):
 			intersect_cells.push_back(cell)
 	return intersect_cells
 	

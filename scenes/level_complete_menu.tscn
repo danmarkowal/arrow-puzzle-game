@@ -52,7 +52,7 @@ corner_radius_bottom_left = 16
 atlas = ExtResource("2_a3dvx")
 region = Rect2(96, 64, 32, 32)
 
-[node name="LevelCompleteMenu" type="Control" unique_id=2047006166 node_paths=PackedStringArray("step_counter", "arrow_counter")]
+[node name="LevelCompleteMenu" type="Control" unique_id=2047006166 node_paths=PackedStringArray("steps_label", "blocks_label")]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
@@ -61,8 +61,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_a3dvx")
-step_counter = NodePath("Panel/VBoxContainer/StepCounter")
-arrow_counter = NodePath("Panel/VBoxContainer/ArrowCounter")
+steps_label = NodePath("PanelContainer/Body/Stats/StepsLabel")
+blocks_label = NodePath("PanelContainer/Body/Stats/BlocksLabel")
 
 [node name="Dim" type="ColorRect" parent="." unique_id=94949463]
 layout_mode = 1
@@ -104,13 +104,13 @@ horizontal_alignment = 1
 [node name="Stats" type="VBoxContainer" parent="PanelContainer/Body" unique_id=25471156]
 layout_mode = 2
 
-[node name="StepCounter" type="Label" parent="PanelContainer/Body/Stats" unique_id=1954198160]
+[node name="StepsLabel" type="Label" parent="PanelContainer/Body/Stats" unique_id=1954198160]
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "Steps"
 horizontal_alignment = 1
 
-[node name="BlockCounter" type="Label" parent="PanelContainer/Body/Stats" unique_id=1176222420]
+[node name="BlocksLabel" type="Label" parent="PanelContainer/Body/Stats" unique_id=1176222420]
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "Arrows"
@@ -133,8 +133,6 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_h6htj")
 theme_override_styles/hover = SubResource("StyleBoxFlat_rww2m")
 text = "Main menu"
 icon = null
-hover_target = 1.025
-pressed_target = 1.075
 
 [node name="Restart" parent="PanelContainer/Body/Controls" unique_id=11776549 instance=ExtResource("1_ubb64")]
 custom_minimum_size = Vector2(70, 0)
@@ -147,8 +145,6 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_h6htj")
 theme_override_styles/hover = SubResource("StyleBoxFlat_rww2m")
 icon = SubResource("AtlasTexture_wk4h2")
 icon_alignment = 1
-hover_target = 1.06
-pressed_target = 1.11
 
 [node name="NextLevel" parent="PanelContainer/Body/Controls" unique_id=387742274 instance=ExtResource("1_ubb64")]
 custom_minimum_size = Vector2(150, 50)
@@ -161,8 +157,6 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_h6htj")
 theme_override_styles/hover = SubResource("StyleBoxFlat_rww2m")
 text = "Next"
 icon = null
-hover_target = 1.04
-pressed_target = 1.09
 
 [connection signal="pressed" from="PanelContainer/Body/Controls/MainMenu" to="." method="_on_main_menu_pressed"]
 [connection signal="pressed" from="PanelContainer/Body/Controls/Restart" to="." method="_on_restart_pressed"]

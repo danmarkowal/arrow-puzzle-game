@@ -1,19 +1,15 @@
 extends Node2D
+class_name MazeController
 
 
-const BLOCK_REGISTRY := preload("res://resources/block_registry.tres") as BlockRegistry
-const MAZE_TILE_SET := preload("res://resources/maze_tile_set.tres") as TileSet
+const MOVE_SOUND := preload("res://audio/move.wav")
+const PLAY_SOUND := preload("res://audio/play.wav")
+const PAUSE_SOUND := preload("res://audio/pause.wav")
+const RESTART_SOUND := preload("res://audio/restart.wav")
 
-const PLACE_BLOCK_SOUND = preload("res://audio/place_block.wav")
-const REMOVE_BLOCK_SOUND = preload("res://audio/remove_block.wav")
-const MOVE_SOUND = preload("res://audio/move.wav")
-const PLAY_SOUND = preload("res://audio/play.wav")
-const PAUSE_SOUND = preload("res://audio/pause.wav")
-const RESTART_SOUND = preload("res://audio/restart.wav")
-const CLEAR_SOUND = preload("res://audio/clear.wav")
-const PAUSE_MENU = preload("res://scenes/pause_menu.tscn")
-const LEVEL_MENU = preload("res://scenes/level_menu.tscn")
-const LEVEL_COMPLETE_MENU = preload("res://scenes/level_complete_menu.tscn")
+const PAUSE_MENU := preload("res://scenes/pause_menu.tscn")
+const LEVEL_MENU := preload("res://scenes/level_menu.tscn")
+const LEVEL_COMPLETE_MENU := preload("res://scenes/level_complete_menu.tscn")
 
 
 @export var current_level: int = 0
@@ -37,8 +33,7 @@ var overlay: Control
 var should_pause: bool
 
 
-@onready var level_sfx_player: AudioStreamPlayer = $LevelSfxPlayer
-@onready var ui_sfx_player: AudioStreamPlayer = $UiSfxPlayer
+@onready var sfx_player: SfxPlayer = $SfxPlayer
 
 @onready var level_data: LevelData = $LevelData
 @onready var level_saver: LevelSaver = $LevelSaver
@@ -70,16 +65,14 @@ func play() -> void:
 
 	playing = true
 	start_time = Time.get_ticks_usec()
-	ui_sfx_player.stream = PLAY_SOUND
-	ui_sfx_player.play()
+	sfx_player.play_sound(SfxPlayer.SoundType.UI, PLAY_SOUND)
 
 
 func pause() -> void:
 	if not playing:
 		return
 	playing = false
-	ui_sfx_player.stream = PAUSE_SOUND
-	ui_sfx_player.play()
+	sfx_player.play_sound(SfxPlayer.SoundType.UI, PAUSE_SOUND)
 
 
 func restart(first_load: bool) -> void:
@@ -91,8 +84,7 @@ func restart(first_load: bool) -> void:
 		return
 	load_level_from_scene(level_list.levels[current_level], first_load)
 	if not first_load:
-		ui_sfx_player.stream = RESTART_SOUND
-		ui_sfx_player.play()
+		sfx_player.play_sound(SfxPlayer.SoundType.UI, RESTART_SOUND)
 
 
 func update_level(offset: int) -> void:
@@ -312,8 +304,7 @@ func step() -> void:
 			pass
 		
 	if not game_over:
-		level_sfx_player.stream = MOVE_SOUND
-		level_sfx_player.play()
+		sfx_player.play_sound(SfxPlayer.SoundType.LEVEL, MOVE_SOUND)
 			
 
 func is_level_tutorial(index: int) -> bool:

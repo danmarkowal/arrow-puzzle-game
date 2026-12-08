@@ -6,14 +6,18 @@ signal next
 signal restart
 signal main_menu
 
-@export var step_counter: Label
-@export var arrow_counter: Label
+
+@export var steps_label: Label
+@export var blocks_label: Label
+
 
 func set_steps(steps: int) -> void:
-	step_counter.text = "Steps advanced: %s" % steps
+	steps_label.text = "Steps advanced: %s" % steps
+
 
 func set_blocks(blocks: int) -> void:
-	arrow_counter.text = "Blocks used: %s" % blocks
+	blocks_label.text = "Blocks used: %s" % blocks
+
 
 func _on_next_level_pressed() -> void:
 	next.emit()

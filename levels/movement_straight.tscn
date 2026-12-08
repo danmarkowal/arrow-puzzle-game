@@ -21,6 +21,7 @@ notes = "Here we introduce the player to the idea that the arrow will travel in 
 
 We also help them learn that getting to the 'tick' marked cell lets them complete the current level."
 is_tutorial = true
+control_hints = 1
 
 [node name="BuildAreaLayer" type="TileMapLayer" parent="." unique_id=1283605932]
 tile_set = SubResource("TileSet_foxie")
