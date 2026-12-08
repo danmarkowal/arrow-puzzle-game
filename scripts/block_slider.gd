@@ -46,8 +46,8 @@ func _process(delta: float) -> void:
 		value = remap(t, 0.0, 1.0, min_value, max_value)
 		if not is_equal_approx(prev_value, value):
 			on_value_changed.emit(value)
-		_refresh_blocks()
 		var prev_steps = steps
+		_refresh_blocks()
 		if steps > prev_steps:
 			_play_sound(true)
 		elif steps < prev_steps:
