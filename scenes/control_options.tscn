@@ -1,5 +1,29 @@
 [gd_scene format=3 uid="uid://cfgc0q6bwh7df"]
 
 [node name="ControlOptions" type="CenterContainer" unique_id=1191026934]
-visible = false
 metadata/_tab_index = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=464443494]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=1125009877]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=2103950929]
+layout_mode = 2
+text = "Clear"
+
+[node name="Button2" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=493558786]
+layout_mode = 2
+text = "Restart"
+
+[node name="Button3" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=1343171112]
+layout_mode = 2
+text = "Rotate"
+
+[node name="Button4" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=733005374]
+layout_mode = 2
+
+[node name="Button5" type="Button" parent="ScrollContainer/VBoxContainer" unique_id=274734465]
+layout_mode = 2

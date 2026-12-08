@@ -138,6 +138,7 @@ layout_mode = 2
 metadata/_tab_index = 0
 
 [node name="Controls" parent="PanelContainer/VBoxContainer/TabContainer" unique_id=1191026934 instance=ExtResource("3_lfjc7")]
+visible = false
 layout_mode = 2
 
 [node name="Back" parent="PanelContainer/VBoxContainer" unique_id=1290810490 instance=ExtResource("3_hm4m4")]

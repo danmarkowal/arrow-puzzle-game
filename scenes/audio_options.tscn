@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://dc8t1q15n24bh" path="res://scenes/volume_updater.tscn" id="2_vddeu"]
 
 [node name="AudioOptions" type="CenterContainer" unique_id=1576451937]
+offset_right = 512.0
+offset_bottom = 280.0
 
 [node name="Container" type="VBoxContainer" parent="." unique_id=1554279979]
 custom_minimum_size = Vector2(500, 0)

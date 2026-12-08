@@ -45,9 +45,21 @@ corner_radius_top_right = 16
 corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_66yt4"]
+bg_color = Color(0.8, 0.8, 0.8, 0.5019608)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_swny6"]
+bg_color = Color(0.8, 0.8, 0.8, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d14mq"]
+bg_color = Color(0.8, 0.8, 0.8, 1)
+
 [resource]
 UiButton/base_type = &"Button"
 UiButton/colors/font_color = Color(1, 1, 1, 1)
 UiButton/styles/hover = SubResource("StyleBoxFlat_ahhjq")
 UiButton/styles/normal = SubResource("StyleBoxFlat_3kpod")
 UiButton/styles/pressed = SubResource("StyleBoxFlat_or52n")
+VScrollBar/styles/grabber = SubResource("StyleBoxFlat_66yt4")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxFlat_swny6")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxFlat_d14mq")
