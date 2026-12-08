@@ -1,9 +1,8 @@
 [gd_scene format=3 uid="uid://cgnfpcv52ndrj"]
 
 [ext_resource type="Script" uid="uid://cbh7c0b1cpnpe" path="res://scripts/options_menu.gd" id="1_ijpji"]
-[ext_resource type="PackedScene" uid="uid://byc1nh8dmwrlb" path="res://scenes/volume_bar.tscn" id="1_liyum"]
+[ext_resource type="PackedScene" uid="uid://bk2tbigcgj5bl" path="res://scenes/audio_options.tscn" id="2_hm4m4"]
 [ext_resource type="PackedScene" uid="uid://gx8yy30vr5sa" path="res://scenes/juicy_button.tscn" id="3_hm4m4"]
-[ext_resource type="PackedScene" uid="uid://cd0i26h7cipm5" path="res://scenes/block_slider.tscn" id="3_lfjc7"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lfjc7"]
 bg_color = Color(0.07450981, 0.09411765, 0.14901961, 1)
@@ -91,56 +90,8 @@ theme_override_font_sizes/font_size = 64
 text = "Options"
 horizontal_alignment = 1
 
-[node name="Container" type="VBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=762457501]
-custom_minimum_size = Vector2(500, 0)
+[node name="AudioOptions" parent="PanelContainer/VBoxContainer" unique_id=1576451937 instance=ExtResource("2_hm4m4")]
 layout_mode = 2
-size_flags_horizontal = 4
-theme_override_constants/separation = 58
-alignment = 1
-
-[node name="MasterContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer/Container" unique_id=615087009]
-layout_mode = 2
-
-[node name="MasterLabel" type="Label" parent="PanelContainer/VBoxContainer/Container/MasterContainer" unique_id=1126814478]
-layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "Master"
-horizontal_alignment = 1
-
-[node name="MasterVolume" parent="PanelContainer/VBoxContainer/Container/MasterContainer" unique_id=2077058778 instance=ExtResource("1_liyum")]
-layout_mode = 2
-bus_name = "Master"
-
-[node name="BlockSlider" parent="PanelContainer/VBoxContainer/Container/MasterContainer" unique_id=233067616 instance=ExtResource("3_lfjc7")]
-layout_mode = 2
-
-[node name="MusicContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer/Container" unique_id=182624794]
-layout_mode = 2
-
-[node name="MusicLabel" type="Label" parent="PanelContainer/VBoxContainer/Container/MusicContainer" unique_id=1688125717]
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 48
-text = "Music"
-horizontal_alignment = 1
-
-[node name="MusicVolume" parent="PanelContainer/VBoxContainer/Container/MusicContainer" unique_id=477496018 instance=ExtResource("1_liyum")]
-layout_mode = 2
-bus_name = "Music"
-
-[node name="SFXContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer/Container" unique_id=1876616246]
-layout_mode = 2
-
-[node name="SFXLabel" type="Label" parent="PanelContainer/VBoxContainer/Container/SFXContainer" unique_id=380842403]
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 48
-text = "SFX"
-horizontal_alignment = 1
-
-[node name="SFXVolume" parent="PanelContainer/VBoxContainer/Container/SFXContainer" unique_id=1918859236 instance=ExtResource("1_liyum")]
-layout_mode = 2
-bus_name = "SFX"
 
 [node name="Back" parent="PanelContainer/VBoxContainer" unique_id=1290810490 instance=ExtResource("3_hm4m4")]
 custom_minimum_size = Vector2(200, 50)

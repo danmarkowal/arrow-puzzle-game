@@ -2,6 +2,9 @@ extends Control
 class_name BlockSlider
 
 
+signal on_value_changed(new_value: float)
+
+
 const MAZE_TILE_SET := preload("res://resources/maze_tile_set.tres")
 
 const PLACE_BLOCK_SOUND := preload("res://audio/place_block.wav")
@@ -39,9 +42,12 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	var t: float = clamp(get_local_mouse_position().x / size.x, 0.0, 1.0)
 	if is_dragging:
+		var prev_value = value
 		value = remap(t, 0.0, 1.0, min_value, max_value)
-		var prev_steps = steps
+		if not is_equal_approx(prev_value, value):
+			on_value_changed.emit(value)
 		_refresh_blocks()
+		var prev_steps = steps
 		if steps > prev_steps:
 			_play_sound(true)
 		elif steps < prev_steps:

@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://bk2tbigcgj5bl"]
+
+[ext_resource type="PackedScene" uid="uid://cd0i26h7cipm5" path="res://scenes/block_slider.tscn" id="1_luej2"]
+[ext_resource type="PackedScene" uid="uid://dc8t1q15n24bh" path="res://scenes/volume_updater.tscn" id="2_vddeu"]
+
+[node name="AudioOptions" type="CenterContainer" unique_id=1576451937]
+
+[node name="Container" type="VBoxContainer" parent="." unique_id=1554279979]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="MasterContainer" type="VBoxContainer" parent="Container" unique_id=317285925]
+layout_mode = 2
+
+[node name="MasterLabel" type="Label" parent="Container/MasterContainer" unique_id=1467381156]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Master"
+horizontal_alignment = 1
+
+[node name="MasterVolumeSlider" parent="Container/MasterContainer" unique_id=74683458 instance=ExtResource("1_luej2")]
+layout_mode = 2
+
+[node name="VolumeUpdater" parent="Container/MasterContainer/MasterVolumeSlider" unique_id=38424356 instance=ExtResource("2_vddeu")]
+
+[node name="MusicContainer" type="VBoxContainer" parent="Container" unique_id=147354448]
+layout_mode = 2
+
+[node name="MusicLabel" type="Label" parent="Container/MusicContainer" unique_id=79306610]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 48
+text = "Music"
+horizontal_alignment = 1
+
+[node name="MusicVolumeSlider" parent="Container/MusicContainer" unique_id=683304564 instance=ExtResource("1_luej2")]
+layout_mode = 2
+sfx_bus = "Music"
+
+[node name="VolumeUpdater" parent="Container/MusicContainer/MusicVolumeSlider" unique_id=1783866397 instance=ExtResource("2_vddeu")]
+
+[node name="SFXContainer" type="VBoxContainer" parent="Container" unique_id=51214641]
+layout_mode = 2
+
+[node name="SFXLabel" type="Label" parent="Container/SFXContainer" unique_id=1535380138]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 48
+text = "SFX"
+horizontal_alignment = 1
+
+[node name="SFXVolumeSlider" parent="Container/SFXContainer" unique_id=887622795 instance=ExtResource("1_luej2")]
+layout_mode = 2
+sfx_bus = "SFX"
+
+[node name="VolumeUpdater" parent="Container/SFXContainer/SFXVolumeSlider" unique_id=1070382672 instance=ExtResource("2_vddeu")]
