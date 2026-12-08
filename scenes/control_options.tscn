@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://cfgc0q6bwh7df"]
+
+[node name="ControlOptions" type="CenterContainer" unique_id=1191026934]
+visible = false
+metadata/_tab_index = 1

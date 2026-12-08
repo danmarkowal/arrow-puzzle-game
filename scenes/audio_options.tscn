@@ -17,7 +17,7 @@ layout_mode = 2
 
 [node name="MasterLabel" type="Label" parent="Container/MasterContainer" unique_id=1467381156]
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
+theme_override_font_sizes/font_size = 36
 text = "Master"
 horizontal_alignment = 1
 
@@ -32,7 +32,7 @@ layout_mode = 2
 [node name="MusicLabel" type="Label" parent="Container/MusicContainer" unique_id=79306610]
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 48
+theme_override_font_sizes/font_size = 36
 text = "Music"
 horizontal_alignment = 1
 
@@ -48,7 +48,7 @@ layout_mode = 2
 [node name="SFXLabel" type="Label" parent="Container/SFXContainer" unique_id=1535380138]
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 48
+theme_override_font_sizes/font_size = 36
 text = "SFX"
 horizontal_alignment = 1
 
