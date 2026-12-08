@@ -10,7 +10,7 @@ signal main_menu
 @export var arrow_counter: Label
 
 func set_steps(steps: int) -> void:
-	step_counter.text = "Steps advanced: %s" % steps
+		step_counter.text = "Steps advanced: %s" % steps
 
 func set_blocks(blocks: int) -> void:
 	arrow_counter.text = "Blocks used: %s" % blocks
