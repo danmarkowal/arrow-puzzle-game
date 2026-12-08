@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://c7qdx7rhljh6n"]
+
+[ext_resource type="PackedScene" uid="uid://gx8yy30vr5sa" path="res://scenes/juicy_button.tscn" id="1_w6hbx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w6hbx"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.34901962, 0.34901962, 0.34901962, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0, 0, 0, 0.2509804)
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
+
+[node name="UiButton" unique_id=1290810490 instance=ExtResource("1_w6hbx")]
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_w6hbx")
+text = "Button"
+icon = null

@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://gx8yy30vr5sa" path="res://scenes/juicy_button.tscn" id="2_4tmid"]
 [ext_resource type="StyleBox" uid="uid://dv1eb83e7nbuh" path="res://resources/ui/control_bar_border_default.tres" id="2_8bwto"]
 [ext_resource type="StyleBox" uid="uid://4te8340dt22p" path="res://resources/ui/control_bar_border_highlighted.tres" id="2_glv4h"]
-[ext_resource type="Script" uid="uid://dwnjblsnort4t" path="res://scripts/juicy_button.gd" id="4_tuhh1"]
 [ext_resource type="PackedScene" uid="uid://bqm741fotk56t" path="res://scenes/ui_hints.tscn" id="7_ijuc3"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_h2yge"]
@@ -90,8 +89,6 @@ offset_right = 215.0
 offset_bottom = 34.0
 disabled = true
 text = "Current Tag: -1"
-script = ExtResource("4_tuhh1")
-metadata/_custom_type_script = "uid://dwnjblsnort4t"
 
 [node name="HelpContainer" type="PanelContainer" parent="." unique_id=134801885]
 visible = false
