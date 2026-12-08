@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cbh7c0b1cpnpe" path="res://scripts/options_menu.gd" id="1_ijpji"]
 [ext_resource type="PackedScene" uid="uid://byc1nh8dmwrlb" path="res://scenes/volume_bar.tscn" id="1_liyum"]
 [ext_resource type="PackedScene" uid="uid://gx8yy30vr5sa" path="res://scenes/juicy_button.tscn" id="3_hm4m4"]
+[ext_resource type="PackedScene" uid="uid://cd0i26h7cipm5" path="res://scenes/block_slider.tscn" id="3_lfjc7"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lfjc7"]
 bg_color = Color(0.07450981, 0.09411765, 0.14901961, 1)
@@ -110,6 +111,9 @@ horizontal_alignment = 1
 layout_mode = 2
 bus_name = "Master"
 
+[node name="BlockSlider" parent="PanelContainer/VBoxContainer/Container/MasterContainer" unique_id=233067616 instance=ExtResource("3_lfjc7")]
+layout_mode = 2
+
 [node name="MusicContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer/Container" unique_id=182624794]
 layout_mode = 2
 
@@ -151,7 +155,5 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_k61yy")
 text = "Back"
 icon = null
 icon_alignment = 1
-hover_target = 1.025
-pressed_target = 1.075
 
 [connection signal="pressed" from="PanelContainer/VBoxContainer/Back" to="." method="_on_back_pressed"]
