@@ -66,7 +66,6 @@ func make_button(index: int) -> Button:
 	var level_button: LevelSelectButton = LEVEL_SELECT_BUTTON.instantiate()
 	level_button.custom_minimum_size = MIN_CELL_SIZE
 	level_button.level_index = index
-	level_button.pressed.connect(_on_button_pressed.bind(index))
 
 	var is_first: bool = index == 0
 	var current_completed: bool = SaveData.save_data.has(str(index))
@@ -79,16 +78,12 @@ func make_button(index: int) -> Button:
 			+"\nLeast blocks used: " + str(int(level_data[SaveData.MIN_BLOCKS]))
 		else:
 			level_button.tooltip_text = "No completions"
+		level_button.pressed.connect(func(): level_chosen.emit(index))
 	else:
 		level_button.tooltip_text = "Level locked"
 		level_button.disabled = true
 	
 	return level_button
-
-
-func _on_button_pressed(index: int) -> void:
-	if index == 0 or SaveData.save_data.has(str(index - 1)):
-		level_chosen.emit(index)
 
 
 func _unhandled_input(event: InputEvent) -> void:
