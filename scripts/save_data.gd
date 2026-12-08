@@ -60,3 +60,9 @@ static func write_save_data() -> void:
 		push_error("Could not open save file: %s" % FileAccess.get_open_error())
 		return
 	file.store_string(JSON.stringify(save_data, "\t"))
+	
+	
+static func is_level_unlocked(level_index: int) -> bool:
+	return Constants.DEVELOPER_MODE or \
+	level_index <= highest_level_completed + 1
+	

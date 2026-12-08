@@ -70,7 +70,7 @@ func make_button(index: int) -> Button:
 	level_button.custom_minimum_size = min_button_size
 	level_button.level_index = index
 
-	var is_unlocked: bool = index == 0 or index < SaveData.highest_level_completed
+	var is_unlocked: bool = SaveData.is_level_unlocked(index)
 	var is_completed: bool = str(index) in SaveData.save_data.keys()
 
 	if is_completed or is_unlocked:
