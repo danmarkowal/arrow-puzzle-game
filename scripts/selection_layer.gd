@@ -1,4 +1,5 @@
 extends Node2D
+class_name SelectionLayer
 
 
 @export var select_window_colour: Color

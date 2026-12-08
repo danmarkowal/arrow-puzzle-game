@@ -79,17 +79,14 @@ bus = &"SFX"
 
 [node name="LevelData" parent="." unique_id=2049980690 instance=ExtResource("7_jadns")]
 
-[node name="BuildManager" parent="." unique_id=1305614211 node_paths=PackedStringArray("ui_sfx_player", "editor_sfx_player", "level_data", "simulation_manager", "ghost_layer", "obstacle_layer", "build_area_layer", "user_layer", "interactable_layer", "arrow_layer") instance=ExtResource("8_6157v")]
+[node name="BuildManager" parent="." unique_id=1305614211 node_paths=PackedStringArray("ui_sfx_player", "editor_sfx_player", "level_data", "simulation_manager", "ghost_layer", "build_area_layer", "user_layer") instance=ExtResource("8_6157v")]
 ui_sfx_player = NodePath("../UiSfxPlayer")
 editor_sfx_player = NodePath("../EditorSfxPlayer")
 level_data = NodePath("../LevelData")
 simulation_manager = NodePath("../SimulationManager")
-ghost_layer = NodePath("../GhostUserLayer")
-obstacle_layer = NodePath("../ObstacleLayer")
+ghost_layer = NodePath("../SelectionLayer")
 build_area_layer = NodePath("../BuildAreaLayer")
 user_layer = NodePath("../UserLayer")
-interactable_layer = NodePath("../InteractableLayer")
-arrow_layer = NodePath("../ArrowLayer")
 
 [node name="SimulationManager" parent="." unique_id=982884260 node_paths=PackedStringArray("level_data", "obstacle_layer", "interactable_layer", "display_layer", "arrow_layer") instance=ExtResource("9_gppjb")]
 level_data = NodePath("../LevelData")

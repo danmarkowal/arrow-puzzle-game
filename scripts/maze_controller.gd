@@ -198,7 +198,7 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 		# Make link mode button visible
 		gui.control_bar.link_mode_button.visible = true
 		# Update interaction tag display (to show current tag)
-		var tag_display: JuicyButton = gui.control_bar.link_mode_button.get_node("TagDisplay")
+		var tag_display: Button =gui.control_bar.link_mode_button.get_node("TagDisplay")
 		tag_display.set_text("Current Tag: " + str(build_manager.current_link_tag))
 
 	add_tiles(imported_level_layer)

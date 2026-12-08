@@ -10,7 +10,7 @@
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ntegx"]
 bg_color = Color(0.050980393, 0.06666667, 0.105882354, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fcv5n"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_thu50"]
 bg_color = Color(0.34901962, 0.34901962, 0.34901962, 1)
 border_width_left = 4
 border_width_top = 4
@@ -34,17 +34,6 @@ corner_radius_bottom_left = 16
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h61rw"]
 bg_color = Color(0.2, 0.2, 0.2, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_thu50"]
-bg_color = Color(0.34901962, 0.34901962, 0.34901962, 1)
 border_width_left = 4
 border_width_top = 4
 border_width_right = 4
@@ -88,60 +77,16 @@ script = ExtResource("1_ouf4f")
 
 [node name="MazeController" parent="." unique_id=1744428019 node_paths=PackedStringArray("camera") instance=ExtResource("3_h61rw")]
 level_list = ExtResource("4_h61rw")
-in_main_menu = true
 camera = NodePath("../Camera2D")
+in_main_menu = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=21581768]
 script = ExtResource("4_fcv5n")
 in_main_menu = true
 
-[node name="Play" parent="Container" unique_id=1290810490 instance=ExtResource("2_thu50")]
-custom_minimum_size = Vector2(100, 50)
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 52
-theme_override_styles/normal = SubResource("StyleBoxFlat_fcv5n")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_m7x51")
-theme_override_styles/hover = SubResource("StyleBoxFlat_h61rw")
-text = "Play"
-icon = null
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=907853057]
 
-[node name="Options" parent="Container" unique_id=7922798 instance=ExtResource("2_thu50")]
-custom_minimum_size = Vector2(100, 50)
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 52
-theme_override_styles/normal = SubResource("StyleBoxFlat_thu50")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_m7x51")
-theme_override_styles/hover = SubResource("StyleBoxFlat_h61rw")
-text = "Options"
-icon = null
-
-[node name="Credits" parent="Container" unique_id=1804201426 instance=ExtResource("2_thu50")]
-custom_minimum_size = Vector2(100, 50)
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 52
-theme_override_styles/normal = SubResource("StyleBoxFlat_thu50")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_m7x51")
-theme_override_styles/hover = SubResource("StyleBoxFlat_h61rw")
-text = "Credits"
-icon = null
-
-[node name="Exit" parent="Container" unique_id=753381459 instance=ExtResource("2_thu50")]
-custom_minimum_size = Vector2(100, 50)
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 52
-theme_override_styles/normal = SubResource("StyleBoxFlat_thu50")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_m7x51")
-theme_override_styles/hover = SubResource("StyleBoxFlat_h61rw")
-text = "Exit"
-icon = null
-
-[node name="Dim" type="ColorRect" parent="." unique_id=849354273]
-visible = false
-layout_mode = 1
+[node name="LevelsDim" type="ColorRect" parent="CanvasLayer" unique_id=1434090966]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -197,8 +142,6 @@ text = "   Play"
 icon = SubResource("AtlasTexture_4v6gu")
 alignment = 0
 icon_alignment = 2
-hover_target = 1.025
-pressed_target = 1.075
 
 [node name="Options" parent="CanvasLayer/VBoxContainer/PanelContainer/Container" unique_id=7922798 instance=ExtResource("2_thu50")]
 custom_minimum_size = Vector2(100, 50)
@@ -212,8 +155,6 @@ text = "   Options"
 icon = SubResource("AtlasTexture_nxjfj")
 alignment = 0
 icon_alignment = 2
-hover_target = 1.025
-pressed_target = 1.075
 
 [node name="Credits" parent="CanvasLayer/VBoxContainer/PanelContainer/Container" unique_id=1804201426 instance=ExtResource("2_thu50")]
 custom_minimum_size = Vector2(100, 50)
@@ -227,8 +168,6 @@ text = "   Credits"
 icon = SubResource("AtlasTexture_u4qax")
 alignment = 0
 icon_alignment = 2
-hover_target = 1.025
-pressed_target = 1.075
 
 [node name="Exit" parent="CanvasLayer/VBoxContainer/PanelContainer/Container" unique_id=753381459 instance=ExtResource("2_thu50")]
 custom_minimum_size = Vector2(100, 50)
@@ -242,8 +181,6 @@ text = "    Exit"
 icon = SubResource("AtlasTexture_5byqq")
 alignment = 0
 icon_alignment = 2
-hover_target = 1.025
-pressed_target = 1.075
 
 [node name="Dim" type="ColorRect" parent="CanvasLayer" unique_id=849354273]
 visible = false

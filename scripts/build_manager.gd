@@ -2,6 +2,7 @@ extends Node2D
 class_name BuildManager
 
 const BLOCK_REGISTRY: BlockRegistry = preload("res://resources/block_registry.tres")
+const MAZE_TILE_SET := preload("res://resources/maze_tile_set.tres") as TileSet
 
 const PLACE_BLOCK_SOUND = preload("res://audio/place_block.wav")
 const REMOVE_BLOCK_SOUND = preload("res://audio/remove_block.wav")
@@ -23,7 +24,7 @@ var in_main_menu: bool = false
 @export var level_data: LevelData
 @export var simulation_manager: SimulationManager
 
-@export var ghost_layer: GhostUserLayer
+@export var ghost_layer: SelectionLayer
 @export var build_area_layer: TileMapLayer
 @export var user_layer: TileMapLayer
 
@@ -104,7 +105,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("RotateBlockCCW"):
 		gui.toolbox.rotate_block(-1)
 
-	elif event.is_action_pressed("SelectBlocksDelete") \
+	elif event.is_action_pressed("DeleteSelectedBlocks") \
 	and ghost_layer.is_ghosts_selected():
 		for cell in ghost_layer.ghost_cells:
 			if not ghost_layer.dragging_cells:
@@ -205,7 +206,7 @@ func process_selected_blocks() -> void:
 			else:
 				ghost_layer.stop_moving_cells()
 		elif Input.is_action_pressed("PlaceBlock", true) and ghost_layer.dragging_cells:
-			ghost_layer.move_selected_cells()
+			ghost_layer.move_selected_cells(get_global_mouse_position())
 		elif Input.is_action_just_released("PlaceBlock", true) and ghost_layer.dragging_cells:
 			release_ghost_blocks()
 
@@ -330,7 +331,7 @@ func select_tag_from_keybind(event: InputEvent) -> void:
 
 func get_cells_intersecting_select_rect() -> Array[Vector2i]:
 	var intersect_cells: Array[Vector2i]
-	var cell_size := Vector2(ghost_layer.tile_set.tile_size)
+	var cell_size := Vector2(MAZE_TILE_SET.tile_size)
 	for cell in user_layer.get_used_cells():
 		var cell_rect = Rect2(Vector2(cell) * cell_size, cell_size)
 		if ghost_layer.select_rect.intersects(cell_rect):
