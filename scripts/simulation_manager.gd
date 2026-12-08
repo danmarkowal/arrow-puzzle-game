@@ -336,24 +336,23 @@ func cell_occupied(cell:Vector2i) -> bool:
 
 	return false
 
-func handle_button_interaction(cell:Vector2i) -> void:
+func handle_button_interaction(button_position:Vector2i) -> void:
 	# Need to: Find its corresponding linked block
 	# Then trigger that block
-	var tag = level_data.get_tag_at(cell)
-	var linked_block_type = level_data.get_linked_block_type_at(cell)
-	print("This button links to: ", BLOCK_REGISTRY.get_block(linked_block_type).name, " with tag ", tag)
-	var matching_blocks: Array[Vector2i] = level_data.find_blocks_of_type_and_tag(linked_block_type, tag)
-
+	var tag = level_data.get_tag_at(button_position)
+	var matching_blocks: Array[Vector2i] = level_data.find_blocks_of_tag(tag)
 	if not matching_blocks:
-		push_error("Button at position ", cell, " has no matching linked blocks (of type ", BLOCK_REGISTRY.get_block(linked_block_type).name, ", with tag ", tag, ").")
+		push_error("Button at position ", button_position, " has no matching linked block")
 	else:
 		# There could be multiple blocks linked to the button, trigger them all
 		for block_pos in matching_blocks:
-			trigger_linked_block(block_pos)
+			toggle_block(block_pos)
+		
+		# If button is one-shot, disable it
+		if level_data.is_one_use(button_position):
+			toggle_block(button_position)
 
-func trigger_linked_block(cell:Vector2i) -> void:
-	print("Activated the block at position ", cell)
-	var cell_type:Vector2i = level_data.get_block_data_at(cell).cell_type_id
-	match cell_type:
-		Constants.DISAPPEARING_WALL:
-			print("zoop")
+# If in disabled layer, enable (move back to obstacle or interactable based on cell type)
+# If in enabled layer, disable (move to disabled layer)
+func toggle_block(cell:Vector2i) -> void:
+	pass
