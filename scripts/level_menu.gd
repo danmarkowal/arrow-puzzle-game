@@ -70,11 +70,11 @@ func make_button(index: int) -> Button:
 	level_button.custom_minimum_size = min_button_size
 	level_button.level_index = index
 
-	var is_first: bool = index == 0
-	var current_completed: bool = SaveData.save_data.has(str(index))
-	var prev_completed: bool = SaveData.save_data.has(str(index - 1))
-	if is_first or current_completed or prev_completed:
-		if current_completed:
+	var is_unlocked: bool = index == 0 or index < SaveData.highest_level_completed
+	var is_completed: bool = str(index) in SaveData.save_data.keys()
+
+	if is_completed or is_unlocked:
+		if is_completed:
 			var level_data = SaveData.save_data[str(index)]
 			level_button.tooltip_text = \
 			"Least steps needed: " + str(int(level_data[SaveData.MIN_STEPS])) \
@@ -85,7 +85,7 @@ func make_button(index: int) -> Button:
 	else:
 		level_button.tooltip_text = "Level locked"
 		level_button.disabled = true
-	
+
 	return level_button
 
 
