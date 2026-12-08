@@ -20,7 +20,7 @@ const LEVEL_COMPLETE_MENU = preload("res://scenes/level_complete_menu.tscn")
 @export var gui: GUI
 @export var camera: InputCam
 @export var ui_layer: CanvasLayer
-@export var not_in_main_menu: bool
+@export var in_main_menu: bool
 
 
 var playing: bool = false
@@ -183,10 +183,10 @@ func _ready() -> void:
 	if GameState.start_level >= 0:
 		current_level = GameState.start_level
 		GameState.start_level = -1
-	if not_in_main_menu:
-		call_deferred("setup")
-	else:
+	if in_main_menu:
 		call_deferred("start_showcase")
+	else:
+		call_deferred("setup")
 
 func setup() -> void:
 	gui.control_bar.play.connect(play)
@@ -501,7 +501,7 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 		$BuildAreaLayer.clear()
 		for cell in build_area.get_used_cells():
 			$BuildAreaLayer.set_cell(cell, 0, Constants.BUILD_AREA)
-		if not_in_main_menu:
+		if not in_main_menu:
 			gui.toolbox.init(level.item_stacks)
 		# This has to be set after cells are copied so the center is correctly
 		# calculated
@@ -684,23 +684,33 @@ func _on_step_timer_timeout() -> void:
 		goal_reached = true
 		pause()
 		should_pause = false
-		if not_in_main_menu:
-			show_level_complete_menu()
-		else:
+		if is_level_tutorial(current_level):
+			_resume()
+			next_level()
+		elif in_main_menu:
 			advance_showcase()
+		else:
+			show_level_complete_menu()
 		
 	elif arrows.is_empty():
 		print("Game over!")
 		game_over = true
 		pause()
-		if not_in_main_menu:
-			pass
-		else:
+		if in_main_menu:
 			advance_showcase()
+		else:
+			pass
 		
 	if not game_over:
 		$LevelSfxPlayer.stream = MOVE_SOUND
 		$LevelSfxPlayer.play()
+
+func is_level_tutorial(index: int) -> bool:
+	var scene := level_list.levels[index]
+	var level := scene.instantiate() as Level
+	var is_tutorial := level.is_tutorial
+	level.free()
+	return is_tutorial
 
 # passes the number of steps and total blocks used; handles buttons on the menu
 func show_level_complete_menu() -> void:
@@ -722,7 +732,7 @@ func _process(_delta: float) -> void:
 	if playing and elapsed >= 1_000_000 * step_time:
 		_on_step_timer_timeout()
 		start_time = Time.get_ticks_usec()
-	if not_in_main_menu:
+	if not in_main_menu:
 		process_mouse_edit()
 	
 		if not camera.is_dragging() and editable:
@@ -730,7 +740,7 @@ func _process(_delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not_in_main_menu:
+	if not in_main_menu:
 		if event is InputEventKey and editable \
 			and event.pressed and not event.echo \
 			and event.keycode >= KEY_0 and event.keycode <= KEY_9:

@@ -8,7 +8,7 @@
 [ext_resource type="Theme" uid="uid://dodwsrkvt1rlu" path="res://resources/menu_button_theme.tres" id="5_nxjfj"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ntegx"]
-bg_color = Color(0.07450981, 0.09411765, 0.14901961, 1)
+bg_color = Color(0.050980393, 0.06666667, 0.105882354, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_thu50"]
 bg_color = Color(0.34901962, 0.34901962, 0.34901962, 1)
@@ -48,22 +48,22 @@ load_path = "res://.godot/imported/cells.png-5063d6a1bcf2391560f5420d654cbf33.ct
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4v6gu"]
 atlas = SubResource("CompressedTexture2D_pj3q8")
-region = Rect2(2, 3, 25, 26)
+region = Rect2(0, 0, 32, 32)
 margin = Rect2(0, 0, 20, 0)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nxjfj"]
 atlas = SubResource("CompressedTexture2D_pj3q8")
-region = Rect2(35, 34, 25, 27)
+region = Rect2(32, 32, 32, 32)
 margin = Rect2(0, 0, 20, 0)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_u4qax"]
 atlas = SubResource("CompressedTexture2D_pj3q8")
-region = Rect2(35, 68, 28, 24)
+region = Rect2(32, 64, 32, 32)
 margin = Rect2(0, 0, 20, 0)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5byqq"]
 atlas = SubResource("CompressedTexture2D_pj3q8")
-region = Rect2(1, 130, 29, 28)
+region = Rect2(0, 128, 32, 32)
 margin = Rect2(0, 0, 20, 0)
 
 [node name="StartMenu" type="Control" unique_id=482898431]
@@ -78,12 +78,21 @@ script = ExtResource("1_ouf4f")
 [node name="MazeController" parent="." unique_id=1744428019 node_paths=PackedStringArray("camera") instance=ExtResource("3_h61rw")]
 level_list = ExtResource("4_h61rw")
 camera = NodePath("../Camera2D")
+in_main_menu = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=21581768]
 script = ExtResource("4_fcv5n")
 in_main_menu = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=907853057]
+
+[node name="LevelsDim" type="ColorRect" parent="CanvasLayer" unique_id=1434090966]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.3)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=476987050]
 anchors_preset = 4
@@ -131,6 +140,7 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_m7x51")
 theme_override_styles/hover = SubResource("StyleBoxFlat_h61rw")
 text = "   Play"
 icon = SubResource("AtlasTexture_4v6gu")
+alignment = 0
 icon_alignment = 2
 hover_target = 1.025
 pressed_target = 1.075
@@ -145,6 +155,7 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_m7x51")
 theme_override_styles/hover = SubResource("StyleBoxFlat_h61rw")
 text = "   Options"
 icon = SubResource("AtlasTexture_nxjfj")
+alignment = 0
 icon_alignment = 2
 hover_target = 1.025
 pressed_target = 1.075
@@ -159,6 +170,7 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_m7x51")
 theme_override_styles/hover = SubResource("StyleBoxFlat_h61rw")
 text = "   Credits"
 icon = SubResource("AtlasTexture_u4qax")
+alignment = 0
 icon_alignment = 2
 hover_target = 1.025
 pressed_target = 1.075
@@ -173,6 +185,7 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_m7x51")
 theme_override_styles/hover = SubResource("StyleBoxFlat_h61rw")
 text = "    Exit"
 icon = SubResource("AtlasTexture_5byqq")
+alignment = 0
 icon_alignment = 2
 hover_target = 1.025
 pressed_target = 1.075

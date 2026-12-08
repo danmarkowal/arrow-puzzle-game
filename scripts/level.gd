@@ -4,7 +4,7 @@ class_name Level
 
 @export var item_stacks: Array[ItemStack]
 @export_multiline var notes: String
-
+@export var is_tutorial: bool
 
 func init() -> void:
 	for stack in item_stacks:

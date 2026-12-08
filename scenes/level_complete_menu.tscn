@@ -46,7 +46,7 @@ corner_radius_bottom_left = 16
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wk4h2"]
 atlas = ExtResource("2_a3dvx")
-region = Rect2(98, 66, 27, 27)
+region = Rect2(96, 64, 32, 32)
 
 [node name="LevelCompleteMenu" type="Control" unique_id=2047006166]
 process_mode = 3
