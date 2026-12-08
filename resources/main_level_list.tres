@@ -18,7 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://dgrtxn854c50m" path="res://levels/teleport_through_wall.tscn" id="15_ulrhb"]
 [ext_resource type="PackedScene" uid="uid://dr10klxuruns1" path="res://levels/breakable_wall_test.tscn" id="18_u627g"]
 [ext_resource type="PackedScene" uid="uid://cvkjw2spol6ux" path="res://levels/level_creator.tscn" id="20_8nokc"]
-[ext_resource type="PackedScene" uid="uid://bok8eyt3fjgam" path="res://levels/main_menu_levels/portal_showcase.tscn" id="25_ida2n"]
+[ext_resource type="PackedScene" uid="uid://3mks6yrdf1co" path="res://levels/main_menu_levels/portal_showcase.tscn" id="25_ida2n"]
 
 [resource]
 script = ExtResource("1_qtxsk")

@@ -19,16 +19,13 @@ const ONE_WAY_WALL = Vector2i(2, 3)
 const PLACEABLE_WALL = Vector2i(0, 3)
 const PLACEABLE_ONE_WAY_WALL = Vector2i(3, 4)
 
-
 const CELL_SIZE = 32
-
 
 # Cardinal directions
 const NORTH = 0
 const EAST = 1
 const SOUTH = 2
 const WEST = 3
-
 
 # Relative directions
 const FORWARD = 0
@@ -37,4 +34,4 @@ const BACK = 2
 const LEFT = 3
 
 const LINKABLE_BLOCKS: Array[Vector2i] = [TELEPORTER, BUTTON]
-const PORTAL_COLOURS: Array[Color] = [Color8(255,255,255), Color8(54, 179, 255), Color8(42, 255, 68), Color8(255, 26, 54)]
+const PORTAL_COLOURS: Array[Color] = [Color8(255, 255, 255), Color8(54, 179, 255), Color8(42, 255, 68), Color8(255, 26, 54)]
