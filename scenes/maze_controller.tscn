@@ -83,9 +83,8 @@ rendering_quadrant_size = 32
 [node name="LevelSaver" parent="." unique_id=2026655882 node_paths=PackedStringArray("build_manager") instance=ExtResource("6_6157v")]
 build_manager = NodePath("../BuildManager")
 
-[node name="LevelData" parent="." unique_id=2049980690 node_paths=PackedStringArray("level_annotations", "build_manager") instance=ExtResource("7_jadns")]
+[node name="LevelData" parent="." unique_id=2049980690 node_paths=PackedStringArray("level_annotations") instance=ExtResource("7_jadns")]
 level_annotations = NodePath("../Layers/DisplayLayer/LevelAnnotations")
-build_manager = NodePath("../BuildManager")
 
 [node name="BuildManager" parent="." unique_id=1305614211 node_paths=PackedStringArray("sfx_player", "level_data", "simulation_manager", "selection_layer", "build_area_layer", "user_layer") instance=ExtResource("8_6157v")]
 sfx_player = NodePath("../SfxPlayer")

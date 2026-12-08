@@ -343,7 +343,24 @@ func handle_button_interaction(button_position:Vector2i) -> void:
 	# Need to: Find its corresponding linked block
 	# Then trigger that block
 	var tag = level_data.get_tag_at(button_position)
+
 	var matching_blocks: Array[Vector2i] = level_data.find_blocks_of_tag(tag)
+	
+	# We dont want buttons triggering other buttons with the same tag
+	# Suppose we want to have 2 buttons linked to the same block
+	# So we clear out other buttons, and also this button so it doesnt (always) toggle itself
+	var to_clean: Array[int] # queue of indices to remove (remove right to left)
+	for i in range (len(matching_blocks)):
+		var cell_pos: Vector2i = matching_blocks[i]
+		var cell_type: Vector2i = level_data.get_block_data_at(cell_pos).cell_type_id
+		if cell_type == Constants.BUTTON:
+			to_clean.append(i)
+	
+	to_clean.reverse()
+	for index in to_clean:
+		matching_blocks.remove_at(index)
+
+
 	if not matching_blocks:
 		push_error("Button at position ", button_position, " has no matching linked block")
 	else:
