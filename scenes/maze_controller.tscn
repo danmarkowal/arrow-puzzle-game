@@ -7,6 +7,8 @@
 [ext_resource type="Script" uid="uid://b1ads0tduk5ch" path="res://scripts/selection_layer.gd" id="5_6157v"]
 [ext_resource type="PackedScene" uid="uid://diodd6npx526h" path="res://scenes/level_saver.tscn" id="6_6157v"]
 [ext_resource type="PackedScene" uid="uid://2j1tsbd2n2p0" path="res://scenes/level_data.tscn" id="7_jadns"]
+[ext_resource type="PackedScene" uid="uid://lgas0654dkhj" path="res://scenes/build_manager.tscn" id="8_6157v"]
+[ext_resource type="PackedScene" uid="uid://dqjph5b2nac71" path="res://scenes/simulation_manager.tscn" id="9_gppjb"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_q28i6"]
 texture = ExtResource("2_q8g6s")
@@ -76,3 +78,22 @@ bus = &"SFX"
 [node name="LevelSaver" parent="." unique_id=2026655882 instance=ExtResource("6_6157v")]
 
 [node name="LevelData" parent="." unique_id=2049980690 instance=ExtResource("7_jadns")]
+
+[node name="BuildManager" parent="." unique_id=1305614211 node_paths=PackedStringArray("ui_sfx_player", "editor_sfx_player", "level_data", "simulation_manager", "ghost_layer", "obstacle_layer", "build_area_layer", "user_layer", "interactable_layer", "arrow_layer") instance=ExtResource("8_6157v")]
+ui_sfx_player = NodePath("../UiSfxPlayer")
+editor_sfx_player = NodePath("../EditorSfxPlayer")
+level_data = NodePath("../LevelData")
+simulation_manager = NodePath("../SimulationManager")
+ghost_layer = NodePath("../GhostUserLayer")
+obstacle_layer = NodePath("../ObstacleLayer")
+build_area_layer = NodePath("../BuildAreaLayer")
+user_layer = NodePath("../UserLayer")
+interactable_layer = NodePath("../InteractableLayer")
+arrow_layer = NodePath("../ArrowLayer")
+
+[node name="SimulationManager" parent="." unique_id=982884260 node_paths=PackedStringArray("level_data", "obstacle_layer", "interactable_layer", "display_layer", "arrow_layer") instance=ExtResource("9_gppjb")]
+level_data = NodePath("../LevelData")
+obstacle_layer = NodePath("../ObstacleLayer")
+interactable_layer = NodePath("../InteractableLayer")
+display_layer = NodePath("../DisplayLayer")
+arrow_layer = NodePath("../ArrowLayer")

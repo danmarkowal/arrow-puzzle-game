@@ -1,4 +1,5 @@
 extends TileMapLayer
+class_name GhostUserLayer
 
 
 @export var select_window_colour: Color
@@ -76,18 +77,17 @@ func start_moving_cells(start: Vector2) -> void:
 	_refresh()
 
 
-func move_selected_cells(mouse_pos: Vector2) -> void:
-	var offset := local_to_map(mouse_pos) - drag_start_cell
+func move_selected_cells() -> void:
+	var offset := local_to_map(get_global_mouse_position()) - drag_start_cell
 	for i in ghost_cells.size():
 		ghost_cells[i].position = original_cells[i] + offset
 	_refresh()
 
-
 func stop_moving_cells() -> void:
 	dragging_cells = false
 	clear_render_targets()
-
-
+	
+	
 func _refresh() -> void:
 	clear()
 	if dragging_cells:

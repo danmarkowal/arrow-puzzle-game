@@ -20,6 +20,11 @@ func _ready() -> void:
 	# Assume that all alternative tiles have the same color
 	var data := src.get_tile_data(item_stack.block.atlas_coords, 0)
 	var color := data.modulate
+
+	if item_stack.block.atlas_coords == Constants.TELEPORTER:
+		# For portals, their colour depends on their interaction tag.
+		color = Constants.PORTAL_COLOURS[item_stack.get_interaction_tag()]
+
 	# I don't know any other way of setting these all at once
 	add_theme_color_override("icon_normal_color", color)
 	add_theme_color_override("icon_hover_color", color)

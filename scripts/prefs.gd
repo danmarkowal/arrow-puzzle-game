@@ -1,11 +1,10 @@
 extends Node
 
-#class_name Prefs
-
 static var config = ConfigFile.new()
 
 const CONFIG_FILE_PATH = "user://prefs.sfg"
 const AUDIO_SECTION = "audio"
+
 
 func _ready() -> void:
 	load_config()

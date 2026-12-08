@@ -68,26 +68,65 @@ func clear_tag(cell: Vector2i) -> void:
 	level_cell_data[cell].interaction_tag = -1
 	print("Cleared tag ", currTag, " from", cell)
 
+func clear_data_at(cell:Vector2i) -> void:
+	level_cell_data.erase(cell)
+
+func get_tag_at(cell:Vector2i) -> int:
+	if cell not in level_cell_data:
+		return -1
+	else:
+		return level_cell_data[cell].interaction_tag
+
+func get_block_data_at(cell:Vector2i) -> BlockData:
+	if cell not in level_cell_data:
+		return null
+	else:
+		return level_cell_data[cell]
+
+# When a placed block is removed, we need to know which stack data to update based on the tag at that cell.
+# This method "reverse-engineers" the stack data
+func get_stack_data_at(cell:Vector2i) -> ItemStackData:
+	# Get interaction tag at that cell so we can update the right stack item
+	var stack_data:ItemStackData = null
+	if cell in level_cell_data and level_cell_data[cell].interaction_tag != -1:
+		stack_data = ItemStackData.new(get_tag_at(cell))
+	return stack_data
+
 enum UPDATE {
 	PLACE,
 	REMOVE
 }
 
-func process_block_update(cell:Vector2i, update:UPDATE, old_block_type:Vector2i, new_block_type:Vector2i) -> void:
-	match update:
-		UPDATE.PLACE:
-			# If block type is unchanged, do nothing
-			if (old_block_type == new_block_type):
-				return
-				
-			# If old cell was in the level data, remove it
-			if (cell in level_cell_data):
-				level_cell_data.erase(cell)
-				
-			# Add new to level data if linkable
-			if new_block_type in Constants.LINKABLE_BLOCKS:
-				level_cell_data[cell] = BlockData.new()
-				level_cell_data[cell].cell_type_id = new_block_type
-		UPDATE.REMOVE:
-			level_cell_data.erase(cell)
+func process_block_place(cell:Vector2i, old_block_type:Vector2i, selected_stack:ItemStack) -> void:
+	var selected_block_type = selected_stack.block.atlas_coords
+	var selected_tag = selected_stack.get_interaction_tag()
+
+	# If block type is unchanged, do nothing
+	if (old_block_type == selected_block_type):
+		return
+
+	# If old cell was in the level data, remove it
+	if (cell in level_cell_data):
+		level_cell_data.erase(cell)
+
+	# Add new to level data if linkable
+	if selected_block_type in Constants.LINKABLE_BLOCKS:
+		var new_data := BlockData.new(selected_block_type, selected_tag)
+
+		level_cell_data[cell] = new_data
+
+	level_annotations.update_level_annotations(self)
+
+func process_block_remove(cell:Vector2i) -> void:
+	level_cell_data.erase(cell)
+	level_annotations.update_level_annotations(self)
+
+func process_block_move(cell_info:Cell, new_pos:Vector2i) -> void:
+	# Clear destination data
+	level_cell_data.erase(new_pos)
+
+	# Move original data to destination if there is any to write
+	if cell_info.block_data:
+		level_cell_data[new_pos] = cell_info.block_data
+
 	level_annotations.update_level_annotations(self)

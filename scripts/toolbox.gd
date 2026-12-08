@@ -13,6 +13,12 @@ var remaining: Array[int] = []
 var buttons: Array[Button] = []
 var button_group := ButtonGroup.new()
 
+func _ready() -> void:
+	# Check for invalid stacks -> a linked block with no tag right now
+	for i in range(len(item_stacks)):
+		var stack := item_stacks[i]
+		if stack.block.atlas_coords in Constants.LINKABLE_BLOCKS and stack.get_interaction_tag() == -1:
+			push_error("Error: Toolbox has a linked block with no tag set. Index: ", i, ", type: ", stack.block.name)
 # For control hints
 var is_highlighted: bool = false
 var breathe_time: float = 0.0
@@ -105,6 +111,12 @@ func is_stack_selected() -> bool:
 	return selected_stack_index != -1
 
 
+func get_selected_stack() -> ItemStack:
+	if not is_stack_selected():
+		return null
+	return item_stacks[selected_stack_index]
+
+
 func get_selected_block() -> BlockResource:
 	if not is_stack_selected():
 		return null
@@ -128,7 +140,7 @@ func change_block_count(block: BlockResource, data: ItemStackData, delta: int) -
 				return false
 			# If both the stack data and block data are null, we have a match (most blocks)
 			# We also match if the stack data is the same (portals and such)
-			return (stack.data == null and data == null) or stack.data.equals(data)
+			return ((not stack.data) and (not data)) or stack.data.equals(data)
 	)
 	if index == -1:
 		return

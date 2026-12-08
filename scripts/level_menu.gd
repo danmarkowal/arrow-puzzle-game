@@ -85,7 +85,6 @@ func make_button(index: int) -> Button:
 	
 	return level_button
 
-
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("PauseMenuToggle") \
 		or event.is_action_pressed("LevelSelectMenuToggle"):
@@ -95,7 +94,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		change_page(+1)
 	elif event.is_action_pressed("PrevLevel"):
 		change_page(-1)
-
 
 func _on_back_pressed() -> void:
 	closed.emit()
