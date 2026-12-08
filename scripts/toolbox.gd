@@ -13,12 +13,7 @@ var remaining: Array[int] = []
 var buttons: Array[Button] = []
 var button_group := ButtonGroup.new()
 
-func _ready() -> void:
-	# Check for invalid stacks -> a linked block with no tag right now
-	for i in range(len(item_stacks)):
-		var stack := item_stacks[i]
-		if stack.block.atlas_coords in Constants.LINKABLE_BLOCKS and stack.get_interaction_tag() == -1:
-			push_error("Error: Toolbox has a linked block with no tag set. Index: ", i, ", type: ", stack.block.name)
+
 # For control hints
 var is_highlighted: bool = false
 var breathe_time: float = 0.0
@@ -72,12 +67,21 @@ func init(p_item_stacks: Array[ItemStack]) -> void:
 		buttons.push_back(button)
 		button.display_count(remaining[i])
 	
+	check_invalid_stacks()
+
 	# Don't want to show the toolbox if we have no items
 	if buttons.is_empty():
 		hide()
 	else:
 		show()
 		
+
+func check_invalid_stacks() -> void:
+	# Check for invalid stacks -> a linked block with no tag right now
+	for i in range(len(item_stacks)):
+		var stack := item_stacks[i]
+		if stack.block.atlas_coords in Constants.LINKABLE_BLOCKS and stack.get_interaction_tag() == -1:
+			push_error("Error: Toolbox has a linked block with no tag set. Index: ", i, ", type: ", stack.block.name)
 
 func _process(_delta: float) -> void:
 	var hovered = buttons_container.get_global_rect().has_point(
