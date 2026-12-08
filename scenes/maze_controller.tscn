@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://b1ads0tduk5ch" path="res://scripts/selection_layer.gd" id="5_6157v"]
 [ext_resource type="PackedScene" uid="uid://diodd6npx526h" path="res://scenes/level_saver.tscn" id="6_6157v"]
 [ext_resource type="PackedScene" uid="uid://3dvodbf2q7hm" path="res://scenes/sfx_player.tscn" id="6_gppjb"]
-[ext_resource type="PackedScene" uid="uid://2j1tsbd2n2p0" path="res://scenes/level_data.tscn" id="7_jadns"]
+[ext_resource type="PackedScene" uid="uid://bbxpxfyfyekmx" path="res://scenes/level_data.tscn" id="7_jadns"]
 [ext_resource type="PackedScene" uid="uid://lgas0654dkhj" path="res://scenes/build_manager.tscn" id="8_6157v"]
 [ext_resource type="PackedScene" uid="uid://dqjph5b2nac71" path="res://scenes/simulation_manager.tscn" id="9_gppjb"]
 
@@ -91,7 +91,7 @@ build_manager = NodePath("../BuildManager")
 sfx_player = NodePath("../SfxPlayer")
 level_data = NodePath("../LevelData")
 simulation_manager = NodePath("../SimulationManager")
-ghost_layer = NodePath("../Layers/SelectionLayer")
+selection_layer = NodePath("../Layers/SelectionLayer")
 build_area_layer = NodePath("../Layers/BuildAreaLayer")
 user_layer = NodePath("../Layers/UserLayer")
 

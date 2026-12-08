@@ -11,7 +11,8 @@ var initial_level_data: Dictionary[Vector2i, BlockData]
 
 # Assigned in inspector
 @export var level_annotations: LevelAnnotations
-@export var build_manager: BuildManager
+
+@onready var build_manager := $"../BuildManager"
 
 func init_level_data(level:Level) -> void:
 	# Load cell data from level
@@ -54,7 +55,7 @@ func place_tag(cell: Vector2i, tag:int) -> bool:
 	# If cell not in level data, add
 	if cell not in level_cell_data:
 		if build_manager.user_has_block_at(cell):
-			var cell_type := build_manager.get_user_block_type_at(cell)
+			var cell_type: Vector2i = build_manager.get_user_block_type_at(cell)
 			var new_data := BlockData.new(cell_type, tag)
 			level_cell_data[cell] = new_data
 			return true
