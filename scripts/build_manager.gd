@@ -21,6 +21,7 @@ var linking_mode: bool = false
 var current_link_tag: int = 0
 var in_main_menu: bool = false
 
+# Assigned in inspector
 @export var level_data: LevelData
 @export var simulation_manager: SimulationManager
 

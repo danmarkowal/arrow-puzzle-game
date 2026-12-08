@@ -9,9 +9,8 @@ class_name LevelData
 # This gets setup by init_level_data so it can be restored at any point.
 var initial_level_data: Dictionary[Vector2i, BlockData]
 
-# When a child of maze controller, it is a sibling of level layer
-@onready
-var level_annotations: LevelAnnotations = $"../DisplayLayer/LevelAnnotations"
+# Assigned in inspector
+@export var level_annotations: LevelAnnotations
 
 func init_level_data(level:Level) -> void:
 	# Load cell data from level

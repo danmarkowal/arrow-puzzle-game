@@ -23,48 +23,50 @@ sources/0 = SubResource("TileSetAtlasSource_q28i6")
 [node name="MazeController" type="Node2D" unique_id=1744428019]
 script = ExtResource("1_q8g6s")
 
-[node name="InteractableLayer" type="TileMapLayer" parent="." unique_id=424133224]
+[node name="Layers" type="Node" parent="." unique_id=211972512]
+
+[node name="InteractableLayer" type="TileMapLayer" parent="Layers" unique_id=424133224]
 visible = false
 texture_filter = 1
 tile_set = ExtResource("3_yohnu")
 rendering_quadrant_size = 32
 
-[node name="ObstacleLayer" type="TileMapLayer" parent="." unique_id=1720063179]
+[node name="ObstacleLayer" type="TileMapLayer" parent="Layers" unique_id=1720063179]
 visible = false
 texture_filter = 1
 tile_set = ExtResource("3_yohnu")
 rendering_quadrant_size = 32
 
-[node name="BuildAreaLayer" type="TileMapLayer" parent="." unique_id=1654705046]
+[node name="BuildAreaLayer" type="TileMapLayer" parent="Layers" unique_id=1654705046]
 tile_set = SubResource("TileSet_njmk0")
 
-[node name="UserLayer" type="TileMapLayer" parent="." unique_id=285707901]
+[node name="UserLayer" type="TileMapLayer" parent="Layers" unique_id=285707901]
 texture_filter = 1
 tile_set = ExtResource("3_yohnu")
 rendering_quadrant_size = 32
 
-[node name="DisplayLayer" type="TileMapLayer" parent="." unique_id=1478525146]
+[node name="DisplayLayer" type="TileMapLayer" parent="Layers" unique_id=1478525146]
 tile_set = ExtResource("3_yohnu")
 
-[node name="LevelAnnotations" parent="DisplayLayer" unique_id=1514462791 instance=ExtResource("4_ia5qq")]
+[node name="LevelAnnotations" parent="Layers/DisplayLayer" unique_id=1514462791 instance=ExtResource("4_ia5qq")]
 
-[node name="ArrowLayer" type="TileMapLayer" parent="." unique_id=440632675]
+[node name="ArrowLayer" type="TileMapLayer" parent="Layers" unique_id=440632675]
 texture_filter = 1
 tile_set = ExtResource("3_yohnu")
 rendering_quadrant_size = 32
 
-[node name="SelectionLayer" type="Node2D" parent="." unique_id=354973762]
+[node name="SelectionLayer" type="Node2D" parent="Layers" unique_id=354973762]
 script = ExtResource("5_6157v")
 select_window_colour = Color(0.19999999, 0.73333323, 1, 0.5019608)
 highlight_block_colour = Color(0.2, 0.73333335, 1, 1)
 
-[node name="GhostBlockLayer" type="TileMapLayer" parent="SelectionLayer" unique_id=77598153]
+[node name="GhostBlockLayer" type="TileMapLayer" parent="Layers/SelectionLayer" unique_id=77598153]
 self_modulate = Color(1, 1, 1, 0.5019608)
 texture_filter = 1
 tile_set = ExtResource("3_yohnu")
 rendering_quadrant_size = 32
 
-[node name="Overlay" type="Node2D" parent="SelectionLayer" unique_id=1822410003]
+[node name="Overlay" type="Node2D" parent="Layers/SelectionLayer" unique_id=1822410003]
 
 [node name="EditorSfxPlayer" type="AudioStreamPlayer" parent="." unique_id=141324755]
 bus = &"SFX"
@@ -84,13 +86,13 @@ ui_sfx_player = NodePath("../UiSfxPlayer")
 editor_sfx_player = NodePath("../EditorSfxPlayer")
 level_data = NodePath("../LevelData")
 simulation_manager = NodePath("../SimulationManager")
-ghost_layer = NodePath("../SelectionLayer")
-build_area_layer = NodePath("../BuildAreaLayer")
-user_layer = NodePath("../UserLayer")
+ghost_layer = NodePath("../Layers/SelectionLayer")
+build_area_layer = NodePath("../Layers/BuildAreaLayer")
+user_layer = NodePath("../Layers/UserLayer")
 
 [node name="SimulationManager" parent="." unique_id=982884260 node_paths=PackedStringArray("level_data", "obstacle_layer", "interactable_layer", "display_layer", "arrow_layer") instance=ExtResource("9_gppjb")]
 level_data = NodePath("../LevelData")
-obstacle_layer = NodePath("../ObstacleLayer")
-interactable_layer = NodePath("../InteractableLayer")
-display_layer = NodePath("../DisplayLayer")
-arrow_layer = NodePath("../ArrowLayer")
+obstacle_layer = NodePath("../Layers/ObstacleLayer")
+interactable_layer = NodePath("../Layers/InteractableLayer")
+display_layer = NodePath("../Layers/DisplayLayer")
+arrow_layer = NodePath("../Layers/ArrowLayer")

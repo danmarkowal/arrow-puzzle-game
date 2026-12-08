@@ -42,13 +42,14 @@ var should_pause: bool
 @onready var build_manager: BuildManager = $BuildManager
 @onready var simulation_manager: SimulationManager = $SimulationManager
 
-@onready var obstacle_layer: TileMapLayer = $ObstacleLayer
-@onready var build_area_layer: TileMapLayer = $BuildAreaLayer
-@onready var user_layer: TileMapLayer = $UserLayer
+# Assigned in inspector
+@export var obstacle_layer: TileMapLayer
+@export var build_area_layer: TileMapLayer
+@export var user_layer: TileMapLayer
 
-@onready var interactable_layer: TileMapLayer = $InteractableLayer
-@onready var display_layer: TileMapLayer = $DisplayLayer
-@onready var arrow_layer: TileMapLayer = $ArrowLayer
+@export var interactable_layer: TileMapLayer
+@export var display_layer: TileMapLayer
+@export var arrow_layer: TileMapLayer
 
 func add_tiles(src_layer: TileMapLayer):
 	simulation_manager.load_layer(src_layer)
@@ -153,7 +154,7 @@ func setup() -> void:
 # Equivalent of setup for start menu
 func start_showcase() -> void:
 	current_level = 0
-	$BuildAreaLayer.visible = false
+	build_area_layer.visible = false
 	universal_setup()
 	restart(true)
 	play()

@@ -8,6 +8,7 @@ const BLOCK_REGISTRY := preload("res://resources/block_registry.tres") as BlockR
 
 var arrows: Array[Arrow] = []
 
+# Assigned in inspector
 @export var level_data: LevelData
 
 @export var obstacle_layer: TileMapLayer
