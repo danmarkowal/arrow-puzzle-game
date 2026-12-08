@@ -6,8 +6,13 @@
 [ext_resource type="Script" uid="uid://bpxh8v7e5mlnv" path="res://scripts/camera_2d.gd" id="4_fcv5n"]
 [ext_resource type="Resource" uid="uid://ci2fb0n8koqy2" path="res://resources/main_menu_levels.tres" id="4_h61rw"]
 [ext_resource type="Theme" uid="uid://dodwsrkvt1rlu" path="res://resources/menu_button_theme.tres" id="5_nxjfj"]
+[ext_resource type="Texture2D" uid="uid://b5fummuagaqea" path="res://textures/lockstep_logo.png" id="5_u4qax"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ntegx"]
+content_margin_left = 32.0
+content_margin_top = 32.0
+content_margin_right = 32.0
+content_margin_bottom = 32.0
 bg_color = Color(0.050980393, 0.06666667, 0.105882354, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_thu50"]
@@ -75,18 +80,8 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ouf4f")
 
-[node name="MazeController" parent="." unique_id=1744428019 node_paths=PackedStringArray("camera") instance=ExtResource("3_h61rw")]
-level_list = ExtResource("4_h61rw")
-camera = NodePath("../Camera2D")
-in_main_menu = true
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=21581768]
-script = ExtResource("4_fcv5n")
-in_main_menu = true
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=907853057]
-
-[node name="LevelsDim" type="ColorRect" parent="CanvasLayer" unique_id=1434090966]
+[node name="LevelsDim" type="ColorRect" parent="." unique_id=1434090966]
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -94,43 +89,43 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.3)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=476987050]
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 70.0
-offset_top = -291.0
-offset_right = 420.0
-offset_bottom = 243.0
+[node name="Content" type="HBoxContainer" parent="." unique_id=831157794]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
 grow_vertical = 2
-size_flags_horizontal = 0
-offset_transform_position = Vector2(70, 0)
-offset_transform_visual_only = false
-theme_override_constants/separation = 200
 
-[node name="Label" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=991949633]
+[node name="UI" type="MarginContainer" parent="Content" unique_id=610526003]
 layout_mode = 2
-theme_override_font_sizes/font_size = 64
-text = "Welcome to"
-horizontal_alignment = 1
-vertical_alignment = 1
+size_flags_horizontal = 3
 
-[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/VBoxContainer" unique_id=1448984842]
-custom_minimum_size = Vector2(350, 0)
+[node name="VBoxContainer" type="VBoxContainer" parent="Content/UI" unique_id=579462014]
 layout_mode = 2
-size_flags_horizontal = 0
+theme_override_constants/separation = 16
+
+[node name="Logo" type="TextureRect" parent="Content/UI/VBoxContainer" unique_id=272844062]
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("5_u4qax")
+stretch_mode = 5
+
+[node name="StartMenuButtons" type="PanelContainer" parent="Content/UI/VBoxContainer" unique_id=1448984842]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
 offset_transform_position = Vector2(100, 0)
 offset_transform_visual_only = false
 theme_override_styles/panel = SubResource("StyleBoxFlat_ntegx")
 metadata/_edit_use_anchors_ = true
 
-[node name="Container" type="VBoxContainer" parent="CanvasLayer/VBoxContainer/PanelContainer" unique_id=1679647075]
+[node name="VBoxContainer" type="VBoxContainer" parent="Content/UI/VBoxContainer/StartMenuButtons" unique_id=1679647075]
 custom_maximum_size = Vector2(350, -1)
 layout_mode = 2
 theme = ExtResource("5_nxjfj")
-theme_override_constants/separation = 10
+theme_override_constants/separation = 8
 
-[node name="Play" parent="CanvasLayer/VBoxContainer/PanelContainer/Container" unique_id=1290810490 instance=ExtResource("2_thu50")]
+[node name="Play" parent="Content/UI/VBoxContainer/StartMenuButtons/VBoxContainer" unique_id=1290810490 instance=ExtResource("2_thu50")]
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -143,7 +138,7 @@ icon = SubResource("AtlasTexture_4v6gu")
 alignment = 0
 icon_alignment = 2
 
-[node name="Options" parent="CanvasLayer/VBoxContainer/PanelContainer/Container" unique_id=7922798 instance=ExtResource("2_thu50")]
+[node name="Options" parent="Content/UI/VBoxContainer/StartMenuButtons/VBoxContainer" unique_id=7922798 instance=ExtResource("2_thu50")]
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -156,7 +151,7 @@ icon = SubResource("AtlasTexture_nxjfj")
 alignment = 0
 icon_alignment = 2
 
-[node name="Credits" parent="CanvasLayer/VBoxContainer/PanelContainer/Container" unique_id=1804201426 instance=ExtResource("2_thu50")]
+[node name="Credits" parent="Content/UI/VBoxContainer/StartMenuButtons/VBoxContainer" unique_id=1804201426 instance=ExtResource("2_thu50")]
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -169,7 +164,7 @@ icon = SubResource("AtlasTexture_u4qax")
 alignment = 0
 icon_alignment = 2
 
-[node name="Exit" parent="CanvasLayer/VBoxContainer/PanelContainer/Container" unique_id=753381459 instance=ExtResource("2_thu50")]
+[node name="Exit" parent="Content/UI/VBoxContainer/StartMenuButtons/VBoxContainer" unique_id=753381459 instance=ExtResource("2_thu50")]
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -182,16 +177,33 @@ icon = SubResource("AtlasTexture_5byqq")
 alignment = 0
 icon_alignment = 2
 
-[node name="Dim" type="ColorRect" parent="CanvasLayer" unique_id=849354273]
-visible = false
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 0.3)
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Content" unique_id=1334610422]
+z_index = -100
+layout_mode = 2
+size_flags_horizontal = 3
+stretch = true
 
-[connection signal="pressed" from="CanvasLayer/VBoxContainer/PanelContainer/Container/Play" to="." method="_on_play_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/VBoxContainer/PanelContainer/Container/Options" to="." method="_on_options_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/VBoxContainer/PanelContainer/Container/Credits" to="." method="_on_credits_pressed"]
-[connection signal="pressed" from="CanvasLayer/VBoxContainer/PanelContainer/Container/Exit" to="." method="_on_exit_button_pressed"]
+[node name="GameViewport" type="SubViewport" parent="Content/SubViewportContainer" unique_id=982876740]
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+size = Vector2i(574, 648)
+render_target_update_mode = 4
+
+[node name="MazeController" parent="Content/SubViewportContainer/GameViewport" unique_id=1744428019 node_paths=PackedStringArray("camera") instance=ExtResource("3_h61rw")]
+level_list = ExtResource("4_h61rw")
+camera = NodePath("../Camera2D")
+in_main_menu = true
+
+[node name="Camera2D" type="Camera2D" parent="Content/SubViewportContainer/GameViewport" unique_id=21581768]
+script = ExtResource("4_fcv5n")
+in_main_menu = true
+
+[node name="Overlays" type="Control" parent="." unique_id=693131385]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[connection signal="pressed" from="Content/UI/VBoxContainer/StartMenuButtons/VBoxContainer/Play" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="Content/UI/VBoxContainer/StartMenuButtons/VBoxContainer/Options" to="." method="_on_options_button_pressed"]
+[connection signal="pressed" from="Content/UI/VBoxContainer/StartMenuButtons/VBoxContainer/Credits" to="." method="_on_credits_pressed"]
+[connection signal="pressed" from="Content/UI/VBoxContainer/StartMenuButtons/VBoxContainer/Exit" to="." method="_on_exit_button_pressed"]
