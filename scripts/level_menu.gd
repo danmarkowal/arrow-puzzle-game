@@ -15,6 +15,7 @@ const LEVELS_PER_PAGE = 15
 
 var current_page := 0
 
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -32,7 +33,7 @@ func _ready() -> void:
 	next_button.pressed.connect(func(): show_page(current_page + 1))
 	
 	show_page(0)
-	
+
 # displays 15 levels per page
 func show_page(page: int) -> void:
 	var last_page = max(0, ceili(float(grid.get_child_count()) / LEVELS_PER_PAGE) - 1)
@@ -43,7 +44,6 @@ func show_page(page: int) -> void:
 		buttons[i].visible = i >= first and i < first + LEVELS_PER_PAGE
 	prev_button.visible = current_page > 0
 	next_button.visible = buttons.size() > first + LEVELS_PER_PAGE
-
 
 # set style for level buttons
 func make_style(bg: Color, border: int = 2, radius: int = 16) -> StyleBoxFlat:
@@ -91,10 +91,8 @@ func _on_button_pressed(index: int) -> void:
 		level_chosen.emit(index)
 		toggle_visibility()
 
-
 func toggle_visibility() -> void:
 	visible = not visible
-
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("PauseMenuToggle") or event.is_action_pressed("LevelSelectMenuToggle"):
@@ -104,7 +102,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		show_page(current_page + 1)
 	elif event.is_action_pressed("PrevLevel"):
 		show_page(current_page - 1)
-
 
 func _on_back_pressed() -> void:
 	closed.emit()

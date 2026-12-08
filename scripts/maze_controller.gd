@@ -20,6 +20,7 @@ const LEVEL_COMPLETE_MENU = preload("res://scenes/level_complete_menu.tscn")
 @export var gui: GUI
 @export var camera: InputCam
 @export var ui_layer: CanvasLayer
+@export var in_main_menu: bool
 
 var playing: bool = false
 var goal_reached: bool = false
@@ -111,17 +112,21 @@ func _on_all_arrows_dead() -> void:
 
 # Called when the node enters the scene tree for the first time
 func _ready() -> void:
+	build_manager.in_main_menu = in_main_menu
+
 	if SaveData.save_data == null:
 		SaveData.load_save_data()
 	
 	if GameState.start_level >= 0:
 		current_level = GameState.start_level
 		GameState.start_level = -1
+	if in_main_menu:
+		call_deferred("start_showcase")
+	else:
+		call_deferred("setup")
 
 	# Initialise build manager
 	build_manager.initialise(gui, camera)
-
-	call_deferred("setup")
 
 func setup() -> void:
 	gui.control_bar.play.connect(play)
@@ -139,12 +144,27 @@ func setup() -> void:
 	restart(true)
 
 
+# Equivalent of setup for start menu
+func start_showcase() -> void:
+	current_level = 0
+	$BuildAreaLayer.visible = false
+	restart(true)
+	play()
+
+# lets levels start and "loop" at the start menu
+func advance_showcase() -> void:
+	if not is_inside_tree():
+		return
+	current_level = (current_level + 1) % level_list.levels.size()
+	restart(true)
+	play()
+
 func redraw_arrows() -> void:
 	# Redrawing from the arrow list avoids erasing a tile another arrow is on
 	arrow_layer.clear()
 	for arrow in simulation_manager.arrows:
 		arrow_layer.set_cell(arrow.position, 0, Constants.ARROW, arrow.facing)
-
+	
 
 func _on_level_select_in_menu(scene_index: int) -> void:
 	if scene_index >= level_list.levels.size():
@@ -160,7 +180,8 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 
 	initialise_game_state()
 
-	gui.control_bar.on_load_from_scene()
+	if gui:
+		gui.control_bar.on_load_from_scene()
 	
 	if SaveData.save_data == null:
 		SaveData.load_save_data()
@@ -168,10 +189,11 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	simulation_manager.on_load_from_scene()
 	build_manager.on_load_from_scene()
 
-	gui.trigger_control_hints(level)
+	if gui:
+		gui.trigger_control_hints(level)
 
 	curr_level_dev_only = level.dev_only
-	if (level.dev_only):
+	if (level.dev_only) and gui:
 		# Make link mode button visible
 		gui.control_bar.link_mode_button.visible = true
 		# Update interaction tag display (to show current tag)
@@ -186,7 +208,8 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 		build_area_layer.clear()
 		for cell in imported_build_area.get_used_cells():
 			build_area_layer.set_cell(cell, 0, Constants.BUILD_AREA)
-		gui.toolbox.init(level.item_stacks)
+		if not in_main_menu:
+			gui.toolbox.init(level.item_stacks)
 		# This has to be set after cells are copied so the center is correctly
 		# calculated
 		set_camera_position()
@@ -196,7 +219,7 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	# The instantiated scene is never added to the tree, so we free it
 	level.free()
 
-	if gui.stats:
+	if gui and gui.stats:
 		gui.stats.set_steps(steps)
 		gui.stats.set_arrows(len(simulation_manager.arrows))
 
@@ -233,7 +256,7 @@ func step() -> void:
 
 	steps += 1
 	redraw_arrows()
-	if gui.stats:
+	if gui and gui.stats:
 		gui.stats.set_steps(steps)
 		gui.stats.set_arrows(len(simulation_manager.arrows))
 
@@ -241,30 +264,47 @@ func step() -> void:
 	# Save data is updated with the user stats for the current level
 	if goal_reached:
 		goal_reached = true
-		SaveData.update_save_data(
-			str(current_level),
-			{
-				SaveData.MIN_STEPS: steps,
-				SaveData.MIN_BLOCKS: gui.get_child(0).get_num_used_blocks()
-			}
-		)
-		SaveData.write_save_data()
+		if not in_main_menu:
+			SaveData.update_save_data(
+				str(current_level),
+				{
+					SaveData.MIN_STEPS: steps,
+					SaveData.MIN_BLOCKS: gui.toolbox.get_num_used_blocks()
+				}
+			)
+			SaveData.write_save_data()
 		
 		pause()
 		should_pause = false
-		show_level_complete_menu()
+		if is_level_tutorial(current_level):
+			_resume()
+			next_level()
+		elif in_main_menu:
+			advance_showcase()
+		else:
+			show_level_complete_menu()
 		
 	elif game_over:
 		print("Game over!")
 		pause()
+		if in_main_menu:
+			advance_showcase()
+		else:
+			pass
 		
 	if not game_over:
 		level_sfx_player.stream = MOVE_SOUND
 		level_sfx_player.play()
 			
 
-# Passes the number of steps and total blocks used
-# Handles buttons on the menu
+func is_level_tutorial(index: int) -> bool:
+	var scene := level_list.levels[index]
+	var level := scene.instantiate() as Level
+	var is_tutorial := level.is_tutorial
+	level.free()
+	return is_tutorial
+
+# Passes the number of steps and total blocks used; handles buttons on the menu
 func show_level_complete_menu() -> void:
 	var menu := _open(LEVEL_COMPLETE_MENU)
 	menu.set_steps(steps)

@@ -18,7 +18,7 @@ var editable: bool = true
 var action: ActionType = ActionType.NONE
 var linking_mode: bool = false
 var current_link_tag: int = 0
-
+var in_main_menu: bool = false
 
 @export var level_data: LevelData
 @export var simulation_manager: SimulationManager
@@ -47,6 +47,9 @@ func initialise(p_gui: GUI, p_camera: InputCam):
 	camera = p_camera
 
 func _process(_delta: float) -> void:
+	if in_main_menu:
+		return
+		
 	process_mouse_edit()
 	
 	if not camera.is_dragging() and editable:
@@ -54,6 +57,9 @@ func _process(_delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if in_main_menu:
+		return
+
 	if event is InputEventKey and editable \
 		and event.pressed and not event.echo \
 		and event.keycode >= KEY_0 and event.keycode <= KEY_9:
