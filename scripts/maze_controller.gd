@@ -334,6 +334,9 @@ func _process(_delta: float) -> void:
 		start_time = Time.get_ticks_usec()
 
 func _unhandled_input(event: InputEvent) -> void:
+	if in_main_menu:
+		return
+	
 	if event.is_action_pressed("PauseToggle"):
 		if playing:
 			pause()
