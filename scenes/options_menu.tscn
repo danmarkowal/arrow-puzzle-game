@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cgnfpcv52ndrj"]
 
 [ext_resource type="Script" uid="uid://cbh7c0b1cpnpe" path="res://scripts/options_menu.gd" id="1_ijpji"]
+[ext_resource type="Texture2D" uid="uid://glti0m8xgc0v" path="res://textures/cells.png" id="2_3xsyx"]
 [ext_resource type="PackedScene" uid="uid://bk2tbigcgj5bl" path="res://scenes/audio_options.tscn" id="2_hm4m4"]
 [ext_resource type="PackedScene" uid="uid://gx8yy30vr5sa" path="res://scenes/juicy_button.tscn" id="3_hm4m4"]
 [ext_resource type="PackedScene" uid="uid://cfgc0q6bwh7df" path="res://scenes/control_options.tscn" id="3_lfjc7"]
@@ -27,6 +28,10 @@ content_margin_bottom = 16.0
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3xsyx"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dhn0l"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3xsyx"]
+atlas = ExtResource("2_3xsyx")
+region = Rect2(64, 192, 32, 32)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_pj3q8"]
 load_path = "res://.godot/imported/cells.png-5063d6a1bcf2391560f5420d654cbf33.ctex"
@@ -125,6 +130,7 @@ theme_override_styles/tab_hovered = SubResource("StyleBoxEmpty_3xsyx")
 theme_override_styles/tab_selected = SubResource("StyleBoxEmpty_dhn0l")
 tab_alignment = 1
 current_tab = 0
+tab_0/icon = SubResource("AtlasTexture_3xsyx")
 tab_1/icon = SubResource("AtlasTexture_lfjc7")
 
 [node name="Audio" parent="PanelContainer/VBoxContainer/TabContainer" unique_id=1576451937 instance=ExtResource("2_hm4m4")]
