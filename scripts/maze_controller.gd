@@ -15,6 +15,7 @@ const PAUSE_MENU = preload("res://scenes/pause_menu.tscn")
 const LEVEL_MENU = preload("res://scenes/level_menu.tscn")
 const LEVEL_COMPLETE_MENU = preload("res://scenes/level_complete_menu.tscn")
 
+
 @export var current_level: int = 0
 @export var step_time: float = 0.2
 @export var level_list: LevelList
@@ -22,6 +23,7 @@ const LEVEL_COMPLETE_MENU = preload("res://scenes/level_complete_menu.tscn")
 @export var camera: InputCam
 @export var ui_layer: CanvasLayer
 @export var in_main_menu: bool
+
 
 var playing: bool = false
 var goal_reached: bool = false
@@ -33,6 +35,7 @@ var steps: int = 0
 var start_time: int = 0
 var overlay: Control
 var should_pause: bool
+
 
 @onready var level_sfx_player: AudioStreamPlayer = $LevelSfxPlayer
 @onready var ui_sfx_player: AudioStreamPlayer = $UiSfxPlayer
@@ -50,9 +53,11 @@ var should_pause: bool
 @onready var display_layer: TileMapLayer = $DisplayLayer
 @onready var arrow_layer: TileMapLayer = $ArrowLayer
 
+
 func add_tiles(src_layer: TileMapLayer):
 	simulation_manager.load_layer(src_layer)
 	redraw_arrows()
+
 
 func play() -> void:
 	if playing or goal_reached or game_over:
@@ -67,6 +72,7 @@ func play() -> void:
 	start_time = Time.get_ticks_usec()
 	ui_sfx_player.stream = PLAY_SOUND
 	ui_sfx_player.play()
+
 
 func pause() -> void:
 	if not playing:
@@ -88,6 +94,7 @@ func restart(first_load: bool) -> void:
 		ui_sfx_player.stream = RESTART_SOUND
 		ui_sfx_player.play()
 
+
 func update_level(offset: int) -> void:
 	if current_level + offset < 0:
 		return
@@ -105,12 +112,14 @@ func previous_level() -> void:
 func next_level() -> void:
 	update_level(+1)
 
+
 func _on_goal_reached() -> void:
 	goal_reached = true
-	print("GOAL")
+
 
 func _on_all_arrows_dead() -> void:
 	game_over = true
+
 
 # Called when the node enters the scene tree for the first time
 func _ready() -> void:
@@ -130,10 +139,11 @@ func _ready() -> void:
 	# Initialise build manager
 	build_manager.initialise(gui, camera)
 
+
 func universal_setup() -> void:
 	simulation_manager.goal_reached.connect(_on_goal_reached)
-	
 	simulation_manager.all_arrows_dead.connect(_on_all_arrows_dead)
+
 
 func setup() -> void:
 	gui.control_bar.play.connect(play)
@@ -158,6 +168,7 @@ func start_showcase() -> void:
 	restart(true)
 	play()
 
+
 # lets levels start and "loop" at the start menu
 func advance_showcase() -> void:
 	if not is_inside_tree():
@@ -165,6 +176,7 @@ func advance_showcase() -> void:
 	current_level = (current_level + 1) % level_list.levels.size()
 	restart(true)
 	play()
+
 
 func redraw_arrows() -> void:
 	# Redrawing from the arrow list avoids erasing a tile another arrow is on
@@ -204,7 +216,7 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 		# Make link mode button visible
 		gui.control_bar.link_mode_button.visible = true
 		# Update interaction tag display (to show current tag)
-		var tag_display: Button =gui.control_bar.link_mode_button.get_node("TagDisplay")
+		var tag_display: Button = gui.control_bar.link_mode_button.get_node("TagDisplay")
 		tag_display.set_text("Current Tag: " + str(build_manager.current_link_tag))
 
 	add_tiles(imported_level_layer)
@@ -229,6 +241,7 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	if gui and gui.stats:
 		gui.stats.set_steps(steps)
 		gui.stats.set_arrows(len(simulation_manager.arrows))
+
 
 func initialise_game_state() -> void:
 	playing = false
@@ -292,7 +305,6 @@ func step() -> void:
 			show_level_complete_menu()
 		
 	elif game_over:
-		print("Game over!")
 		pause()
 		if in_main_menu:
 			advance_showcase()
@@ -333,6 +345,7 @@ func _process(_delta: float) -> void:
 		step()
 		start_time = Time.get_ticks_usec()
 
+
 func _unhandled_input(event: InputEvent) -> void:
 	if in_main_menu:
 		return
@@ -364,6 +377,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 		level_saver.save_current_level(level_data)
 		print("Saved level to disk.")
+
 	
 func _open(packed_scene: PackedScene) -> Control:
 	build_manager.snap_back_selected_cells()

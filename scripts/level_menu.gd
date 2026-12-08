@@ -60,6 +60,7 @@ func make_style(bg: Color, border: int = 2, radius: int = 16) -> StyleBoxFlat:
 	style.set_corner_radius_all(radius)
 	return style
 
+
 # Unlocked if first level, level completed or level before this level was completed
 # Locked otherwise
 func make_button(index: int) -> Button:
@@ -85,6 +86,7 @@ func make_button(index: int) -> Button:
 	
 	return level_button
 
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("PauseMenuToggle") \
 		or event.is_action_pressed("LevelSelectMenuToggle"):
@@ -94,6 +96,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		change_page(+1)
 	elif event.is_action_pressed("PrevLevel"):
 		change_page(-1)
+
 
 func _on_back_pressed() -> void:
 	closed.emit()
