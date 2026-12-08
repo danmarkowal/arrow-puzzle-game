@@ -10,7 +10,6 @@ const CELLS_TILE_SET := preload("res://resources/maze_tile_set.tres") as TileSet
 @export var item_stack: ItemStack
 @export var index: int
 
-
 signal stack_selected(index: int)
 
 
@@ -23,7 +22,10 @@ func _ready() -> void:
 
 	if item_stack.block.atlas_coords == Constants.TELEPORTER:
 		# For portals, their colour depends on their interaction tag.
-		color = Constants.PORTAL_COLOURS[item_stack.get_interaction_tag()]
+		
+		# We take the max of 0 and the tag since unlinked blocks have tag -1, and portal_colors[-1] will just go to the last colour.
+		# The only time when a stack can have unlinked blocks is the dev level creator since we'll be doing the linking ourselves	
+		color = Constants.PORTAL_COLOURS[max(0, item_stack.get_interaction_tag())]
 
 	# I don't know any other way of setting these all at once
 	add_theme_color_override("icon_normal_color", color)

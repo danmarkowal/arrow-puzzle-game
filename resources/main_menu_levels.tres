@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://503lh12w1ba2" path="res://levels/main_menu_levels/splitter_showcase.tscn" id="1_vvqso"]
 [ext_resource type="PackedScene" uid="uid://031fycgfyhyd" path="res://levels/main_menu_levels/generator_blocked_showcase.tscn" id="2_snpbk"]
 [ext_resource type="Script" uid="uid://dklmnu6mnxuvf" path="res://resources/level_list.gd" id="3_i7oae"]
-[ext_resource type="PackedScene" path="res://levels/main_menu_levels/portal_showcase.tscn" id="3_snpbk"]
+[ext_resource type="PackedScene" uid="uid://3mks6yrdf1co" path="res://levels/main_menu_levels/portal_showcase.tscn" id="3_snpbk"]
 
 [resource]
 script = ExtResource("3_i7oae")
