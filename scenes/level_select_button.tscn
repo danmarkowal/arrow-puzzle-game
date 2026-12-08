@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://rkxhilfrph7"]
+
+[ext_resource type="Script" uid="uid://cjf6ug5nyt5r" path="res://scripts/level_select_button.gd" id="1_a04ps"]
+[ext_resource type="Texture2D" uid="uid://gnnuqubvfvx3" path="res://textures/padlock.png" id="2_qa675"]
+[ext_resource type="PackedScene" uid="uid://t2yy2reyo0ut" path="res://scenes/button_sfx_player.tscn" id="3_a04ps"]
+[ext_resource type="PackedScene" uid="uid://dhtqqfaj8ptiw" path="res://scenes/button_bouncer.tscn" id="3_s1cbd"]
+
+[node name="LevelSelectButton" type="Button" unique_id=1290810490]
+custom_minimum_size = Vector2(160, 100)
+offset_right = 120.0
+offset_bottom = 100.0
+offset_transform_enabled = true
+focus_mode = 0
+theme_type_variation = &"UiButton"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 32
+text = "Level 11"
+script = ExtResource("1_a04ps")
+padlock_anim_decay = 3.0
+
+[node name="Padlock" type="TextureRect" parent="." unique_id=695455329]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+texture = ExtResource("2_qa675")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="ButtonBouncer" parent="." unique_id=612088072 instance=ExtResource("3_s1cbd")]
+hover_target = 1.025
+pressed_target = 1.05
+
+[node name="ButtonSfxPlayer" parent="." unique_id=1893809549 instance=ExtResource("3_a04ps")]
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]

@@ -22,7 +22,7 @@ var reset_speed: float = 2.0
 @export var default_panel_style: StyleBoxFlat
 @export var highlighted_panel_style: StyleBoxFlat
 
-@export var link_mode_button: JuicyButton
+@export var link_mode_button: Button
 @export var buttons_container: HBoxContainer
 @export var panel_container: PanelContainer
 @export var help_container: PanelContainer
@@ -56,7 +56,7 @@ func _on_link_mode_button_pressed() -> void:
 func update_tag_display(new_tag: int):
 	current_tag = new_tag
 	
-	var tag_display: JuicyButton = link_mode_button.get_node("TagDisplay")
+	var tag_display: Button = link_mode_button.get_node("TagDisplay")
 	tag_display.set_text("Current Tag: " + str(current_tag))
 
 func _process(_delta: float) -> void:

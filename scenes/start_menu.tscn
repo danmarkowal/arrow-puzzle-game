@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bjci56gh7ug56" path="res://scripts/start_menu.gd" id="1_ouf4f"]
 [ext_resource type="PackedScene" uid="uid://gx8yy30vr5sa" path="res://scenes/juicy_button.tscn" id="2_thu50"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_thu50"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fcv5n"]
 bg_color = Color(0.34901962, 0.34901962, 0.34901962, 1)
 border_width_left = 4
 border_width_top = 4
@@ -26,7 +26,18 @@ corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h61rw"]
-bg_color = Color(0.21176471, 0.21176471, 0.21176471, 1)
+bg_color = Color(0.2, 0.2, 0.2, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_thu50"]
+bg_color = Color(0.34901962, 0.34901962, 0.34901962, 1)
 border_width_left = 4
 border_width_top = 4
 border_width_right = 4
@@ -80,13 +91,11 @@ custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 52
-theme_override_styles/normal = SubResource("StyleBoxFlat_thu50")
+theme_override_styles/normal = SubResource("StyleBoxFlat_fcv5n")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_m7x51")
 theme_override_styles/hover = SubResource("StyleBoxFlat_h61rw")
 text = "Play"
 icon = null
-hover_target = 1.025
-pressed_target = 1.075
 
 [node name="Options" parent="Container" unique_id=7922798 instance=ExtResource("2_thu50")]
 custom_minimum_size = Vector2(100, 50)
@@ -98,8 +107,6 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_m7x51")
 theme_override_styles/hover = SubResource("StyleBoxFlat_h61rw")
 text = "Options"
 icon = null
-hover_target = 1.025
-pressed_target = 1.075
 
 [node name="Credits" parent="Container" unique_id=1804201426 instance=ExtResource("2_thu50")]
 custom_minimum_size = Vector2(100, 50)
@@ -111,8 +118,6 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_m7x51")
 theme_override_styles/hover = SubResource("StyleBoxFlat_h61rw")
 text = "Credits"
 icon = null
-hover_target = 1.025
-pressed_target = 1.075
 
 [node name="Exit" parent="Container" unique_id=753381459 instance=ExtResource("2_thu50")]
 custom_minimum_size = Vector2(100, 50)
@@ -124,8 +129,6 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_m7x51")
 theme_override_styles/hover = SubResource("StyleBoxFlat_h61rw")
 text = "Exit"
 icon = null
-hover_target = 1.025
-pressed_target = 1.075
 
 [node name="Dim" type="ColorRect" parent="." unique_id=849354273]
 visible = false

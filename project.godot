@@ -34,6 +34,7 @@ window/stretch/aspect="expand"
 
 [gui]
 
+theme/custom="uid://vy1o15mwbeou"
 theme/custom_font="uid://bk2evfyxxfeym"
 
 [input]
