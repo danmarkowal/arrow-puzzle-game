@@ -110,8 +110,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				delete_block(cell.position)
 		selection_layer.stop_moving_cells()
 	
-	elif event.is_action_pressed("UndoChange") and \
-	not selection_layer.dragging_cells and editable:
+	elif event.is_action_pressed("UndoChange"):
 		undo()
 
 func play() -> void:
@@ -331,6 +330,8 @@ func get_cells_intersecting_select_rect() -> Array[Vector2i]:
 	return intersect_cells
 	
 func undo() -> void:
+	if not editable or selection_layer.dragging_cells:
+		return
 	var last_change = ChangeTracker.pop_change()
 	if last_change != null:
 		for cell in last_change.added:
