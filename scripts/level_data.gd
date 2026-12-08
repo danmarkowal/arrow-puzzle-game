@@ -57,6 +57,7 @@ func place_tag(cell: Vector2i, tag:int) -> bool:
 			var cell_type := build_manager.get_user_block_type_at(cell)
 			var new_data := BlockData.new(cell_type, tag)
 			level_cell_data[cell] = new_data
+			return true
 		else:
 			push_error("Tried to place tag on a block not placed by the user.")
 
