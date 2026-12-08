@@ -8,13 +8,6 @@
 [ext_resource type="Theme" uid="uid://dodwsrkvt1rlu" path="res://resources/menu_button_theme.tres" id="5_nxjfj"]
 [ext_resource type="Texture2D" uid="uid://b5fummuagaqea" path="res://textures/lockstep_logo.png" id="5_u4qax"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ntegx"]
-content_margin_left = 32.0
-content_margin_top = 32.0
-content_margin_right = 32.0
-content_margin_bottom = 32.0
-bg_color = Color(0.050980393, 0.06666667, 0.105882354, 1)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_thu50"]
 bg_color = Color(0.34901962, 0.34901962, 0.34901962, 1)
 border_width_left = 4
@@ -97,35 +90,35 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="UI" type="MarginContainer" parent="Content" unique_id=610526003]
+[node name="UI" type="VBoxContainer" parent="Content" unique_id=579462014]
 layout_mode = 2
 size_flags_horizontal = 3
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Content/UI" unique_id=579462014]
-layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Logo" type="TextureRect" parent="Content/UI/VBoxContainer" unique_id=272844062]
+[node name="Logo" type="TextureRect" parent="Content/UI" unique_id=272844062]
 layout_mode = 2
 size_flags_vertical = 3
 texture = ExtResource("5_u4qax")
 stretch_mode = 5
 
-[node name="StartMenuButtons" type="PanelContainer" parent="Content/UI/VBoxContainer" unique_id=1448984842]
+[node name="StartMenuButtons" type="MarginContainer" parent="Content/UI" unique_id=1144571092]
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 offset_transform_position = Vector2(100, 0)
 offset_transform_visual_only = false
-theme_override_styles/panel = SubResource("StyleBoxFlat_ntegx")
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
 metadata/_edit_use_anchors_ = true
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Content/UI/VBoxContainer/StartMenuButtons" unique_id=1679647075]
+[node name="VBoxContainer" type="VBoxContainer" parent="Content/UI/StartMenuButtons" unique_id=1679647075]
 custom_maximum_size = Vector2(350, -1)
 layout_mode = 2
 theme = ExtResource("5_nxjfj")
 theme_override_constants/separation = 8
 
-[node name="Play" parent="Content/UI/VBoxContainer/StartMenuButtons/VBoxContainer" unique_id=1290810490 instance=ExtResource("2_thu50")]
+[node name="Play" parent="Content/UI/StartMenuButtons/VBoxContainer" unique_id=1290810490 instance=ExtResource("2_thu50")]
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -138,7 +131,7 @@ icon = SubResource("AtlasTexture_4v6gu")
 alignment = 0
 icon_alignment = 2
 
-[node name="Options" parent="Content/UI/VBoxContainer/StartMenuButtons/VBoxContainer" unique_id=7922798 instance=ExtResource("2_thu50")]
+[node name="Options" parent="Content/UI/StartMenuButtons/VBoxContainer" unique_id=7922798 instance=ExtResource("2_thu50")]
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -151,7 +144,7 @@ icon = SubResource("AtlasTexture_nxjfj")
 alignment = 0
 icon_alignment = 2
 
-[node name="Credits" parent="Content/UI/VBoxContainer/StartMenuButtons/VBoxContainer" unique_id=1804201426 instance=ExtResource("2_thu50")]
+[node name="Credits" parent="Content/UI/StartMenuButtons/VBoxContainer" unique_id=1804201426 instance=ExtResource("2_thu50")]
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -164,7 +157,7 @@ icon = SubResource("AtlasTexture_u4qax")
 alignment = 0
 icon_alignment = 2
 
-[node name="Exit" parent="Content/UI/VBoxContainer/StartMenuButtons/VBoxContainer" unique_id=753381459 instance=ExtResource("2_thu50")]
+[node name="Exit" parent="Content/UI/StartMenuButtons/VBoxContainer" unique_id=753381459 instance=ExtResource("2_thu50")]
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -207,7 +200,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[connection signal="pressed" from="Content/UI/VBoxContainer/StartMenuButtons/VBoxContainer/Play" to="." method="_on_play_button_pressed"]
-[connection signal="pressed" from="Content/UI/VBoxContainer/StartMenuButtons/VBoxContainer/Options" to="." method="_on_options_button_pressed"]
-[connection signal="pressed" from="Content/UI/VBoxContainer/StartMenuButtons/VBoxContainer/Credits" to="." method="_on_credits_pressed"]
-[connection signal="pressed" from="Content/UI/VBoxContainer/StartMenuButtons/VBoxContainer/Exit" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="Content/UI/StartMenuButtons/VBoxContainer/Play" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="Content/UI/StartMenuButtons/VBoxContainer/Options" to="." method="_on_options_button_pressed"]
+[connection signal="pressed" from="Content/UI/StartMenuButtons/VBoxContainer/Credits" to="." method="_on_credits_pressed"]
+[connection signal="pressed" from="Content/UI/StartMenuButtons/VBoxContainer/Exit" to="." method="_on_exit_button_pressed"]

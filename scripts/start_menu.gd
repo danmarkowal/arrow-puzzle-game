@@ -4,7 +4,7 @@ const LEVEL_SELECT = preload("res://scenes/level_menu.tscn")
 const OPTIONS = preload("res://scenes/options_menu.tscn")
 const CREDITS = preload("res://scenes/credits.tscn")
 
-@onready var button_container: Container = $Content/UI/VBoxContainer/StartMenuButtons
+@onready var button_container: Container = $Content/UI/StartMenuButtons
 @onready var overlays: Control = $Overlays
 
 func _ready() -> void:
