@@ -3,10 +3,22 @@
 [ext_resource type="Script" uid="uid://b27crti3dn5dc" path="res://scripts/block_slider.gd" id="1_51we5"]
 [ext_resource type="TileSet" uid="uid://8caent6sdiiw" path="res://resources/maze_tile_set.tres" id="1_s1wn8"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vddeu"]
+bg_color = Color(0.34901962, 0.34901962, 0.34901962, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+expand_margin_left = 6.0
+expand_margin_top = 6.0
+expand_margin_right = 6.0
+expand_margin_bottom = 6.0
+
 [node name="BlockSlider" type="PanelContainer" unique_id=74683458]
 custom_minimum_size = Vector2(512, 32)
 offset_right = 512.0
 offset_bottom = 32.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vddeu")
 script = ExtResource("1_51we5")
 
 [node name="GhostBlockLayer" type="TileMapLayer" parent="." unique_id=539680951]
