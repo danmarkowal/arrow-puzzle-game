@@ -36,5 +36,6 @@ const RIGHT = 1
 const BACK = 2
 const LEFT = 3
 
-const LINKABLE_BLOCKS: Array[Vector2i] = [TELEPORTER, BUTTON, SPLITTER]
+const LINKABLE_BLOCKS: Array[Vector2i] = [TELEPORTER, BUTTON]
+
 const PORTAL_COLOURS: Array[Color] = [Color8(255,255,255), Color8(54, 179, 255), Color8(42, 255, 68), Color8(255, 26, 54)]
