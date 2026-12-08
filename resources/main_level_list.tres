@@ -18,8 +18,9 @@
 [ext_resource type="PackedScene" uid="uid://dgrtxn854c50m" path="res://levels/teleport_through_wall.tscn" id="15_ulrhb"]
 [ext_resource type="PackedScene" uid="uid://dr10klxuruns1" path="res://levels/breakable_wall_test.tscn" id="18_u627g"]
 [ext_resource type="PackedScene" uid="uid://cvkjw2spol6ux" path="res://levels/level_creator.tscn" id="20_8nokc"]
+[ext_resource type="PackedScene" uid="uid://bok8eyt3fjgam" path="res://levels/main_menu_levels/portal_showcase.tscn" id="25_ida2n"]
 
 [resource]
 script = ExtResource("1_qtxsk")
-levels = Array[PackedScene]([ExtResource("1_qs11q"), ExtResource("2_fcvwk"), ExtResource("3_2rdup"), ExtResource("4_yxkpx"), ExtResource("6_ulrhb"), ExtResource("5_fcvwk"), ExtResource("5_tolgq"), ExtResource("6_5o8pe"), ExtResource("7_yxkpx"), ExtResource("7_rq5tk"), ExtResource("8_3lelk"), ExtResource("10_2rdup"), ExtResource("14_rq5tk"), ExtResource("14_dcx18"), ExtResource("15_ulrhb"), ExtResource("18_u627g"), ExtResource("20_8nokc")])
+levels = Array[PackedScene]([ExtResource("1_qs11q"), ExtResource("2_fcvwk"), ExtResource("3_2rdup"), ExtResource("4_yxkpx"), ExtResource("6_ulrhb"), ExtResource("5_fcvwk"), ExtResource("5_tolgq"), ExtResource("6_5o8pe"), ExtResource("7_yxkpx"), ExtResource("7_rq5tk"), ExtResource("8_3lelk"), ExtResource("10_2rdup"), ExtResource("14_rq5tk"), ExtResource("14_dcx18"), ExtResource("15_ulrhb"), ExtResource("18_u627g"), ExtResource("20_8nokc"), ExtResource("25_ida2n")])
 metadata/_custom_type_script = "uid://dklmnu6mnxuvf"

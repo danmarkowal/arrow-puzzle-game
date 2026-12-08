@@ -107,6 +107,7 @@ func next_level() -> void:
 
 func _on_goal_reached() -> void:
 	goal_reached = true
+	print("GOAL")
 
 func _on_all_arrows_dead() -> void:
 	game_over = true
@@ -129,6 +130,11 @@ func _ready() -> void:
 	# Initialise build manager
 	build_manager.initialise(gui, camera)
 
+func universal_setup() -> void:
+	simulation_manager.goal_reached.connect(_on_goal_reached)
+	
+	simulation_manager.all_arrows_dead.connect(_on_all_arrows_dead)
+
 func setup() -> void:
 	gui.control_bar.play.connect(play)
 	gui.control_bar.pause.connect(pause)
@@ -140,8 +146,7 @@ func setup() -> void:
 	gui.level_select.previous.connect(previous_level)
 	gui.pause_button.pressed.connect(_on_pause_pressed)
 
-	simulation_manager.goal_reached.connect(_on_goal_reached)
-	simulation_manager.all_arrows_dead.connect(_on_all_arrows_dead)
+	universal_setup()
 	restart(true)
 
 
@@ -149,6 +154,7 @@ func setup() -> void:
 func start_showcase() -> void:
 	current_level = 0
 	$BuildAreaLayer.visible = false
+	universal_setup()
 	restart(true)
 	play()
 
