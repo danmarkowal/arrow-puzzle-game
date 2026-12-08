@@ -21,10 +21,11 @@ func _on_mouse_entered() -> void:
 
 func _process(delta: float) -> void:
 	var target := 1.0
-	if button_pressed:
-		target = pressed_target
-	elif is_hovered():
-		target = hover_target
+	if not disabled:
+		if button_pressed:
+			target = pressed_target
+		elif is_hovered():
+			target = hover_target
 	var x = target - offset_transform_scale.x
 	var f = k * x
 	var a = f / m

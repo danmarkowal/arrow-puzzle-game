@@ -13,6 +13,27 @@ var remaining: Array[int] = []
 var buttons: Array[Button] = []
 var button_group := ButtonGroup.new()
 
+func _ready() -> void:
+	# Check for invalid stacks -> a linked block with no tag right now
+	for i in range(len(item_stacks)):
+		var stack := item_stacks[i]
+		if stack.block.atlas_coords in Constants.LINKABLE_BLOCKS and stack.get_interaction_tag() == -1:
+			push_error("Error: Toolbox has a linked block with no tag set. Index: ", i, ", type: ", stack.block.name)
+# For control hints
+var is_highlighted: bool = false
+var breathe_time: float = 0.0
+var is_resetting: bool = false
+
+var reset_speed: float = 2.0
+
+@export var default_panel_style: StyleBoxFlat
+@export var highlighted_panel_style: StyleBoxFlat
+
+@export var panel_container: PanelContainer
+
+@export var buttons_container: PanelContainer
+@export var buttons_parent: HBoxContainer
+@export var help_container: PanelContainer
 
 func init(p_item_stacks: Array[ItemStack]) -> void:
 	if len(p_item_stacks) > 9:
@@ -22,8 +43,8 @@ func init(p_item_stacks: Array[ItemStack]) -> void:
 	block_rotation = Constants.NORTH
 	
 	# Remove existing buttons
-	for child in $ButtonsContainer/Buttons.get_children():
-		$ButtonsContainer/Buttons.remove_child(child)
+	for child in buttons_parent.get_children():
+		buttons_parent.remove_child(child)
 		child.queue_free()
 	buttons.clear()
 
@@ -47,7 +68,7 @@ func init(p_item_stacks: Array[ItemStack]) -> void:
 		button.stack_selected.connect(_on_stack_selected)
 
 		# Add it
-		$ButtonsContainer/Buttons.add_child(button)
+		buttons_parent.add_child(button)
 		buttons.push_back(button)
 		button.display_count(remaining[i])
 	
@@ -59,17 +80,22 @@ func init(p_item_stacks: Array[ItemStack]) -> void:
 		
 
 func _process(_delta: float) -> void:
-	var hovered = $ButtonsContainer.get_global_rect().has_point(
-		$ButtonsContainer.get_global_mouse_position()
+	var hovered = buttons_container.get_global_rect().has_point(
+		buttons_container.get_global_mouse_position()
 	)
-	$HelpContainer.visible = hovered
+	help_container.visible = hovered
 
 
 func reset() -> void:
 	for i in len(item_stacks):
 		remaining[i] = item_stacks[i].count
 		buttons[i].display_count(remaining[i])
-
+		
+func get_num_used_blocks() -> int:
+	var sum: int = 0
+	for i in len(item_stacks):
+		sum += item_stacks[i].count - remaining[i]
+	return sum
 
 func get_buttons() -> Array[Button]:
 	return buttons
@@ -85,6 +111,12 @@ func is_stack_selected() -> bool:
 	return selected_stack_index != -1
 
 
+func get_selected_stack() -> ItemStack:
+	if not is_stack_selected():
+		return null
+	return item_stacks[selected_stack_index]
+
+
 func get_selected_block() -> BlockResource:
 	if not is_stack_selected():
 		return null
@@ -98,16 +130,22 @@ func change_count(index: int, delta: int) -> void:
 	buttons[index].display_count(remaining[index])
 	
 
-func change_block_count(block: BlockResource, data: Dictionary, delta: int) -> void:
+func change_block_count(block: BlockResource, data: ItemStackData, delta: int) -> void:
 	# Find the index of the item stack of this block
 	# We also consider the data, such as a portal's tag
 	var index = item_stacks.find_custom(
 		func(stack: ItemStack):
-			return stack.block == block and stack.data == data
+			# Firstly, the blocks must match
+			if stack.block != block:
+				return false
+			# If both the stack data and block data are null, we have a match (most blocks)
+			# We also match if the stack data is the same (portals and such)
+			return ((not stack.data) and (not data)) or stack.data.equals(data)
 	)
 	if index == -1:
 		return
 	change_count(index, delta)
+
 
 func change_selected_count(delta: int) -> void:
 	change_count(selected_stack_index, delta)
@@ -133,4 +171,7 @@ func rotate_block(direction: int) -> void:
 
 
 func _on_stack_selected(index: int) -> void:
-	selected_stack_index = index
+	if selected_stack_index == index:
+		deselect()
+		return
+	select(index)

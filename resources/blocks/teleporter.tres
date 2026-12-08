@@ -6,6 +6,6 @@
 script = ExtResource("1_wfshq")
 atlas_coords = Vector2i(0, 1)
 name = "Teleporter"
-type = 1
+flags = 2
 placeable = true
 metadata/_custom_type_script = "uid://co5pjp1s1d23k"

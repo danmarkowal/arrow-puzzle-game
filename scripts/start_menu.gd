@@ -7,6 +7,8 @@ const CREDITS = preload("res://scenes/credits.tscn")
 @onready var button_container = $CanvasLayer/VBoxContainer/PanelContainer/Container
 @onready var dim = $CanvasLayer/Dim
 
+func _ready() -> void:
+	MusicPlayer.play()
 
 func _on_play_button_pressed() -> void:
 	var level_menu = _open(LEVEL_SELECT)
