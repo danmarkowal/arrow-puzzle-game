@@ -53,12 +53,12 @@ margin = Rect2(0, 0, 20, 0)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nxjfj"]
 atlas = SubResource("CompressedTexture2D_pj3q8")
-region = Rect2(32, 32, 32, 32)
+region = Rect2(64, 160, 32, 32)
 margin = Rect2(0, 0, 20, 0)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_u4qax"]
 atlas = SubResource("CompressedTexture2D_pj3q8")
-region = Rect2(32, 64, 32, 32)
+region = Rect2(96, 160, 32, 32)
 margin = Rect2(0, 0, 20, 0)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5byqq"]

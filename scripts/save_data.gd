@@ -8,12 +8,15 @@ const MIN_STEPS = "min_steps"
 
 
 static var save_data = null
+static var highest_level_completed: int = -1
 
 
 static func update_save_data(key: String, dict: Dictionary) -> void:
 	if save_data == null:
 		push_error("Cannot write level data to save data as current save data is null.")
 		return
+	
+	highest_level_completed = max(int(key), highest_level_completed)
 	
 	if save_data.has(key):
 		var current_save_data = save_data[key]
@@ -45,6 +48,10 @@ static func load_save_data() -> void:
 		return
 	
 	save_data = json.data
+
+	highest_level_completed = -1
+	for key in save_data.keys():
+		highest_level_completed = max(int(key), highest_level_completed)
 
 	
 static func write_save_data() -> void:

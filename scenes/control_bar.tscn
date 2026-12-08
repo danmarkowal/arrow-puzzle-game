@@ -100,6 +100,7 @@ theme_override_colors/default_color = Color(0.8, 0.8, 0.8, 1)
 theme_override_styles/normal = SubResource("StyleBoxEmpty_4tmid")
 bbcode_enabled = true
 text = "[i]Space[/i] to play/pause
+[i]Ctrl+Z[/i] to undo
 [i]X[/i] to restart
 [i]C[/i] to clear"
 fit_content = true

@@ -5,11 +5,13 @@ signal level_chosen(scene_index: int)
 signal closed
 
 
-const MIN_CELL_SIZE = Vector2(120, 100)
 const PADLOCK_ICON: Texture2D = preload("res://textures/padlock.png")
-const LEVEL_LIST = preload("res://resources/main_level_list.tres")
-const LEVEL_SELECT_BUTTON = preload("res://scenes/level_select_button.tscn")
-const LEVELS_PER_PAGE = 15
+const LEVEL_LIST: LevelList = preload("res://resources/main_level_list.tres")
+const LEVEL_SELECT_BUTTON: PackedScene = preload("res://scenes/level_select_button.tscn")
+
+
+@export var min_button_size := Vector2(120, 100)
+@export var levels_per_page := 15
 
 
 @onready var grid = $Panel/VBoxContainer2/MarginContainer/GridContainer
@@ -41,14 +43,14 @@ func _ready() -> void:
 	
 # Displays 15 levels per page
 func change_page(delta: int) -> void:
-	var last_page = max(0, ceili(float(grid.get_child_count()) / LEVELS_PER_PAGE) - 1)
+	var last_page = max(0, ceili(float(grid.get_child_count()) / levels_per_page) - 1)
 	current_page = clampi(current_page + delta, 0, last_page)
-	var first = current_page * LEVELS_PER_PAGE
+	var first = current_page * levels_per_page
 	var buttons: Array = grid.get_children()
 	for i in buttons.size():
-		buttons[i].visible = i >= first and i < first + LEVELS_PER_PAGE
+		buttons[i].visible = i >= first and i < first + levels_per_page
 	prev_button.visible = current_page > 0
-	next_button.visible = buttons.size() > first + LEVELS_PER_PAGE
+	next_button.visible = buttons.size() > first + levels_per_page
 
 
 # Set style for level buttons
@@ -60,18 +62,19 @@ func make_style(bg: Color, border: int = 2, radius: int = 16) -> StyleBoxFlat:
 	style.set_corner_radius_all(radius)
 	return style
 
+
 # Unlocked if first level, level completed or level before this level was completed
 # Locked otherwise
 func make_button(index: int) -> Button:
 	var level_button: LevelSelectButton = LEVEL_SELECT_BUTTON.instantiate()
-	level_button.custom_minimum_size = MIN_CELL_SIZE
+	level_button.custom_minimum_size = min_button_size
 	level_button.level_index = index
 
-	var is_first: bool = index == 0
-	var current_completed: bool = SaveData.save_data.has(str(index))
-	var prev_completed: bool = SaveData.save_data.has(str(index - 1))
-	if is_first or current_completed or prev_completed:
-		if current_completed:
+	var is_unlocked: bool = index == 0 or index < SaveData.highest_level_completed
+	var is_completed: bool = str(index) in SaveData.save_data.keys()
+
+	if is_completed or is_unlocked:
+		if is_completed:
 			var level_data = SaveData.save_data[str(index)]
 			level_button.tooltip_text = \
 			"Least steps needed: " + str(int(level_data[SaveData.MIN_STEPS])) \
@@ -82,8 +85,9 @@ func make_button(index: int) -> Button:
 	else:
 		level_button.tooltip_text = "Level locked"
 		level_button.disabled = true
-	
+
 	return level_button
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("PauseMenuToggle") \
@@ -94,6 +98,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		change_page(+1)
 	elif event.is_action_pressed("PrevLevel"):
 		change_page(-1)
+
 
 func _on_back_pressed() -> void:
 	closed.emit()

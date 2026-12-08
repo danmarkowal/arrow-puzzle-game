@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://k4a7l1jfcc8s" path="res://scenes/level_annotations.tscn" id="4_ia5qq"]
 [ext_resource type="Script" uid="uid://b1ads0tduk5ch" path="res://scripts/selection_layer.gd" id="5_6157v"]
 [ext_resource type="PackedScene" uid="uid://diodd6npx526h" path="res://scenes/level_saver.tscn" id="6_6157v"]
+[ext_resource type="PackedScene" uid="uid://3dvodbf2q7hm" path="res://scenes/sfx_player.tscn" id="6_gppjb"]
 [ext_resource type="PackedScene" uid="uid://2j1tsbd2n2p0" path="res://scenes/level_data.tscn" id="7_jadns"]
 [ext_resource type="PackedScene" uid="uid://lgas0654dkhj" path="res://scenes/build_manager.tscn" id="8_6157v"]
 [ext_resource type="PackedScene" uid="uid://dqjph5b2nac71" path="res://scenes/simulation_manager.tscn" id="9_gppjb"]
@@ -77,14 +78,7 @@ modulate = Color(1, 1, 1, 0.3137255)
 tile_set = ExtResource("3_yohnu")
 rendering_quadrant_size = 32
 
-[node name="EditorSfxPlayer" type="AudioStreamPlayer" parent="." unique_id=141324755]
-bus = &"SFX"
-
-[node name="LevelSfxPlayer" type="AudioStreamPlayer" parent="." unique_id=132921535]
-bus = &"SFX"
-
-[node name="UiSfxPlayer" type="AudioStreamPlayer" parent="." unique_id=154880403]
-bus = &"SFX"
+[node name="SfxPlayer" parent="." unique_id=1736102398 instance=ExtResource("6_gppjb")]
 
 [node name="LevelSaver" parent="." unique_id=2026655882 node_paths=PackedStringArray("build_manager") instance=ExtResource("6_6157v")]
 build_manager = NodePath("../BuildManager")
@@ -93,9 +87,8 @@ build_manager = NodePath("../BuildManager")
 level_annotations = NodePath("../Layers/DisplayLayer/LevelAnnotations")
 build_manager = NodePath("../BuildManager")
 
-[node name="BuildManager" parent="." unique_id=1305614211 node_paths=PackedStringArray("ui_sfx_player", "editor_sfx_player", "level_data", "simulation_manager", "ghost_layer", "build_area_layer", "user_layer") instance=ExtResource("8_6157v")]
-ui_sfx_player = NodePath("../UiSfxPlayer")
-editor_sfx_player = NodePath("../EditorSfxPlayer")
+[node name="BuildManager" parent="." unique_id=1305614211 node_paths=PackedStringArray("sfx_player", "level_data", "simulation_manager", "selection_layer", "build_area_layer", "user_layer") instance=ExtResource("8_6157v")]
+sfx_player = NodePath("../SfxPlayer")
 level_data = NodePath("../LevelData")
 simulation_manager = NodePath("../SimulationManager")
 ghost_layer = NodePath("../Layers/SelectionLayer")
