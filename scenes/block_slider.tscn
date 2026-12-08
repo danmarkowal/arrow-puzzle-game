@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b27crti3dn5dc" path="res://scripts/block_slider.gd" id="1_51we5"]
 [ext_resource type="TileSet" uid="uid://8caent6sdiiw" path="res://resources/maze_tile_set.tres" id="1_s1wn8"]
+[ext_resource type="PackedScene" uid="uid://t2yy2reyo0ut" path="res://scenes/button_sfx_player.tscn" id="3_qewh0"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vddeu"]
 bg_color = Color(0.34901962, 0.34901962, 0.34901962, 1)
@@ -30,3 +31,5 @@ tile_map_data = PackedByteArray("AAAAAAAAAAACAAAAAAABAAAAAAACAAAAAAACAAAAAAACAAA
 tile_set = ExtResource("1_s1wn8")
 
 [node name="SfxPlayer" type="AudioStreamPlayer" parent="." unique_id=960177047]
+
+[node name="ButtonSfxPlayer" parent="." unique_id=1893809549 instance=ExtResource("3_qewh0")]

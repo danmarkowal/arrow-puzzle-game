@@ -52,6 +52,7 @@ func set_camera(used_rect: Rect2) -> void:
 	global_position = centre
 	
 	var viewport_rect = get_viewport_rect()
+	print(viewport_rect)
 	viewport_rect.position = centre - viewport_rect.get_center()
 
 	var bounding_rect = (viewport_rect if viewport_rect.encloses(used_rect) else \
@@ -62,7 +63,7 @@ func set_camera(used_rect: Rect2) -> void:
 	min_margin = rect_centre + to_top_left * margin_factor
 	max_margin = rect_centre - to_top_left * margin_factor
 	
-	var level_size 
+	var level_size
 	if in_main_menu:
 		level_size = used_rect.size
 	else:

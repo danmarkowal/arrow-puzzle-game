@@ -199,9 +199,13 @@ script = ExtResource("4_fcv5n")
 in_main_menu = true
 
 [node name="Overlays" type="Control" parent="." unique_id=693131385]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [connection signal="pressed" from="Content/UI/VBoxContainer/StartMenuButtons/VBoxContainer/Play" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="Content/UI/VBoxContainer/StartMenuButtons/VBoxContainer/Options" to="." method="_on_options_button_pressed"]
