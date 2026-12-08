@@ -25,6 +25,7 @@
 [ext_resource type="Resource" uid="uid://bibv1umpk81gg" path="res://resources/blocks/placeable_one_way_wall.tres" id="20_wl8bv"]
 [ext_resource type="Resource" uid="uid://ec0gtnsgp1so" path="res://resources/blocks/arrow.tres" id="21_b1wo3"]
 [ext_resource type="Resource" uid="uid://c7r6b7fjt6ty1" path="res://resources/blocks/teleporter.tres" id="22_mb5e4"]
+[ext_resource type="PackedScene" uid="uid://bok8eyt3fjgam" path="res://levels/main_menu_levels/portal_showcase.tscn" id="25_ida2n"]
 
 [sub_resource type="Resource" id="Resource_mtwht"]
 script = ExtResource("17_i11a6")
@@ -74,5 +75,5 @@ _bundled = {
 
 [resource]
 script = ExtResource("1_qtxsk")
-levels = Array[PackedScene]([ExtResource("1_qs11q"), ExtResource("2_fcvwk"), ExtResource("3_2rdup"), ExtResource("4_yxkpx"), ExtResource("6_ulrhb"), ExtResource("5_fcvwk"), ExtResource("5_tolgq"), ExtResource("6_5o8pe"), ExtResource("7_yxkpx"), ExtResource("7_rq5tk"), ExtResource("8_3lelk"), ExtResource("10_2rdup"), ExtResource("14_rq5tk"), ExtResource("14_dcx18"), ExtResource("15_ulrhb"), SubResource("PackedScene_u8bbt"), ExtResource("18_u627g"), ExtResource("20_8nokc")])
+levels = Array[PackedScene]([ExtResource("1_qs11q"), ExtResource("2_fcvwk"), ExtResource("3_2rdup"), ExtResource("4_yxkpx"), ExtResource("6_ulrhb"), ExtResource("5_fcvwk"), ExtResource("5_tolgq"), ExtResource("6_5o8pe"), ExtResource("7_yxkpx"), ExtResource("7_rq5tk"), ExtResource("8_3lelk"), ExtResource("10_2rdup"), ExtResource("14_rq5tk"), ExtResource("14_dcx18"), ExtResource("15_ulrhb"), SubResource("PackedScene_u8bbt"), ExtResource("18_u627g"), ExtResource("20_8nokc"), ExtResource("25_ida2n")])
 metadata/_custom_type_script = "uid://dklmnu6mnxuvf"
