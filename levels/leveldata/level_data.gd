@@ -2,7 +2,7 @@ extends Node
 class_name LevelData
 
 # Persisted to disk and loaded into the maze controller
-var level_cell_data: Dictionary[Vector2i, BlockData]
+@export var level_cell_data: Dictionary[Vector2i, BlockData]
 
 # In-game, the level can be modified by the user. 
 # Then, when they hit the clear button, the level data should be reset to the initial.
