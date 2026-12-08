@@ -86,6 +86,7 @@ func clear_layers() -> void:
 	# Visible layers
 	display_layer.clear()
 	arrow_layer.clear()
+	disabled_layer.clear()
 # Applies tile effects to the given arrows. Obstacle tiles are only queued in
 # `destroyed` so that several arrows hitting the same obstacle on one tick all die.
 # Returns the spawned children (cell -> Arrow) from splitters.
