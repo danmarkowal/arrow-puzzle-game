@@ -15,6 +15,7 @@ var arrows: Array[Arrow] = []
 @export var interactable_layer: TileMapLayer
 @export var display_layer: TileMapLayer
 @export var arrow_layer: TileMapLayer
+@export var disabled_layer: TileMapLayer
 
 func load_layer(src_layer: TileMapLayer) -> void:
 	for cell in src_layer.get_used_cells():
@@ -347,6 +348,9 @@ func handle_button_interaction(button_position:Vector2i) -> void:
 	else:
 		# There could be multiple blocks linked to the button, trigger them all
 		for block_pos in matching_blocks:
+			# Check every block except the button itself
+			if block_pos == button_position:
+				continue
 			toggle_block(block_pos)
 		
 		# If button is one-shot, disable it
@@ -356,4 +360,62 @@ func handle_button_interaction(button_position:Vector2i) -> void:
 # If in disabled layer, enable (move back to obstacle or interactable based on cell type)
 # If in enabled layer, disable (move to disabled layer)
 func toggle_block(cell:Vector2i) -> void:
-	pass
+	var is_disabled: bool = cell in disabled_layer.get_used_cells()
+	if is_disabled:
+		enable_block(cell)
+	else:
+		disable_block(cell)
+
+func enable_block(cell) -> void:
+	# If cell is disabled, we can fetch its atlas coords from disabled_layer
+	var cell_type: Vector2i = disabled_layer.get_cell_atlas_coords(cell)
+	var block_resource: BlockResource = BLOCK_REGISTRY._atlas_lookup[cell_type]
+
+	var is_obstacle: bool = false
+	var is_interactable: bool = false
+	if block_resource.has_flags(BlockResource.TypeFlagBits.OBSTACLE):
+		is_obstacle = true
+	if block_resource.has_flags(BlockResource.TypeFlagBits.INTERACTABLE):
+		is_interactable = true
+
+	# Copy into respective layer(s)
+	if is_obstacle:
+		Helpers.copy_cell(cell, disabled_layer, obstacle_layer)
+	if is_interactable:
+		Helpers.copy_cell(cell, disabled_layer, interactable_layer)	
+
+	# Delete from disabled layer
+	disabled_layer.erase_cell(cell)
+
+func disable_block(cell) -> void:
+	# The cell could be obstacle or interactable (or both) so we have to check both.	
+	var cell_type: Vector2i
+	if cell in interactable_layer.get_used_cells():
+		cell_type = interactable_layer.get_cell_atlas_coords(cell)
+	elif cell in obstacle_layer.get_used_cells():
+		cell_type = obstacle_layer.get_cell_atlas_coords(cell)
+
+	var block_resource: BlockResource = BLOCK_REGISTRY._atlas_lookup[cell_type]
+
+	var is_obstacle: bool = false
+	var is_interactable: bool = false
+
+	if block_resource.has_flags(BlockResource.TypeFlagBits.OBSTACLE):
+		is_obstacle = true
+	if block_resource.has_flags(BlockResource.TypeFlagBits.INTERACTABLE):
+		is_interactable = true
+
+	print("Disabling block at pos ", cell)
+	display_layer.erase_cell(cell)
+	# Disable -> Remove from its layer(s) and copy to disabled layer
+	if is_obstacle:
+		Helpers.copy_cell(cell, obstacle_layer, disabled_layer)
+		obstacle_layer.erase_cell(cell)
+		print("Removed from obstacle layer")
+
+	if is_interactable:
+		if not is_obstacle:
+			# If we already copied it above, don't need to copy it again
+			Helpers.copy_cell(cell, interactable_layer, disabled_layer)	
+		interactable_layer.erase_cell(cell)
+		print("Removed from interactable layer")

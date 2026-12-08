@@ -3,6 +3,8 @@ class_name LevelSaver
 
 const TEMPLATE_LEVEL: PackedScene = preload("res://levels/template.tscn")
 
+@export var build_manager: BuildManager
+
 func save_current_level(level_data:LevelData) -> void:
 	var cell_data = level_data.level_cell_data
 	# Need to save the level tilemap and the level data dict
@@ -13,7 +15,7 @@ func save_current_level(level_data:LevelData) -> void:
 	var template_level:Level = TEMPLATE_LEVEL.instantiate()
 
 	# Copy user layer data into template_level's LevelLayer
-	var layer_to_save: TileMapLayer = $"../UserLayer"
+	var layer_to_save: TileMapLayer = build_manager.user_layer
 	
 	var template_level_layer: TileMapLayer = template_level.get_node("LevelLayer")
 	var template_level_data: LevelData = template_level.get_node("LevelLayer/LevelData")

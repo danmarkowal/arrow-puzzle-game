@@ -11,6 +11,7 @@ var initial_level_data: Dictionary[Vector2i, BlockData]
 
 # Assigned in inspector
 @export var level_annotations: LevelAnnotations
+@export var build_manager: BuildManager
 
 func init_level_data(level:Level) -> void:
 	# Load cell data from level
@@ -39,17 +40,25 @@ func on_clear_tag(cell:Vector2i) -> void:
 func can_place_tag(cell: Vector2i) -> bool:
 	# Cell must have a block in it, i.e, cannot be blank.
 	# The only things we can link should be things we've placed so we only need to check user layer
-	var user_layer: TileMapLayer = $"../UserLayer"
 
 	# Cell is not used
-	if cell not in user_layer.get_used_cells():
-		print("No block at this cell, can't place tag")
+	if not (build_manager.user_has_block_at(cell)):
+		push_error("Error: Tried to place tag at ", cell, ", which is not in the user layer.")
 		return false	
 
 	return true
 
 func place_tag(cell: Vector2i, tag:int) -> bool:
 	# Set level data at that cell to the current interaction tag
+
+	# If cell not in level data, add
+	if cell not in level_cell_data:
+		if build_manager.user_has_block_at(cell):
+			var cell_type := build_manager.get_user_block_type_at(cell)
+			var new_data := BlockData.new(cell_type, tag)
+			level_cell_data[cell] = new_data
+		else:
+			push_error("Tried to place tag on a block not placed by the user.")
 
 	# If cell is already the right number, do nothing
 	if level_cell_data[cell].interaction_tag == tag:
@@ -116,17 +125,9 @@ func process_block_place(cell:Vector2i, old_block_type:Vector2i, selected_stack:
 	if (cell in level_cell_data):
 		level_cell_data.erase(cell)
 
-	# Add new to level data if linkable
-	if selected_block_type in Constants.LINKABLE_BLOCKS:
+	# Add new to level data if it has a tag
+	if selected_tag != -1:
 		var new_data := BlockData.new(selected_block_type, selected_tag)
-		# For a portal, it always links to a portal
-		# For other linkable blocks, the stack will determine what it links to
-		match selected_block_type:
-			Constants.TELEPORTER:
-				new_data.links_to = Constants.TELEPORTER
-			_:
-				new_data.links_to = selected_stack.get_links_to()
-
 		level_cell_data[cell] = new_data
 
 	level_annotations.update_level_annotations(self)

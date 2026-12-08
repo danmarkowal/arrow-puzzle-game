@@ -20,19 +20,23 @@ texture_region_size = Vector2i(32, 32)
 tile_size = Vector2i(32, 32)
 sources/0 = SubResource("TileSetAtlasSource_q28i6")
 
-[node name="MazeController" type="Node2D" unique_id=1744428019]
+[node name="MazeController" type="Node2D" unique_id=1744428019 node_paths=PackedStringArray("obstacle_layer", "build_area_layer", "user_layer", "interactable_layer", "display_layer", "arrow_layer")]
 script = ExtResource("1_q8g6s")
+obstacle_layer = NodePath("Layers/ObstacleLayer")
+build_area_layer = NodePath("Layers/BuildAreaLayer")
+user_layer = NodePath("Layers/UserLayer")
+interactable_layer = NodePath("Layers/InteractableLayer")
+display_layer = NodePath("Layers/DisplayLayer")
+arrow_layer = NodePath("Layers/ArrowLayer")
 
 [node name="Layers" type="Node" parent="." unique_id=211972512]
 
 [node name="InteractableLayer" type="TileMapLayer" parent="Layers" unique_id=424133224]
-visible = false
 texture_filter = 1
 tile_set = ExtResource("3_yohnu")
 rendering_quadrant_size = 32
 
 [node name="ObstacleLayer" type="TileMapLayer" parent="Layers" unique_id=1720063179]
-visible = false
 texture_filter = 1
 tile_set = ExtResource("3_yohnu")
 rendering_quadrant_size = 32
@@ -68,6 +72,11 @@ rendering_quadrant_size = 32
 
 [node name="Overlay" type="Node2D" parent="Layers/SelectionLayer" unique_id=1822410003]
 
+[node name="DisabledLayer" type="TileMapLayer" parent="Layers" unique_id=861409426]
+modulate = Color(1, 1, 1, 0.3137255)
+tile_set = ExtResource("3_yohnu")
+rendering_quadrant_size = 32
+
 [node name="EditorSfxPlayer" type="AudioStreamPlayer" parent="." unique_id=141324755]
 bus = &"SFX"
 
@@ -77,9 +86,12 @@ bus = &"SFX"
 [node name="UiSfxPlayer" type="AudioStreamPlayer" parent="." unique_id=154880403]
 bus = &"SFX"
 
-[node name="LevelSaver" parent="." unique_id=2026655882 instance=ExtResource("6_6157v")]
+[node name="LevelSaver" parent="." unique_id=2026655882 node_paths=PackedStringArray("build_manager") instance=ExtResource("6_6157v")]
+build_manager = NodePath("../BuildManager")
 
-[node name="LevelData" parent="." unique_id=2049980690 instance=ExtResource("7_jadns")]
+[node name="LevelData" parent="." unique_id=2049980690 node_paths=PackedStringArray("level_annotations", "build_manager") instance=ExtResource("7_jadns")]
+level_annotations = NodePath("../Layers/DisplayLayer/LevelAnnotations")
+build_manager = NodePath("../BuildManager")
 
 [node name="BuildManager" parent="." unique_id=1305614211 node_paths=PackedStringArray("ui_sfx_player", "editor_sfx_player", "level_data", "simulation_manager", "ghost_layer", "build_area_layer", "user_layer") instance=ExtResource("8_6157v")]
 ui_sfx_player = NodePath("../UiSfxPlayer")
@@ -90,9 +102,11 @@ ghost_layer = NodePath("../Layers/SelectionLayer")
 build_area_layer = NodePath("../Layers/BuildAreaLayer")
 user_layer = NodePath("../Layers/UserLayer")
 
-[node name="SimulationManager" parent="." unique_id=982884260 node_paths=PackedStringArray("level_data", "obstacle_layer", "interactable_layer", "display_layer", "arrow_layer") instance=ExtResource("9_gppjb")]
+[node name="SimulationManager" parent="." unique_id=982884260 node_paths=PackedStringArray("level_data", "obstacle_layer", "interactable_layer", "display_layer", "arrow_layer", "disabled_layer") instance=ExtResource("9_gppjb")]
+visible = false
 level_data = NodePath("../LevelData")
 obstacle_layer = NodePath("../Layers/ObstacleLayer")
 interactable_layer = NodePath("../Layers/InteractableLayer")
 display_layer = NodePath("../Layers/DisplayLayer")
 arrow_layer = NodePath("../Layers/ArrowLayer")
+disabled_layer = NodePath("../Layers/DisabledLayer")

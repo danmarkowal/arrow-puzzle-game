@@ -252,13 +252,6 @@ func set_camera_position() -> void:
 		camera.set_camera(used_rect)
 
 
-func copy_cell(cell: Vector2i, from: TileMapLayer, to: TileMapLayer) -> void:
-	to.set_cell(cell,
-		from.get_cell_source_id(cell),
-		from.get_cell_atlas_coords(cell),
-		from.get_cell_alternative_tile(cell))
-
-
 func step() -> void:
 	simulation_manager.process_step()
 
