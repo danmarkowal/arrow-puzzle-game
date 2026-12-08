@@ -2,6 +2,7 @@ extends Node2D
 
 
 const BLOCK_REGISTRY := preload("res://resources/block_registry.tres") as BlockRegistry
+const MAZE_TILE_SET := preload("res://resources/maze_tile_set.tres") as TileSet
 
 const PLACE_BLOCK_SOUND = preload("res://audio/place_block.wav")
 const REMOVE_BLOCK_SOUND = preload("res://audio/remove_block.wav")
@@ -102,7 +103,7 @@ func previous_level() -> void:
 
 
 func next_level() -> void:
-	update_level(1)
+	update_level(+1)
 
 func _on_goal_reached() -> void:
 	goal_reached = true
@@ -203,7 +204,7 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 		# Make link mode button visible
 		gui.control_bar.link_mode_button.visible = true
 		# Update interaction tag display (to show current tag)
-		var tag_display: JuicyButton = gui.control_bar.link_mode_button.get_node("TagDisplay")
+		var tag_display: Button =gui.control_bar.link_mode_button.get_node("TagDisplay")
 		tag_display.set_text("Current Tag: " + str(build_manager.current_link_tag))
 
 	add_tiles(imported_level_layer)

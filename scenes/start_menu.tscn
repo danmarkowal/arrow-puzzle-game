@@ -33,7 +33,7 @@ corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h61rw"]
-bg_color = Color(0.21176471, 0.21176471, 0.21176471, 1)
+bg_color = Color(0.2, 0.2, 0.2, 1)
 border_width_left = 4
 border_width_top = 4
 border_width_right = 4
@@ -77,8 +77,8 @@ script = ExtResource("1_ouf4f")
 
 [node name="MazeController" parent="." unique_id=1744428019 node_paths=PackedStringArray("camera") instance=ExtResource("3_h61rw")]
 level_list = ExtResource("4_h61rw")
-in_main_menu = true
 camera = NodePath("../Camera2D")
+in_main_menu = true
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=21581768]
 script = ExtResource("4_fcv5n")
@@ -142,8 +142,6 @@ text = "   Play"
 icon = SubResource("AtlasTexture_4v6gu")
 alignment = 0
 icon_alignment = 2
-hover_target = 1.025
-pressed_target = 1.075
 
 [node name="Options" parent="CanvasLayer/VBoxContainer/PanelContainer/Container" unique_id=7922798 instance=ExtResource("2_thu50")]
 custom_minimum_size = Vector2(100, 50)
@@ -157,8 +155,6 @@ text = "   Options"
 icon = SubResource("AtlasTexture_nxjfj")
 alignment = 0
 icon_alignment = 2
-hover_target = 1.025
-pressed_target = 1.075
 
 [node name="Credits" parent="CanvasLayer/VBoxContainer/PanelContainer/Container" unique_id=1804201426 instance=ExtResource("2_thu50")]
 custom_minimum_size = Vector2(100, 50)
@@ -172,8 +168,6 @@ text = "   Credits"
 icon = SubResource("AtlasTexture_u4qax")
 alignment = 0
 icon_alignment = 2
-hover_target = 1.025
-pressed_target = 1.075
 
 [node name="Exit" parent="CanvasLayer/VBoxContainer/PanelContainer/Container" unique_id=753381459 instance=ExtResource("2_thu50")]
 custom_minimum_size = Vector2(100, 50)
@@ -187,8 +181,6 @@ text = "    Exit"
 icon = SubResource("AtlasTexture_5byqq")
 alignment = 0
 icon_alignment = 2
-hover_target = 1.025
-pressed_target = 1.075
 
 [node name="Dim" type="ColorRect" parent="CanvasLayer" unique_id=849354273]
 visible = false

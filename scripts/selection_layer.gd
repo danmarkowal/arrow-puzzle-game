@@ -1,8 +1,14 @@
-extends TileMapLayer
-class_name GhostUserLayer
+extends Node2D
+class_name SelectionLayer
 
-@export var select_window_colour = Color(0.15294118,0.83137255,0.92156863,0.5)
-@export var highlight_block_colour = Color(1,1,1,0.5)
+
+@export var select_window_colour: Color
+@export var highlight_block_colour: Color
+
+
+@onready var ghost_block_layer: TileMapLayer = $GhostBlockLayer
+@onready var overlay: Node2D = $Overlay
+
 
 var select_rect_start: Vector2
 var select_rect: Rect2
@@ -11,6 +17,10 @@ var original_cells: Array[Vector2i]
 var drag_start_cell: Vector2i
 var dragging_cells: bool = false
 var hover_cell: Cell = null
+
+
+func _ready() -> void:
+	overlay.draw.connect(_on_overlay_draw)
 
 
 func set_ghost_blocks(new_cells: Array[Cell]) -> void:
@@ -36,12 +46,12 @@ func set_select_rect(start: bool) -> void:
 	else:
 		var mouse_pos := get_global_mouse_position()
 		select_rect = Rect2(select_rect_start, mouse_pos - select_rect_start).abs()
-	queue_redraw()
+	overlay.queue_redraw()
 
 
 func clear_select_rect() -> void:
 	select_rect = Rect2(Vector2.ZERO, Vector2.ZERO)
-	queue_redraw()
+	overlay.queue_redraw()
 
 
 func clear_render_targets() -> void:
@@ -55,7 +65,7 @@ func is_ghosts_selected() -> bool:
 
 
 func get_cell_rect(cell_pos: Vector2i) -> Rect2:
-	var cell_size := Vector2(tile_set.tile_size)
+	var cell_size := Vector2(ghost_block_layer.tile_set.tile_size)
 	return Rect2(Vector2(cell_pos) * cell_size, cell_size)
 
 
@@ -71,32 +81,34 @@ func start_moving_cells(start: Vector2) -> void:
 	original_cells.clear()
 	for cell in ghost_cells:
 		original_cells.append(cell.position)
-	drag_start_cell = local_to_map(start)
+	drag_start_cell = ghost_block_layer.local_to_map(start)
 	_refresh()
 
 
-func move_selected_cells() -> void:
-	var offset := local_to_map(get_global_mouse_position()) - drag_start_cell
+func move_selected_cells(mouse_pos: Vector2) -> void:
+	var offset := ghost_block_layer.local_to_map(mouse_pos) - drag_start_cell
 	for i in ghost_cells.size():
 		ghost_cells[i].position = original_cells[i] + offset
 	_refresh()
 
+
 func stop_moving_cells() -> void:
 	dragging_cells = false
 	clear_render_targets()
-	
-	
+
+
 func _refresh() -> void:
-	clear()
+	ghost_block_layer.clear()
 	if dragging_cells:
 		for cell in ghost_cells:
-			set_cell(cell.position, 0, cell.atlas_coords, cell.block_rotation)
-	if hover_cell:
-		set_cell(hover_cell.position, 0, hover_cell.atlas_coords, hover_cell.block_rotation)
-	queue_redraw()
+			ghost_block_layer.set_cell(cell.position, 0, cell.atlas_coords, cell.block_rotation)
+	if hover_cell != null:
+		ghost_block_layer.set_cell(hover_cell.position, 0, hover_cell.atlas_coords, hover_cell.block_rotation)
+	overlay.queue_redraw()
 
 
-func _draw() -> void:
+func _on_overlay_draw() -> void:
 	for cell in ghost_cells:
-		draw_rect(get_cell_rect(cell.position), highlight_block_colour)
-	draw_rect(select_rect, select_window_colour)
+		overlay.draw_rect(get_cell_rect(cell.position), Color(highlight_block_colour, 0.25))
+		overlay.draw_rect(get_cell_rect(cell.position), highlight_block_colour, false, 2.0)
+	overlay.draw_rect(select_rect, select_window_colour)

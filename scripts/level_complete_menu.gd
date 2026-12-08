@@ -1,5 +1,6 @@
 extends Control
 
+
 signal closed
 signal next
 signal restart
@@ -17,8 +18,10 @@ func set_blocks(blocks: int) -> void:
 func _on_next_level_pressed() -> void:
 	next.emit()
 
+
 func _on_restart_pressed() -> void:
 	restart.emit()
+
 
 func _on_main_menu_pressed() -> void:
 	main_menu.emit()

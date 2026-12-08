@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://t2yy2reyo0ut"]
+
+[ext_resource type="Script" uid="uid://dr5o3bes5lky1" path="res://scripts/button_sfx_player.gd" id="1_oi6tx"]
+[ext_resource type="AudioStream" uid="uid://bdov8yo48glhe" path="res://audio/ui_hover.wav" id="2_kfp8h"]
+
+[node name="ButtonSfxPlayer" type="Node" unique_id=1893809549]
+script = ExtResource("1_oi6tx")
+
+[node name="SfxPlayer" type="AudioStreamPlayer" parent="." unique_id=678050280]
+stream = ExtResource("2_kfp8h")
+volume_db = -3.0
+bus = &"SFX"
