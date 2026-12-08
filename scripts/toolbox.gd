@@ -135,6 +135,12 @@ func change_block_count(block: BlockResource, data: ItemStackData, delta: int) -
 				return false
 			# If both the stack data and block data are null, we have a match (most blocks)
 			# We also match if the stack data is the same (portals and such)
+			
+			# Note this will crash sometimes only on dev because
+			# If you place a block that was not tagged in the toolbox
+			# Then tagged it after, and cleared, 
+			# There is no 'right' stack to restore it to.
+			# Alowing this for now because it is only on dev.
 			return ((not stack.data) and (not data)) or stack.data.equals(data)
 	)
 	if index == -1:
