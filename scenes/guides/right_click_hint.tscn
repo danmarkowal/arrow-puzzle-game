@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://dou6hqb074tiw"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_pj3q8"]
+load_path = "res://.godot/imported/cells.png-5063d6a1bcf2391560f5420d654cbf33.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ixsoa"]
+atlas = SubResource("CompressedTexture2D_pj3q8")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dilww"]
+atlas = SubResource("CompressedTexture2D_pj3q8")
+region = Rect2(0, 0, 32, 32)
+
+[node name="LeftClickHint" type="Control" unique_id=144359397]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=491018225]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 81.0
+offset_top = 46.0
+offset_right = 217.0
+offset_bottom = 133.0
+
+[node name="Label" type="Label" parent="PanelContainer" unique_id=1254734479]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+text = "Left click to place"
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer" unique_id=1954212408]
+self_modulate = Color(1, 0.86716837, 0.34237343, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(1, 0)
+texture = SubResource("AtlasTexture_ixsoa")
+
+[node name="TextureRect2" type="TextureRect" parent="PanelContainer" unique_id=446867590]
+self_modulate = Color(18.892157, 18.892157, 18.892157, 1)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0, -0.3)
+texture = SubResource("AtlasTexture_dilww")
