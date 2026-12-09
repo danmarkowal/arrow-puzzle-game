@@ -5,6 +5,7 @@ class_name ControlItem
 @export var input_action: String
 @export var control_name: String
 @export var description: String
+@export var error_color: Color = Color.RED
 
 
 @onready var name_label: RichTextLabel = $Row/ControlName
