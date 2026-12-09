@@ -151,7 +151,5 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_k61yy")
 text = "Back"
 icon = null
 icon_alignment = 1
-hover_target = 1.025
-pressed_target = 1.075
 
 [connection signal="pressed" from="PanelContainer/VBoxContainer/Back" to="." method="_on_back_pressed"]
