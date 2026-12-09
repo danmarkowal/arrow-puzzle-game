@@ -62,6 +62,7 @@ func play() -> void:
 	# Only add the user tiles once, when the user first presses play without a reset
 	if build_manager.editable:
 		add_tiles(build_manager.user_layer)
+		simulation_manager.disable_disabled_blocks()
 		build_manager.play()
 
 	playing = true
@@ -228,6 +229,7 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 
 		level_data.init_level_data(level)
 
+	simulation_manager.disable_disabled_blocks()
 	# The instantiated scene is never added to the tree, so we free it
 	level.free()
 

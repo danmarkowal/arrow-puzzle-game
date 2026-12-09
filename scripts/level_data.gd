@@ -22,9 +22,11 @@ func init_level_data(level:Level) -> void:
 
 	level_annotations.update_level_annotations(self)
 
+
 func reset_level_data() -> void:
 	level_cell_data = initial_level_data.duplicate(true)
 	level_annotations.update_level_annotations(self)
+
 
 # User tried to place a tag
 func on_place_tag(cell:Vector2i, tag:int) -> void:
@@ -32,15 +34,17 @@ func on_place_tag(cell:Vector2i, tag:int) -> void:
 		print("Placed interaction tag ", tag, " onto cell at ", cell)
 		level_annotations.update_level_annotations(self)
 
+
 # User tried to clear a tag
 func on_clear_tag(cell:Vector2i) -> void:
 	clear_tag(cell)
 	level_annotations.update_level_annotations(self)
 
+
 # Placing interaction tags - for the level creator right now
 func can_place_tag(cell: Vector2i) -> bool:
 	# Cell must have a block in it, i.e, cannot be blank.
-	# The only things we can link should be things we've placed so we only need to check user layer
+	# Can be in user layer or disabled.
 
 	# Cell is not used
 	if not (build_manager.user_has_block_at(cell)):
@@ -48,6 +52,7 @@ func can_place_tag(cell: Vector2i) -> bool:
 		return false	
 
 	return true
+
 
 func place_tag(cell: Vector2i, tag:int) -> bool:
 	# Set level data at that cell to the current interaction tag
@@ -69,6 +74,7 @@ func place_tag(cell: Vector2i, tag:int) -> bool:
 	level_cell_data[cell].interaction_tag = tag
 	return true
 
+
 func clear_tag(cell: Vector2i) -> void:
 	if (cell not in level_cell_data) or (level_cell_data[cell].interaction_tag == -1):
 		print("No tag to clear at ", cell)
@@ -78,15 +84,18 @@ func clear_tag(cell: Vector2i) -> void:
 	level_cell_data[cell].interaction_tag = -1
 	print("Cleared tag ", currTag, " from", cell)
 
+
 func clear_data_at(cell:Vector2i) -> void:
 	level_cell_data.erase(cell)
 	level_annotations.update_level_annotations(self)
+
 
 func get_tag_at(cell:Vector2i) -> int:
 	if cell not in level_cell_data:
 		return -1
 	else:
 		return level_cell_data[cell].interaction_tag
+
 
 func get_linked_block_type_at(cell: Vector2i) -> Vector2i:
 	if cell not in level_cell_data:
@@ -95,11 +104,13 @@ func get_linked_block_type_at(cell: Vector2i) -> Vector2i:
 	else:
 		return level_cell_data[cell].links_to
 
+
 func get_block_data_at(cell:Vector2i) -> BlockData:
 	if cell not in level_cell_data:
 		return null
 	else:
 		return level_cell_data[cell]
+
 
 # When a placed block is removed, we need to know which stack data to update based on the tag at that cell.
 # This method "reverse-engineers" the stack data
@@ -110,10 +121,12 @@ func get_stack_data_at(cell:Vector2i) -> ItemStackData:
 		stack_data = ItemStackData.new(get_tag_at(cell))
 	return stack_data
 
+
 enum UPDATE {
 	PLACE,
 	REMOVE
 }
+
 
 func process_block_place(cell:Vector2i, old_block_type:Vector2i, selected_stack:ItemStack) -> void:
 	var selected_block_type = selected_stack.block.atlas_coords
@@ -134,9 +147,11 @@ func process_block_place(cell:Vector2i, old_block_type:Vector2i, selected_stack:
 
 	level_annotations.update_level_annotations(self)
 
+
 func process_block_remove(cell:Vector2i) -> void:
 	level_cell_data.erase(cell)
 	level_annotations.update_level_annotations(self)
+
 
 func process_block_move(cell_info:Cell, new_pos:Vector2i) -> void:
 	# Clear destination data
@@ -148,10 +163,12 @@ func process_block_move(cell_info:Cell, new_pos:Vector2i) -> void:
 
 	level_annotations.update_level_annotations(self)
 
+
 func is_one_use(cell:Vector2i) -> bool:
 	if cell not in level_cell_data:
 		push_error("Tried to look up data that is not in data")
 	return level_cell_data[cell].is_one_use
+
 
 # Given a cell type, searches level data to find all blocks in the level with that cell type
 # Returns a list of cell positions that match
@@ -162,6 +179,7 @@ func find_blocks_of_type(cell_type:Vector2i) -> Array[Vector2i]:
 			result.append(key)
 	return result
 
+
 # Given a cell type and desired tag, searches level data to find all blocks in the level with that cell type and tag
 # Returns a list of cell positions that match
 func find_blocks_of_type_and_tag(cell_type:Vector2i, tag:int) -> Array[Vector2i]:
@@ -171,6 +189,7 @@ func find_blocks_of_type_and_tag(cell_type:Vector2i, tag:int) -> Array[Vector2i]
 			result.append(key)
 	return result
 
+
 # Given a desired tag, searches level data to find all blocks in the level with that tag
 # Returns a list of cell positions that match
 func find_blocks_of_tag(tag:int) -> Array[Vector2i]:
@@ -179,3 +198,19 @@ func find_blocks_of_tag(tag:int) -> Array[Vector2i]:
 		if (level_cell_data[key].interaction_tag == tag):
 			result.append(key)
 	return result
+
+
+func disable_block_at(cell:Vector2i) -> void:
+	if cell not in level_cell_data:
+		var cell_type: Vector2i = build_manager.get_user_block_type_at(cell)
+		var new_data := BlockData.new(cell_type, -1)
+		level_cell_data[cell] = new_data
+
+	level_cell_data[cell].disabled = true
+
+
+func is_disabled(cell:Vector2i) -> bool:
+	if cell not in level_cell_data:
+		return false
+	else:
+		return level_cell_data[cell].disabled

@@ -31,6 +31,14 @@ func load_layer(src_layer: TileMapLayer) -> void:
 			interactable_layer.set_cell(cell, 0, block.atlas_coords, block_rotation)
 		display_layer.set_cell(cell, 0, block.atlas_coords, block_rotation)
 	
+
+# Aftr loading the user tiles in, we need to disable the blocks they wanted disabled.
+func disable_disabled_blocks() -> void:
+	for cell in level_data.level_cell_data:
+		if level_data.is_disabled(cell):
+			disable_block(cell)
+
+
 func process_step() -> void:
 	var moving: Array[Arrow] = []
 	moving.assign(arrows)
@@ -413,7 +421,6 @@ func enable_block(cell: Vector2i) -> void:
 	disabled_layer.erase_cell(cell)
 
 func disable_block(cell: Vector2i) -> void:
-	# The cell could be obstacle or interactable (or both) so we have to check both.	
 	var cell_type: Vector2i
 	if cell in interactable_layer.get_used_cells():
 		cell_type = interactable_layer.get_cell_atlas_coords(cell)
