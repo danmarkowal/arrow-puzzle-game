@@ -90,11 +90,13 @@ func restart(first_load: bool) -> void:
 
 
 func update_level(offset: int) -> void:
-	if current_level + offset < 0:
+	var next_level_index := current_level + offset
+	if next_level_index < 0 or not SaveData.is_level_unlocked(next_level_index):
 		return
-	if current_level + offset >= len(level_list.levels):
+	if next_level_index >= len(level_list.levels):
 		pause()
 		return
+		
 	current_level += offset
 	restart(true)
 
