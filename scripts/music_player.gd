@@ -2,4 +2,5 @@ extends Node
 
 
 func play() -> void:
-	$AudioStreamPlayer.play()
+	if not $AudioStreamPlayer.playing:
+		$AudioStreamPlayer.play()

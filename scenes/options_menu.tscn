@@ -1,15 +1,33 @@
 [gd_scene format=3 uid="uid://cgnfpcv52ndrj"]
 
 [ext_resource type="Script" uid="uid://cbh7c0b1cpnpe" path="res://scripts/options_menu.gd" id="1_ijpji"]
+[ext_resource type="Texture2D" uid="uid://glti0m8xgc0v" path="res://textures/cells.png" id="2_3xsyx"]
 [ext_resource type="PackedScene" uid="uid://bk2tbigcgj5bl" path="res://scenes/audio_options.tscn" id="2_hm4m4"]
 [ext_resource type="PackedScene" uid="uid://gx8yy30vr5sa" path="res://scenes/juicy_button.tscn" id="3_hm4m4"]
+[ext_resource type="PackedScene" uid="uid://cfgc0q6bwh7df" path="res://scenes/control_options.tscn" id="3_lfjc7"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lfjc7"]
-bg_color = Color(0.07450981, 0.09411765, 0.14901961, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hm4m4"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lfjc7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3xsyx"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dhn0l"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3xsyx"]
+atlas = ExtResource("2_3xsyx")
+region = Rect2(64, 192, 32, 32)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_pj3q8"]
+load_path = "res://.godot/imported/cells.png-5063d6a1bcf2391560f5420d654cbf33.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lfjc7"]
+atlas = SubResource("CompressedTexture2D_pj3q8")
+region = Rect2(32, 160, 32, 32)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3xsyx"]
 bg_color = Color(0.35, 0.35, 0.35, 1)
@@ -75,14 +93,12 @@ offset_right = 450.0
 offset_bottom = 305.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_lfjc7")
+theme_type_variation = &"UiModal"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=410519920]
 propagate_maximum_size = false
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme_override_constants/separation = 50
+theme_override_constants/separation = 16
 
 [node name="MainLabel" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1624259968]
 layout_mode = 2
@@ -90,7 +106,28 @@ theme_override_font_sizes/font_size = 64
 text = "Options"
 horizontal_alignment = 1
 
-[node name="AudioOptions" parent="PanelContainer/VBoxContainer" unique_id=1576451937 instance=ExtResource("2_hm4m4")]
+[node name="TabContainer" type="TabContainer" parent="PanelContainer/VBoxContainer" unique_id=2048193593]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/icon_unselected_color = Color(0.7019608, 0.7019608, 0.7019608, 1)
+theme_override_constants/tab_separation = 32
+theme_override_constants/icon_separation = 8
+theme_override_font_sizes/font_size = 48
+theme_override_styles/panel = SubResource("StyleBoxEmpty_hm4m4")
+theme_override_styles/tab_unselected = SubResource("StyleBoxEmpty_lfjc7")
+theme_override_styles/tab_hovered = SubResource("StyleBoxEmpty_3xsyx")
+theme_override_styles/tab_selected = SubResource("StyleBoxEmpty_dhn0l")
+tab_alignment = 1
+current_tab = 0
+tab_0/icon = SubResource("AtlasTexture_3xsyx")
+tab_1/icon = SubResource("AtlasTexture_lfjc7")
+
+[node name="Audio" parent="PanelContainer/VBoxContainer/TabContainer" unique_id=1576451937 instance=ExtResource("2_hm4m4")]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="Controls" parent="PanelContainer/VBoxContainer/TabContainer" unique_id=1191026934 instance=ExtResource("3_lfjc7")]
+visible = false
 layout_mode = 2
 
 [node name="Back" parent="PanelContainer/VBoxContainer" unique_id=1290810490 instance=ExtResource("3_hm4m4")]

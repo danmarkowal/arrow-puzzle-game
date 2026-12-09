@@ -1,71 +1,32 @@
 [gd_scene format=3 uid="uid://dtisaphv41s0o"]
 
 [ext_resource type="Script" uid="uid://bjci56gh7ug56" path="res://scripts/start_menu.gd" id="1_ouf4f"]
-[ext_resource type="PackedScene" uid="uid://gx8yy30vr5sa" path="res://scenes/juicy_button.tscn" id="2_thu50"]
 [ext_resource type="PackedScene" uid="uid://cx4flba2t76wr" path="res://scenes/maze_controller.tscn" id="3_h61rw"]
+[ext_resource type="Script" uid="uid://cx5nnr4whov6f" path="res://scripts/bouncer.gd" id="3_u4qax"]
 [ext_resource type="Script" uid="uid://bpxh8v7e5mlnv" path="res://scripts/camera_2d.gd" id="4_fcv5n"]
 [ext_resource type="Resource" uid="uid://ci2fb0n8koqy2" path="res://resources/main_menu_levels.tres" id="4_h61rw"]
 [ext_resource type="Theme" uid="uid://dodwsrkvt1rlu" path="res://resources/menu_button_theme.tres" id="5_nxjfj"]
+[ext_resource type="Texture2D" uid="uid://b5fummuagaqea" path="res://textures/lockstep_logo.png" id="5_u4qax"]
 [ext_resource type="PackedScene" uid="uid://ch61x1vkdmfjj" path="res://scenes/tween_ui_button.tscn" id="7_nxjfj"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ntegx"]
-bg_color = Color(0.050980393, 0.06666667, 0.105882354, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_thu50"]
-bg_color = Color(0.34901962, 0.34901962, 0.34901962, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m7x51"]
-bg_color = Color(0.16078432, 0.16078432, 0.16078432, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h61rw"]
-bg_color = Color(0.2, 0.2, 0.2, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_pj3q8"]
 load_path = "res://.godot/imported/cells.png-5063d6a1bcf2391560f5420d654cbf33.ctex"
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_4v6gu"]
-atlas = SubResource("CompressedTexture2D_pj3q8")
-region = Rect2(0, 0, 32, 32)
-margin = Rect2(0, 0, 20, 0)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_nxjfj"]
 atlas = SubResource("CompressedTexture2D_pj3q8")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5byqq"]
+atlas = SubResource("CompressedTexture2D_pj3q8")
 region = Rect2(64, 160, 32, 32)
-margin = Rect2(0, 0, 20, 0)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_u4qax"]
 atlas = SubResource("CompressedTexture2D_pj3q8")
 region = Rect2(96, 160, 32, 32)
-margin = Rect2(0, 0, 20, 0)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_5byqq"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_e58y3"]
 atlas = SubResource("CompressedTexture2D_pj3q8")
 region = Rect2(0, 128, 32, 32)
-margin = Rect2(0, 0, 20, 0)
 
 [node name="StartMenu" type="Control" unique_id=482898431]
 layout_mode = 3
@@ -76,126 +37,108 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ouf4f")
 
-[node name="MazeController" parent="." unique_id=1744428019 node_paths=PackedStringArray("camera") instance=ExtResource("3_h61rw")]
+[node name="LevelsDim" type="ColorRect" parent="." unique_id=1434090966]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.3)
+
+[node name="Content" type="HBoxContainer" parent="." unique_id=831157794]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="UI" type="VBoxContainer" parent="Content" unique_id=579462014]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="Logo" type="TextureRect" parent="Content/UI" unique_id=272844062]
+layout_mode = 2
+size_flags_vertical = 3
+offset_transform_enabled = true
+texture = ExtResource("5_u4qax")
+stretch_mode = 5
+
+[node name="Bouncer" type="Node" parent="Content/UI/Logo" unique_id=1698625713]
+script = ExtResource("3_u4qax")
+bpm = 30.0
+max_scale = 1.05
+
+[node name="StartMenuButtons" type="MarginContainer" parent="Content/UI" unique_id=1144571092]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+offset_transform_position = Vector2(100, 0)
+offset_transform_visual_only = false
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Content/UI/StartMenuButtons" unique_id=1679647075]
+custom_maximum_size = Vector2(350, -1)
+layout_mode = 2
+theme = ExtResource("5_nxjfj")
+theme_override_constants/separation = 8
+
+[node name="Play" parent="Content/UI/StartMenuButtons/VBoxContainer" unique_id=1290810490 instance=ExtResource("7_nxjfj")]
+layout_mode = 2
+text = "Play"
+icon_texture = SubResource("AtlasTexture_nxjfj")
+
+[node name="Options" parent="Content/UI/StartMenuButtons/VBoxContainer" unique_id=1097276852 instance=ExtResource("7_nxjfj")]
+layout_mode = 2
+text = "Options"
+icon_texture = SubResource("AtlasTexture_5byqq")
+
+[node name="Credits" parent="Content/UI/StartMenuButtons/VBoxContainer" unique_id=302404595 instance=ExtResource("7_nxjfj")]
+layout_mode = 2
+text = "Credits"
+icon_texture = SubResource("AtlasTexture_u4qax")
+
+[node name="Exit" parent="Content/UI/StartMenuButtons/VBoxContainer" unique_id=1419095931 instance=ExtResource("7_nxjfj")]
+layout_mode = 2
+text = "Exit"
+icon_texture = SubResource("AtlasTexture_e58y3")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Content" unique_id=1334610422]
+z_index = -100
+layout_mode = 2
+size_flags_horizontal = 3
+stretch = true
+
+[node name="GameViewport" type="SubViewport" parent="Content/SubViewportContainer" unique_id=982876740]
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+size = Vector2i(574, 648)
+render_target_update_mode = 4
+
+[node name="MazeController" parent="Content/SubViewportContainer/GameViewport" unique_id=1744428019 node_paths=PackedStringArray("camera") instance=ExtResource("3_h61rw")]
 level_list = ExtResource("4_h61rw")
 camera = NodePath("../Camera2D")
 in_main_menu = true
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=21581768]
+[node name="Camera2D" type="Camera2D" parent="Content/SubViewportContainer/GameViewport" unique_id=21581768]
 script = ExtResource("4_fcv5n")
 in_main_menu = true
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=907853057]
-
-[node name="LevelsDim" type="ColorRect" parent="CanvasLayer" unique_id=1434090966]
+[node name="Overlays" type="Control" parent="." unique_id=693131385]
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.3)
+mouse_filter = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=476987050]
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 70.0
-offset_top = -291.0
-offset_right = 420.0
-offset_bottom = 243.0
-grow_vertical = 2
-size_flags_horizontal = 0
-offset_transform_position = Vector2(70, 0)
-offset_transform_visual_only = false
-theme_override_constants/separation = 200
-
-[node name="Label" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=991949633]
-layout_mode = 2
-theme_override_font_sizes/font_size = 64
-text = "Welcome to"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/VBoxContainer" unique_id=1448984842]
-custom_minimum_size = Vector2(350, 0)
-layout_mode = 2
-size_flags_horizontal = 0
-offset_transform_position = Vector2(100, 0)
-offset_transform_visual_only = false
-theme_override_styles/panel = SubResource("StyleBoxFlat_ntegx")
-metadata/_edit_use_anchors_ = true
-
-[node name="Container" type="VBoxContainer" parent="CanvasLayer/VBoxContainer/PanelContainer" unique_id=1679647075]
-custom_maximum_size = Vector2(350, -1)
-layout_mode = 2
-theme = ExtResource("5_nxjfj")
-theme_override_constants/separation = 10
-
-[node name="Play" parent="CanvasLayer/VBoxContainer/PanelContainer/Container" unique_id=1290810490 instance=ExtResource("2_thu50")]
-custom_minimum_size = Vector2(100, 50)
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 52
-theme_override_styles/normal = SubResource("StyleBoxFlat_thu50")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_m7x51")
-theme_override_styles/hover = SubResource("StyleBoxFlat_h61rw")
-text = "   Play"
-icon = SubResource("AtlasTexture_4v6gu")
-alignment = 0
-icon_alignment = 2
-
-[node name="TweenUiButton" parent="CanvasLayer/VBoxContainer/PanelContainer/Container" unique_id=129928448 instance=ExtResource("7_nxjfj")]
-layout_mode = 2
-
-[node name="Options" parent="CanvasLayer/VBoxContainer/PanelContainer/Container" unique_id=7922798 instance=ExtResource("2_thu50")]
-custom_minimum_size = Vector2(100, 50)
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 52
-theme_override_styles/normal = SubResource("StyleBoxFlat_thu50")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_m7x51")
-theme_override_styles/hover = SubResource("StyleBoxFlat_h61rw")
-text = "   Options"
-icon = SubResource("AtlasTexture_nxjfj")
-alignment = 0
-icon_alignment = 2
-
-[node name="Credits" parent="CanvasLayer/VBoxContainer/PanelContainer/Container" unique_id=1804201426 instance=ExtResource("2_thu50")]
-custom_minimum_size = Vector2(100, 50)
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 52
-theme_override_styles/normal = SubResource("StyleBoxFlat_thu50")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_m7x51")
-theme_override_styles/hover = SubResource("StyleBoxFlat_h61rw")
-text = "   Credits"
-icon = SubResource("AtlasTexture_u4qax")
-alignment = 0
-icon_alignment = 2
-
-[node name="Exit" parent="CanvasLayer/VBoxContainer/PanelContainer/Container" unique_id=753381459 instance=ExtResource("2_thu50")]
-custom_minimum_size = Vector2(100, 50)
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 52
-theme_override_styles/normal = SubResource("StyleBoxFlat_thu50")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_m7x51")
-theme_override_styles/hover = SubResource("StyleBoxFlat_h61rw")
-text = "    Exit"
-icon = SubResource("AtlasTexture_5byqq")
-alignment = 0
-icon_alignment = 2
-
-[node name="Dim" type="ColorRect" parent="CanvasLayer" unique_id=849354273]
-visible = false
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 0.3)
-
-[connection signal="pressed" from="CanvasLayer/VBoxContainer/PanelContainer/Container/Play" to="." method="_on_play_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/VBoxContainer/PanelContainer/Container/Options" to="." method="_on_options_button_pressed"]
-[connection signal="pressed" from="CanvasLayer/VBoxContainer/PanelContainer/Container/Credits" to="." method="_on_credits_pressed"]
-[connection signal="pressed" from="CanvasLayer/VBoxContainer/PanelContainer/Container/Exit" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="Content/UI/StartMenuButtons/VBoxContainer/Play" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="Content/UI/StartMenuButtons/VBoxContainer/Options" to="." method="_on_options_button_pressed"]
+[connection signal="pressed" from="Content/UI/StartMenuButtons/VBoxContainer/Credits" to="." method="_on_credits_pressed"]
+[connection signal="pressed" from="Content/UI/StartMenuButtons/VBoxContainer/Exit" to="." method="_on_exit_button_pressed"]

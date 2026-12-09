@@ -4,8 +4,8 @@ const LEVEL_SELECT = preload("res://scenes/level_menu.tscn")
 const OPTIONS = preload("res://scenes/options_menu.tscn")
 const CREDITS = preload("res://scenes/credits.tscn")
 
-@onready var button_container = $CanvasLayer/VBoxContainer/PanelContainer/Container
-@onready var dim = $CanvasLayer/Dim
+@onready var button_container: Container = $Content/UI/StartMenuButtons
+@onready var overlays: Control = $Overlays
 
 
 func _ready() -> void:
@@ -36,13 +36,11 @@ func _on_exit_button_pressed() -> void:
 
 func _open(scene: PackedScene) -> Control:
 	var overlay: Control = scene.instantiate()
-	$CanvasLayer.add_child(overlay)
+	overlays.add_child(overlay)
 	overlay.closed.connect(_close.bind(overlay))
-	dim.visible = true
 	return overlay
 
 
 func _close(overlay: Control) -> void:
 	overlay.queue_free()
 	button_container.process_mode = Node.PROCESS_MODE_INHERIT 
-	dim.visible = false
