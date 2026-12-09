@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dc8t1q15n24bh"]
+
+[ext_resource type="Script" uid="uid://dqyknv5iihba3" path="res://scripts/components/volume_updater.gd" id="1_tfb58"]
+
+[node name="VolumeUpdater" type="Node" unique_id=38424356]
+script = ExtResource("1_tfb58")

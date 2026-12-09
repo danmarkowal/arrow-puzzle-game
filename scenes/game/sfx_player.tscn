@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://3dvodbf2q7hm"]
+
+[ext_resource type="Script" uid="uid://83wg57o6t8hy" path="res://scripts/game/sfx_player.gd" id="1_fiegy"]
+
+[node name="SfxPlayer" type="Node" unique_id=1736102398]
+script = ExtResource("1_fiegy")
+
+[node name="EditorSfxPlayer" type="AudioStreamPlayer" parent="." unique_id=263115004]
+bus = &"SFX"
+
+[node name="LevelSfxPlayer" type="AudioStreamPlayer" parent="." unique_id=1953989928]
+bus = &"SFX"
+
+[node name="UiSfxPlayer" type="AudioStreamPlayer" parent="." unique_id=1244782819]
+bus = &"SFX"

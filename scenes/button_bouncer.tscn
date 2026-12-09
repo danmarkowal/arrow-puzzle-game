@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://dhtqqfaj8ptiw"]
-
-[ext_resource type="Script" uid="uid://b8sujfnnbqr06" path="res://scripts/button_bouncer.gd" id="1_pv1mw"]
-
-[node name="ButtonBouncer" type="Node" unique_id=612088072]
-script = ExtResource("1_pv1mw")
