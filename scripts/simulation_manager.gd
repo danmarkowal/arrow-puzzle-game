@@ -124,8 +124,8 @@ func process_interactions(p_arrows: Array[Arrow], is_chain: bool, chain_fired: D
 				teleport_arrow(arrow, spawn)
 			Constants.GOAL:
 				goal_reached.emit()
-			Constants.BUTTON:
-				handle_button_interaction(arrow)
+			Constants.BUTTON, Constants.LEVER:
+				handle_trigger_interaction(arrow, cell_type)
 	return spawn
 
 
@@ -347,23 +347,29 @@ func cell_occupied(cell:Vector2i) -> bool:
 
 	return false
 
+<<<<<<< Updated upstream
 func handle_button_interaction(arrow: Arrow) -> void:
 	var button_position: Vector2i = arrow.position
+=======
+
+func handle_trigger_interaction(arrow: Arrow, cell_type:Vector2i) -> void:
+	var trigger_position: Vector2i = arrow.position
+>>>>>>> Stashed changes
 
 	# Need to: Find its corresponding linked block
 	# Then trigger that block
-	var tag = level_data.get_tag_at(button_position)
+	var tag = level_data.get_tag_at(trigger_position)
 
 	var matching_blocks: Array[Vector2i] = level_data.find_blocks_of_tag(tag)
 	
-	# We dont want buttons triggering other buttons with the same tag
+	# We dont want triggers triggering other triggers with the same tag
 	# Suppose we want to have 2 buttons linked to the same block
-	# So we clear out other buttons, and also this button so it doesnt (always) toggle itself
+	# So we clear out other buttons, and also this trigger so it doesnt (always) toggle itself
 	var to_clean: Array[int] # queue of indices to remove (remove right to left)
 	for i in range (len(matching_blocks)):
 		var cell_pos: Vector2i = matching_blocks[i]
-		var cell_type: Vector2i = level_data.get_block_data_at(cell_pos).cell_type_id
-		if cell_type == Constants.BUTTON:
+		var matching_cell_type: Vector2i = level_data.get_block_data_at(cell_pos).cell_type_id
+		if matching_cell_type in [Constants.BUTTON, Constants.LEVER]:
 			to_clean.append(i)
 	
 	to_clean.reverse()
@@ -372,18 +378,18 @@ func handle_button_interaction(arrow: Arrow) -> void:
 
 
 	if not matching_blocks:
-		push_error("Button at position ", button_position, " has no matching linked block")
+		push_error("Trigger at position ", trigger_position, " has no matching linked block")
 	else:
-		# There could be multiple blocks linked to the button, trigger them all
+		# There could be multiple blocks linked to the trigger, trigger them all
 		for block_pos in matching_blocks:
-			# Check every block except the button itself
-			if block_pos == button_position:
+			# Check every block except the trigger itself
+			if block_pos == trigger_position:
 				continue
 			toggle_block(block_pos)
 		
-		# If button is one-shot, disable it
-		if level_data.is_one_use(button_position):
-			toggle_block(button_position)
+		# If trigger is a button (not lever), it gets disabled after use
+		if cell_type == Constants.BUTTON:
+			toggle_block(trigger_position)
 
 # If in disabled layer, enable (move back to obstacle or interactable based on cell type)
 # If in enabled layer, disable (move to disabled layer)

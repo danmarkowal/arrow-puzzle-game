@@ -163,13 +163,6 @@ func process_block_move(cell_info:Cell, new_pos:Vector2i) -> void:
 
 	level_annotations.update_level_annotations(self)
 
-
-func is_one_use(cell:Vector2i) -> bool:
-	if cell not in level_cell_data:
-		push_error("Tried to look up data that is not in data")
-	return level_cell_data[cell].is_one_use
-
-
 # Given a cell type, searches level data to find all blocks in the level with that cell type
 # Returns a list of cell positions that match
 func find_blocks_of_type(cell_type:Vector2i) -> Array[Vector2i]:
