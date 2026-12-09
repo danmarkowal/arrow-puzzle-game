@@ -1,0 +1,139 @@
+[gd_scene format=4 uid="uid://ckl7y0tdvpsd3"]
+
+[ext_resource type="Script" uid="uid://cloq8scl3f845" path="res://scripts/level.gd" id="1_52vnv"]
+[ext_resource type="Script" uid="uid://cqxsxq4qspe8r" path="res://resources/item_stack.gd" id="2_d40la"]
+[ext_resource type="Texture2D" uid="uid://glti0m8xgc0v" path="res://textures/cells.png" id="2_ngqal"]
+[ext_resource type="Resource" uid="uid://c7r6b7fjt6ty1" path="res://resources/blocks/teleporter.tres" id="3_be45u"]
+[ext_resource type="TileSet" uid="uid://8caent6sdiiw" path="res://resources/maze_tile_set.tres" id="3_ctij0"]
+[ext_resource type="PackedScene" uid="uid://bbxpxfyfyekmx" path="res://scenes/level_data.tscn" id="4_oekw4"]
+[ext_resource type="Script" uid="uid://cji7dync5cfox" path="res://resources/item_stack_data.gd" id="4_ppawr"]
+[ext_resource type="Resource" uid="uid://668ilnuo8dvi" path="res://resources/blocks/placeable_wall.tres" id="5_wqmj7"]
+[ext_resource type="Script" uid="uid://dr1rxp8pig17i" path="res://resources/block_data.gd" id="6_p23se"]
+
+[sub_resource type="Resource" id="Resource_rdcpb"]
+script = ExtResource("4_ppawr")
+interaction_tag = 1
+metadata/_custom_type_script = "uid://cji7dync5cfox"
+
+[sub_resource type="Resource" id="Resource_n54qt"]
+script = ExtResource("2_d40la")
+block = ExtResource("3_be45u")
+count = 2
+data = SubResource("Resource_rdcpb")
+metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
+
+[sub_resource type="Resource" id="Resource_kpg8p"]
+script = ExtResource("2_d40la")
+block = ExtResource("5_wqmj7")
+count = 4
+metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6op4b"]
+texture = ExtResource("2_ngqal")
+texture_region_size = Vector2i(32, 32)
+4:0/0 = 0
+4:0/0/modulate = Color(0.5, 1, 0.5, 0.24705882)
+
+[sub_resource type="TileSet" id="TileSet_foxie"]
+tile_size = Vector2i(32, 32)
+sources/1 = SubResource("TileSetAtlasSource_6op4b")
+
+[sub_resource type="Resource" id="Resource_1la5e"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(2, 1)
+interaction_tag = 0
+
+[sub_resource type="Resource" id="Resource_1bb50"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(0, 4)
+interaction_tag = 0
+
+[sub_resource type="Resource" id="Resource_pm6no"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(0, 4)
+interaction_tag = 0
+
+[sub_resource type="Resource" id="Resource_neraf"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(0, 4)
+interaction_tag = 0
+
+[sub_resource type="Resource" id="Resource_u0s5c"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(3, 4)
+interaction_tag = 0
+disabled = true
+
+[sub_resource type="Resource" id="Resource_0gbik"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(3, 4)
+interaction_tag = 0
+disabled = true
+
+[sub_resource type="Resource" id="Resource_j3sqb"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(3, 4)
+interaction_tag = 0
+disabled = true
+
+[sub_resource type="Resource" id="Resource_yarly"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(0, 4)
+interaction_tag = 0
+
+[sub_resource type="Resource" id="Resource_ihmna"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(0, 4)
+interaction_tag = 0
+
+[sub_resource type="Resource" id="Resource_8ccqk"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(3, 4)
+interaction_tag = 0
+disabled = true
+
+[sub_resource type="Resource" id="Resource_gf3x1"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(0, 4)
+interaction_tag = 0
+
+[sub_resource type="Resource" id="Resource_ngpx2"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(0, 4)
+interaction_tag = 0
+
+[sub_resource type="Resource" id="Resource_pvi7e"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(0, 4)
+interaction_tag = 0
+
+[node name="Level" type="Node2D" unique_id=973170473]
+script = ExtResource("1_52vnv")
+item_stacks = Array[ExtResource("2_d40la")]([SubResource("Resource_n54qt"), SubResource("Resource_kpg8p")])
+
+[node name="BuildAreaLayer" type="TileMapLayer" parent="." unique_id=1283605932]
+tile_map_data = PackedByteArray("AAD8//7/AQAEAAAAAAD8////AQAEAAAAAAD8/wAAAQAEAAAAAAD8/wEAAQAEAAAAAAD8/wIAAQAEAAAAAAD8/wMAAQAEAAAAAAD8/wQAAQAEAAAAAAD8/wUAAQAEAAAAAAD8/wYAAQAEAAAAAAD8/wcAAQAEAAAAAAD8/wgAAQAEAAAAAAD8/wkAAQAEAAAAAAD8/woAAQAEAAAAAAD+/woAAQAEAAAAAAD//woAAQAEAAAAAAD//wEAAQAEAAAAAAD//wAAAQAEAAAAAAD/////AQAEAAAAAAD///7/AQAEAAAAAAD+/wEAAQAEAAAAAAD9/wEAAQAEAAAAAAD9/wAAAQAEAAAAAAD9////AQAEAAAAAAD9//7/AQAEAAAAAAD+//7/AQAEAAAAAAD+////AQAEAAAAAAD+/wAAAQAEAAAAAAD+/wIAAQAEAAAAAAD9/wIAAQAEAAAAAAD//wIAAQAEAAAAAAD//wMAAQAEAAAAAAD//wQAAQAEAAAAAAD//wUAAQAEAAAAAAD//wYAAQAEAAAAAAD+/wUAAQAEAAAAAAD9/wUAAQAEAAAAAAD9/wQAAQAEAAAAAAD9/wMAAQAEAAAAAAD+/wMAAQAEAAAAAAD+/wQAAQAEAAAAAAD+/wYAAQAEAAAAAAD9/wYAAQAEAAAAAAD+/wcAAQAEAAAAAAD+/wgAAQAEAAAAAAD//wgAAQAEAAAAAAD//wcAAQAEAAAAAAD//wkAAQAEAAAAAAD7//7/AQAEAAAAAAD7////AQAEAAAAAAD7/wAAAQAEAAAAAAD7/wEAAQAEAAAAAAD7/wMAAQAEAAAAAAD7/wQAAQAEAAAAAAD7/wUAAQAEAAAAAAD7/wYAAQAEAAAAAAD7/wcAAQAEAAAAAAD7/wgAAQAEAAAAAAD7/wkAAQAEAAAAAAD7/woAAQAEAAAAAAD9/woAAQAEAAAAAAA=")
+tile_set = SubResource("TileSet_foxie")
+
+[node name="LevelLayer" type="TileMapLayer" parent="." unique_id=1886682121]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAFAAkAAAACAAAAAAAHAAgAAAAAAAAAAwAFAAgAAAABAAEAAAD9/wcAAAACAAAAAAD9/wgAAAACAAAAAAD9/wkAAAACAAAAAAD+/wkAAAACAAAAAAD5/wMAAAACAAMAAAD5/wEAAAACAAMAAgD5/wIAAAACAAEAAAD9//v/AAAAAAQAAAD9//z/AAAAAAQAAAD9//3/AAAAAAQAAAD+//3/AAAAAAQAAAD///3/AAAAAAQAAAD///z/AAAAAAQAAAD///v/AAAAAAQAAAD+//v/AAAAAAQAAAD+//z/AAABAAIAAAAFAAAAAAACAAAAAAD6/wMAAAACAAMAAAD3/wIAAAAAAAAAAQAEAAEAAAACAAAAAAAGAAgAAAACAAMAAwAGAAEAAAACAAAAAAD6/wEAAAACAAMAAgD7/wIAAAACAAMAAwD4/wIAAAACAAMAAQA=")
+tile_set = ExtResource("3_ctij0")
+rendering_quadrant_size = 32
+
+[node name="LevelData" parent="LevelLayer" unique_id=1813487893 instance=ExtResource("4_oekw4")]
+level_cell_data = Dictionary[Vector2i, ExtResource("6_p23se")]({
+Vector2i(-7, 2): SubResource("Resource_1la5e"),
+Vector2i(-3, -5): SubResource("Resource_1bb50"),
+Vector2i(-3, -4): SubResource("Resource_pm6no"),
+Vector2i(-3, -3): SubResource("Resource_neraf"),
+Vector2i(-3, 7): SubResource("Resource_u0s5c"),
+Vector2i(-3, 8): SubResource("Resource_0gbik"),
+Vector2i(-3, 9): SubResource("Resource_j3sqb"),
+Vector2i(-2, -5): SubResource("Resource_yarly"),
+Vector2i(-2, -3): SubResource("Resource_ihmna"),
+Vector2i(-2, 9): SubResource("Resource_8ccqk"),
+Vector2i(-1, -5): SubResource("Resource_gf3x1"),
+Vector2i(-1, -4): SubResource("Resource_ngpx2"),
+Vector2i(-1, -3): SubResource("Resource_pvi7e")
+})
