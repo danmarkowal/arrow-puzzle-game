@@ -111,6 +111,8 @@ func reset_action() -> void:
 	var default: Dictionary = ProjectSettings.get_setting("input/" + input_action)
 	InputMap.action_erase_events(input_action)
 	for event in default["events"]:
+		if not _is_valid(event):
+			return
 		InputMap.action_add_event(input_action, event.duplicate())
 	Prefs.clear_keybind(input_action)
 	refresh_label()
