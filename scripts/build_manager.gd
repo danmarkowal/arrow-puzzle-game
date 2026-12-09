@@ -381,23 +381,23 @@ func undo() -> void:
 			gui.toolbox.change_block_count(BLOCK_REGISTRY.get_block(cell.atlas_coords), level_data.get_stack_data_at(cell.position), -1)
 
 
-func user_has_block_at(cell:Vector2i) -> bool:
+func user_has_block_at(cell: Vector2i) -> bool:
 	return (cell in user_layer.get_used_cells())
 
 
-func get_user_block_type_at(cell:Vector2i) -> Vector2i:
+func get_user_block_type_at(cell: Vector2i) -> Vector2i:
 	if cell not in user_layer.get_used_cells():
 		push_error("Tried to get user block at ", cell, ", not in user layer")
 	return user_layer.get_cell_atlas_coords(cell)
 
 
-func disable_block_at(cell:Vector2i) -> void:
+func disable_block_at(cell: Vector2i) -> void:
 	if cell not in user_layer.get_used_cells():
 		return
 	level_data.disable_block_at(cell)
 
 
-func enable_block_at(cell:Vector2i) -> void:
+func enable_block_at(cell: Vector2i) -> void:
 	if cell not in user_layer.get_used_cells():
 		return
 	level_data.enable_block_at(cell)

@@ -12,7 +12,7 @@ load_path = "res://.godot/imported/cells.png-5063d6a1bcf2391560f5420d654cbf33.ct
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8bwto"]
 atlas = SubResource("CompressedTexture2D_pj3q8")
-region = Rect2(0, 0, 32, 32)
+region = Rect2(96, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_h2yge"]
 atlas = ExtResource("1_kom4c")
