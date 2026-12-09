@@ -3,11 +3,16 @@ class_name SelectionLayer
 
 
 @export var select_window_colour: Color
-@export var highlight_block_colour: Color
+@export var ghost_block_colour: Color
+@export var invalid_ghost_block_colour: Color
+
 
 
 @onready var ghost_block_layer: TileMapLayer = $GhostBlockLayer
 @onready var overlay: Node2D = $Overlay
+
+
+const GHOST_LAYER_ALPHA : float = 0.35
 
 
 var select_rect_start: Vector2
@@ -17,6 +22,7 @@ var original_cells: Array[Vector2i]
 var drag_start_cell: Vector2i
 var dragging_cells: bool = false
 var hover_cell: Cell = null
+var invalid_placement: bool = true
 
 
 func _ready() -> void:
@@ -99,6 +105,8 @@ func stop_moving_cells() -> void:
 
 func _refresh() -> void:
 	ghost_block_layer.clear()
+	ghost_block_layer.self_modulate = invalid_ghost_block_colour if invalid_placement else ghost_block_colour
+	ghost_block_layer.self_modulate.a = GHOST_LAYER_ALPHA
 	if dragging_cells:
 		for cell in ghost_cells:
 			ghost_block_layer.set_cell(cell.position, 0, cell.atlas_coords, cell.block_rotation)
@@ -108,7 +116,8 @@ func _refresh() -> void:
 
 
 func _on_overlay_draw() -> void:
+	var render_colour := invalid_ghost_block_colour if invalid_placement else ghost_block_colour
 	for cell in ghost_cells:
-		overlay.draw_rect(get_cell_rect(cell.position), Color(highlight_block_colour, 0.25))
-		overlay.draw_rect(get_cell_rect(cell.position), highlight_block_colour, false, 2.0)
+		overlay.draw_rect(get_cell_rect(cell.position), Color(render_colour, GHOST_LAYER_ALPHA))
+		overlay.draw_rect(get_cell_rect(cell.position), render_colour, false, 2.0)
 	overlay.draw_rect(select_rect, select_window_colour)

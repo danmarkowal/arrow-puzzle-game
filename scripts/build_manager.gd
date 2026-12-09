@@ -163,8 +163,9 @@ func process_mouse_edit() -> void:
 	 Control.MOUSE_BEHAVIOR_DISABLED if camera.is_dragging() else Control.MOUSE_BEHAVIOR_ENABLED
 	var cell = user_layer.local_to_map(get_global_mouse_position())
 	var hover: Cell = null
-	if editable and action != ActionType.DELETE_BLOCK and can_place_block(cell) and not camera.is_dragging() \
+	if editable and action != ActionType.DELETE_BLOCK and not camera.is_dragging() \
 		and not selection_layer.dragging_cells and not Input.is_action_pressed("SelectBlocks"):
+		selection_layer.invalid_placement = not can_place_block(cell)
 		hover = get_ghost_block(cell)
 	selection_layer.set_hover_block(hover)
 	if not editable:
@@ -197,6 +198,9 @@ func process_mouse_edit() -> void:
 
 
 func process_selected_blocks() -> void:
+	if selection_layer.is_ghosts_selected():
+		selection_layer.invalid_placement = not can_place_all_ghost_blocks()
+	
 	if Input.is_action_just_pressed("SelectBlocks"):
 		# Deselect currently held block when starting to select blocks
 		gui.toolbox.deselect()
@@ -231,13 +235,16 @@ func process_selected_blocks() -> void:
 			release_ghost_blocks()
 
 
+func can_place_all_ghost_blocks() -> bool:
+	return selection_layer.ghost_cells.all(
+			(func(cell: Cell): return can_place_block(cell.position)))
+
+
 func release_ghost_blocks() -> void:
 	var added: Array[Cell]
 	var removed: Array[Cell]
 	# Everything must be placeable, otherwise it's a partially illegal place - then we snap back
-	if not (selection_layer.ghost_cells.all(
-			(func(cell: Cell): return can_place_block(cell.position)))
-		):
+	if not can_place_all_ghost_blocks():
 		snap_back_selected_cells()
 		return
 
