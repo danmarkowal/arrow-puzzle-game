@@ -30,7 +30,7 @@ static func update_save_data(key: String, dict: Dictionary) -> void:
 			MIN_BLOCKS: dict[MIN_BLOCKS]
 		}
 
-		
+
 static func load_save_data() -> void:
 	save_data = {}
 	
@@ -53,10 +53,16 @@ static func load_save_data() -> void:
 	for key in save_data.keys():
 		highest_level_completed = max(int(key), highest_level_completed)
 
-	
+
 static func write_save_data() -> void:
 	var file := FileAccess.open(SAVE_DATA_PATH, FileAccess.WRITE)
 	if file == null:
 		push_error("Could not open save file: %s" % FileAccess.get_open_error())
 		return
 	file.store_string(JSON.stringify(save_data, "\t"))
+
+
+static func is_level_unlocked(level_index: int) -> bool:
+	return Constants.DEVELOPER_MODE or \
+	level_index <= highest_level_completed + 1
+	

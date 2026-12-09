@@ -1,68 +1,32 @@
 [gd_scene format=3 uid="uid://dtisaphv41s0o"]
 
 [ext_resource type="Script" uid="uid://bjci56gh7ug56" path="res://scripts/start_menu.gd" id="1_ouf4f"]
-[ext_resource type="PackedScene" uid="uid://gx8yy30vr5sa" path="res://scenes/juicy_button.tscn" id="2_thu50"]
 [ext_resource type="PackedScene" uid="uid://cx4flba2t76wr" path="res://scenes/maze_controller.tscn" id="3_h61rw"]
+[ext_resource type="Script" uid="uid://cx5nnr4whov6f" path="res://scripts/bouncer.gd" id="3_u4qax"]
 [ext_resource type="Script" uid="uid://bpxh8v7e5mlnv" path="res://scripts/camera_2d.gd" id="4_fcv5n"]
 [ext_resource type="Resource" uid="uid://ci2fb0n8koqy2" path="res://resources/main_menu_levels.tres" id="4_h61rw"]
 [ext_resource type="Theme" uid="uid://dodwsrkvt1rlu" path="res://resources/menu_button_theme.tres" id="5_nxjfj"]
 [ext_resource type="Texture2D" uid="uid://b5fummuagaqea" path="res://textures/lockstep_logo.png" id="5_u4qax"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_thu50"]
-bg_color = Color(0.34901962, 0.34901962, 0.34901962, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m7x51"]
-bg_color = Color(0.16078432, 0.16078432, 0.16078432, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h61rw"]
-bg_color = Color(0.2, 0.2, 0.2, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
+[ext_resource type="PackedScene" uid="uid://ch61x1vkdmfjj" path="res://scenes/tween_ui_button.tscn" id="7_nxjfj"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_pj3q8"]
 load_path = "res://.godot/imported/cells.png-5063d6a1bcf2391560f5420d654cbf33.ctex"
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_4v6gu"]
-atlas = SubResource("CompressedTexture2D_pj3q8")
-region = Rect2(0, 0, 32, 32)
-margin = Rect2(0, 0, 20, 0)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_nxjfj"]
 atlas = SubResource("CompressedTexture2D_pj3q8")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5byqq"]
+atlas = SubResource("CompressedTexture2D_pj3q8")
 region = Rect2(64, 160, 32, 32)
-margin = Rect2(0, 0, 20, 0)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_u4qax"]
 atlas = SubResource("CompressedTexture2D_pj3q8")
 region = Rect2(96, 160, 32, 32)
-margin = Rect2(0, 0, 20, 0)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_5byqq"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_e58y3"]
 atlas = SubResource("CompressedTexture2D_pj3q8")
 region = Rect2(0, 128, 32, 32)
-margin = Rect2(0, 0, 20, 0)
 
 [node name="StartMenu" type="Control" unique_id=482898431]
 layout_mode = 3
@@ -98,8 +62,14 @@ theme_override_constants/separation = 16
 [node name="Logo" type="TextureRect" parent="Content/UI" unique_id=272844062]
 layout_mode = 2
 size_flags_vertical = 3
+offset_transform_enabled = true
 texture = ExtResource("5_u4qax")
 stretch_mode = 5
+
+[node name="Bouncer" type="Node" parent="Content/UI/Logo" unique_id=1698625713]
+script = ExtResource("3_u4qax")
+bpm = 30.0
+max_scale = 1.05
 
 [node name="StartMenuButtons" type="MarginContainer" parent="Content/UI" unique_id=1144571092]
 custom_minimum_size = Vector2(400, 0)
@@ -118,57 +88,25 @@ layout_mode = 2
 theme = ExtResource("5_nxjfj")
 theme_override_constants/separation = 8
 
-[node name="Play" parent="Content/UI/StartMenuButtons/VBoxContainer" unique_id=1290810490 instance=ExtResource("2_thu50")]
-custom_minimum_size = Vector2(100, 50)
+[node name="Play" parent="Content/UI/StartMenuButtons/VBoxContainer" unique_id=1290810490 instance=ExtResource("7_nxjfj")]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 52
-theme_override_styles/normal = SubResource("StyleBoxFlat_thu50")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_m7x51")
-theme_override_styles/hover = SubResource("StyleBoxFlat_h61rw")
-text = "   Play"
-icon = SubResource("AtlasTexture_4v6gu")
-alignment = 0
-icon_alignment = 2
+text = "Play"
+icon_texture = SubResource("AtlasTexture_nxjfj")
 
-[node name="Options" parent="Content/UI/StartMenuButtons/VBoxContainer" unique_id=7922798 instance=ExtResource("2_thu50")]
-custom_minimum_size = Vector2(100, 50)
+[node name="Options" parent="Content/UI/StartMenuButtons/VBoxContainer" unique_id=1097276852 instance=ExtResource("7_nxjfj")]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 52
-theme_override_styles/normal = SubResource("StyleBoxFlat_thu50")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_m7x51")
-theme_override_styles/hover = SubResource("StyleBoxFlat_h61rw")
-text = "   Options"
-icon = SubResource("AtlasTexture_nxjfj")
-alignment = 0
-icon_alignment = 2
+text = "Options"
+icon_texture = SubResource("AtlasTexture_5byqq")
 
-[node name="Credits" parent="Content/UI/StartMenuButtons/VBoxContainer" unique_id=1804201426 instance=ExtResource("2_thu50")]
-custom_minimum_size = Vector2(100, 50)
+[node name="Credits" parent="Content/UI/StartMenuButtons/VBoxContainer" unique_id=302404595 instance=ExtResource("7_nxjfj")]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 52
-theme_override_styles/normal = SubResource("StyleBoxFlat_thu50")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_m7x51")
-theme_override_styles/hover = SubResource("StyleBoxFlat_h61rw")
-text = "   Credits"
-icon = SubResource("AtlasTexture_u4qax")
-alignment = 0
-icon_alignment = 2
+text = "Credits"
+icon_texture = SubResource("AtlasTexture_u4qax")
 
-[node name="Exit" parent="Content/UI/StartMenuButtons/VBoxContainer" unique_id=753381459 instance=ExtResource("2_thu50")]
-custom_minimum_size = Vector2(100, 50)
+[node name="Exit" parent="Content/UI/StartMenuButtons/VBoxContainer" unique_id=1419095931 instance=ExtResource("7_nxjfj")]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 52
-theme_override_styles/normal = SubResource("StyleBoxFlat_thu50")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_m7x51")
-theme_override_styles/hover = SubResource("StyleBoxFlat_h61rw")
-text = "    Exit"
-icon = SubResource("AtlasTexture_5byqq")
-alignment = 0
-icon_alignment = 2
+text = "Exit"
+icon_texture = SubResource("AtlasTexture_e58y3")
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="Content" unique_id=1334610422]
 z_index = -100

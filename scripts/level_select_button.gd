@@ -28,7 +28,7 @@ func _gui_input(event: InputEvent) -> void:
 		padlock_anim_t = 0.0
 	elif event is InputEventScreenTouch and event.pressed:
 		padlock_anim_t = 0.0
-		
+
 
 func _process(delta: float) -> void:
 	if not disabled or padlock_anim_t < 0.0:

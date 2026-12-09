@@ -6,6 +6,7 @@ class_name ItemStack
 @export var count := 0
 @export var data: ItemStackData = null
 
+
 func get_interaction_tag() -> int:
 	if not data:
 		return -1

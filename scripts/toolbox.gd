@@ -30,6 +30,7 @@ var reset_speed: float = 2.0
 @export var buttons_parent: HBoxContainer
 @export var help_container: PanelContainer
 
+
 func init(p_item_stacks: Array[ItemStack]) -> void:
 	if len(p_item_stacks) > 9:
 		push_error("Can only have up to 9 item stacks per level")
@@ -67,21 +68,12 @@ func init(p_item_stacks: Array[ItemStack]) -> void:
 		buttons.push_back(button)
 		button.display_count(remaining[i])
 	
-	check_invalid_stacks()
-
 	# Don't want to show the toolbox if we have no items
 	if buttons.is_empty():
 		hide()
 	else:
 		show()
-		
 
-func check_invalid_stacks() -> void:
-	# Check for invalid stacks -> a linked block with no tag right now
-	for i in range(len(item_stacks)):
-		var stack := item_stacks[i]
-		if stack.block.atlas_coords in Constants.LINKABLE_BLOCKS and stack.get_interaction_tag() == -1:
-			push_error("Error: Toolbox has a linked block with no tag set. Index: ", i, ", type: ", stack.block.name)
 
 func _process(_delta: float) -> void:
 	var hovered = buttons_container.get_global_rect().has_point(
@@ -94,12 +86,14 @@ func reset() -> void:
 	for i in len(item_stacks):
 		remaining[i] = item_stacks[i].count
 		buttons[i].display_count(remaining[i])
-		
+
+
 func get_num_used_blocks() -> int:
 	var sum: int = 0
 	for i in len(item_stacks):
 		sum += item_stacks[i].count - remaining[i]
 	return sum
+
 
 func get_buttons() -> Array[Button]:
 	return buttons
@@ -132,7 +126,7 @@ func change_count(index: int, delta: int) -> void:
 		return
 	remaining[index] += delta
 	buttons[index].display_count(remaining[index])
-	
+
 
 func change_block_count(block: BlockResource, data: ItemStackData, delta: int) -> void:
 	# Find the index of the item stack of this block
@@ -144,6 +138,12 @@ func change_block_count(block: BlockResource, data: ItemStackData, delta: int) -
 				return false
 			# If both the stack data and block data are null, we have a match (most blocks)
 			# We also match if the stack data is the same (portals and such)
+			
+			# Note this will crash sometimes only on dev because
+			# If you place a block that was not tagged in the toolbox
+			# Then tagged it after, and cleared, 
+			# There is no 'right' stack to restore it to.
+			# Alowing this for now because it is only on dev.
 			return ((not stack.data) and (not data)) or stack.data.equals(data)
 	)
 	if index == -1:
@@ -165,7 +165,7 @@ func deselect() -> void:
 		buttons[selected_stack_index].button_pressed = false
 	selected_stack_index = -1
 
-	
+
 func rotate_block(direction: int) -> void:
 	if not is_stack_selected() or not get_selected_block().rotatable:
 		return

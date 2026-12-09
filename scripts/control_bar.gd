@@ -28,8 +28,10 @@ var reset_speed: float = 2.0
 @export var panel_container: PanelContainer
 @export var help_container: PanelContainer
 
+
 func _on_play_button_pressed() -> void:
 	play.emit()
+
 
 func _on_pause_button_pressed() -> void:
 	pause.emit()
@@ -42,8 +44,10 @@ func _on_undo_button_pressed() -> void:
 func _on_restart_button_pressed() -> void:
 	restart.emit()
 
+
 func _on_clear_button_pressed() -> void:
 	clear.emit()
+
 
 func _on_link_mode_button_pressed() -> void:
 	toggle_linking_mode.emit()
@@ -57,14 +61,17 @@ func _on_link_mode_button_pressed() -> void:
 		link_mode_button.set("theme_override_colors/font_hover_color", interaction_colors[1])
 		linking_mode = true
 
+
 func on_load_from_scene() -> void:
 	link_mode_button.visible = false
+
 
 func update_tag_display(new_tag: int):
 	current_tag = new_tag
 	
 	var tag_display: Button = link_mode_button.get_node("TagDisplay")
 	tag_display.set_text("Current Tag: " + str(current_tag))
+
 
 func _process(_delta: float) -> void:
 	var hovered = buttons_container.get_global_rect().has_point(

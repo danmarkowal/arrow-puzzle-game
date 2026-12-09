@@ -7,6 +7,13 @@
 [ext_resource type="StyleBox" uid="uid://4te8340dt22p" path="res://resources/ui/control_bar_border_highlighted.tres" id="2_glv4h"]
 [ext_resource type="PackedScene" uid="uid://bqm741fotk56t" path="res://scenes/ui_hints.tscn" id="7_ijuc3"]
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_pj3q8"]
+load_path = "res://.godot/imported/cells.png-5063d6a1bcf2391560f5420d654cbf33.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8bwto"]
+atlas = SubResource("CompressedTexture2D_pj3q8")
+region = Rect2(0, 0, 32, 32)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_h2yge"]
 atlas = ExtResource("1_kom4c")
 region = Rect2(96, 32, 32, 29.600002)
@@ -55,6 +62,7 @@ alignment = 1
 
 [node name="PlayButton" parent="ControlButtonsPanel/ControlButtonsContainer" unique_id=1290810490 instance=ExtResource("2_4tmid")]
 layout_mode = 2
+icon = SubResource("AtlasTexture_8bwto")
 
 [node name="PauseButton" parent="ControlButtonsPanel/ControlButtonsContainer" unique_id=1437695982 instance=ExtResource("2_4tmid")]
 layout_mode = 2

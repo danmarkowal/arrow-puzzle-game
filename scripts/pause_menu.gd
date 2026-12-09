@@ -11,6 +11,7 @@ const CONFIRM_DIALOG = preload("res://scenes/confirmation_message.tscn")
 
 @onready var button_container = $Panel/VBoxContainer/Container
 
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("PauseMenuToggle"):
 		closed.emit()
@@ -24,6 +25,7 @@ func _on_continue_pressed() -> void:
 func _on_level_select_pressed() -> void:
 	var level_menu = _open(LEVEL_SELECT)
 	level_menu.level_chosen.connect(_on_level_chosen)
+
 
 func _on_level_chosen(index: int) -> void:
 	var confirm = _open(CONFIRM_DIALOG)
@@ -55,6 +57,7 @@ func _open(scene: PackedScene) -> Control:
 	add_child(overlay)
 	overlay.closed.connect(_close.bind(overlay))
 	return overlay
+
 
 func _close(overlay: Control) -> void:
 	overlay.queue_free()

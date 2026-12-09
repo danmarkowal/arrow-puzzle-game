@@ -10,13 +10,16 @@ const CLEAR_SOUND = preload("res://audio/clear.wav")
 
 
 var action: ActionType = ActionType.NONE
+
 var linking_mode: bool = false
 var current_link_tag: int = 0
+
 var in_main_menu: bool = false
 var editable: bool = true
 var gui: GUI
 var camera: InputCam
 
+@onready var in_dev: bool = OS.is_debug_build()
 
 @export var sfx_player: SfxPlayer
 @export var level_data: LevelData
@@ -31,8 +34,11 @@ enum ActionType {
 	PLACE_BLOCK,
 	DELETE_BLOCK,
 	PLACE_TAG,
-	CLEAR_TAG
+	CLEAR_TAG,
+	DISABLE_BLOCK,
+	ENABLE_BLOCK
 }
+
 
 func on_load_from_scene() -> void:
 	editable = true
@@ -41,9 +47,11 @@ func on_load_from_scene() -> void:
 	build_area_layer.visible = true
 	user_layer.visible = true
 
+
 func initialise(p_gui: GUI, p_camera: InputCam):
 	gui = p_gui
 	camera = p_camera
+
 
 func _process(_delta: float) -> void:
 	if in_main_menu:
@@ -91,9 +99,21 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("DeleteBlock", false, true) and editable \
 	and linking_mode:
 		action = ActionType.CLEAR_TAG
+	
+	elif event.is_action_pressed("DisableBlock", false, true) and \
+		not camera.is_dragging() and editable and \
+		not linking_mode:
+			action = ActionType.DISABLE_BLOCK
+
+	elif event.is_action_pressed("EnableBlock", false, true) and \
+		not camera.is_dragging() and editable and \
+		not linking_mode:
+			action = ActionType.ENABLE_BLOCK
 
 	elif event.is_action_released("PlaceBlock") \
 		or event.is_action_released("DeleteBlock") \
+		or event.is_action_released("DisableBlock") \
+		or event.is_action_released("EnableBlock") \
 		or camera.is_dragging():
 		action = ActionType.NONE
 
@@ -110,14 +130,15 @@ func _unhandled_input(event: InputEvent) -> void:
 				delete_block(cell.position)
 		selection_layer.stop_moving_cells()
 	
-	elif event.is_action_pressed("UndoChange") and \
-	not selection_layer.dragging_cells and editable:
+	elif event.is_action_pressed("UndoChange"):
 		undo()
+
 
 func play() -> void:
 	editable = false
 	build_area_layer.visible = false
 	user_layer.visible = false
+
 
 func clear() -> void:
 	# Can't clear or nothing to clear 
@@ -129,11 +150,13 @@ func clear() -> void:
 	gui.toolbox.reset()
 	sfx_player.play_sound(SfxPlayer.SoundType.UI, CLEAR_SOUND)
 
+
 func toggle_linking_mode() -> void:
 	linking_mode = not linking_mode
 	gui.toolbox.deselect()
 	gui.toolbox.visible = not linking_mode
 	print("Toggled Linking Mode to: ", linking_mode)
+
 
 func process_mouse_edit() -> void:
 	gui.mouse_behavior_recursive = \
@@ -167,6 +190,11 @@ func process_mouse_edit() -> void:
 			level_data.on_place_tag(cell, current_link_tag)
 		ActionType.CLEAR_TAG:
 			level_data.on_clear_tag(cell)
+		ActionType.DISABLE_BLOCK:
+			disable_block_at(cell)
+		ActionType.ENABLE_BLOCK:
+			enable_block_at(cell)
+
 
 func process_selected_blocks() -> void:
 	if Input.is_action_just_pressed("SelectBlocks"):
@@ -281,6 +309,7 @@ func place_block(cell: Vector2i) -> bool:
 
 	return true
 
+
 func delete_block(cell: Vector2i) -> bool:
 	var atlas_coords = user_layer.get_cell_atlas_coords(cell)
 	if atlas_coords == Constants.EMPTY:
@@ -329,8 +358,11 @@ func get_cells_intersecting_select_rect() -> Array[Vector2i]:
 		if selection_layer.select_rect.intersects(cell_rect):
 			intersect_cells.push_back(cell)
 	return intersect_cells
-	
+
+
 func undo() -> void:
+	if not editable or selection_layer.dragging_cells:
+		return
 	var last_change = ChangeTracker.pop_change()
 	if last_change != null:
 		for cell in last_change.added:
@@ -340,3 +372,25 @@ func undo() -> void:
 			level_data.process_block_move(cell, cell.position)
 
 			gui.toolbox.change_block_count(BLOCK_REGISTRY.get_block(cell.atlas_coords), level_data.get_stack_data_at(cell.position), -1)
+
+
+func user_has_block_at(cell:Vector2i) -> bool:
+	return (cell in user_layer.get_used_cells())
+
+
+func get_user_block_type_at(cell:Vector2i) -> Vector2i:
+	if cell not in user_layer.get_used_cells():
+		push_error("Tried to get user block at ", cell, ", not in user layer")
+	return user_layer.get_cell_atlas_coords(cell)
+
+
+func disable_block_at(cell:Vector2i) -> void:
+	if cell not in user_layer.get_used_cells():
+		return
+	level_data.disable_block_at(cell)
+
+
+func enable_block_at(cell:Vector2i) -> void:
+	if cell not in user_layer.get_used_cells():
+		return
+	level_data.enable_block_at(cell)

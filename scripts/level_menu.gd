@@ -39,8 +39,8 @@ func _ready() -> void:
 	next_button.pressed.connect(func(): change_page(+1))
 	
 	change_page(0)
-	
-	
+
+
 # Displays 15 levels per page
 func change_page(delta: int) -> void:
 	var last_page = max(0, ceili(float(grid.get_child_count()) / levels_per_page) - 1)
@@ -70,7 +70,7 @@ func make_button(index: int) -> Button:
 	level_button.custom_minimum_size = min_button_size
 	level_button.level_index = index
 
-	var is_unlocked: bool = index == 0 or index < SaveData.highest_level_completed
+	var is_unlocked: bool = SaveData.is_level_unlocked(index)
 	var is_completed: bool = str(index) in SaveData.save_data.keys()
 
 	if is_completed or is_unlocked:

@@ -40,13 +40,14 @@ var should_pause: bool
 @onready var build_manager: BuildManager = $BuildManager
 @onready var simulation_manager: SimulationManager = $SimulationManager
 
-@onready var obstacle_layer: TileMapLayer = $ObstacleLayer
-@onready var build_area_layer: TileMapLayer = $BuildAreaLayer
-@onready var user_layer: TileMapLayer = $UserLayer
+# Assigned in inspector
+@export var obstacle_layer: TileMapLayer
+@export var build_area_layer: TileMapLayer
+@export var user_layer: TileMapLayer
 
-@onready var interactable_layer: TileMapLayer = $InteractableLayer
-@onready var display_layer: TileMapLayer = $DisplayLayer
-@onready var arrow_layer: TileMapLayer = $ArrowLayer
+@export var interactable_layer: TileMapLayer
+@export var display_layer: TileMapLayer
+@export var arrow_layer: TileMapLayer
 
 
 func add_tiles(src_layer: TileMapLayer):
@@ -61,6 +62,7 @@ func play() -> void:
 	# Only add the user tiles once, when the user first presses play without a reset
 	if build_manager.editable:
 		add_tiles(build_manager.user_layer)
+		simulation_manager.disable_disabled_blocks()
 		build_manager.play()
 
 	playing = true
@@ -88,11 +90,13 @@ func restart(first_load: bool) -> void:
 
 
 func update_level(offset: int) -> void:
-	if current_level + offset < 0:
+	var next_level_index := current_level + offset
+	if next_level_index < 0 or not SaveData.is_level_unlocked(next_level_index):
 		return
-	if current_level + offset >= len(level_list.levels):
+	if next_level_index >= len(level_list.levels):
 		pause()
 		return
+		
 	current_level += offset
 	restart(true)
 
@@ -155,7 +159,7 @@ func setup() -> void:
 # Equivalent of setup for start menu
 func start_showcase() -> void:
 	current_level = 0
-	$BuildAreaLayer.visible = false
+	build_area_layer.visible = false
 	universal_setup()
 	restart(true)
 	play()
@@ -175,7 +179,7 @@ func redraw_arrows() -> void:
 	arrow_layer.clear()
 	for arrow in simulation_manager.arrows:
 		arrow_layer.set_cell(arrow.position, 0, Constants.ARROW, arrow.facing)
-	
+
 
 func _on_level_select_in_menu(scene_index: int) -> void:
 	if scene_index >= level_list.levels.size():
@@ -204,6 +208,8 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 		gui.trigger_control_hints(level)
 
 	curr_level_dev_only = level.dev_only
+	level_data.level_annotations.in_dev = curr_level_dev_only
+
 	if (level.dev_only) and gui:
 		# Make link mode button visible
 		gui.control_bar.link_mode_button.visible = true
@@ -227,6 +233,8 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 
 		level_data.init_level_data(level)
 
+	simulation_manager.disable_disabled_blocks()
+	
 	# The instantiated scene is never added to the tree, so we free it
 	level.free()
 
@@ -254,13 +262,6 @@ func set_camera_position() -> void:
 		used_rect.size *= rendered_size
 		used_rect.position *= rendered_size
 		camera.set_camera(used_rect)
-
-
-func copy_cell(cell: Vector2i, from: TileMapLayer, to: TileMapLayer) -> void:
-	to.set_cell(cell,
-		from.get_cell_source_id(cell),
-		from.get_cell_atlas_coords(cell),
-		from.get_cell_alternative_tile(cell))
 
 
 func step() -> void:
@@ -305,7 +306,7 @@ func step() -> void:
 		
 	if not game_over:
 		sfx_player.play_sound(SfxPlayer.SoundType.LEVEL, MOVE_SOUND)
-			
+
 
 func is_level_tutorial(index: int) -> bool:
 	var scene := level_list.levels[index]
@@ -313,6 +314,7 @@ func is_level_tutorial(index: int) -> bool:
 	var is_tutorial := level.is_tutorial
 	level.free()
 	return is_tutorial
+
 
 # Passes the number of steps and total blocks used; handles buttons on the menu
 func show_level_complete_menu() -> void:
@@ -369,7 +371,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		level_saver.save_current_level(level_data)
 		print("Saved level to disk.")
 
-	
+
 func _open(packed_scene: PackedScene) -> Control:
 	build_manager.snap_back_selected_cells()
 	overlay = packed_scene.instantiate()
@@ -379,8 +381,8 @@ func _open(packed_scene: PackedScene) -> Control:
 		get_tree().paused = true
 	get_viewport().set_input_as_handled()
 	return overlay
-	
-	
+
+
 func _resume() -> void:
 	get_tree().paused = false
 	if overlay:
