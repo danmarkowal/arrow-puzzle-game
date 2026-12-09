@@ -6,7 +6,6 @@ class_name BlockData
 # blocks with the same cell type and interaction tag will interact
 # eg two portals with interaction tag 1, 2, 3, ...
 @export var interaction_tag: int = -1 # -1 represents no interaction_tag
-@export var is_one_use: bool = false # For buttons, if we want them to be one-shots, they will be single use, then become disabled.
 @export var disabled: bool
 
 # Could be helpful
