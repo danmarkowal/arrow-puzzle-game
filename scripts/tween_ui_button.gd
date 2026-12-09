@@ -21,13 +21,13 @@ func _on_mouse_exited() -> void:
 
 func slide_icon() -> void:
 	#var end_x := texture.position.x
-	texture.position.x = end_x - 80
+	texture.position.x = end_x - 100
 	if tween:
 		tween.kill()
 
 	tween = create_tween().set_parallel(true)
 	#change trans to TRANS_SPRING for little bounce at the end
-	tween.tween_property(texture, "position:x", end_x, 0.2).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	tween.tween_property(texture, "position:x", end_x, 0.2).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
 	tween.tween_property(texture, "modulate:a", 1, 0.2)
 
 func hide_icon() -> void:
