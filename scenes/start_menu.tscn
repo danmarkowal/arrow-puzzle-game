@@ -6,7 +6,6 @@
 [ext_resource type="Script" uid="uid://bpxh8v7e5mlnv" path="res://scripts/camera_2d.gd" id="4_fcv5n"]
 [ext_resource type="Resource" uid="uid://ci2fb0n8koqy2" path="res://resources/main_menu_levels.tres" id="4_h61rw"]
 [ext_resource type="Theme" uid="uid://dodwsrkvt1rlu" path="res://resources/menu_button_theme.tres" id="5_nxjfj"]
-[ext_resource type="PackedScene" uid="uid://ch61x1vkdmfjj" path="res://scenes/tween_ui_button.tscn" id="7_nxjfj"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ntegx"]
 bg_color = Color(0.050980393, 0.06666667, 0.105882354, 1)
@@ -143,9 +142,6 @@ text = "   Play"
 icon = SubResource("AtlasTexture_4v6gu")
 alignment = 0
 icon_alignment = 2
-
-[node name="TweenUiButton" parent="CanvasLayer/VBoxContainer/PanelContainer/Container" unique_id=129928448 instance=ExtResource("7_nxjfj")]
-layout_mode = 2
 
 [node name="Options" parent="CanvasLayer/VBoxContainer/PanelContainer/Container" unique_id=7922798 instance=ExtResource("2_thu50")]
 custom_minimum_size = Vector2(100, 50)

@@ -81,6 +81,7 @@ icon = null
 alignment = 0
 icon_alignment = 2
 script = ExtResource("2_mkwxy")
+is_positive = true
 icon_texture = SubResource("AtlasTexture_mkwxy")
 
 [node name="Icon" type="TextureRect" parent="." index="0" unique_id=676782024]
@@ -100,3 +101,4 @@ grow_vertical = 2
 
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="pressed" from="." to="." method="_on_pressed"]

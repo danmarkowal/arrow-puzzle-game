@@ -1,26 +1,33 @@
 [gd_scene format=3 uid="uid://dbh3vsqy2on75"]
 
 [ext_resource type="Script" uid="uid://nmwyhfdisjo3" path="res://scripts/control_bar.gd" id="1_8o75f"]
-[ext_resource type="Texture2D" uid="uid://glti0m8xgc0v" path="res://textures/cells.png" id="1_kom4c"]
 [ext_resource type="PackedScene" uid="uid://gx8yy30vr5sa" path="res://scenes/juicy_button.tscn" id="2_4tmid"]
 [ext_resource type="StyleBox" uid="uid://dv1eb83e7nbuh" path="res://resources/ui/control_bar_border_default.tres" id="2_8bwto"]
 [ext_resource type="StyleBox" uid="uid://4te8340dt22p" path="res://resources/ui/control_bar_border_highlighted.tres" id="2_glv4h"]
+[ext_resource type="PackedScene" uid="uid://c7cmqsints51l" path="res://scenes/hud_button.tscn" id="5_ijuc3"]
 [ext_resource type="PackedScene" uid="uid://bqm741fotk56t" path="res://scenes/ui_hints.tscn" id="7_ijuc3"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_h2yge"]
-atlas = ExtResource("1_kom4c")
-region = Rect2(96, 32, 32, 29.600002)
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_pj3q8"]
+load_path = "res://.godot/imported/cells.png-5063d6a1bcf2391560f5420d654cbf33.ctex"
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_4tmid"]
-atlas = ExtResource("1_kom4c")
-region = Rect2(130, 97, 32, 29.600002)
+[sub_resource type="AtlasTexture" id="AtlasTexture_ijuc3"]
+atlas = SubResource("CompressedTexture2D_pj3q8")
+region = Rect2(96, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_1bvp3"]
-atlas = ExtResource("1_kom4c")
+[sub_resource type="AtlasTexture" id="AtlasTexture_a76y2"]
+atlas = SubResource("CompressedTexture2D_pj3q8")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8bwto"]
+atlas = SubResource("CompressedTexture2D_pj3q8")
+region = Rect2(128, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x1jyt"]
+atlas = SubResource("CompressedTexture2D_pj3q8")
 region = Rect2(96, 64, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_8o75f"]
-atlas = ExtResource("1_kom4c")
+[sub_resource type="AtlasTexture" id="AtlasTexture_8r8my"]
+atlas = SubResource("CompressedTexture2D_pj3q8")
 region = Rect2(96, 96, 32, 32)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4tmid"]
@@ -53,28 +60,29 @@ theme_override_styles/panel = ExtResource("2_glv4h")
 layout_mode = 2
 alignment = 1
 
-[node name="PlayButton" parent="ControlButtonsPanel/ControlButtonsContainer" unique_id=1290810490 instance=ExtResource("2_4tmid")]
+[node name="PlayButton" parent="ControlButtonsPanel/ControlButtonsContainer" unique_id=1290810490 instance=ExtResource("5_ijuc3")]
 layout_mode = 2
+tooltip_text = "Play"
+icon = SubResource("AtlasTexture_ijuc3")
 
-[node name="PauseButton" parent="ControlButtonsPanel/ControlButtonsContainer" unique_id=1437695982 instance=ExtResource("2_4tmid")]
+[node name="PauseButton" parent="ControlButtonsPanel/ControlButtonsContainer" unique_id=1513713927 instance=ExtResource("5_ijuc3")]
 layout_mode = 2
-tooltip_text = "Pause"
-icon = SubResource("AtlasTexture_h2yge")
+icon = SubResource("AtlasTexture_a76y2")
 
-[node name="UndoButton" parent="ControlButtonsPanel/ControlButtonsContainer" unique_id=951536764 instance=ExtResource("2_4tmid")]
+[node name="UndoButton" parent="ControlButtonsPanel/ControlButtonsContainer" unique_id=2084900 instance=ExtResource("5_ijuc3")]
 layout_mode = 2
 tooltip_text = "Undo"
-icon = SubResource("AtlasTexture_4tmid")
+icon = SubResource("AtlasTexture_8bwto")
 
-[node name="RestartButton" parent="ControlButtonsPanel/ControlButtonsContainer" unique_id=247275486 instance=ExtResource("2_4tmid")]
+[node name="RestartButton" parent="ControlButtonsPanel/ControlButtonsContainer" unique_id=724755489 instance=ExtResource("5_ijuc3")]
 layout_mode = 2
 tooltip_text = "Restart"
-icon = SubResource("AtlasTexture_1bvp3")
+icon = SubResource("AtlasTexture_x1jyt")
 
-[node name="ClearButton" parent="ControlButtonsPanel/ControlButtonsContainer" unique_id=473139324 instance=ExtResource("2_4tmid")]
+[node name="ClearButton" parent="ControlButtonsPanel/ControlButtonsContainer" unique_id=1976853930 instance=ExtResource("5_ijuc3")]
 layout_mode = 2
 tooltip_text = "Clear"
-icon = SubResource("AtlasTexture_8o75f")
+icon = SubResource("AtlasTexture_8r8my")
 
 [node name="LinkModeButton" parent="ControlButtonsPanel/ControlButtonsContainer" unique_id=495206091 instance=ExtResource("2_4tmid")]
 layout_mode = 2
