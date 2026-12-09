@@ -4,6 +4,7 @@
 [ext_resource type="StyleBox" uid="uid://dv1eb83e7nbuh" path="res://resources/ui/control_bar_border_default.tres" id="2_77ski"]
 [ext_resource type="StyleBox" uid="uid://4te8340dt22p" path="res://resources/ui/control_bar_border_highlighted.tres" id="3_wrd2d"]
 [ext_resource type="PackedScene" uid="uid://bqm741fotk56t" path="res://scenes/ui_hints.tscn" id="4_wrd2d"]
+[ext_resource type="PackedScene" uid="uid://dou6hqb074tiw" path="res://scenes/guides/right_click_hint.tscn" id="5_1sjoj"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_i4si1"]
 content_margin_left = 4.0
@@ -39,6 +40,9 @@ help_container = NodePath("HelpContainer")
 [node name="UIHints" parent="." unique_id=1219351319 node_paths=PackedStringArray("panel_container", "hover_container") instance=ExtResource("4_wrd2d")]
 panel_container = NodePath("../ToolboxPanel")
 hover_container = NodePath("../ToolboxPanel/ButtonsContainer")
+hint_positions = Dictionary[PackedScene, Vector2]({
+ExtResource("5_1sjoj"): Vector2(0.5, 0.5)
+})
 
 [node name="HelpContainer" type="PanelContainer" parent="." unique_id=1472209861]
 visible = false
