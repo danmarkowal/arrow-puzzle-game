@@ -4,7 +4,7 @@ extends Control
 const LEVEL_SELECT: PackedScene = preload("res://scenes/ui/screens/level_menu.tscn")
 const OPTIONS: PackedScene = preload("res://scenes/ui/screens/options_menu.tscn")
 const CREDITS: PackedScene = preload("res://scenes/ui/screens/credits.tscn")
-const MAIN_SCENE: PackedScene = preload("res://scenes/game/main.tscn")
+const MAIN_SCENE_PATH := "res://scenes/game/main.tscn"
 
 
 @onready var button_container: Container = $Content/UI/StartMenuButtons
@@ -22,7 +22,7 @@ func _on_play_button_pressed() -> void:
 
 func _on_level_chosen(index: int) -> void:
 	GameState.start_level = index
-	get_tree().change_scene_to_packed(MAIN_SCENE)
+	get_tree().change_scene_to_packed(load(MAIN_SCENE_PATH) as PackedScene)
 
 
 func _on_options_button_pressed() -> void:

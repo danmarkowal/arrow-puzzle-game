@@ -1,8 +1,10 @@
 extends Node2D
 class_name BuildManager
 
+
 const BLOCK_REGISTRY: BlockRegistry = preload("res://resources/block_registry.tres")
 const MAZE_TILE_SET := preload("res://resources/maze_tile_set.tres") as TileSet
+
 
 const PLACE_BLOCK_SOUND = preload("res://audio/place_block.wav")
 const REMOVE_BLOCK_SOUND = preload("res://audio/remove_block.wav")
@@ -18,6 +20,7 @@ var in_main_menu: bool = false
 var editable: bool = true
 var gui: GUI
 var camera: InputCam
+
 
 @onready var in_dev: bool = OS.is_debug_build()
 

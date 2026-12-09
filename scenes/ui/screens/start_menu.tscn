@@ -119,8 +119,8 @@ render_target_update_mode = 4
 
 [node name="MazeController" parent="Content/SubViewportContainer/GameViewport" unique_id=1744428019 node_paths=PackedStringArray("camera") instance=ExtResource("3_h61rw")]
 level_list = ExtResource("4_h61rw")
-in_main_menu = true
 camera = NodePath("../Camera2D")
+in_main_menu = true
 
 [node name="Camera2D" type="Camera2D" parent="Content/SubViewportContainer/GameViewport" unique_id=21581768]
 script = ExtResource("4_fcv5n")

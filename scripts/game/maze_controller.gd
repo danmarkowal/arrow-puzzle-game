@@ -10,7 +10,7 @@ const RESTART_SOUND := preload("res://audio/restart.wav")
 const PAUSE_MENU: PackedScene = preload("res://scenes/ui/screens/pause_menu.tscn")
 const LEVEL_MENU: PackedScene = preload("res://scenes/ui/screens/level_menu.tscn")
 const LEVEL_COMPLETE_MENU: PackedScene = preload("res://scenes/ui/components/level_complete_menu.tscn")
-const START_MENU: PackedScene = preload("res://scenes/ui/screens/start_menu.tscn")
+const START_MENU_PATH := "res://scenes/ui/screens/start_menu.tscn"
 
 
 @export var current_level: int = 0
@@ -330,7 +330,7 @@ func show_level_complete_menu() -> void:
 		restart(false))
 	menu.main_menu.connect(func() -> void:
 		get_tree().paused = false
-		get_tree().change_scene_to_packed(START_MENU))
+		get_tree().change_scene_to_packed(load(START_MENU_PATH) as PackedScene))
 
 
 func _process(_delta: float) -> void:

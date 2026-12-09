@@ -3,14 +3,14 @@ extends Control
 signal closed
 
 
-@onready var overlays: Control = $Overlays
-
 const LEVEL_SELECT: PackedScene = preload("res://scenes/ui/screens/level_menu.tscn")
 const OPTIONS: PackedScene = preload("res://scenes/ui/screens/options_menu.tscn")
 const CONFIRM_DIALOG: PackedScene = preload("res://scenes/ui/components/confirmation_message.tscn")
-const MAIN_SCENE: PackedScene = preload("res://scenes/game/main.tscn")
-const START_MENU: PackedScene = preload("res://scenes/ui/screens/start_menu.tscn")
+const MAIN_SCENE_PATH := "res://scenes/game/main.tscn"
+const START_MENU_PATH := "res://scenes/ui/screens/start_menu.tscn"
 
+
+@onready var overlays: Control = $Overlays
 @onready var button_container = $Panel/VBoxContainer/Container
 
 
@@ -37,7 +37,7 @@ func _on_level_chosen(index: int) -> void:
 func _level_confirmed(index: int) -> void:
 	GameState.start_level = index
 	get_tree().paused = false
-	get_tree().change_scene_to_packed(MAIN_SCENE)
+	get_tree().change_scene_to_packed(load(MAIN_SCENE_PATH) as PackedScene)
 
 
 func _on_options_pressed() -> void:
@@ -51,7 +51,7 @@ func _on_main_menu_pressed() -> void:
 
 func _on_main_menu_confirmed() -> void:
 	get_tree().paused = false
-	get_tree().change_scene_to_packed(START_MENU)
+	get_tree().change_scene_to_packed(load(START_MENU_PATH) as PackedScene)
 
 
 func _open(scene: PackedScene) -> Control:
