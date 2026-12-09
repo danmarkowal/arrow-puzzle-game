@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://cyr4ai8lutxc6"]
+
+[ext_resource type="PackedScene" uid="uid://b2wlism0uesjk" path="res://scenes/control_hints/key_icon.tscn" id="1_qjfdg"]
+[ext_resource type="Texture2D" uid="uid://glti0m8xgc0v" path="res://textures/cells.png" id="2_bxfsc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ntegx"]
+atlas = ExtResource("2_bxfsc")
+region = Rect2(64, 96, 32, 32)
+
+[node name="RotateHint" type="Control" unique_id=1403635227]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_lock_ = true
+
+[node name="RKeyIcon" parent="." unique_id=1174200632 instance=ExtResource("1_qjfdg")]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 26.0
+offset_right = 30.0
+offset_bottom = 51.0
+text = "R"
+
+[node name="EKeyIcon" parent="." unique_id=790707961 instance=ExtResource("1_qjfdg")]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 55.0
+offset_right = 30.0
+offset_bottom = 80.0
+text = "E"
+
+[node name="RotateLabel" type="Label" parent="." unique_id=871904485]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 6.0
+offset_right = 97.0
+offset_bottom = 22.0
+text = "Rotate block:"
+
+[node name="RotateCWLabel" type="Label" parent="." unique_id=868816802]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 32.0
+offset_right = 104.0
+offset_bottom = 47.0
+theme_override_font_sizes/font_size = 14
+text = "- clockwise"
+vertical_alignment = 1
+
+[node name="RotateCCWLabel" type="Label" parent="." unique_id=127166589]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 60.0
+offset_right = 132.0
+offset_bottom = 76.0
+theme_override_font_sizes/font_size = 14
+text = "- anti-clockwise"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2141931293]
+modulate = Color(1, 0.8745098, 0.5019608, 1)
+layout_mode = 0
+offset_left = 152.0
+offset_top = 34.0
+offset_right = 184.0
+offset_bottom = 66.0
+texture = SubResource("AtlasTexture_ntegx")

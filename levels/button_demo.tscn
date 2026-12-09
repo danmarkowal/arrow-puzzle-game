@@ -20,16 +20,15 @@ sources/1 = SubResource("TileSetAtlasSource_6op4b")
 script = ExtResource("5_1v3wk")
 cell_type_id = Vector2i(2, 1)
 interaction_tag = 2
-disabled = null
 
 [sub_resource type="Resource" id="Resource_1la5e"]
 script = ExtResource("5_1v3wk")
 cell_type_id = Vector2i(2, 0)
 interaction_tag = 2
-disabled = null
 
 [node name="Level" type="Node2D" unique_id=973170473]
 script = ExtResource("1_q5x0d")
+is_tutorial = true
 
 [node name="BuildAreaLayer" type="TileMapLayer" parent="." unique_id=1283605932]
 tile_set = SubResource("TileSet_foxie")

@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://3fbluj8u23gf"]
+
+[ext_resource type="Texture2D" uid="uid://glti0m8xgc0v" path="res://textures/cells.png" id="1_16ajs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ntegx"]
+atlas = ExtResource("1_16ajs")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wk4h2"]
+atlas = ExtResource("1_16ajs")
+region = Rect2(128, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_77ufj"]
+atlas = ExtResource("1_16ajs")
+region = Rect2(32, 192, 32, 32)
+
+[node name="RightClickDeleteHint" type="Control" unique_id=6991440]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_lock_ = true
+
+[node name="Block" type="TextureRect" parent="." unique_id=1706178909]
+modulate = Color(1, 0.8745098, 0.5019608, 1)
+layout_mode = 0
+offset_left = 9.0
+offset_top = 3.0
+offset_right = 41.0
+offset_bottom = 35.0
+size_flags_horizontal = 0
+texture = SubResource("AtlasTexture_ntegx")
+metadata/_edit_lock_ = true
+
+[node name="Pointer" type="TextureRect" parent="." unique_id=689291491]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 20.0
+offset_right = 53.0
+offset_bottom = 52.0
+size_flags_horizontal = 4
+offset_transform_enabled = true
+texture = SubResource("AtlasTexture_wk4h2")
+metadata/_edit_lock_ = true
+
+[node name="Mouse" type="TextureRect" parent="." unique_id=708159032]
+layout_mode = 0
+offset_left = 51.0
+offset_top = 3.0
+offset_right = 83.0
+offset_bottom = 35.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = SubResource("AtlasTexture_77ufj")
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="." unique_id=827462430]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 0
+offset_top = 51.0
+offset_right = 100.0
+offset_bottom = 86.0
+text = "Right click to remove block"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+metadata/_edit_lock_ = true

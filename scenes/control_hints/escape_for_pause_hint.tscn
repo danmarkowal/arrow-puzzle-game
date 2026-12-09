@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://b4m25fq2yupa0"]
+
+[ext_resource type="PackedScene" uid="uid://b2wlism0uesjk" path="res://scenes/control_hints/key_icon.tscn" id="1_al4iy"]
+
+[node name="EscapeForPauseHint" type="Control" unique_id=430151218]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="." unique_id=707487450]
+custom_minimum_size = Vector2(8, 8)
+layout_mode = 0
+offset_left = 2.0
+offset_top = 38.0
+offset_right = 141.0
+offset_bottom = 73.0
+text = "Press           to pause"
+horizontal_alignment = 1
+autowrap_mode = 3
+metadata/_edit_lock_ = true
+
+[node name="KeyIcon" parent="." unique_id=1174200632 instance=ExtResource("1_al4iy")]
+layout_mode = 0
+offset_left = 61.0
+offset_top = 33.0
+offset_right = 106.0
+offset_bottom = 58.0
+text = "Esc"
