@@ -76,9 +76,3 @@ layout_mode = 2
 input_action = "RotateBlockCW"
 control_name = "Rotate block clockwise"
 description = "Rotates the currently selected block clockwise"
-
-[node name="ControlItem10" parent="ScrollContainer/MarginContainer/ControlItems" unique_id=1612162987 instance=ExtResource("1_176j2")]
-layout_mode = 2
-input_action = "RotateBlockCCW"
-control_name = "Rotate block anti-clockwise"
-description = "Rotates the currently selected block anti-clockwise"
