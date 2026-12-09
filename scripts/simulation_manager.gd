@@ -395,6 +395,9 @@ func toggle_block(cell:Vector2i) -> void:
 		disable_block(cell)
 
 func enable_block(cell: Vector2i) -> void:
+	if cell not in disabled_layer.get_used_cells():
+		return
+
 	# If cell is disabled, we can fetch its atlas coords from disabled_layer
 	var cell_type: Vector2i = disabled_layer.get_cell_atlas_coords(cell)
 	var block_resource: BlockResource = BLOCK_REGISTRY._atlas_lookup[cell_type]
@@ -411,6 +414,9 @@ func enable_block(cell: Vector2i) -> void:
 		Helpers.copy_cell(cell, disabled_layer, obstacle_layer)
 	if is_interactable:
 		Helpers.copy_cell(cell, disabled_layer, interactable_layer)	
+	
+	Helpers.copy_cell(cell, disabled_layer, display_layer)	
+
 
 	# If the wall "pops in" over an arrow, we kill the arrow
 	for arrow in arrows:
@@ -426,6 +432,8 @@ func disable_block(cell: Vector2i) -> void:
 		cell_type = interactable_layer.get_cell_atlas_coords(cell)
 	elif cell in obstacle_layer.get_used_cells():
 		cell_type = obstacle_layer.get_cell_atlas_coords(cell)
+	else:
+		return
 
 	var block_resource: BlockResource = BLOCK_REGISTRY._atlas_lookup[cell_type]
 

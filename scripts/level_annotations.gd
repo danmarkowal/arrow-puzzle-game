@@ -41,7 +41,7 @@ func annotate_cells(layer: TileMapLayer) -> void:
 		# In dev mode, annotate disabled blocks.
 		# In the level creator, disabled blocks wont immediately show as disabled as that only happens when loaded from scene
 		if in_dev and data.disabled:
-			var size := Vector2.ONE * Constants.CELL_SIZE
+			var size: Vector2 = Vector2.ONE * Constants.CELL_SIZE
 			draw_rect(Rect2(center - size / 2, size), Color(0, 0, 0, 0.6))
 
 		if data.interaction_tag == -1:
