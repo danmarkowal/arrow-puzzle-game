@@ -350,7 +350,7 @@ func drop_spawns_into_fired_splitters(spawn: Dictionary, chain_fired: Dictionary
 func cell_occupied(cell:Vector2i) -> bool:
 	# Player cannot place blocks in occupied cells
 	# Doesn't check the user layer - players CAN overwrite their own blocks to replace them.
-	var layers = [interactable_layer, obstacle_layer, arrow_layer]
+	var layers = [interactable_layer, obstacle_layer, arrow_layer, disabled_layer]
 	for layer in layers:
 		if layer.get_cell_atlas_coords(cell) != Constants.EMPTY:
 			return true
