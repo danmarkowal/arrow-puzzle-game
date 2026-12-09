@@ -1,10 +1,10 @@
 [gd_scene format=4 uid="uid://0buqpgx5lcxk"]
 
-[ext_resource type="Script" uid="uid://cloq8scl3f845" path="res://scripts/level.gd" id="1_ko688"]
+[ext_resource type="Script" uid="uid://cloq8scl3f845" path="res://scripts/game/level.gd" id="1_ko688"]
 [ext_resource type="Texture2D" uid="uid://glti0m8xgc0v" path="res://textures/cells.png" id="2_5kod0"]
 [ext_resource type="TileSet" uid="uid://8caent6sdiiw" path="res://resources/maze_tile_set.tres" id="3_bhpb8"]
-[ext_resource type="PackedScene" uid="uid://bbxpxfyfyekmx" path="res://scenes/level_data.tscn" id="4_6fmy1"]
-[ext_resource type="Script" uid="uid://cqxsxq4qspe8r" path="res://resources/item_stack.gd" id="4_q4kkn"]
+[ext_resource type="PackedScene" uid="uid://bbxpxfyfyekmx" path="res://scenes/game/level_data.tscn" id="4_6fmy1"]
+[ext_resource type="Script" uid="uid://cqxsxq4qspe8r" path="res://resources/definitions/item_stack.gd" id="4_q4kkn"]
 [ext_resource type="Resource" uid="uid://668ilnuo8dvi" path="res://resources/blocks/placeable_wall.tres" id="5_bjo3g"]
 
 [sub_resource type="Resource" id="Resource_wqbo2"]

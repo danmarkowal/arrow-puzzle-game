@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BlockResource" format=3 uid="uid://82dr1mk7ct6u"]
 
-[ext_resource type="Script" uid="uid://co5pjp1s1d23k" path="res://resources/block_resource.gd" id="1_p48nq"]
+[ext_resource type="Script" uid="uid://co5pjp1s1d23k" path="res://resources/definitions/block_resource.gd" id="1_p48nq"]
 
 [resource]
 script = ExtResource("1_p48nq")

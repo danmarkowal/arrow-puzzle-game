@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://cfgc0q6bwh7df"]
+
+[ext_resource type="PackedScene" uid="uid://0ewl726g1xvs" path="res://scenes/ui/components/control_item.tscn" id="1_176j2"]
+[ext_resource type="Script" uid="uid://7rwn310tbdb7" path="res://scripts/ui/components/control_options.gd" id="1_txuo4"]
+
+[node name="ControlOptions" type="MarginContainer" unique_id=1691805883]
+custom_minimum_size = Vector2(600, 0)
+offset_right = 600.0
+script = ExtResource("1_txuo4")
+metadata/_tab_index = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=464443494]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="ScrollContainer" unique_id=363177631]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_right = 16
+
+[node name="ControlItems" type="VBoxContainer" parent="ScrollContainer/MarginContainer" unique_id=1125009877]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="ControlItem" parent="ScrollContainer/MarginContainer/ControlItems" unique_id=616170102 instance=ExtResource("1_176j2")]
+layout_mode = 2
+input_action = "PauseToggle"
+control_name = "Play/pause"
+description = "Plays and pauses the simulation"
+
+[node name="ControlItem2" parent="ScrollContainer/MarginContainer/ControlItems" unique_id=1689701749 instance=ExtResource("1_176j2")]
+layout_mode = 2
+input_action = "Restart"
+control_name = "Restart"
+description = "Restarts the current level"
+
+[node name="ControlItem3" parent="ScrollContainer/MarginContainer/ControlItems" unique_id=1457072424 instance=ExtResource("1_176j2")]
+layout_mode = 2
+input_action = "Clear"
+control_name = "Clear"
+description = "Clears all placed blocks in the current level"
+
+[node name="ControlItem4" parent="ScrollContainer/MarginContainer/ControlItems" unique_id=1565143567 instance=ExtResource("1_176j2")]
+layout_mode = 2
+input_action = "NextLevel"
+control_name = "Next level"
+description = "Proceeds to the next level in the level list"
+
+[node name="ControlItem5" parent="ScrollContainer/MarginContainer/ControlItems" unique_id=1049369860 instance=ExtResource("1_176j2")]
+layout_mode = 2
+input_action = "PrevLevel"
+control_name = "Previous level"
+description = "Returns to the previous level in the level list"
+
+[node name="ControlItem6" parent="ScrollContainer/MarginContainer/ControlItems" unique_id=918842455 instance=ExtResource("1_176j2")]
+layout_mode = 2
+input_action = "CameraZoomInKeyboard"
+control_name = "Camera zoom in"
+description = "Zooms the camera in"
+
+[node name="ControlItem7" parent="ScrollContainer/MarginContainer/ControlItems" unique_id=1744508393 instance=ExtResource("1_176j2")]
+layout_mode = 2
+input_action = "CameraZoomOutKeyboard"
+control_name = "Camera zoom out"
+description = "Zooms the camera out"
+
+[node name="ControlItem8" parent="ScrollContainer/MarginContainer/ControlItems" unique_id=233289785 instance=ExtResource("1_176j2")]
+layout_mode = 2
+input_action = "DeleteSelectedBlocks"
+control_name = "Delete selected blocks"
+description = "Deletes selected blocks"
+
+[node name="ControlItem9" parent="ScrollContainer/MarginContainer/ControlItems" unique_id=506718968 instance=ExtResource("1_176j2")]
+layout_mode = 2
+input_action = "RotateBlockCW"
+control_name = "Rotate block clockwise"
+description = "Rotates the currently selected block clockwise"
+
+[node name="ControlItem10" parent="ScrollContainer/MarginContainer/ControlItems" unique_id=1612162987 instance=ExtResource("1_176j2")]
+layout_mode = 2
+input_action = "RotateBlockCCW"
+control_name = "Rotate block anti-clockwise"
+description = "Rotates the currently selected block anti-clockwise"
