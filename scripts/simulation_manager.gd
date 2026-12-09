@@ -117,7 +117,7 @@ func process_interactions(p_arrows: Array[Arrow], is_chain: bool, chain_fired: D
 			Constants.GOAL:
 				goal_reached.emit()
 			Constants.BUTTON:
-				handle_button_interaction(arrow.position)
+				handle_button_interaction(arrow)
 	return spawn
 
 
@@ -339,7 +339,9 @@ func cell_occupied(cell:Vector2i) -> bool:
 
 	return false
 
-func handle_button_interaction(button_position:Vector2i) -> void:
+func handle_button_interaction(arrow: Arrow) -> void:
+	var button_position: Vector2i = arrow.position
+
 	# Need to: Find its corresponding linked block
 	# Then trigger that block
 	var tag = level_data.get_tag_at(button_position)
@@ -384,7 +386,7 @@ func toggle_block(cell:Vector2i) -> void:
 	else:
 		disable_block(cell)
 
-func enable_block(cell) -> void:
+func enable_block(cell: Vector2i) -> void:
 	# If cell is disabled, we can fetch its atlas coords from disabled_layer
 	var cell_type: Vector2i = disabled_layer.get_cell_atlas_coords(cell)
 	var block_resource: BlockResource = BLOCK_REGISTRY._atlas_lookup[cell_type]
@@ -402,10 +404,15 @@ func enable_block(cell) -> void:
 	if is_interactable:
 		Helpers.copy_cell(cell, disabled_layer, interactable_layer)	
 
+	# If the wall "pops in" over an arrow, we kill the arrow
+	for arrow in arrows:
+		if arrow.position == cell:
+			kill_arrow(arrow)
+
 	# Delete from disabled layer
 	disabled_layer.erase_cell(cell)
 
-func disable_block(cell) -> void:
+func disable_block(cell: Vector2i) -> void:
 	# The cell could be obstacle or interactable (or both) so we have to check both.	
 	var cell_type: Vector2i
 	if cell in interactable_layer.get_used_cells():
@@ -423,17 +430,14 @@ func disable_block(cell) -> void:
 	if block_resource.has_flags(BlockResource.TypeFlagBits.INTERACTABLE):
 		is_interactable = true
 
-	print("Disabling block at pos ", cell)
 	display_layer.erase_cell(cell)
 	# Disable -> Remove from its layer(s) and copy to disabled layer
 	if is_obstacle:
 		Helpers.copy_cell(cell, obstacle_layer, disabled_layer)
 		obstacle_layer.erase_cell(cell)
-		print("Removed from obstacle layer")
 
 	if is_interactable:
 		if not is_obstacle:
 			# If we already copied it above, don't need to copy it again
 			Helpers.copy_cell(cell, interactable_layer, disabled_layer)	
 		interactable_layer.erase_cell(cell)
-		print("Removed from interactable layer")
