@@ -207,6 +207,15 @@ func disable_block_at(cell:Vector2i) -> void:
 		level_cell_data[cell] = new_data
 
 	level_cell_data[cell].disabled = true
+	level_annotations.update_level_annotations(self)
+
+
+func enable_block_at(cell: Vector2i) -> void:
+	if cell not in level_cell_data or not is_disabled(cell):
+		return
+
+	level_cell_data[cell].disabled = false
+	level_annotations.update_level_annotations(self)
 
 
 func is_disabled(cell:Vector2i) -> bool:

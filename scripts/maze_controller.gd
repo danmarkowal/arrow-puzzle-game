@@ -206,6 +206,8 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 		gui.trigger_control_hints(level)
 
 	curr_level_dev_only = level.dev_only
+	level_data.level_annotations.in_dev = curr_level_dev_only
+
 	if (level.dev_only) and gui:
 		# Make link mode button visible
 		gui.control_bar.link_mode_button.visible = true
@@ -230,6 +232,7 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 		level_data.init_level_data(level)
 
 	simulation_manager.disable_disabled_blocks()
+	
 	# The instantiated scene is never added to the tree, so we free it
 	level.free()
 

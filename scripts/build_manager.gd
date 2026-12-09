@@ -35,7 +35,8 @@ enum ActionType {
 	DELETE_BLOCK,
 	PLACE_TAG,
 	CLEAR_TAG,
-	DISABLE_BLOCK
+	DISABLE_BLOCK,
+	ENABLE_BLOCK
 }
 
 func on_load_from_scene() -> void:
@@ -101,9 +102,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		not linking_mode:
 			action = ActionType.DISABLE_BLOCK
 
+	elif event.is_action_pressed("EnableBlock", false, true) and \
+		not camera.is_dragging() and editable and \
+		not linking_mode:
+			action = ActionType.ENABLE_BLOCK
+
 	elif event.is_action_released("PlaceBlock") \
 		or event.is_action_released("DeleteBlock") \
 		or event.is_action_released("DisableBlock") \
+		or event.is_action_released("EnableBlock") \
 		or camera.is_dragging():
 		action = ActionType.NONE
 
@@ -178,7 +185,9 @@ func process_mouse_edit() -> void:
 		ActionType.CLEAR_TAG:
 			level_data.on_clear_tag(cell)
 		ActionType.DISABLE_BLOCK:
-			disable_block_at(cell)	
+			disable_block_at(cell)
+		ActionType.ENABLE_BLOCK:
+			enable_block_at(cell)
 
 func process_selected_blocks() -> void:
 	if Input.is_action_just_pressed("SelectBlocks"):
@@ -364,4 +373,12 @@ func get_user_block_type_at(cell:Vector2i) -> Vector2i:
 
 
 func disable_block_at(cell:Vector2i) -> void:
+	if cell not in user_layer.get_used_cells():
+		return
 	level_data.disable_block_at(cell)
+
+
+func enable_block_at(cell:Vector2i) -> void:
+	if cell not in user_layer.get_used_cells():
+		return
+	level_data.enable_block_at(cell)
