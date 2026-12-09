@@ -1,9 +1,9 @@
 [gd_scene format=4 uid="uid://e64j2xtgbdd0"]
 
 [ext_resource type="PackedScene" uid="uid://bsr5glx0iy7f8" path="res://levels/template.tscn" id="1_yysrb"]
-[ext_resource type="Script" uid="uid://cqxsxq4qspe8r" path="res://resources/item_stack.gd" id="2_xjwvl"]
+[ext_resource type="Script" uid="uid://cqxsxq4qspe8r" path="res://resources/definitions/item_stack.gd" id="2_xjwvl"]
 [ext_resource type="Resource" uid="uid://c7r6b7fjt6ty1" path="res://resources/blocks/teleporter.tres" id="3_qpr04"]
-[ext_resource type="Script" uid="uid://cji7dync5cfox" path="res://resources/item_stack_data.gd" id="5_jkwg2"]
+[ext_resource type="Script" uid="uid://cji7dync5cfox" path="res://resources/definitions/item_stack_data.gd" id="5_jkwg2"]
 
 [sub_resource type="Resource" id="Resource_t0si5"]
 script = ExtResource("5_jkwg2")

@@ -1,0 +1,157 @@
+[gd_scene format=3 uid="uid://bmr7a4qkobqy5"]
+
+[ext_resource type="Script" uid="uid://roefymh81lgg" path="res://scripts/ui/screens/pause_menu.gd" id="1_n87rw"]
+[ext_resource type="Shader" uid="uid://dg1jedmtg84ti" path="res://shaders/background_blur.gdshader" id="2_kukqi"]
+[ext_resource type="PackedScene" uid="uid://gx8yy30vr5sa" path="res://scenes/ui/components/juicy_button.tscn" id="2_myx47"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5d2l8"]
+shader = ExtResource("2_kukqi")
+shader_parameter/blur_amount = 2.0
+shader_parameter/tint = Color(0, 0, 0, 0.3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kukqi"]
+bg_color = Color(0.35, 0.35, 0.35, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5d2l8"]
+bg_color = Color(0.16, 0.16, 0.16, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7l7mv"]
+bg_color = Color(0.21, 0.21, 0.21, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[node name="PauseMenu" type="Control" unique_id=510545403]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_n87rw")
+
+[node name="BackgroundDim" type="ColorRect" parent="." unique_id=1729050174]
+material = SubResource("ShaderMaterial_5d2l8")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=1203730464]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -305.0
+offset_right = 450.0
+offset_bottom = 305.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"UiModal"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=138564589]
+layout_mode = 2
+size_flags_horizontal = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 33)
+offset_transform_visual_only = false
+theme_override_constants/separation = 70
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer" unique_id=1738916739]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Paused"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_trim_flags = 64
+
+[node name="Container" type="VBoxContainer" parent="Panel/VBoxContainer" unique_id=1494619215]
+custom_minimum_size = Vector2(400, 0)
+custom_maximum_size = Vector2(400, -1)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Continue" parent="Panel/VBoxContainer/Container" unique_id=1290810490 instance=ExtResource("2_myx47")]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 52
+theme_override_styles/normal = SubResource("StyleBoxFlat_kukqi")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5d2l8")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7l7mv")
+text = "Continue"
+icon = null
+
+[node name="SelectLevel" parent="Panel/VBoxContainer/Container" unique_id=1610693977 instance=ExtResource("2_myx47")]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 52
+theme_override_styles/normal = SubResource("StyleBoxFlat_kukqi")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5d2l8")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7l7mv")
+text = "Select Level"
+icon = null
+
+[node name="Options" parent="Panel/VBoxContainer/Container" unique_id=1364644756 instance=ExtResource("2_myx47")]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 52
+theme_override_styles/normal = SubResource("StyleBoxFlat_kukqi")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5d2l8")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7l7mv")
+text = "Options"
+icon = null
+
+[node name="MainMenu" parent="Panel/VBoxContainer/Container" unique_id=1100570927 instance=ExtResource("2_myx47")]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 52
+theme_override_styles/normal = SubResource("StyleBoxFlat_kukqi")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5d2l8")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7l7mv")
+text = "Main Menu"
+icon = null
+
+[node name="Overlays" type="Control" parent="." unique_id=903203574]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[connection signal="pressed" from="Panel/VBoxContainer/Container/Continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/Container/SelectLevel" to="." method="_on_level_select_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/Container/Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/Container/MainMenu" to="." method="_on_main_menu_pressed"]

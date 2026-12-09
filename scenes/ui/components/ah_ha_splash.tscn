@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://dqf0acho4qhkv"]
+
+[ext_resource type="Texture2D" uid="uid://b62qnbrowrgq2" path="res://textures/ahha_logo.png" id="1_3fgr8"]
+[ext_resource type="Script" uid="uid://c7tldqh20v8ac" path="res://scripts/ui/components/ah_ha_splash.gd" id="1_vr10s"]
+
+[sub_resource type="Animation" id="Animation_vr10s"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Logo:self_modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_3fgr8"]
+resource_name = "fade_in"
+length = 2.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Logo:self_modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 2.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vr10s"]
+_data = {
+&"RESET": SubResource("Animation_vr10s"),
+&"fade_in": SubResource("Animation_3fgr8")
+}
+
+[node name="AhHaSplash" type="Control" unique_id=1069986290]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vr10s")
+duration = 2.5
+
+[node name="Background" type="ColorRect" parent="." unique_id=1898907231]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.9490196, 0.95686275, 0.95686275, 1)
+
+[node name="Logo" type="TextureRect" parent="." unique_id=707383412]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -284.9043
+offset_top = -56.0
+offset_right = 284.90424
+offset_bottom = 56.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_3fgr8")
+expand_mode = 3
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1818077672]
+libraries/ = SubResource("AnimationLibrary_vr10s")
