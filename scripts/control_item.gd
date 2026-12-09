@@ -52,13 +52,17 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _is_valid(event: InputEvent) -> bool:
+	return _find_conflicting_action(event).is_empty()
+
+
+func _find_conflicting_action(event: InputEvent) -> Array[String]:
 	for action in InputMap.get_actions():
 		if action == input_action or String(action).begins_with("ui_"):
 			continue
 		for other_event in InputMap.action_get_events(action):
 			if _same_input(event, other_event):
-				return false
-	return true
+				return [action]
+	return []
 
 
 func _key_identity(e: InputEventKey) -> int:
@@ -111,9 +115,19 @@ func reset_action() -> void:
 	var default: Dictionary = ProjectSettings.get_setting("input/" + input_action)
 	InputMap.action_erase_events(input_action)
 	for event in default["events"]:
-		if not _is_valid(event):
-			return
+		var conflicting = _find_conflicting_action(event)
+		if not conflicting.is_empty():
+			var item = _find_control_item(conflicting[0])
+			item.reset_action()
 		InputMap.action_add_event(input_action, event.duplicate())
 	Prefs.clear_keybind(input_action)
 	refresh_label()
 	refresh_reset_button()
+	
+
+func _find_control_item(action: String) -> ControlItem:
+	var parent := get_parent()
+	for child in parent.get_children():
+		if child is ControlItem and child.input_action == action:
+			return child
+	return null
