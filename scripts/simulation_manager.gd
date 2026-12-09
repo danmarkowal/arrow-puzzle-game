@@ -8,12 +8,14 @@ const BLOCK_REGISTRY := preload("res://resources/block_registry.tres") as BlockR
 
 var arrows: Array[Arrow] = []
 
+# Assigned in inspector
 @export var level_data: LevelData
 
 @export var obstacle_layer: TileMapLayer
 @export var interactable_layer: TileMapLayer
 @export var display_layer: TileMapLayer
 @export var arrow_layer: TileMapLayer
+@export var disabled_layer: TileMapLayer
 
 func load_layer(src_layer: TileMapLayer) -> void:
 	for cell in src_layer.get_used_cells():
@@ -29,6 +31,14 @@ func load_layer(src_layer: TileMapLayer) -> void:
 			interactable_layer.set_cell(cell, 0, block.atlas_coords, block_rotation)
 		display_layer.set_cell(cell, 0, block.atlas_coords, block_rotation)
 	
+
+# Aftr loading the user tiles in, we need to disable the blocks they wanted disabled.
+func disable_disabled_blocks() -> void:
+	for cell in level_data.level_cell_data:
+		if level_data.is_disabled(cell):
+			disable_block(cell)
+
+
 func process_step() -> void:
 	var moving: Array[Arrow] = []
 	moving.assign(arrows)
@@ -84,6 +94,7 @@ func clear_layers() -> void:
 	# Visible layers
 	display_layer.clear()
 	arrow_layer.clear()
+	disabled_layer.clear()
 # Applies tile effects to the given arrows. Obstacle tiles are only queued in
 # `destroyed` so that several arrows hitting the same obstacle on one tick all die.
 # Returns the spawned children (cell -> Arrow) from splitters.
@@ -113,6 +124,8 @@ func process_interactions(p_arrows: Array[Arrow], is_chain: bool, chain_fired: D
 				teleport_arrow(arrow, spawn)
 			Constants.GOAL:
 				goal_reached.emit()
+			Constants.BUTTON:
+				handle_button_interaction(arrow)
 	return spawn
 
 
@@ -333,3 +346,105 @@ func cell_occupied(cell:Vector2i) -> bool:
 			return true
 
 	return false
+
+func handle_button_interaction(arrow: Arrow) -> void:
+	var button_position: Vector2i = arrow.position
+
+	# Need to: Find its corresponding linked block
+	# Then trigger that block
+	var tag = level_data.get_tag_at(button_position)
+
+	var matching_blocks: Array[Vector2i] = level_data.find_blocks_of_tag(tag)
+	
+	# We dont want buttons triggering other buttons with the same tag
+	# Suppose we want to have 2 buttons linked to the same block
+	# So we clear out other buttons, and also this button so it doesnt (always) toggle itself
+	var to_clean: Array[int] # queue of indices to remove (remove right to left)
+	for i in range (len(matching_blocks)):
+		var cell_pos: Vector2i = matching_blocks[i]
+		var cell_type: Vector2i = level_data.get_block_data_at(cell_pos).cell_type_id
+		if cell_type == Constants.BUTTON:
+			to_clean.append(i)
+	
+	to_clean.reverse()
+	for index in to_clean:
+		matching_blocks.remove_at(index)
+
+
+	if not matching_blocks:
+		push_error("Button at position ", button_position, " has no matching linked block")
+	else:
+		# There could be multiple blocks linked to the button, trigger them all
+		for block_pos in matching_blocks:
+			# Check every block except the button itself
+			if block_pos == button_position:
+				continue
+			toggle_block(block_pos)
+		
+		# If button is one-shot, disable it
+		if level_data.is_one_use(button_position):
+			toggle_block(button_position)
+
+# If in disabled layer, enable (move back to obstacle or interactable based on cell type)
+# If in enabled layer, disable (move to disabled layer)
+func toggle_block(cell:Vector2i) -> void:
+	var is_disabled: bool = cell in disabled_layer.get_used_cells()
+	if is_disabled:
+		enable_block(cell)
+	else:
+		disable_block(cell)
+
+func enable_block(cell: Vector2i) -> void:
+	# If cell is disabled, we can fetch its atlas coords from disabled_layer
+	var cell_type: Vector2i = disabled_layer.get_cell_atlas_coords(cell)
+	var block_resource: BlockResource = BLOCK_REGISTRY._atlas_lookup[cell_type]
+
+	var is_obstacle: bool = false
+	var is_interactable: bool = false
+	if block_resource.has_flags(BlockResource.TypeFlagBits.OBSTACLE):
+		is_obstacle = true
+	if block_resource.has_flags(BlockResource.TypeFlagBits.INTERACTABLE):
+		is_interactable = true
+
+	# Copy into respective layer(s)
+	if is_obstacle:
+		Helpers.copy_cell(cell, disabled_layer, obstacle_layer)
+	if is_interactable:
+		Helpers.copy_cell(cell, disabled_layer, interactable_layer)	
+
+	# If the wall "pops in" over an arrow, we kill the arrow
+	for arrow in arrows:
+		if arrow.position == cell:
+			kill_arrow(arrow)
+
+	# Delete from disabled layer
+	disabled_layer.erase_cell(cell)
+
+func disable_block(cell: Vector2i) -> void:
+	var cell_type: Vector2i
+	if cell in interactable_layer.get_used_cells():
+		cell_type = interactable_layer.get_cell_atlas_coords(cell)
+	elif cell in obstacle_layer.get_used_cells():
+		cell_type = obstacle_layer.get_cell_atlas_coords(cell)
+
+	var block_resource: BlockResource = BLOCK_REGISTRY._atlas_lookup[cell_type]
+
+	var is_obstacle: bool = false
+	var is_interactable: bool = false
+
+	if block_resource.has_flags(BlockResource.TypeFlagBits.OBSTACLE):
+		is_obstacle = true
+	if block_resource.has_flags(BlockResource.TypeFlagBits.INTERACTABLE):
+		is_interactable = true
+
+	display_layer.erase_cell(cell)
+	# Disable -> Remove from its layer(s) and copy to disabled layer
+	if is_obstacle:
+		Helpers.copy_cell(cell, obstacle_layer, disabled_layer)
+		obstacle_layer.erase_cell(cell)
+
+	if is_interactable:
+		if not is_obstacle:
+			# If we already copied it above, don't need to copy it again
+			Helpers.copy_cell(cell, interactable_layer, disabled_layer)	
+		interactable_layer.erase_cell(cell)
