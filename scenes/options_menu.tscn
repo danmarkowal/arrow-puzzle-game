@@ -6,17 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://gx8yy30vr5sa" path="res://scenes/juicy_button.tscn" id="3_hm4m4"]
 [ext_resource type="PackedScene" uid="uid://cfgc0q6bwh7df" path="res://scenes/control_options.tscn" id="3_lfjc7"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lfjc7"]
-content_margin_left = 16.0
-content_margin_top = 16.0
-content_margin_right = 16.0
-content_margin_bottom = 16.0
-bg_color = Color(0.07450981, 0.09411765, 0.14901961, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hm4m4"]
 content_margin_left = 16.0
 content_margin_top = 16.0
@@ -104,7 +93,7 @@ offset_right = 450.0
 offset_bottom = 305.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_lfjc7")
+theme_type_variation = &"UiModal"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=410519920]
 propagate_maximum_size = false

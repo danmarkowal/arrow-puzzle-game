@@ -3,14 +3,7 @@
 [ext_resource type="Script" uid="uid://dqtf8mep0bnd2" path="res://scripts/credits.gd" id="1_0bpdh"]
 [ext_resource type="PackedScene" uid="uid://gx8yy30vr5sa" path="res://scenes/juicy_button.tscn" id="2_2ckv8"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0ctdu"]
-bg_color = Color(0.07450981, 0.09411765, 0.14901961, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2fbfq"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2ckv8"]
 bg_color = Color(0.35, 0.35, 0.35, 1)
 border_width_left = 4
 border_width_top = 4
@@ -21,7 +14,7 @@ corner_radius_top_right = 16
 corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8gwij"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0ctdu"]
 bg_color = Color(0.16, 0.16, 0.16, 1)
 border_width_left = 4
 border_width_top = 4
@@ -32,8 +25,8 @@ corner_radius_top_right = 16
 corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mah5v"]
-bg_color = Color(0.12941177, 0.12941177, 0.12941177, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2fbfq"]
+bg_color = Color(0.21, 0.21, 0.21, 1)
 border_width_left = 4
 border_width_top = 4
 border_width_right = 4
@@ -54,7 +47,16 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 script = ExtResource("1_0bpdh")
 
-[node name="Panel" type="PanelContainer" parent="." unique_id=1029183868]
+[node name="BackgroundDim" type="ColorRect" parent="." unique_id=275865956]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.2509804)
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1029183868]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -67,16 +69,16 @@ offset_right = 450.0
 offset_bottom = 305.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_0ctdu")
+theme_type_variation = &"UiModal"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=1302094697]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1302094697]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_constants/separation = 140
 alignment = 1
 
-[node name="Label" type="Label" parent="Panel/VBoxContainer" unique_id=430031875]
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer" unique_id=430031875]
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "This game was developed by:
@@ -88,20 +90,18 @@ Andrii Halchuk
 Taiyo Brown"
 horizontal_alignment = 1
 
-[node name="Back" parent="Panel/VBoxContainer" unique_id=1290810490 instance=ExtResource("2_2ckv8")]
+[node name="Back" parent="PanelContainer/VBoxContainer" unique_id=1290810490 instance=ExtResource("2_2ckv8")]
 custom_minimum_size = Vector2(200, 50)
-custom_maximum_size = Vector2(200, 50)
+custom_maximum_size = Vector2(200, -1)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 52
-theme_override_styles/normal = SubResource("StyleBoxFlat_2fbfq")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_8gwij")
-theme_override_styles/hover = SubResource("StyleBoxFlat_mah5v")
+theme_override_styles/normal = SubResource("StyleBoxFlat_2ckv8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_0ctdu")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2fbfq")
 text = "Back"
 icon = null
 icon_alignment = 1
-hover_target = 1.025
-pressed_target = 1.075
 
-[connection signal="pressed" from="Panel/VBoxContainer/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/Back" to="." method="_on_back_pressed"]
