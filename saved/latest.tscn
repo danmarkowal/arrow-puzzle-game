@@ -1,0 +1,156 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://scripts/level.gd" id="1_52vnv"]
+[ext_resource type="Texture2D" path="res://textures/cells.png" id="2_ngqal"]
+[ext_resource type="TileSet" path="res://resources/maze_tile_set.tres" id="3_ctij0"]
+[ext_resource type="PackedScene" path="res://scenes/level_data.tscn" id="4_oekw4"]
+[ext_resource type="Script" path="res://scripts/level_data.gd" id="5_o6b6c"]
+[ext_resource type="Script" path="res://resources/block_data.gd" id="6_p23se"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6op4b"]
+texture = ExtResource("2_ngqal")
+texture_region_size = Vector2i(32, 32)
+4:0/0 = 0
+4:0/0/modulate = Color(0.5, 1, 0.5, 0.24705882)
+
+[sub_resource type="TileSet" id="TileSet_foxie"]
+tile_size = Vector2i(32, 32)
+sources/1 = SubResource("TileSetAtlasSource_6op4b")
+
+[sub_resource type="Resource" id="Resource_1la5e"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(2, 6)
+interaction_tag = 1
+
+[sub_resource type="Resource" id="Resource_u0s5c"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(2, 0)
+interaction_tag = 1
+
+[sub_resource type="Resource" id="Resource_0gbik"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(2, 0)
+interaction_tag = 1
+
+[sub_resource type="Resource" id="Resource_j3sqb"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(2, 0)
+interaction_tag = 1
+
+[sub_resource type="Resource" id="Resource_8ccqk"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(2, 0)
+interaction_tag = 1
+
+[sub_resource type="Resource" id="Resource_neraf"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(2, 0)
+interaction_tag = 1
+
+[sub_resource type="Resource" id="Resource_ihmna"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(2, 0)
+interaction_tag = 1
+
+[sub_resource type="Resource" id="Resource_pvi7e"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(2, 0)
+interaction_tag = 1
+
+[sub_resource type="Resource" id="Resource_ngpx2"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(2, 0)
+interaction_tag = 1
+
+[sub_resource type="Resource" id="Resource_gf3x1"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(2, 0)
+interaction_tag = 1
+
+[sub_resource type="Resource" id="Resource_yarly"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(2, 0)
+interaction_tag = 1
+
+[sub_resource type="Resource" id="Resource_1bb50"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(2, 0)
+interaction_tag = 1
+
+[sub_resource type="Resource" id="Resource_pm6no"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(2, 0)
+interaction_tag = 1
+
+[sub_resource type="Resource" id="Resource_aasqa"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(2, 0)
+interaction_tag = 1
+
+[sub_resource type="Resource" id="Resource_kdigy"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(2, 0)
+interaction_tag = 1
+
+[sub_resource type="Resource" id="Resource_m47sq"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(2, 0)
+interaction_tag = 1
+
+[sub_resource type="Resource" id="Resource_ioc6g"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(2, 0)
+interaction_tag = 1
+
+[sub_resource type="Resource" id="Resource_pb5rn"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(2, 0)
+interaction_tag = 1
+
+[sub_resource type="Resource" id="Resource_hjxml"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(2, 1)
+interaction_tag = 2
+
+[sub_resource type="Resource" id="Resource_6t0ka"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(1, 1)
+interaction_tag = 2
+
+[node name="Level" type="Node2D" unique_id=973170473]
+script = ExtResource("1_52vnv")
+
+[node name="BuildAreaLayer" type="TileMapLayer" parent="." unique_id=1283605932]
+tile_set = SubResource("TileSet_foxie")
+
+[node name="LevelLayer" type="TileMapLayer" parent="." unique_id=1886682121]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAEAAAAAAACAAAAAAADAAAAAAACAAAAAAACAAAAAAACAAAAAAABAAAAAAACAAAAAAABAAEAAAACAAAAAAABAAIAAAACAAAAAAABAAMAAAACAAAAAAABAAQAAAACAAAAAAACAAQAAAACAAAAAAADAAQAAAACAAAAAAAEAAQAAAACAAAAAAADAAIAAAACAAAAAAAFAAQAAAACAAAAAAAFAAMAAAACAAAAAAAFAAIAAAACAAAAAAAFAAEAAAACAAAAAAAFAAAAAAACAAAAAAD9/wIAAAACAAYAAAD//wMAAAACAAAAAAD//wIAAAACAAAAAAD//wEAAAACAAAAAAD+/wEAAAACAAAAAAD9/wEAAAACAAAAAAD8/wEAAAACAAAAAAD7/wEAAAACAAAAAAD6/wEAAAACAAAAAAD+/wMAAAACAAAAAAD9/wMAAAACAAAAAAD8/wMAAAACAAAAAAD7/wMAAAACAAAAAAD6/wMAAAACAAAAAAD5/wMAAAACAAAAAAD4/wMAAAACAAAAAAD4/wIAAAACAAAAAAD4/wEAAAACAAAAAAD5/wEAAAACAAAAAAD5/wIAAAAAAAAAAQD4////AAACAAAAAAD5////AAACAAAAAAD6////AAACAAAAAAD7////AAACAAAAAAD8////AAACAAAAAAD9////AAACAAAAAAD+////AAACAAAAAAD/////AAACAAAAAAD///7/AAACAAAAAAD///3/AAACAAAAAAD+//3/AAACAAAAAAD9//3/AAACAAAAAAD8//3/AAACAAAAAAD7//3/AAACAAAAAAD6//3/AAACAAAAAAD5//3/AAACAAAAAAD4//3/AAACAAAAAAD4//7/AAACAAAAAAADAP7/AAABAAEAAAD9//7/AAACAAEAAAD5//7/AAAAAAAAAQA=")
+tile_set = ExtResource("3_ctij0")
+rendering_quadrant_size = 32
+
+[node name="LevelData" type="Node" parent="LevelLayer" unique_id=1813487893 instance=ExtResource("4_oekw4")]
+script = ExtResource("5_o6b6c")
+level_cell_data = Dictionary[Vector2i, ExtResource("6_p23se")]({
+Vector2i(-3, -2): SubResource("Resource_hjxml"),
+Vector2i(-3, 2): SubResource("Resource_1la5e"),
+Vector2i(1, 0): SubResource("Resource_u0s5c"),
+Vector2i(1, 1): SubResource("Resource_0gbik"),
+Vector2i(1, 2): SubResource("Resource_j3sqb"),
+Vector2i(1, 3): SubResource("Resource_8ccqk"),
+Vector2i(1, 4): SubResource("Resource_neraf"),
+Vector2i(2, 0): SubResource("Resource_ioc6g"),
+Vector2i(2, 4): SubResource("Resource_ihmna"),
+Vector2i(3, -2): SubResource("Resource_6t0ka"),
+Vector2i(3, 0): SubResource("Resource_m47sq"),
+Vector2i(3, 2): SubResource("Resource_pb5rn"),
+Vector2i(3, 4): SubResource("Resource_pvi7e"),
+Vector2i(4, 0): SubResource("Resource_kdigy"),
+Vector2i(4, 4): SubResource("Resource_ngpx2"),
+Vector2i(5, 0): SubResource("Resource_aasqa"),
+Vector2i(5, 1): SubResource("Resource_pm6no"),
+Vector2i(5, 2): SubResource("Resource_1bb50"),
+Vector2i(5, 3): SubResource("Resource_yarly"),
+Vector2i(5, 4): SubResource("Resource_gf3x1")
+})
+metadata/_custom_type_script = "uid://du0o2us7uxfu7"

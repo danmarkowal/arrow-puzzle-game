@@ -347,14 +347,9 @@ func cell_occupied(cell:Vector2i) -> bool:
 
 	return false
 
-<<<<<<< Updated upstream
-func handle_button_interaction(arrow: Arrow) -> void:
-	var button_position: Vector2i = arrow.position
-=======
 
 func handle_trigger_interaction(arrow: Arrow, cell_type:Vector2i) -> void:
 	var trigger_position: Vector2i = arrow.position
->>>>>>> Stashed changes
 
 	# Need to: Find its corresponding linked block
 	# Then trigger that block
@@ -390,6 +385,8 @@ func handle_trigger_interaction(arrow: Arrow, cell_type:Vector2i) -> void:
 		# If trigger is a button (not lever), it gets disabled after use
 		if cell_type == Constants.BUTTON:
 			toggle_block(trigger_position)
+		else:
+			flip_lever(trigger_position)
 
 # If in disabled layer, enable (move back to obstacle or interactable based on cell type)
 # If in enabled layer, disable (move to disabled layer)
@@ -454,3 +451,15 @@ func disable_block(cell: Vector2i) -> void:
 			# If we already copied it above, don't need to copy it again
 			Helpers.copy_cell(cell, interactable_layer, disabled_layer)	
 		interactable_layer.erase_cell(cell)
+
+func flip_lever(lever_pos: Vector2i) -> void:
+	print("flipping lever mate")
+	var alternate_id = interactable_layer.get_cell_alternative_tile(lever_pos)
+	# If not flipped, flip it
+	if not alternate_id & TileSetAtlasSource.TRANSFORM_FLIP_V:
+		interactable_layer.set_cell(lever_pos, 0, Constants.LEVER, alternate_id | TileSetAtlasSource.TRANSFORM_FLIP_V)
+		display_layer.set_cell(lever_pos, 0, Constants.LEVER, alternate_id | TileSetAtlasSource.TRANSFORM_FLIP_V)
+	# If flipped, unflip
+	else:
+		interactable_layer.set_cell(lever_pos, 0, Constants.LEVER, 0)
+		display_layer.set_cell(lever_pos, 0, Constants.LEVER, 0)

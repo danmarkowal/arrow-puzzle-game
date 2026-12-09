@@ -117,9 +117,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("RotateBlockCW"):
 		gui.toolbox.rotate_block(1)
 
-	elif event.is_action_pressed("RotateBlockCCW"):
-		gui.toolbox.rotate_block(-1)
-
 	elif event.is_action_pressed("DeleteSelectedBlocks") \
 	and selection_layer.is_ghosts_selected():
 		for cell in selection_layer.ghost_cells:
