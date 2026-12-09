@@ -5,7 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://gx8yy30vr5sa" path="res://scenes/ui/components/juicy_button.tscn" id="2_4tmid"]
 [ext_resource type="StyleBox" uid="uid://dv1eb83e7nbuh" path="res://resources/ui/control_bar_border_default.tres" id="2_8bwto"]
 [ext_resource type="StyleBox" uid="uid://4te8340dt22p" path="res://resources/ui/control_bar_border_highlighted.tres" id="2_glv4h"]
+[ext_resource type="PackedScene" uid="uid://basimrc6dnqgb" path="res://scenes/game/contextual_help.tscn" id="6_pjopm"]
 [ext_resource type="PackedScene" uid="uid://bqm741fotk56t" path="res://scenes/ui/components/ui_hints.tscn" id="7_ijuc3"]
+[ext_resource type="Script" uid="uid://djwa8mibb7rbi" path="res://scripts/game/help_line_resource.gd" id="7_kma15"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_pj3q8"]
 load_path = "res://.godot/imported/cells.png-5063d6a1bcf2391560f5420d654cbf33.ctex"
@@ -30,13 +32,31 @@ region = Rect2(96, 64, 32, 32)
 atlas = ExtResource("1_kom4c")
 region = Rect2(96, 96, 32, 32)
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4tmid"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
+[sub_resource type="Resource" id="Resource_4kylx"]
+script = ExtResource("7_kma15")
+template = "%s to play"
+input_actions = Array[String](["PauseToggle"])
+metadata/_custom_type_script = "uid://djwa8mibb7rbi"
 
-[node name="ControlBar" type="VBoxContainer" unique_id=1412192764 node_paths=PackedStringArray("link_mode_button", "buttons_container", "panel_container", "help_container")]
+[sub_resource type="Resource" id="Resource_pjopm"]
+script = ExtResource("7_kma15")
+template = "%s to undo"
+input_actions = Array[String](["UndoChange"])
+metadata/_custom_type_script = "uid://djwa8mibb7rbi"
+
+[sub_resource type="Resource" id="Resource_kma15"]
+script = ExtResource("7_kma15")
+template = "%s to restart"
+input_actions = Array[String](["Restart"])
+metadata/_custom_type_script = "uid://djwa8mibb7rbi"
+
+[sub_resource type="Resource" id="Resource_7iy11"]
+script = ExtResource("7_kma15")
+template = "%s to clear blocks"
+input_actions = Array[String](["Clear"])
+metadata/_custom_type_script = "uid://djwa8mibb7rbi"
+
+[node name="ControlBar" type="VBoxContainer" unique_id=1412192764 node_paths=PackedStringArray("link_mode_button", "buttons_container", "panel_container", "contextual_help")]
 offset_right = 172.0
 offset_bottom = 92.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
@@ -46,11 +66,7 @@ highlighted_panel_style = ExtResource("2_glv4h")
 link_mode_button = NodePath("ControlButtonsPanel/ControlButtonsContainer/LinkModeButton")
 buttons_container = NodePath("ControlButtonsPanel/ControlButtonsContainer")
 panel_container = NodePath("ControlButtonsPanel")
-help_container = NodePath("HelpContainer")
-
-[node name="UIHints" parent="." unique_id=1219351319 node_paths=PackedStringArray("panel_container", "hover_container") instance=ExtResource("7_ijuc3")]
-panel_container = NodePath("../ControlButtonsPanel")
-hover_container = NodePath("../ControlButtonsPanel/ControlButtonsContainer")
+contextual_help = NodePath("ContextualHelp")
 
 [node name="ControlButtonsPanel" type="PanelContainer" parent="." unique_id=498083277]
 layout_mode = 2
@@ -98,22 +114,14 @@ offset_bottom = 34.0
 disabled = true
 text = "Current Tag: -1"
 
-[node name="HelpContainer" type="PanelContainer" parent="." unique_id=134801885]
+[node name="ContextualHelp" parent="." unique_id=189070701 instance=ExtResource("6_pjopm")]
 visible = false
 layout_mode = 2
+lines = Array[ExtResource("7_kma15")]([SubResource("Resource_4kylx"), SubResource("Resource_pjopm"), SubResource("Resource_kma15"), SubResource("Resource_7iy11")])
 
-[node name="ContextualHelp" type="RichTextLabel" parent="HelpContainer" unique_id=582066103]
-layout_mode = 2
-theme_override_colors/default_color = Color(0.8, 0.8, 0.8, 1)
-theme_override_styles/normal = SubResource("StyleBoxEmpty_4tmid")
-bbcode_enabled = true
-text = "[i]Space[/i] to play/pause
-[i]Ctrl+Z[/i] to undo
-[i]X[/i] to restart
-[i]C[/i] to clear"
-fit_content = true
-autowrap_mode = 0
-horizontal_alignment = 1
+[node name="UIHints" parent="." unique_id=1219351319 node_paths=PackedStringArray("panel_container", "hover_container") instance=ExtResource("7_ijuc3")]
+panel_container = NodePath("../ControlButtonsPanel")
+hover_container = NodePath("../ControlButtonsPanel/ControlButtonsContainer")
 
 [connection signal="pressed" from="ControlButtonsPanel/ControlButtonsContainer/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="ControlButtonsPanel/ControlButtonsContainer/PauseButton" to="." method="_on_pause_button_pressed"]

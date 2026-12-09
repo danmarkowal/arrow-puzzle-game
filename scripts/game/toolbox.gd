@@ -28,7 +28,7 @@ var reset_speed: float = 2.0
 
 @export var buttons_container: PanelContainer
 @export var buttons_parent: HBoxContainer
-@export var help_container: PanelContainer
+@export var contextual_help: ContextualHelp
 
 
 func init(p_item_stacks: Array[ItemStack]) -> void:
@@ -79,7 +79,7 @@ func _process(_delta: float) -> void:
 	var hovered = buttons_container.get_global_rect().has_point(
 		buttons_container.get_global_mouse_position()
 	)
-	help_container.visible = hovered
+	contextual_help.visible = hovered
 
 
 func reset() -> void:

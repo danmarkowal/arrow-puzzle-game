@@ -1,12 +1,10 @@
 [gd_scene format=3 uid="uid://cfgc0q6bwh7df"]
 
 [ext_resource type="PackedScene" uid="uid://0ewl726g1xvs" path="res://scenes/ui/components/control_item.tscn" id="1_176j2"]
-[ext_resource type="Script" uid="uid://7rwn310tbdb7" path="res://scripts/ui/components/control_options.gd" id="1_txuo4"]
 
 [node name="ControlOptions" type="MarginContainer" unique_id=1691805883]
 custom_minimum_size = Vector2(600, 0)
 offset_right = 600.0
-script = ExtResource("1_txuo4")
 metadata/_tab_index = 1
 
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=464443494]
