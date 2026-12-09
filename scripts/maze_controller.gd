@@ -90,11 +90,13 @@ func restart(first_load: bool) -> void:
 
 
 func update_level(offset: int) -> void:
-	if current_level + offset < 0:
+	var next_level_index := current_level + offset
+	if next_level_index < 0 or not SaveData.is_level_unlocked(next_level_index):
 		return
-	if current_level + offset >= len(level_list.levels):
+	if next_level_index >= len(level_list.levels):
 		pause()
 		return
+		
 	current_level += offset
 	restart(true)
 
@@ -177,7 +179,7 @@ func redraw_arrows() -> void:
 	arrow_layer.clear()
 	for arrow in simulation_manager.arrows:
 		arrow_layer.set_cell(arrow.position, 0, Constants.ARROW, arrow.facing)
-	
+
 
 func _on_level_select_in_menu(scene_index: int) -> void:
 	if scene_index >= level_list.levels.size():
@@ -304,7 +306,7 @@ func step() -> void:
 		
 	if not game_over:
 		sfx_player.play_sound(SfxPlayer.SoundType.LEVEL, MOVE_SOUND)
-			
+
 
 func is_level_tutorial(index: int) -> bool:
 	var scene := level_list.levels[index]
@@ -312,6 +314,7 @@ func is_level_tutorial(index: int) -> bool:
 	var is_tutorial := level.is_tutorial
 	level.free()
 	return is_tutorial
+
 
 # Passes the number of steps and total blocks used; handles buttons on the menu
 func show_level_complete_menu() -> void:
@@ -368,7 +371,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		level_saver.save_current_level(level_data)
 		print("Saved level to disk.")
 
-	
+
 func _open(packed_scene: PackedScene) -> Control:
 	build_manager.snap_back_selected_cells()
 	overlay = packed_scene.instantiate()
@@ -378,8 +381,8 @@ func _open(packed_scene: PackedScene) -> Control:
 		get_tree().paused = true
 	get_viewport().set_input_as_handled()
 	return overlay
-	
-	
+
+
 func _resume() -> void:
 	get_tree().paused = false
 	if overlay:

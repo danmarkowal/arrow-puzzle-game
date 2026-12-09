@@ -63,7 +63,8 @@ rendering_quadrant_size = 32
 [node name="SelectionLayer" type="Node2D" parent="Layers" unique_id=354973762]
 script = ExtResource("5_6157v")
 select_window_colour = Color(0.19999999, 0.73333323, 1, 0.5019608)
-highlight_block_colour = Color(0.2, 0.73333335, 1, 1)
+ghost_block_colour = Color(0.2, 0.73333335, 1, 1)
+invalid_ghost_block_colour = Color(0.8927745, 0.30647847, 0.24532104, 1)
 
 [node name="GhostBlockLayer" type="TileMapLayer" parent="Layers/SelectionLayer" unique_id=77598153]
 self_modulate = Color(1, 1, 1, 0.5019608)

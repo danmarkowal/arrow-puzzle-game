@@ -11,6 +11,7 @@ class_name BlockData
 # Could be helpful
 @export var placed_by_user: bool = false
 
+
 func _init(cell_type_idx: Vector2i = Vector2i(-5, -5), tag:int = -1) -> void:
 	cell_type_id = cell_type_idx
 	interaction_tag = tag 

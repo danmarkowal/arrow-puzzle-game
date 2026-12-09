@@ -1,5 +1,10 @@
 extends Node
 
+
+# Developer mode
+static var DEVELOPER_MODE := OS.has_feature("editor")
+
+
 # Block IDs
 const EMPTY = Vector2i(-1, -1)
 const ARROW = Vector2i(0, 0)

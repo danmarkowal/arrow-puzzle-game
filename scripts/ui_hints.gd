@@ -15,9 +15,11 @@ var is_resetting: bool = false
 
 @export var hover_container: Container
 
+
 func _ready() -> void:
 	# Make sure the container we're scaling scales outwards from its center
 	panel_container.pivot_offset_ratio = Vector2(0.5, 0.5)
+
 
 func _process(delta: float) -> void:
 	var hovered = hover_container.get_global_rect().has_point(
@@ -27,6 +29,7 @@ func _process(delta: float) -> void:
 		set_highlight(false)
 
 	process_breathing(delta)
+
 
 func process_breathing(delta: float) -> void:
 	if is_highlighted:
@@ -49,6 +52,7 @@ func set_highlight(new_value:bool) -> void:
 	else:
 		is_highlighted = false
 		is_resetting = true
+
 
 func reset_highlight_style() -> void:
 	is_highlighted = false

@@ -15,6 +15,7 @@ enum HINT_TYPES {
 	BUILD
 }
 
+
 func trigger_control_hints(level: Level) -> void:
 	match level.control_hints:
 		HINT_TYPES.NONE:
@@ -28,10 +29,12 @@ func trigger_control_hints(level: Level) -> void:
 			set_build_hints(false)
 		_:
 			pass
-	
+
+
 func set_build_hints(value:bool) -> void:
 	var toolbox_hints:UIHints = toolbox.get_node("UIHints")
 	toolbox_hints.set_highlight(value)
+
 
 func set_control_bar_hints(value:bool) -> void:
 	var control_bar_hints:UIHints = control_bar.get_node("UIHints")

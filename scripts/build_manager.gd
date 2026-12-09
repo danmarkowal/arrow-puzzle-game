@@ -39,6 +39,7 @@ enum ActionType {
 	ENABLE_BLOCK
 }
 
+
 func on_load_from_scene() -> void:
 	editable = true
 	snap_back_selected_cells()
@@ -46,9 +47,11 @@ func on_load_from_scene() -> void:
 	build_area_layer.visible = true
 	user_layer.visible = true
 
+
 func initialise(p_gui: GUI, p_camera: InputCam):
 	gui = p_gui
 	camera = p_camera
+
 
 func _process(_delta: float) -> void:
 	if in_main_menu:
@@ -127,10 +130,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("UndoChange"):
 		undo()
 
+
 func play() -> void:
 	editable = false
 	build_area_layer.visible = false
 	user_layer.visible = false
+
 
 func clear() -> void:
 	# Can't clear or nothing to clear 
@@ -142,19 +147,22 @@ func clear() -> void:
 	gui.toolbox.reset()
 	sfx_player.play_sound(SfxPlayer.SoundType.UI, CLEAR_SOUND)
 
+
 func toggle_linking_mode() -> void:
 	linking_mode = not linking_mode
 	gui.toolbox.deselect()
 	gui.toolbox.visible = not linking_mode
 	print("Toggled Linking Mode to: ", linking_mode)
 
+
 func process_mouse_edit() -> void:
 	gui.mouse_behavior_recursive = \
 	 Control.MOUSE_BEHAVIOR_DISABLED if camera.is_dragging() else Control.MOUSE_BEHAVIOR_ENABLED
 	var cell = user_layer.local_to_map(get_global_mouse_position())
 	var hover: Cell = null
-	if editable and action != ActionType.DELETE_BLOCK and can_place_block(cell) and not camera.is_dragging() \
+	if editable and action != ActionType.DELETE_BLOCK and not camera.is_dragging() \
 		and not selection_layer.dragging_cells and not Input.is_action_pressed("SelectBlocks"):
+		selection_layer.invalid_placement = not can_place_block(cell)
 		hover = get_ghost_block(cell)
 	selection_layer.set_hover_block(hover)
 	if not editable:
@@ -185,7 +193,11 @@ func process_mouse_edit() -> void:
 		ActionType.ENABLE_BLOCK:
 			enable_block_at(cell)
 
+
 func process_selected_blocks() -> void:
+	if selection_layer.is_ghosts_selected():
+		selection_layer.invalid_placement = not can_place_all_ghost_blocks()
+	
 	if Input.is_action_just_pressed("SelectBlocks"):
 		# Deselect currently held block when starting to select blocks
 		gui.toolbox.deselect()
@@ -220,13 +232,16 @@ func process_selected_blocks() -> void:
 			release_ghost_blocks()
 
 
+func can_place_all_ghost_blocks() -> bool:
+	return selection_layer.ghost_cells.all(
+			(func(cell: Cell): return can_place_block(cell.position)))
+
+
 func release_ghost_blocks() -> void:
 	var added: Array[Cell]
 	var removed: Array[Cell]
 	# Everything must be placeable, otherwise it's a partially illegal place - then we snap back
-	if not (selection_layer.ghost_cells.all(
-			(func(cell: Cell): return can_place_block(cell.position)))
-		):
+	if not can_place_all_ghost_blocks():
 		snap_back_selected_cells()
 		return
 
@@ -273,6 +288,7 @@ func can_place_block(cell: Vector2i):
 	# Players can't place blocks on cells occupied by simulation layers (obstacle, interactable, arrow)
 	return not (simulation_manager.cell_occupied(cell))
 
+
 func place_block(cell: Vector2i) -> bool:
 	if not gui.toolbox.has_remaining():
 		return false
@@ -296,6 +312,7 @@ func place_block(cell: Vector2i) -> bool:
 	level_data.process_block_place(cell, existing_atlas_coords, gui.toolbox.get_selected_stack())
 
 	return true
+
 
 func delete_block(cell: Vector2i) -> bool:
 	var atlas_coords = user_layer.get_cell_atlas_coords(cell)
@@ -345,7 +362,8 @@ func get_cells_intersecting_select_rect() -> Array[Vector2i]:
 		if selection_layer.select_rect.intersects(cell_rect):
 			intersect_cells.push_back(cell)
 	return intersect_cells
-	
+
+
 func undo() -> void:
 	if not editable or selection_layer.dragging_cells:
 		return

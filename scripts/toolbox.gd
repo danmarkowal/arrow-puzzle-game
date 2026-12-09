@@ -30,6 +30,7 @@ var reset_speed: float = 2.0
 @export var buttons_parent: HBoxContainer
 @export var help_container: PanelContainer
 
+
 func init(p_item_stacks: Array[ItemStack]) -> void:
 	if len(p_item_stacks) > 9:
 		push_error("Can only have up to 9 item stacks per level")
@@ -72,7 +73,7 @@ func init(p_item_stacks: Array[ItemStack]) -> void:
 		hide()
 	else:
 		show()
-		
+
 
 func _process(_delta: float) -> void:
 	var hovered = buttons_container.get_global_rect().has_point(
@@ -85,12 +86,14 @@ func reset() -> void:
 	for i in len(item_stacks):
 		remaining[i] = item_stacks[i].count
 		buttons[i].display_count(remaining[i])
-		
+
+
 func get_num_used_blocks() -> int:
 	var sum: int = 0
 	for i in len(item_stacks):
 		sum += item_stacks[i].count - remaining[i]
 	return sum
+
 
 func get_buttons() -> Array[Button]:
 	return buttons
@@ -123,7 +126,7 @@ func change_count(index: int, delta: int) -> void:
 		return
 	remaining[index] += delta
 	buttons[index].display_count(remaining[index])
-	
+
 
 func change_block_count(block: BlockResource, data: ItemStackData, delta: int) -> void:
 	# Find the index of the item stack of this block
@@ -162,7 +165,7 @@ func deselect() -> void:
 		buttons[selected_stack_index].button_pressed = false
 	selected_stack_index = -1
 
-	
+
 func rotate_block(direction: int) -> void:
 	if not is_stack_selected() or not get_selected_block().rotatable:
 		return

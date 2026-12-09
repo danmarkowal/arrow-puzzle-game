@@ -17,6 +17,7 @@ var arrows: Array[Arrow] = []
 @export var arrow_layer: TileMapLayer
 @export var disabled_layer: TileMapLayer
 
+
 func load_layer(src_layer: TileMapLayer) -> void:
 	for cell in src_layer.get_used_cells():
 		var atlas_coords: Vector2i = src_layer.get_cell_atlas_coords(cell)
@@ -30,7 +31,7 @@ func load_layer(src_layer: TileMapLayer) -> void:
 		if block.has_flags(BlockResource.TypeFlagBits.INTERACTABLE):
 			interactable_layer.set_cell(cell, 0, block.atlas_coords, block_rotation)
 		display_layer.set_cell(cell, 0, block.atlas_coords, block_rotation)
-	
+
 
 # Aftr loading the user tiles in, we need to disable the blocks they wanted disabled.
 func disable_disabled_blocks() -> void:
@@ -82,9 +83,11 @@ func process_step() -> void:
 	if arrows.is_empty():
 		all_arrows_dead.emit()
 
+
 func on_load_from_scene() -> void:
 	arrows.clear()
 	clear_layers()
+
 
 func clear_layers() -> void:
 	# Logical layers
@@ -95,6 +98,8 @@ func clear_layers() -> void:
 	display_layer.clear()
 	arrow_layer.clear()
 	disabled_layer.clear()
+
+
 # Applies tile effects to the given arrows. Obstacle tiles are only queued in
 # `destroyed` so that several arrows hitting the same obstacle on one tick all die.
 # Returns the spawned children (cell -> Arrow) from splitters.
@@ -145,6 +150,7 @@ func plan_move(arrow: Arrow) -> void:
 	var target = arrow.look(Constants.FORWARD)
 	arrow.next_position = target if is_free(arrow, Constants.FORWARD) else arrow.position
 
+
 # Desired facing is a relative direction
 func is_free(arrow: Arrow, relative_dir: int, spawned: bool = false) -> bool:
 	var cell := arrow.look(relative_dir)
@@ -163,6 +169,7 @@ func is_free(arrow: Arrow, relative_dir: int, spawned: bool = false) -> bool:
 		Constants.EMPTY:
 			return true
 	return false
+
 
 # Arrows sharing a tile collide. Head-on pairs (opposite facings) fight, and the
 # stronger survives with the difference. Any arrows still sharing the tile after
@@ -249,6 +256,7 @@ func split_arrow(arrow: Arrow, spawn: Dictionary) -> void:
 			spawn[pos] = child
 	kill_arrow(arrow)
 
+
 func kill_arrow(arrow: Arrow) -> void:
 	arrow.alive = false
 	arrows.erase(arrow)
@@ -322,6 +330,7 @@ func teleport_arrow(arrow: Arrow, spawn: Dictionary) -> void:
 
 		kill_arrow(arrow)
 
+
 func queue_wall_breaks(p_arrows: Array[Arrow], destroyed: Array[Vector2i]) -> void:
 	for arrow in p_arrows:
 		if not arrow.alive:
@@ -337,10 +346,11 @@ func drop_spawns_into_fired_splitters(spawn: Dictionary, chain_fired: Dictionary
 				and interactable_layer.get_cell_atlas_coords(cell) == Constants.SPLITTER:
 			spawn.erase(cell)
 
+
 func cell_occupied(cell:Vector2i) -> bool:
 	# Player cannot place blocks in occupied cells
 	# Doesn't check the user layer - players CAN overwrite their own blocks to replace them.
-	var layers = [interactable_layer, obstacle_layer, arrow_layer]
+	var layers = [interactable_layer, obstacle_layer, arrow_layer, disabled_layer]
 	for layer in layers:
 		if layer.get_cell_atlas_coords(cell) != Constants.EMPTY:
 			return true
@@ -388,6 +398,7 @@ func handle_trigger_interaction(arrow: Arrow, cell_type:Vector2i) -> void:
 		else:
 			flip_lever(trigger_position)
 
+
 # If in disabled layer, enable (move back to obstacle or interactable based on cell type)
 # If in enabled layer, disable (move to disabled layer)
 func toggle_block(cell:Vector2i) -> void:
@@ -397,7 +408,11 @@ func toggle_block(cell:Vector2i) -> void:
 	else:
 		disable_block(cell)
 
+
 func enable_block(cell: Vector2i) -> void:
+	if cell not in disabled_layer.get_used_cells():
+		return
+
 	# If cell is disabled, we can fetch its atlas coords from disabled_layer
 	var cell_type: Vector2i = disabled_layer.get_cell_atlas_coords(cell)
 	var block_resource: BlockResource = BLOCK_REGISTRY._atlas_lookup[cell_type]
@@ -414,6 +429,9 @@ func enable_block(cell: Vector2i) -> void:
 		Helpers.copy_cell(cell, disabled_layer, obstacle_layer)
 	if is_interactable:
 		Helpers.copy_cell(cell, disabled_layer, interactable_layer)	
+	
+	Helpers.copy_cell(cell, disabled_layer, display_layer)	
+
 
 	# If the wall "pops in" over an arrow, we kill the arrow
 	for arrow in arrows:
@@ -423,12 +441,15 @@ func enable_block(cell: Vector2i) -> void:
 	# Delete from disabled layer
 	disabled_layer.erase_cell(cell)
 
+
 func disable_block(cell: Vector2i) -> void:
 	var cell_type: Vector2i
 	if cell in interactable_layer.get_used_cells():
 		cell_type = interactable_layer.get_cell_atlas_coords(cell)
 	elif cell in obstacle_layer.get_used_cells():
 		cell_type = obstacle_layer.get_cell_atlas_coords(cell)
+	else:
+		return
 
 	var block_resource: BlockResource = BLOCK_REGISTRY._atlas_lookup[cell_type]
 

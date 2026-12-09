@@ -1,6 +1,11 @@
 extends Node
 class_name LevelData
 
+enum UPDATE {
+	PLACE,
+	REMOVE
+}
+
 # Persisted to disk and loaded into the maze controller
 @export var level_cell_data: Dictionary[Vector2i, BlockData]
 
@@ -13,6 +18,7 @@ var initial_level_data: Dictionary[Vector2i, BlockData]
 @export var level_annotations: LevelAnnotations
 
 @onready var build_manager := $"../BuildManager"
+
 
 func init_level_data(level:Level) -> void:
 	# Load cell data from level
@@ -120,12 +126,6 @@ func get_stack_data_at(cell:Vector2i) -> ItemStackData:
 	if cell in level_cell_data and level_cell_data[cell].interaction_tag != -1:
 		stack_data = ItemStackData.new(get_tag_at(cell))
 	return stack_data
-
-
-enum UPDATE {
-	PLACE,
-	REMOVE
-}
 
 
 func process_block_place(cell:Vector2i, old_block_type:Vector2i, selected_stack:ItemStack) -> void:

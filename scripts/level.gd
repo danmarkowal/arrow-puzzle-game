@@ -8,6 +8,7 @@ class_name Level
 @export var dev_only: bool = false
 @export var control_hints: GUI.HINT_TYPES = GUI.HINT_TYPES.NONE
 
+
 func init() -> void:
 	for stack in item_stacks:
 		if not stack.block.placeable:

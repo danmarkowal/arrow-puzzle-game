@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://0ewl726g1xvs"]
+
+[ext_resource type="Script" uid="uid://c4kh3k8q72uo8" path="res://scripts/control_item.gd" id="1_qsdrb"]
+[ext_resource type="PackedScene" uid="uid://i70n8d85k7w5" path="res://scenes/control_button.tscn" id="2_2yw83"]
+[ext_resource type="Script" uid="uid://d3yb1bujxtt0q" path="res://scripts/bind_button.gd" id="3_0pm05"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_pj3q8"]
+load_path = "res://.godot/imported/cells.png-5063d6a1bcf2391560f5420d654cbf33.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2yw83"]
+atlas = SubResource("CompressedTexture2D_pj3q8")
+region = Rect2(96, 64, 32, 32)
+
+[node name="ControlItem" type="PanelContainer" unique_id=1689701749]
+offset_right = 117.0
+offset_bottom = 40.0
+theme_type_variation = &"FlatPanel"
+script = ExtResource("1_qsdrb")
+
+[node name="Row" type="HBoxContainer" parent="." unique_id=616170102]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ControlName" type="RichTextLabel" parent="Row" unique_id=48126091]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 32
+text = "Clear"
+fit_content = true
+autowrap_mode = 0
+vertical_alignment = 1
+
+[node name="Spacer" type="Control" parent="Row" unique_id=1049385061]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ResetButton" parent="Row" unique_id=1290280745 instance=ExtResource("2_2yw83")]
+layout_mode = 2
+tooltip_text = "Reset"
+text = ""
+icon = SubResource("AtlasTexture_2yw83")
+
+[node name="BindButton" parent="Row" unique_id=319756618 instance=ExtResource("2_2yw83")]
+custom_minimum_size = Vector2(200, 32)
+layout_mode = 2
+tooltip_text = "Press to bind action to another key..."
+text = "Unbound"
+script = ExtResource("3_0pm05")
