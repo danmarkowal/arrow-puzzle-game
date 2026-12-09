@@ -7,8 +7,10 @@ signal confirmed
 func _on_yes_pressed() -> void:
 	confirmed.emit()
 
+
 func _on_no_pressed() -> void:
 	closed.emit()
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("PauseMenuToggle"):

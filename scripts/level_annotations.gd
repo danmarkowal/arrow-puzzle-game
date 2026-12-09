@@ -15,13 +15,14 @@ var tile_set_atlas: TileSetAtlasSource = CELLS_TILE_SET.get_source(0)
 var portal_texture := tile_set_atlas.get_tile_texture_region(Constants.TELEPORTER)
 var in_dev: bool
 
+
 func _draw() -> void:
 	var layer := get_parent() as TileMapLayer
 	if layer == null:
 		return
 	annotate_cells(layer)
 
-	
+
 # Draw tag annotations on cells whose tag is not default (-1)
 func annotate_cells(layer: TileMapLayer) -> void:
 	for coords in cell_data:
@@ -51,7 +52,7 @@ func annotate_cells(layer: TileMapLayer) -> void:
 		var y_pos = center[1] + (0.5 * Constants.CELL_SIZE)
 		draw_string(ANNOTATION_FONT, Vector2(x_pos, y_pos), str(data.interaction_tag), HORIZONTAL_ALIGNMENT_CENTER, Constants.CELL_SIZE, ANNOTATION_SIZE, Color.WHITE)
 
-	
+
 func update_level_annotations(level_data: LevelData) -> void:
 	cell_data = level_data.level_cell_data
 	queue_redraw()

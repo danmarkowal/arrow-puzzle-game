@@ -39,6 +39,7 @@ enum ActionType {
 	ENABLE_BLOCK
 }
 
+
 func on_load_from_scene() -> void:
 	editable = true
 	snap_back_selected_cells()
@@ -46,9 +47,11 @@ func on_load_from_scene() -> void:
 	build_area_layer.visible = true
 	user_layer.visible = true
 
+
 func initialise(p_gui: GUI, p_camera: InputCam):
 	gui = p_gui
 	camera = p_camera
+
 
 func _process(_delta: float) -> void:
 	if in_main_menu:
@@ -130,10 +133,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("UndoChange"):
 		undo()
 
+
 func play() -> void:
 	editable = false
 	build_area_layer.visible = false
 	user_layer.visible = false
+
 
 func clear() -> void:
 	# Can't clear or nothing to clear 
@@ -145,11 +150,13 @@ func clear() -> void:
 	gui.toolbox.reset()
 	sfx_player.play_sound(SfxPlayer.SoundType.UI, CLEAR_SOUND)
 
+
 func toggle_linking_mode() -> void:
 	linking_mode = not linking_mode
 	gui.toolbox.deselect()
 	gui.toolbox.visible = not linking_mode
 	print("Toggled Linking Mode to: ", linking_mode)
+
 
 func process_mouse_edit() -> void:
 	gui.mouse_behavior_recursive = \
@@ -187,6 +194,7 @@ func process_mouse_edit() -> void:
 			disable_block_at(cell)
 		ActionType.ENABLE_BLOCK:
 			enable_block_at(cell)
+
 
 func process_selected_blocks() -> void:
 	if Input.is_action_just_pressed("SelectBlocks"):
@@ -276,6 +284,7 @@ func can_place_block(cell: Vector2i):
 	# Players can't place blocks on cells occupied by simulation layers (obstacle, interactable, arrow)
 	return not (simulation_manager.cell_occupied(cell))
 
+
 func place_block(cell: Vector2i) -> bool:
 	if not gui.toolbox.has_remaining():
 		return false
@@ -299,6 +308,7 @@ func place_block(cell: Vector2i) -> bool:
 	level_data.process_block_place(cell, existing_atlas_coords, gui.toolbox.get_selected_stack())
 
 	return true
+
 
 func delete_block(cell: Vector2i) -> bool:
 	var atlas_coords = user_layer.get_cell_atlas_coords(cell)
@@ -348,7 +358,8 @@ func get_cells_intersecting_select_rect() -> Array[Vector2i]:
 		if selection_layer.select_rect.intersects(cell_rect):
 			intersect_cells.push_back(cell)
 	return intersect_cells
-	
+
+
 func undo() -> void:
 	if not editable or selection_layer.dragging_cells:
 		return

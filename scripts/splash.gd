@@ -11,14 +11,14 @@ var skip_tip_anim_t := 0.0
 func _ready() -> void:
 	$SkipTip/AnimationPlayer.play("slide_in")
 	next_screen()
-	
-	
+
+
 func _process(delta: float) -> void:
 	# Bounce the skip tip
 	if not $SkipTip/AnimationPlayer.is_playing():
 		$SkipTip.offset_transform_position.y = -skip_tip_bounce_amplitude * abs(sin(2.0 * PI * skip_tip_bounce_speed * skip_tip_anim_t))
 		skip_tip_anim_t += delta
-	
+
 
 func next_screen() -> void:
 	# Load main menu if all splashes have been shown
@@ -38,8 +38,8 @@ func next_screen() -> void:
 
 func _on_splash_timer_timeout() -> void:
 	next_screen()
-	
-	
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if (event is InputEventKey or event is InputEventMouseButton) and event.is_pressed():
 		next_screen()

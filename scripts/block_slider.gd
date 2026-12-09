@@ -68,7 +68,7 @@ func _refresh_blocks():
 	var remainder = (t * max_num_blocks) - num_blocks
 	if remainder >= 0.5:
 		block_layer.set_cell(Vector2i(num_blocks, 0), 0, Constants.BREAKABLE_WALL)
-		
+
 
 func _refesh_ghost_blocks(hover_t: float):
 	ghost_block_layer.clear()
@@ -83,13 +83,13 @@ func _refesh_ghost_blocks(hover_t: float):
 	var remainder = (hover_t * max_num_blocks) - num_ghost_blocks
 	if remainder >= 0.5:
 		ghost_block_layer.set_cell(Vector2i(num_ghost_blocks, 0), 0, Constants.BREAKABLE_WALL)
-	
-	
+
+
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton \
 	and event.button_index == MouseButton.MOUSE_BUTTON_LEFT:
 		is_dragging = event.is_pressed()
-		
+
 
 func _play_sound(increased: bool) -> void:
 	var stream: AudioStream

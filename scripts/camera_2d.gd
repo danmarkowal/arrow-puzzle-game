@@ -15,8 +15,10 @@ var max_margin: Vector2
 var scroll_length := 0.0
 var level_zoom := 1.0
 
+
 func _ready() -> void:
 	reset_zoom()
+
 
 func _process(delta: float) -> void:
 	if not in_main_menu:
@@ -36,13 +38,15 @@ func _process(delta: float) -> void:
 			change_zoom(zoom_increment)
 		elif Input.is_action_just_pressed("CameraZoomOutKeyboard"):
 			change_zoom(-zoom_increment)
-	
+
+
 func _input(event: InputEvent) -> void:
 	if not in_main_menu:
 		if event.is_action("CameraZoomInScroll"):
 			change_zoom(zoom_increment)
 		elif event.is_action("CameraZoomOutScroll"):
 			change_zoom(-zoom_increment)
+
 
 func set_camera(used_rect: Rect2) -> void:
 	last_mouse_pos = get_local_mouse_position()
@@ -78,14 +82,17 @@ func set_camera(used_rect: Rect2) -> void:
 	reset_zoom()
 	if in_main_menu:
 		global_position.x -= 210 / zoom.x
-	
+
+
 func reset_zoom() -> void:
 	zoom = clamp_zoom(Vector2(level_zoom, level_zoom))
+
 
 func clamp_zoom(z: Vector2) -> Vector2:
 	var max_zoom_vec = Vector2(max_zoom, max_zoom)
 	var min_zoom_vec = Vector2(min_zoom, min_zoom)
 	return z.clamp(min_zoom_vec, max_zoom_vec)
+
 
 func change_zoom(delta: float) -> void:
 	var mouse_pos = get_global_mouse_position()
@@ -96,6 +103,7 @@ func change_zoom(delta: float) -> void:
 
 	position = mouse_pos + (position - mouse_pos) * (old_zoom.x / new_zoom.x)
 	zoom = new_zoom
+
 
 func is_dragging() -> bool:
 	return (Input.is_action_pressed("CameraDragKeyboard") \

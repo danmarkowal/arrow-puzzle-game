@@ -39,8 +39,8 @@ func _ready() -> void:
 	next_button.pressed.connect(func(): change_page(+1))
 	
 	change_page(0)
-	
-	
+
+
 # Displays 15 levels per page
 func change_page(delta: int) -> void:
 	var last_page = max(0, ceili(float(grid.get_child_count()) / levels_per_page) - 1)
