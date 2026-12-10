@@ -30,6 +30,7 @@ metadata/_edit_lock_ = true
 layout_mode = 1
 offset_right = 100.0
 offset_bottom = 84.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
 metadata/_edit_lock_ = true
 
 [node name="Block" type="TextureRect" parent="PanelContainer" unique_id=1105967831]

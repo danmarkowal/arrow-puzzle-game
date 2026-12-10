@@ -30,6 +30,7 @@ metadata/_edit_lock_ = true
 layout_mode = 0
 offset_right = 108.0
 offset_bottom = 84.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
 
 [node name="Block" type="TextureRect" parent="PanelContainer" unique_id=1706178909]
 modulate = Color(1, 0.8745098, 0.5019608, 1)
