@@ -50,7 +50,6 @@ func can_place_tag(cell: Vector2i) -> bool:
 	# Cell must have a block in it, i.e, cannot be blank.
 	# Can be in user layer or disabled.
 
-	# Cell is not used
 	if not (build_manager.user_has_block_at(cell)):
 		push_error("Error: Tried to place tag at ", cell, ", which is not in the user layer.")
 		return false	
