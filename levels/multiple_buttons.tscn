@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://df2kty5rxjw78"]
 
+[ext_resource type="Script" uid="uid://dfis2ih8ddkha" path="res://resources/definitions/level_metadata.gd" id="1_lvlmeta"]
 [ext_resource type="Script" uid="uid://cloq8scl3f845" path="res://scripts/game/level.gd" id="1_wumn7"]
 [ext_resource type="Script" uid="uid://cqxsxq4qspe8r" path="res://resources/definitions/item_stack.gd" id="2_lc2uf"]
 [ext_resource type="Resource" uid="uid://c7r6b7fjt6ty1" path="res://resources/blocks/teleporter.tres" id="3_n54qt"]
@@ -9,7 +10,6 @@
 [ext_resource type="TileSet" uid="uid://c20lnfwn5h4dj" path="res://resources/build_area_tile_set.tres" id="6_lc2uf"]
 [ext_resource type="PackedScene" uid="uid://bbxpxfyfyekmx" path="res://scenes/game/level_data.tscn" id="7_7c2u4"]
 [ext_resource type="Script" uid="uid://dr1rxp8pig17i" path="res://resources/definitions/block_data.gd" id="8_ab3si"]
-[ext_resource type="Script" uid="uid://dfis2ih8ddkha" path="res://resources/definitions/level_metadata.gd" id="1_lvlmeta"]
 
 [sub_resource type="Resource" id="Resource_ida2n"]
 script = ExtResource("4_lc2uf")
@@ -28,6 +28,11 @@ script = ExtResource("2_lc2uf")
 block = ExtResource("4_p46b5")
 count = 2
 metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
+
+[sub_resource type="Resource" id="Resource_lvlmeta1"]
+script = ExtResource("1_lvlmeta")
+item_stacks = Array[ExtResource("2_lc2uf")]([SubResource("Resource_sx3uo"), SubResource("Resource_i1isw")])
+metadata/_custom_type_script = "uid://dfis2ih8ddkha"
 
 [sub_resource type="Resource" id="Resource_8ccqk"]
 script = ExtResource("8_ab3si")
@@ -59,17 +64,12 @@ script = ExtResource("8_ab3si")
 cell_type_id = Vector2i(2, 1)
 interaction_tag = 2
 
-[sub_resource type="Resource" id="Resource_lvlmeta1"]
-script = ExtResource("1_lvlmeta")
-item_stacks = Array[ExtResource("2_lc2uf")]([SubResource("Resource_sx3uo"), SubResource("Resource_i1isw")])
-metadata/_custom_type_script = "uid://dfis2ih8ddkha"
-
 [node name="Level" type="Node2D" unique_id=973170473]
 script = ExtResource("1_wumn7")
 metadata = SubResource("Resource_lvlmeta1")
 
 [node name="BuildAreaLayer" type="TileMapLayer" parent="." unique_id=1283605932]
-tile_map_data = PackedByteArray("AAD9/wsAAAAEAAAAAAD+/wsAAAAEAAAAAAD//wsAAAAEAAAAAAAAAAsAAAAEAAAAAAABAAsAAAAEAAAAAAABAAAAAAAEAAAAAAD9/wAAAAAEAAAAAAD+/wAAAAAEAAAAAAD//wAAAAAEAAAAAAAAAAAAAAAEAAAAAAAAAAEAAAAEAAAAAAAAAAIAAAAEAAAAAAAAAAMAAAAEAAAAAAAAAAQAAAAEAAAAAAAAAAUAAAAEAAAAAAAAAAYAAAAEAAAAAAAAAAcAAAAEAAAAAAD//wQAAAAEAAAAAAD//wMAAAAEAAAAAAD//wIAAAAEAAAAAAD+/wEAAAAEAAAAAAD9/wEAAAAEAAAAAAD9/wIAAAAEAAAAAAD9/wMAAAAEAAAAAAD9/wQAAAAEAAAAAAD9/wUAAAAEAAAAAAD9/wYAAAAEAAAAAAD9/wcAAAAEAAAAAAD9/wgAAAAEAAAAAAD9/wkAAAAEAAAAAAD9/woAAAAEAAAAAAD+/woAAAAEAAAAAAD//woAAAAEAAAAAAAAAAoAAAAEAAAAAAABAAoAAAAEAAAAAAABAAkAAAAEAAAAAAAAAAkAAAAEAAAAAAD//wkAAAAEAAAAAAD+/wkAAAAEAAAAAAD+/wgAAAAEAAAAAAD+/wcAAAAEAAAAAAD+/wYAAAAEAAAAAAD+/wUAAAAEAAAAAAD+/wQAAAAEAAAAAAD+/wMAAAAEAAAAAAD+/wIAAAAEAAAAAAD//wEAAAAEAAAAAAD//wcAAAAEAAAAAAD//wYAAAAEAAAAAAD//wUAAAAEAAAAAAABAAcAAAAEAAAAAAABAAYAAAAEAAAAAAABAAUAAAAEAAAAAAABAAQAAAAEAAAAAAABAAMAAAAEAAAAAAABAAIAAAAEAAAAAAABAAEAAAAEAAAAAAABAAgAAAAEAAAAAAAAAAgAAAAEAAAAAAD//wgAAAAEAAAAAAA=")
+tile_map_data = PackedByteArray("AAD9/wsAAAAEAAAAAAD+/wsAAAAEAAAAAAD//wsAAAAEAAAAAAAAAAsAAAAEAAAAAAABAAsAAAAEAAAAAAAAAAEAAAAEAAAAAAAAAAIAAAAEAAAAAAAAAAMAAAAEAAAAAAAAAAQAAAAEAAAAAAAAAAUAAAAEAAAAAAAAAAYAAAAEAAAAAAAAAAcAAAAEAAAAAAD//wQAAAAEAAAAAAD//wMAAAAEAAAAAAD//wIAAAAEAAAAAAD+/wEAAAAEAAAAAAD9/wEAAAAEAAAAAAD9/wIAAAAEAAAAAAD9/wMAAAAEAAAAAAD9/wQAAAAEAAAAAAD9/wUAAAAEAAAAAAD9/wYAAAAEAAAAAAD9/wcAAAAEAAAAAAD9/wgAAAAEAAAAAAD9/wkAAAAEAAAAAAD9/woAAAAEAAAAAAD+/woAAAAEAAAAAAD//woAAAAEAAAAAAAAAAoAAAAEAAAAAAABAAoAAAAEAAAAAAABAAkAAAAEAAAAAAAAAAkAAAAEAAAAAAD//wkAAAAEAAAAAAD+/wkAAAAEAAAAAAD+/wgAAAAEAAAAAAD+/wcAAAAEAAAAAAD+/wYAAAAEAAAAAAD+/wUAAAAEAAAAAAD+/wQAAAAEAAAAAAD+/wMAAAAEAAAAAAD+/wIAAAAEAAAAAAD//wEAAAAEAAAAAAD//wcAAAAEAAAAAAD//wYAAAAEAAAAAAD//wUAAAAEAAAAAAABAAcAAAAEAAAAAAABAAYAAAAEAAAAAAABAAUAAAAEAAAAAAABAAQAAAAEAAAAAAABAAMAAAAEAAAAAAABAAIAAAAEAAAAAAABAAEAAAAEAAAAAAABAAgAAAAEAAAAAAAAAAgAAAAEAAAAAAD//wgAAAAEAAAAAAA=")
 tile_set = ExtResource("6_lc2uf")
 
 [node name="LevelLayer" type="TileMapLayer" parent="." unique_id=1886682121]
