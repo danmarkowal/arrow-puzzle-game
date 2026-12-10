@@ -4,9 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://gx8yy30vr5sa" path="res://scenes/ui/components/juicy_button.tscn" id="2_2ckv8"]
 [ext_resource type="Texture2D" uid="uid://k1ig2iy4lp3" path="res://textures/credits_background.jpeg" id="3_ti5xr"]
 
-[sub_resource type="CanvasTexture" id="CanvasTexture_rjmx1"]
-diffuse_texture = ExtResource("3_ti5xr")
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2ckv8"]
 bg_color = Color(0.35, 0.35, 0.35, 1)
 border_width_left = 4
@@ -75,85 +72,47 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_type_variation = &"UiModal"
 
-[node name="BackgroundImage" type="TextureRect" parent="PanelContainer" unique_id=1358845097]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer" unique_id=1489814797]
 layout_mode = 2
-texture = SubResource("CanvasTexture_rjmx1")
+
+[node name="BackgroundImage" type="TextureRect" parent="PanelContainer/HBoxContainer" unique_id=1847203561]
+custom_minimum_size = Vector2(410, 410)
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("3_ti5xr")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Title" type="Label" parent="." unique_id=293270435]
-layout_mode = 0
-offset_left = 271.0
-offset_top = 39.0
-offset_right = 916.0
-offset_bottom = 87.0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 5
+[node name="Label" type="Label" parent="PanelContainer/HBoxContainer" unique_id=561136518]
+layout_mode = 2
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 48
+text = "Seif Ali Esmael
+Daniel Kowalczyk
+Andrii Halchuk
+Taiyo Brown"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1302094697]
+layout_mode = 2
+theme_override_constants/separation = 140
+alignment = 1
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer" unique_id=430031875]
+layout_mode = 2
+size_flags_vertical = 2
+theme_override_constants/outline_size = 7
 theme_override_font_sizes/font_size = 48
 text = "This game was developed by:"
 horizontal_alignment = 1
 
-[node name="Name" type="Label" parent="." unique_id=1936901431]
-layout_mode = 0
-offset_left = 67.0
-offset_top = 177.0
-offset_right = 712.0
-offset_bottom = 225.0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 5
-theme_override_font_sizes/font_size = 40
-text = "Taiyo Brown"
-horizontal_alignment = 1
-
-[node name="Name2" type="Label" parent="." unique_id=1964276377]
-layout_mode = 0
-offset_left = 425.0
-offset_top = 170.0
-offset_right = 1070.0
-offset_bottom = 218.0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 5
-theme_override_font_sizes/font_size = 40
-text = "Seif Ali Esmael"
-horizontal_alignment = 1
-
-[node name="Name3" type="Label" parent="." unique_id=931043400]
-layout_mode = 0
-offset_left = 246.0
-offset_top = 127.0
-offset_right = 891.0
-offset_bottom = 175.0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 5
-theme_override_font_sizes/font_size = 40
-text = "Andrii Halchuk"
-horizontal_alignment = 1
-
-[node name="Name4" type="Label" parent="." unique_id=83414875]
-layout_mode = 0
-offset_left = 243.0
-offset_top = 464.0
-offset_right = 888.0
-offset_bottom = 512.0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 5
-theme_override_font_sizes/font_size = 40
-text = "Daniel Kowalczyk"
-horizontal_alignment = 1
-
-[node name="Back" parent="." unique_id=1290810490 instance=ExtResource("2_2ckv8")]
+[node name="Back" parent="PanelContainer/VBoxContainer" unique_id=1290810490 instance=ExtResource("2_2ckv8")]
 custom_minimum_size = Vector2(200, 50)
 custom_maximum_size = Vector2(200, -1)
-layout_mode = 0
-offset_left = 465.0
-offset_top = 530.0
-offset_right = 665.0
-offset_bottom = 590.0
+layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 52
@@ -164,4 +123,4 @@ text = "Back"
 icon = null
 icon_alignment = 1
 
-[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/Back" to="." method="_on_back_pressed"]
