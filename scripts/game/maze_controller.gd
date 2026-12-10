@@ -103,6 +103,10 @@ func update_level(offset: int) -> void:
 	if next_level_index >= num_of_levels:
 		pause()
 		return
+	if level_list.is_dev_level(next_level_index) and not Constants.DEVELOPER_MODE:
+		# Level we want to go to is a dev level and not in dev mode, skip over it.
+		update_level(offset + 1 if offset > 0 else offset - 1)
+		return
 	current_level += offset
 	restart(true)
 
