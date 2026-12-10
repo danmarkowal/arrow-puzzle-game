@@ -88,7 +88,7 @@ stretch_mode = 5
 
 [node name="Label" type="Label" parent="PanelContainer/HBoxContainer" unique_id=561136518]
 layout_mode = 2
-theme_override_constants/outline_size = 7
+theme_override_constants/outline_size = 0
 theme_override_font_sizes/font_size = 48
 text = "Seif Ali Esmael
 Daniel Kowalczyk
@@ -104,7 +104,7 @@ alignment = 1
 [node name="Label" type="Label" parent="PanelContainer/VBoxContainer" unique_id=430031875]
 layout_mode = 2
 size_flags_vertical = 2
-theme_override_constants/outline_size = 7
+theme_override_constants/outline_size = 0
 theme_override_font_sizes/font_size = 48
 text = "This game was developed by:"
 horizontal_alignment = 1
