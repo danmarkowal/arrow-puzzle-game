@@ -38,7 +38,7 @@ content_margin_top = 4.0
 content_margin_right = 4.0
 content_margin_bottom = 4.0
 
-[node name="ControlBar" type="VBoxContainer" unique_id=1412192764 node_paths=PackedStringArray("link_mode_button", "buttons_container", "panel_container", "help_container")]
+[node name="ControlBar" type="VBoxContainer" unique_id=1412192764 node_paths=PackedStringArray("link_mode_button", "restart_button", "buttons_container", "panel_container", "help_container")]
 offset_right = 172.0
 offset_bottom = 92.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
@@ -46,6 +46,7 @@ script = ExtResource("1_8o75f")
 default_panel_style = ExtResource("2_8bwto")
 highlighted_panel_style = ExtResource("2_glv4h")
 link_mode_button = NodePath("ControlButtonsPanel/ControlButtonsContainer/LinkModeButton")
+restart_button = NodePath("ControlButtonsPanel/ControlButtonsContainer/RestartButton")
 buttons_container = NodePath("ControlButtonsPanel/ControlButtonsContainer")
 panel_container = NodePath("ControlButtonsPanel")
 help_container = NodePath("HelpContainer")

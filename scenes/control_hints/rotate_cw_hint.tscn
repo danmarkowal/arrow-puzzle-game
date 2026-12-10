@@ -35,16 +35,16 @@ layout_mode = 0
 offset_left = -15.0
 offset_top = 36.0
 offset_right = 122.0
-offset_bottom = 90.0
-text = "Select block and rotate it before placing:"
+offset_bottom = 52.0
+text = "Rotate block:"
 horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=594315184]
 layout_mode = 0
-offset_top = 104.0
+offset_top = 64.0
 offset_right = 105.0
-offset_bottom = 144.0
+offset_bottom = 104.0
 
 [node name="RKeyContainer" type="HBoxContainer" parent="PanelContainer" unique_id=1172187607]
 layout_mode = 2

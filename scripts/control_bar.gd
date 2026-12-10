@@ -19,11 +19,13 @@ var breathe_time: float = 0.0
 var is_resetting: bool = false
 
 var reset_speed: float = 2.0
+var restart_tween: Tween
 
 @export var default_panel_style: StyleBoxFlat
 @export var highlighted_panel_style: StyleBoxFlat
 
 @export var link_mode_button: Button
+@export var restart_button: Button
 @export var buttons_container: HBoxContainer
 @export var panel_container: PanelContainer
 @export var help_container: PanelContainer
@@ -71,6 +73,20 @@ func update_tag_display(new_tag: int):
 	
 	var tag_display: Button = link_mode_button.get_node("TagDisplay")
 	tag_display.set_text("Current Tag: " + str(current_tag))
+
+
+func glow_restart(play_glow: bool) -> void:
+	if restart_tween:
+		restart_tween.kill()
+	restart_button.scale = Vector2.ONE
+	restart_button.modulate = Color.WHITE
+	if not play_glow:
+		return
+	restart_button.pivot_offset_ratio = Vector2(0.5, 0)
+	restart_button.modulate = Color("ffdf80")
+	restart_tween = create_tween().set_loops()
+	restart_tween.tween_property(restart_button, "scale", Vector2(1.3, 1.3), 1).set_trans(Tween.TRANS_SINE)
+	restart_tween.tween_property(restart_button, "scale", Vector2.ONE, 1).set_trans(Tween.TRANS_SINE)
 
 
 func _process(_delta: float) -> void:

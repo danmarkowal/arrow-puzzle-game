@@ -117,6 +117,8 @@ func _on_goal_reached() -> void:
 
 func _on_all_arrows_dead() -> void:
 	game_over = true
+	if gui and not in_main_menu:
+		gui.control_bar.glow_restart(true)
 
 
 # Called when the node enters the scene tree for the first time
@@ -251,6 +253,8 @@ func initialise_game_state() -> void:
 	goal_reached = false
 	game_over = false
 	steps = 0
+	if gui:
+		gui.control_bar.glow_restart(false)
 	pause()
 
 
