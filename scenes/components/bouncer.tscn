@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://nrhlacncghha"]
+
+[ext_resource type="Script" uid="uid://cx5nnr4whov6f" path="res://scripts/components/bouncer.gd" id="1_r1l68"]
+
+[node name="Bouncer" type="Node" unique_id=2063746431]
+script = ExtResource("1_r1l68")
+bpm = 30.0
+max_scale = 1.05

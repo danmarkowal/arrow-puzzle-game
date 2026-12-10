@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BlockResource" format=3 uid="uid://bejnnuq8a10l2"]
+
+[ext_resource type="Script" uid="uid://co5pjp1s1d23k" path="res://resources/block_resource.gd" id="1_y8ckv"]
+
+[resource]
+script = ExtResource("1_y8ckv")
+atlas_coords = Vector2i(2, 6)
+name = "Lever"
+flags = 2
+metadata/_custom_type_script = "uid://co5pjp1s1d23k"
