@@ -39,4 +39,4 @@ const RIGHT = 1
 const BACK = 2
 const LEFT = 3
 
-const PORTAL_COLOURS: Array[Color] = [Color8(255, 255, 255), Color8(54, 179, 255), Color8(42, 255, 68), Color8(255, 26, 54)]
+const PORTAL_COLOURS: Array[Color] = [Color8(255, 255, 255), Color8(54, 179, 255), Color8(42, 255, 68), Color8(255, 26, 54), Color8(255, 85, 255), Color8(255, 123, 0), Color8(167,154, 249), Color8(254, 252, 78), Color8(0,157,181), Color8(272, 100, 100), Color8(255, 255, 255)]
