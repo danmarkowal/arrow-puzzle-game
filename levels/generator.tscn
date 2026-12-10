@@ -1,12 +1,12 @@
 [gd_scene format=4 uid="uid://dt2rislccubnt"]
 
 [ext_resource type="TileSet" uid="uid://8caent6sdiiw" path="res://resources/maze_tile_set.tres" id="1_hldmh"]
-[ext_resource type="Texture2D" uid="uid://glti0m8xgc0v" path="res://textures/cells.png" id="1_s4mq8"]
 [ext_resource type="Script" uid="uid://cloq8scl3f845" path="res://scripts/game/level.gd" id="2_gew73"]
 [ext_resource type="Script" uid="uid://cqxsxq4qspe8r" path="res://resources/definitions/item_stack.gd" id="2_i5uwj"]
 [ext_resource type="Resource" uid="uid://b4bi5okr0k5db" path="res://resources/blocks/splitter.tres" id="3_i5uwj"]
 [ext_resource type="PackedScene" uid="uid://bbxpxfyfyekmx" path="res://scenes/game/level_data.tscn" id="4_nunhx"]
 [ext_resource type="Resource" uid="uid://668ilnuo8dvi" path="res://resources/blocks/placeable_wall.tres" id="4_uwapk"]
+[ext_resource type="TileSet" uid="uid://c20lnfwn5h4dj" path="res://resources/build_area_tile_set.tres" id="5_i5uwj"]
 
 [sub_resource type="Resource" id="Resource_55eyg"]
 script = ExtResource("2_i5uwj")
@@ -20,23 +20,13 @@ block = ExtResource("3_i5uwj")
 count = 1
 metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_t0qhu"]
-texture = ExtResource("1_s4mq8")
-texture_region_size = Vector2i(32, 32)
-4:0/0 = 0
-4:0/0/modulate = Color(0.5, 1, 0.5, 0.24705882)
-
-[sub_resource type="TileSet" id="TileSet_t6q73"]
-tile_size = Vector2i(32, 32)
-sources/1 = SubResource("TileSetAtlasSource_t0qhu")
-
 [node name="Level" type="Node2D" unique_id=1456383948]
 script = ExtResource("2_gew73")
 item_stacks = Array[ExtResource("2_i5uwj")]([SubResource("Resource_55eyg"), SubResource("Resource_mr5e2")])
 
 [node name="BuildAreaLayer" type="TileMapLayer" parent="." unique_id=1787083623]
-tile_map_data = PackedByteArray("AAACAAAAAQAEAAAAAAACAAEAAQAEAAAAAAADAAEAAQAEAAAAAAAEAAEAAQAEAAAAAAAEAAAAAQAEAAAAAAADAAAAAQAEAAAAAAACAAIAAQAEAAAAAAADAAIAAQAEAAAAAAAEAAIAAQAEAAAAAAAFAAAAAQAEAAAAAAAFAAEAAQAEAAAAAAAFAAIAAQAEAAAAAAAFAAMAAQAEAAAAAAAEAAMAAQAEAAAAAAADAAMAAQAEAAAAAAACAAMAAQAEAAAAAAABAAMAAQAEAAAAAAABAAIAAQAEAAAAAAABAAEAAQAEAAAAAAABAAAAAQAEAAAAAAABAP//AQAEAAAAAAACAP//AQAEAAAAAAADAP//AQAEAAAAAAAEAP//AQAEAAAAAAAFAP//AQAEAAAAAAAGAP//AQAEAAAAAAAGAAAAAQAEAAAAAAAGAAEAAQAEAAAAAAAGAAIAAQAEAAAAAAAGAAMAAQAEAAAAAAAGAAQAAQAEAAAAAAAFAAQAAQAEAAAAAAAEAAQAAQAEAAAAAAADAAQAAQAEAAAAAAACAAQAAQAEAAAAAAABAAQAAQAEAAAAAAAAAAQAAQAEAAAAAAAAAAMAAQAEAAAAAAAAAAIAAQAEAAAAAAAAAAEAAQAEAAAAAAAAAAAAAQAEAAAAAAAAAP//AQAEAAAAAAAAAP7/AQAEAAAAAAABAP7/AQAEAAAAAAACAP7/AQAEAAAAAAADAP7/AQAEAAAAAAAEAP7/AQAEAAAAAAAFAP7/AQAEAAAAAAAGAP7/AQAEAAAAAAA=")
-tile_set = SubResource("TileSet_t6q73")
+tile_map_data = PackedByteArray("AAACAAAAAAAEAAAAAAACAAEAAAAEAAAAAAADAAEAAAAEAAAAAAAEAAEAAAAEAAAAAAAEAAAAAAAEAAAAAAADAAAAAAAEAAAAAAACAAIAAAAEAAAAAAADAAIAAAAEAAAAAAAEAAIAAAAEAAAAAAAFAAAAAAAEAAAAAAAFAAEAAAAEAAAAAAAFAAIAAAAEAAAAAAAFAAMAAAAEAAAAAAAEAAMAAAAEAAAAAAADAAMAAAAEAAAAAAACAAMAAAAEAAAAAAABAAMAAAAEAAAAAAABAAIAAAAEAAAAAAABAAEAAAAEAAAAAAABAAAAAAAEAAAAAAABAP//AAAEAAAAAAACAP//AAAEAAAAAAADAP//AAAEAAAAAAAEAP//AAAEAAAAAAAFAP//AAAEAAAAAAAGAP//AAAEAAAAAAAGAAAAAAAEAAAAAAAGAAEAAAAEAAAAAAAGAAIAAAAEAAAAAAAGAAMAAAAEAAAAAAAGAAQAAAAEAAAAAAAFAAQAAAAEAAAAAAAEAAQAAAAEAAAAAAADAAQAAAAEAAAAAAACAAQAAAAEAAAAAAABAAQAAAAEAAAAAAAAAAQAAAAEAAAAAAAAAAMAAAAEAAAAAAAAAAIAAAAEAAAAAAAAAAEAAAAEAAAAAAAAAAAAAAAEAAAAAAAAAP//AAAEAAAAAAAAAP7/AAAEAAAAAAABAP7/AAAEAAAAAAACAP7/AAAEAAAAAAADAP7/AAAEAAAAAAAEAP7/AAAEAAAAAAAFAP7/AAAEAAAAAAAGAP7/AAAEAAAAAAA=")
+tile_set = ExtResource("5_i5uwj")
 
 [node name="LevelLayer" type="TileMapLayer" parent="." unique_id=1886682121]
 texture_filter = 1

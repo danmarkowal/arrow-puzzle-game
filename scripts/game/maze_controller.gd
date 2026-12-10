@@ -236,7 +236,13 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 		edit_instance.init()
 		imported_build_area = edit_instance.get_node("BuildAreaLayer")
 		imported_level_data = edit_instance.get_node("LevelLayer/LevelData")
+
+		level_saver.editing_existing = true
 		level_saver.save_stacks = edit_instance.item_stacks
+	
+	else:
+		level_saver.editing_existing = false
+		level_saver.save_stacks = []
 
 	add_tiles(imported_level_layer)
 

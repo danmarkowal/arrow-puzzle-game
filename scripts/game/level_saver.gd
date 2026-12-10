@@ -2,9 +2,12 @@ extends Node
 class_name LevelSaver
 
 const TEMPLATE_LEVEL: PackedScene = preload("res://levels/template.tscn")
+const BUILD_AREA_TILESET: TileSet = preload("res://resources/build_area_tile_set.tres")
 
 @export var build_manager: BuildManager
-@export var save_stacks: Array[ItemStack]
+
+var editing_existing: bool
+var save_stacks: Array[ItemStack]
 
 
 func save_current_level(level_data:LevelData) -> void:
@@ -24,10 +27,18 @@ func save_current_level(level_data:LevelData) -> void:
 
 	# Copy tile data
 	template_level_layer.tile_map_data = layer_to_save.tile_map_data
+	
+	# If editing an existing level, copy over its build area layer as well so it's preserved
+	if editing_existing:
+		var template_build_area: TileMapLayer = template_level.get_node("BuildAreaLayer")
+		# Make sure its using the right tile set
+		template_build_area.tile_set = BUILD_AREA_TILESET
+
+		template_build_area.tile_map_data = build_manager.build_area_layer.tile_map_data
 
 	# Copy level data
 	template_level_data.level_cell_data = cell_data.duplicate(true)
-	if save_stacks:
+	if editing_existing and save_stacks:
 		template_level.item_stacks = save_stacks.duplicate(true)
 
 	# Scene that the layer will be saved into
