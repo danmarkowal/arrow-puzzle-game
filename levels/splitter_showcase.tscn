@@ -4,6 +4,7 @@
 
 [node name="Level" unique_id=973170473 instance=ExtResource("1_t8yox")]
 notes = "Here we introduce the player to the splitter block, starting off simple by showing them how the splitter splits an arrow (spawns arrows on all empty adjacent spaces, except for the one the arrow came from)."
+is_tutorial = true
 
 [node name="LevelLayer" parent="." index="1" unique_id=1886682121]
 tile_map_data = PackedByteArray("AAAAAP3/AAABAAEAAAD///X/AAACAAAAAAD///b/AAACAAAAAAAAAPX/AAACAAAAAAAAAPb/AAABAAIAAAABAPX/AAACAAAAAAABAPb/AAACAAAAAAAAAAQAAAAAAAAAAAA=")

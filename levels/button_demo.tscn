@@ -28,6 +28,7 @@ interaction_tag = 2
 
 [node name="Level" type="Node2D" unique_id=973170473]
 script = ExtResource("1_q5x0d")
+is_tutorial = true
 
 [node name="BuildAreaLayer" type="TileMapLayer" parent="." unique_id=1283605932]
 tile_set = SubResource("TileSet_foxie")

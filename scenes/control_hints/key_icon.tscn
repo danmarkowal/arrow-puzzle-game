@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://b2wlism0uesjk"]
+
+[ext_resource type="Texture2D" uid="uid://glti0m8xgc0v" path="res://textures/cells.png" id="1_68ae0"]
+[ext_resource type="Script" uid="uid://cffy7lcwxd3g0" path="res://scripts/key_icon.gd" id="2_i0ja1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ntegx"]
+atlas = ExtResource("1_68ae0")
+region = Rect2(0, 160, 32, 32)
+
+[node name="KeyIcon" type="NinePatchRect" unique_id=1174200632]
+offset_left = 26.0
+offset_top = 8.0
+offset_right = 72.0
+offset_bottom = 35.0
+texture = SubResource("AtlasTexture_ntegx")
+region_rect = Rect2(2, 2, 28, 28)
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+script = ExtResource("2_i0ja1")
+
+[node name="Label" type="Label" parent="." unique_id=1604136385]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -11.5
+offset_top = -8.0
+offset_right = 11.5
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+vertical_alignment = 1
