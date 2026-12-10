@@ -1,5 +1,7 @@
 extends Node
 class_name UIHints
+
+
 # For control hints
 var is_highlighted: bool = false
 var breathe_time: float = 0.0

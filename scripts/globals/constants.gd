@@ -2,7 +2,7 @@ extends Node
 
 
 # Developer mode
-static var DEVELOPER_MODE := OS.has_feature("editor")
+var DEVELOPER_MODE := OS.has_feature("editor")
 
 
 # Block IDs
@@ -13,7 +13,7 @@ const WALL = Vector2i(2, 0)
 const TELEPORTER = Vector2i(0, 1)
 const SPLITTER = Vector2i(1, 1)
 const BUTTON = Vector2i(2, 1)
-const LEVER = Vector2i(2,6)
+const LEVER = Vector2i(2, 6)
 const REWIND = Vector2i(0, 2)
 const GOAL = Vector2i(1, 2)
 const DEATH = Vector2i(1, 3)
