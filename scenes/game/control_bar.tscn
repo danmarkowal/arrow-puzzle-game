@@ -123,9 +123,12 @@ visible = false
 layout_mode = 2
 lines = Array[ExtResource("7_kma15")]([SubResource("Resource_4kylx"), SubResource("Resource_pjopm"), SubResource("Resource_kma15"), SubResource("Resource_7iy11")])
 
-[node name="UIHints" parent="." unique_id=1219351319 node_paths=PackedStringArray("panel_container", "hover_container") instance=ExtResource("7_ijuc3")]
-panel_container = NodePath("../ControlButtonsPanel")
-hover_container = NodePath("../ControlButtonsPanel/ControlButtonsContainer")
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1036528496]
+follow_viewport_enabled = true
+
+[node name="UIHints" parent="CanvasLayer" unique_id=1219351319 node_paths=PackedStringArray("panel_container", "hover_container") instance=ExtResource("7_ijuc3")]
+panel_container = NodePath("../../ControlButtonsPanel")
+hover_container = NodePath("../../ControlButtonsPanel/ControlButtonsContainer")
 main_hints = Dictionary[PackedScene, Vector2]({
 ExtResource("5_a76y2"): Vector2(0.8, 0.1),
 ExtResource("6_a76y2"): Vector2(0.76, 0.3)
