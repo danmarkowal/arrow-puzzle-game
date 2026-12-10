@@ -218,6 +218,7 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 		gui.trigger_control_hints(level)
 
 	curr_level_dev_only = level.dev_only
+	build_manager.curr_level_dev_only = curr_level_dev_only
 	level_data.level_annotations.in_dev = curr_level_dev_only
 
 	if (level.dev_only) and gui:

@@ -21,6 +21,8 @@ var editable: bool = true
 var gui: GUI
 var camera: InputCam
 
+var curr_level_dev_only: bool = false
+
 
 @onready var in_dev: bool = OS.is_debug_build()
 
@@ -296,7 +298,7 @@ func get_ghost_block(cell: Vector2i) -> Cell:
 
 func can_place_block(cell: Vector2i):
 	# Player can only place blocks in the buildable area
-	if cell not in build_area_layer.get_used_cells():
+	if (not curr_level_dev_only) and cell not in build_area_layer.get_used_cells():
 		return false
 
 	# Players can't place blocks on cells occupied by simulation layers (obstacle, interactable, arrow)
