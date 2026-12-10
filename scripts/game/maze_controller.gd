@@ -380,6 +380,9 @@ func _unhandled_input(event: InputEvent) -> void:
 func _open(packed_scene: PackedScene) -> Control:
 	build_manager.snap_back_selected_cells()
 	overlay = packed_scene.instantiate()
+	var pause_menu := overlay as PauseMenu
+	if pause_menu:
+		pause_menu.build_manager = build_manager
 	ui_layer.add_child(overlay)
 	overlay.closed.connect(_resume)
 	if should_pause:
