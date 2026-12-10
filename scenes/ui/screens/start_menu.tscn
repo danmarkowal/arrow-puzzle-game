@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bjci56gh7ug56" path="res://scripts/ui/screens/start_menu.gd" id="1_ouf4f"]
 [ext_resource type="PackedScene" uid="uid://nrhlacncghha" path="res://scenes/components/bouncer.tscn" id="3_3wb37"]
-[ext_resource type="PackedScene" uid="uid://cx4flba2t76wr" path="res://scenes/game/maze_controller.tscn" id="3_h61rw"]
+[ext_resource type="PackedScene" uid="uid://cx4flba2t76wr" path="res://scenes/game/game_controller.tscn" id="3_h61rw"]
 [ext_resource type="Script" uid="uid://bpxh8v7e5mlnv" path="res://scripts/game/camera_2d.gd" id="4_fcv5n"]
 [ext_resource type="Resource" uid="uid://ci2fb0n8koqy2" path="res://resources/main_menu_levels.tres" id="4_h61rw"]
 [ext_resource type="Theme" uid="uid://dodwsrkvt1rlu" path="res://resources/ui/menu_button_theme.tres" id="5_nxjfj"]
@@ -117,7 +117,7 @@ canvas_item_default_texture_filter = 0
 size = Vector2i(574, 648)
 render_target_update_mode = 4
 
-[node name="MazeController" parent="Content/SubViewportContainer/GameViewport" unique_id=1744428019 node_paths=PackedStringArray("camera") instance=ExtResource("3_h61rw")]
+[node name="GameController" parent="Content/SubViewportContainer/GameViewport" unique_id=1744428019 node_paths=PackedStringArray("camera") instance=ExtResource("3_h61rw")]
 level_list = ExtResource("4_h61rw")
 camera = NodePath("../Camera2D")
 in_main_menu = true

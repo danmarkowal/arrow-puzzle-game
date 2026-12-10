@@ -1,6 +1,9 @@
 extends Node2D
 class_name BuildManager
 
+signal link_tag_changed(new_tag: int)
+signal linking_mode_changed(enabled: bool)
+
 
 const BLOCK_REGISTRY: BlockRegistry = preload("res://resources/block_registry.tres")
 const MAZE_TILE_SET := preload("res://resources/maze_tile_set.tres") as TileSet
@@ -45,7 +48,11 @@ enum ActionType {
 }
 
 
-func on_load_from_scene() -> void:
+func on_load_from_scene(new_metadata: LevelMetadata) -> void:
+	link_tag_changed.emit(current_link_tag)
+	linking_mode = false
+	linking_mode_changed.emit(linking_mode)
+	curr_level_dev_only = new_metadata.dev_only
 	editable = true
 	snap_back_selected_cells()
 	
@@ -155,8 +162,7 @@ func clear() -> void:
 
 func toggle_linking_mode() -> void:
 	linking_mode = not linking_mode
-	gui.toolbox.deselect()
-	gui.toolbox.visible = not linking_mode
+	linking_mode_changed.emit(linking_mode)
 	print("Toggled Linking Mode to: ", linking_mode)
 
 
@@ -192,7 +198,7 @@ func process_mouse_edit() -> void:
 		ActionType.PLACE_TAG:
 			level_data.on_place_tag(cell, current_link_tag)
 		ActionType.CLEAR_TAG:
-			level_data.on_clear_tag(cell)
+			level_data.clear_tag(cell)
 		ActionType.DISABLE_BLOCK:
 			disable_block_at(cell)
 		ActionType.ENABLE_BLOCK:
@@ -367,8 +373,7 @@ func select_tag_from_keybind(event: InputEvent) -> void:
 	print("Selected tag: ", selected_tag)
 	current_link_tag = selected_tag
 
-	gui.control_bar.update_tag_display(selected_tag)
-
+	link_tag_changed.emit(current_link_tag)
 
 func get_cells_intersecting_select_rect() -> Array[Vector2i]:
 	var intersect_cells: Array[Vector2i]

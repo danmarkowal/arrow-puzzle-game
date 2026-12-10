@@ -2,7 +2,8 @@ extends Node
 
 
 # Developer mode
-var DEVELOPER_MODE := OS.has_feature("editor")
+# var DEVELOPER_MODE := OS.has_feature("editor")
+var DEVELOPER_MODE := true
 
 
 # Block IDs

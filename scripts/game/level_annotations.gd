@@ -5,6 +5,8 @@ class_name LevelAnnotations
 const CELLS_ATLAS := preload("res://resources/cells_atlas.tres") as AtlasTexture
 const CELLS_TILE_SET := preload("res://resources/maze_tile_set.tres") as TileSet
 
+@export var level_data: LevelData
+
 var cell_data: Dictionary[Vector2i, BlockData]
 
 var ANNOTATION_FONT: Font = ThemeDB.fallback_font
@@ -19,12 +21,18 @@ var portal_texture := tile_set_atlas.get_tile_texture_region(Constants.TELEPORTE
 var in_dev: bool
 var is_playing: bool = false
 
+func _ready() -> void:
+	# If this runs in the editor (cause of @tool) this will fail
+	if not Engine.is_editor_hint():
+		level_data.level_data_changed.connect(update_level_annotations)
+	
 
 func _draw() -> void:
 	var layer := get_parent() as TileMapLayer
 	if layer == null:
 		return
 	annotate_cells(layer)
+
 
 func set_playing(val: bool) -> void:
 	is_playing = val
@@ -62,6 +70,9 @@ func annotate_cells(layer: TileMapLayer) -> void:
 		draw_string_outline(ANNOTATION_FONT, Vector2(x_pos, y_pos), str(data.interaction_tag), HORIZONTAL_ALIGNMENT_CENTER, Constants.CELL_SIZE, ANNOTATION_SIZE, ANNOTATION_OUTLINE_SIZE, Color.BLACK)
 		draw_string(ANNOTATION_FONT, Vector2(x_pos, y_pos), str(data.interaction_tag), HORIZONTAL_ALIGNMENT_CENTER, Constants.CELL_SIZE, ANNOTATION_SIZE, Color.WHITE)
 
-func update_level_annotations(level_data: LevelData) -> void:
+func update_level_annotations() -> void:
 	cell_data = level_data.level_cell_data
 	queue_redraw()
+
+func update_dev_flag(new_metadata: LevelMetadata) -> void:
+	in_dev = new_metadata.dev_only

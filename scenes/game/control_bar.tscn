@@ -58,7 +58,7 @@ template = "%s to clear blocks"
 input_actions = Array[String](["Clear"])
 metadata/_custom_type_script = "uid://djwa8mibb7rbi"
 
-[node name="ControlBar" type="VBoxContainer" unique_id=1412192764 node_paths=PackedStringArray("link_mode_button", "restart_button", "buttons_container", "panel_container", "contextual_help")]
+[node name="ControlBar" type="VBoxContainer" unique_id=1412192764 node_paths=PackedStringArray("link_mode_button", "tag_display", "restart_button", "buttons_container", "panel_container", "contextual_help")]
 offset_right = 172.0
 offset_bottom = 92.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
@@ -66,6 +66,7 @@ script = ExtResource("1_8o75f")
 default_panel_style = ExtResource("2_8bwto")
 highlighted_panel_style = ExtResource("2_glv4h")
 link_mode_button = NodePath("ControlButtonsPanel/ControlButtonsContainer/LinkModeButton")
+tag_display = NodePath("ControlButtonsPanel/ControlButtonsContainer/LinkModeButton/TagDisplay")
 restart_button = NodePath("ControlButtonsPanel/ControlButtonsContainer/RestartButton")
 buttons_container = NodePath("ControlButtonsPanel/ControlButtonsContainer")
 panel_container = NodePath("ControlButtonsPanel")

@@ -1,12 +1,14 @@
 extends Node
 class_name LevelData
 
+signal level_data_changed
+
 enum UPDATE {
 	PLACE,
 	REMOVE
 }
 
-# Persisted to disk and loaded into the maze controller
+# Persisted to disk and loaded into the game controller
 @export var level_cell_data: Dictionary[Vector2i, BlockData]
 
 # In-game, the level can be modified by the user. 
@@ -14,35 +16,24 @@ enum UPDATE {
 # This gets setup by init_level_data so it can be restored at any point.
 var initial_level_data: Dictionary[Vector2i, BlockData]
 
-# Assigned in inspector
-@export var level_annotations: LevelAnnotations
-
 @onready var build_manager := $"../BuildManager"
 
 
 func init_level_data(saved_level_data: LevelData) -> void:
 	level_cell_data = saved_level_data.level_cell_data.duplicate(true)
 	initial_level_data = saved_level_data.level_cell_data.duplicate(true)
-
-	level_annotations.update_level_annotations(self)
-
+	level_data_changed.emit()
 
 func reset_level_data() -> void:
 	level_cell_data = initial_level_data.duplicate(true)
-	level_annotations.update_level_annotations(self)
+	level_data_changed.emit()
 
 
 # User tried to place a tag
 func on_place_tag(cell:Vector2i, tag:int) -> void:
 	if can_place_tag(cell) and place_tag(cell, tag):
 		print("Placed interaction tag ", tag, " onto cell at ", cell)
-		level_annotations.update_level_annotations(self)
-
-
-# User tried to clear a tag
-func on_clear_tag(cell:Vector2i) -> void:
-	clear_tag(cell)
-	level_annotations.update_level_annotations(self)
+		level_data_changed.emit()
 
 
 # Placing interaction tags - for the level creator right now
@@ -80,17 +71,15 @@ func place_tag(cell: Vector2i, tag:int) -> bool:
 
 func clear_tag(cell: Vector2i) -> void:
 	if (cell not in level_cell_data) or (level_cell_data[cell].interaction_tag == -1):
-		print("No tag to clear at ", cell)
 		return
 	
-	var currTag: int = level_cell_data[cell].interaction_tag
 	level_cell_data[cell].interaction_tag = -1
-	print("Cleared tag ", currTag, " from", cell)
+	level_data_changed.emit()
 
 
 func clear_data_at(cell:Vector2i) -> void:
 	level_cell_data.erase(cell)
-	level_annotations.update_level_annotations(self)
+	level_data_changed.emit()
 
 
 func get_tag_at(cell:Vector2i) -> int:
@@ -98,14 +87,6 @@ func get_tag_at(cell:Vector2i) -> int:
 		return -1
 	else:
 		return level_cell_data[cell].interaction_tag
-
-
-func get_linked_block_type_at(cell: Vector2i) -> Vector2i:
-	if cell not in level_cell_data:
-		push_error("Linked cell not in level data")
-		return Vector2.ZERO
-	else:
-		return level_cell_data[cell].links_to
 
 
 func get_block_data_at(cell:Vector2i) -> BlockData:
@@ -142,12 +123,12 @@ func process_block_place(cell:Vector2i, old_block_type:Vector2i, selected_stack:
 		var new_data := BlockData.new(selected_block_type, selected_tag)
 		level_cell_data[cell] = new_data
 
-	level_annotations.update_level_annotations(self)
+	level_data_changed.emit()
 
 
 func process_block_remove(cell:Vector2i) -> void:
 	level_cell_data.erase(cell)
-	level_annotations.update_level_annotations(self)
+	level_data_changed.emit()
 
 
 func process_block_move(cell_info:Cell, new_pos:Vector2i) -> void:
@@ -158,7 +139,7 @@ func process_block_move(cell_info:Cell, new_pos:Vector2i) -> void:
 	if cell_info.block_data:
 		level_cell_data[new_pos] = cell_info.block_data
 
-	level_annotations.update_level_annotations(self)
+	level_data_changed.emit()
 
 # Given a cell type, searches level data to find all blocks in the level with that cell type
 # Returns a list of cell positions that match
@@ -197,7 +178,7 @@ func disable_block_at(cell:Vector2i) -> void:
 		level_cell_data[cell] = new_data
 
 	level_cell_data[cell].disabled = true
-	level_annotations.update_level_annotations(self)
+	level_data_changed.emit()
 
 
 func enable_block_at(cell: Vector2i) -> void:
@@ -205,7 +186,7 @@ func enable_block_at(cell: Vector2i) -> void:
 		return
 
 	level_cell_data[cell].disabled = false
-	level_annotations.update_level_annotations(self)
+	level_data_changed.emit()
 
 
 func is_disabled(cell:Vector2i) -> bool:
@@ -213,3 +194,4 @@ func is_disabled(cell:Vector2i) -> bool:
 		return false
 	else:
 		return level_cell_data[cell].disabled
+	
