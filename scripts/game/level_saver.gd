@@ -4,6 +4,7 @@ class_name LevelSaver
 const TEMPLATE_LEVEL: PackedScene = preload("res://levels/template.tscn")
 
 @export var build_manager: BuildManager
+@export var save_stacks: Array[ItemStack]
 
 
 func save_current_level(level_data:LevelData) -> void:
@@ -26,6 +27,8 @@ func save_current_level(level_data:LevelData) -> void:
 
 	# Copy level data
 	template_level_data.level_cell_data = cell_data.duplicate(true)
+	if save_stacks:
+		template_level.item_stacks = save_stacks.duplicate(true)
 
 	# Scene that the layer will be saved into
 	var destination_scene = PackedScene.new()

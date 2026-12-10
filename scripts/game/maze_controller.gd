@@ -200,6 +200,7 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	level.init()
 	var imported_build_area = level.get_node("BuildAreaLayer")
 	var imported_level_layer = level.get_node("LevelLayer")
+	var imported_level_data = level.get_node("LevelLayer/LevelData")
 	is_level_tutorial = level.is_tutorial
 
 	initialise_game_state()
@@ -226,11 +227,24 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 		var tag_display: Button = gui.control_bar.link_mode_button.get_node("TagDisplay")
 		tag_display.set_text("Current Tag: " + str(build_manager.current_link_tag))
 
+
+	# For level creator, load its 'level to load in' for editing instead of the level creator itself.
+	var edit_instance: Level = null
+	if level.level_to_edit:
+		edit_instance = level.level_to_edit.instantiate()
+		edit_instance.init()
+		imported_build_area = edit_instance.get_node("BuildAreaLayer")
+		imported_level_data = edit_instance.get_node("LevelLayer/LevelData")
+		level_saver.save_stacks = edit_instance.item_stacks
+
 	add_tiles(imported_level_layer)
 
 	if first_load:
 		# Only clear the user layer if we are starting a fresh level
 		user_layer.clear()
+		if edit_instance:
+			var edit_level_layer: TileMapLayer = edit_instance.get_node("LevelLayer")
+			user_layer.tile_map_data = edit_level_layer.tile_map_data
 		build_area_layer.clear()
 		for cell in imported_build_area.get_used_cells():
 			build_area_layer.set_cell(cell, 0, Constants.BUILD_AREA)
@@ -240,12 +254,14 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 		# calculated
 		set_camera_position()
 
-		level_data.init_level_data(level)
+		level_data.init_level_data(imported_level_data)
 
 	simulation_manager.disable_disabled_blocks()
 	
 	# The instantiated scene is never added to the tree, so we free it
 	level.free()
+	if edit_instance:
+		edit_instance.free()
 
 	if gui and gui.stats:
 		gui.stats.set_steps(steps)
