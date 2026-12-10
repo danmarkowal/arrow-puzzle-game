@@ -72,6 +72,7 @@ func play() -> void:
 	playing = true
 	start_time = Time.get_ticks_usec()
 	sfx_player.play_sound(SfxPlayer.SoundType.UI, PLAY_SOUND)
+	level_data.level_annotations.set_playing(true)
 
 
 func pause() -> void:
@@ -91,6 +92,8 @@ func restart(first_load: bool) -> void:
 	load_level_from_scene(level_list.levels[current_level], first_load)
 	if not first_load:
 		sfx_player.play_sound(SfxPlayer.SoundType.UI, RESTART_SOUND)
+	
+	level_data.level_annotations.set_playing(false)
 
 
 func update_level(offset: int) -> void:

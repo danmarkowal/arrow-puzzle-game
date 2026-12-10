@@ -24,6 +24,7 @@ var reset_speed: float = 2.0
 var restart_tween: Tween
 
 
+
 @export var default_panel_style: StyleBoxFlat
 @export var highlighted_panel_style: StyleBoxFlat
 
