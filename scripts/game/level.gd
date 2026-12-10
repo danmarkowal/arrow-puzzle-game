@@ -8,7 +8,7 @@ class_name Level
 @export var dev_only: bool = false
 @export var control_hints: GUI.HINT_TYPES = GUI.HINT_TYPES.NONE
 
-@export var load_level: PackedScene = null
+@export var level_to_edit: PackedScene = null
 
 func init() -> void:
 	for stack in item_stacks:
