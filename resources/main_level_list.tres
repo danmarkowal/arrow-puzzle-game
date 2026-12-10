@@ -30,8 +30,6 @@
 [ext_resource type="PackedScene" uid="uid://3mks6yrdf1co" path="res://levels/main_menu_levels/portal_showcase.tscn" id="25_ida2n"]
 [ext_resource type="PackedScene" uid="uid://ckl7y0tdvpsd3" path="res://levels/blinking_blocks.tscn" id="26_mb5e4"]
 [ext_resource type="PackedScene" uid="uid://c4gk1dlg5y36l" path="res://levels/beat_the_river.tscn" id="27_u8bbt"]
-[ext_resource type="PackedScene" uid="uid://bbehertc78urj" path="res://levels/delay.tscn" id="28_b1wo3"]
-[ext_resource type="PackedScene" uid="uid://bow5ve8lk4e6o" path="res://levels/roblox_jailbreak.tscn" id="29_mb5e4"]
 
 [resource]
 script = ExtResource("24_u7rwi")
