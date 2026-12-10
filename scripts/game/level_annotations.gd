@@ -17,7 +17,7 @@ const LINK_OVERLAY_ALPHA: float = 0.25
 
 # Get portal texture from atlas
 var tile_set_atlas: TileSetAtlasSource = CELLS_TILE_SET.get_source(0)
-var portal_texture := tile_set_atlas.get_tile_texture_region(Constants.TELEPORTER)
+var portal_texture := tile_set_atlas.get_tile_texture_region(Constants.PORTAL)
 var in_dev: bool
 var is_playing: bool = false
 
@@ -48,7 +48,7 @@ func annotate_cells(layer: TileMapLayer) -> void:
 		var center: Vector2 = layer.map_to_local(coords)
 
 		# For portals, color their colour
-		if data.cell_type_id == Constants.TELEPORTER:
+		if data.cell_type_id == Constants.PORTAL:
 			# Takes in a rectangular region, so we have to make the bounds from the center
 			var bound:Vector2 = (Vector2.ONE * Constants.CELL_SIZE / 2)
 			var top_left_corner: Vector2 = Vector2(center[0] - (bound[0]), center[1] - bound[1])

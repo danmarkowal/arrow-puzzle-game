@@ -20,7 +20,7 @@ func _ready() -> void:
 	var data := src.get_tile_data(item_stack.block.atlas_coords, 0)
 	var color := data.modulate
 
-	if item_stack.block.atlas_coords == Constants.TELEPORTER:
+	if item_stack.block.atlas_coords == Constants.PORTAL:
 		# For portals, their colour depends on their interaction tag.
 		
 		# We take the max of 0 and the tag since unlinked blocks have tag -1, and portal_colors[-1] will just go to the last colour.

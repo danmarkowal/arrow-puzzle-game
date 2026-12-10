@@ -124,7 +124,7 @@ func process_interactions(p_arrows: Array[Arrow], is_chain: bool, chain_fired: D
 			# Whether breakable walls should be destroyed is checked in queue wall breaks
 			Constants.BREAKABLE_WALL, Constants.DESTROYER:
 				kill_arrow(arrow)
-			Constants.TELEPORTER:
+			Constants.PORTAL:
 				teleport_arrow(arrow, spawn)
 			Constants.GOAL:
 				goal_reached.emit()
@@ -230,7 +230,7 @@ func teleport_arrow(arrow: Arrow, spawn: Array[Arrow]) -> void:
 	var other_portal_coords = null
 
 	for key in cell_data.keys():
-		if cell_data[key].cell_type_id == Constants.TELEPORTER:
+		if cell_data[key].cell_type_id == Constants.PORTAL:
 			if cell_data[key].interaction_tag == tag and key != portal_coords:
 				# If other portal has already been found, then we have more than 2 portals on the same tag
 				if other_portal_coords != null:
@@ -271,7 +271,7 @@ func teleport_arrow(arrow: Arrow, spawn: Array[Arrow]) -> void:
 			output_block = exit_arrow.look(Constants.RIGHT)
 			output_facing = exit_arrow.relative_to_cardinal(Constants.RIGHT)
 		else:
-			# Teleporter is surrounded
+			# Portal is surrounded
 			can_teleport = false
 
 	if can_teleport:

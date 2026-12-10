@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cloq8scl3f845" path="res://scripts/game/level.gd" id="1_p23se"]
 [ext_resource type="Script" uid="uid://cqxsxq4qspe8r" path="res://resources/definitions/item_stack.gd" id="2_1la5e"]
-[ext_resource type="Resource" uid="uid://c7r6b7fjt6ty1" path="res://resources/blocks/teleporter.tres" id="3_u0s5c"]
+[ext_resource type="Resource" uid="uid://c7r6b7fjt6ty1" path="res://resources/blocks/portal.tres" id="3_u0s5c"]
 [ext_resource type="Script" uid="uid://cji7dync5cfox" path="res://resources/definitions/item_stack_data.gd" id="4_0gbik"]
 [ext_resource type="Resource" uid="uid://668ilnuo8dvi" path="res://resources/blocks/placeable_wall.tres" id="5_j3sqb"]
 [ext_resource type="Script" uid="uid://dfis2ih8ddkha" path="res://resources/definitions/level_metadata.gd" id="6_8ccqk"]

@@ -6,7 +6,7 @@
 [ext_resource type="Resource" uid="uid://b4bi5okr0k5db" path="res://resources/blocks/splitter.tres" id="4_fpkgs"]
 [ext_resource type="Resource" uid="uid://4jr35640yq51" path="res://resources/blocks/one_way_wall.tres" id="4_l1lit"]
 [ext_resource type="Resource" uid="uid://ec0gtnsgp1so" path="res://resources/blocks/arrow.tres" id="6_lo2tx"]
-[ext_resource type="Resource" uid="uid://c7r6b7fjt6ty1" path="res://resources/blocks/teleporter.tres" id="7_dycdj"]
+[ext_resource type="Resource" uid="uid://c7r6b7fjt6ty1" path="res://resources/blocks/portal.tres" id="7_dycdj"]
 [ext_resource type="Resource" uid="uid://dubxxabd65x6s" path="res://resources/blocks/wall.tres" id="8_fpkgs"]
 [ext_resource type="Resource" uid="uid://d0aqam2n1gjhn" path="res://resources/blocks/destroyer.tres" id="9_l1lit"]
 [ext_resource type="Resource" uid="uid://1281t43ynnkm" path="res://resources/blocks/goal.tres" id="10_lo2tx"]
