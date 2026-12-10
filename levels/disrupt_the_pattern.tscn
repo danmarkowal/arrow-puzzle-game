@@ -1,0 +1,40 @@
+[gd_scene format=4 uid="uid://m0mprkg6q04v"]
+
+[ext_resource type="Script" uid="uid://cloq8scl3f845" path="res://scripts/level.gd" id="1_x2lvc"]
+[ext_resource type="Texture2D" uid="uid://glti0m8xgc0v" path="res://textures/cells.png" id="2_52vnv"]
+[ext_resource type="Script" uid="uid://cqxsxq4qspe8r" path="res://resources/item_stack.gd" id="2_xuxay"]
+[ext_resource type="TileSet" uid="uid://8caent6sdiiw" path="res://resources/maze_tile_set.tres" id="3_ngqal"]
+[ext_resource type="Resource" uid="uid://ec0gtnsgp1so" path="res://resources/blocks/arrow.tres" id="3_xsfje"]
+[ext_resource type="PackedScene" uid="uid://bbxpxfyfyekmx" path="res://scenes/level_data.tscn" id="4_ctij0"]
+
+[sub_resource type="Resource" id="Resource_5pjn3"]
+script = ExtResource("2_xuxay")
+block = ExtResource("3_xsfje")
+count = 3
+metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6op4b"]
+texture = ExtResource("2_52vnv")
+texture_region_size = Vector2i(32, 32)
+4:0/0 = 0
+4:0/0/modulate = Color(0.5, 1, 0.5, 0.24705882)
+
+[sub_resource type="TileSet" id="TileSet_foxie"]
+tile_size = Vector2i(32, 32)
+sources/1 = SubResource("TileSetAtlasSource_6op4b")
+
+[node name="Level" type="Node2D" unique_id=973170473]
+script = ExtResource("1_x2lvc")
+item_stacks = Array[ExtResource("2_xuxay")]([SubResource("Resource_5pjn3")])
+
+[node name="BuildAreaLayer" type="TileMapLayer" parent="." unique_id=1283605932]
+tile_map_data = PackedByteArray("AAD9/wUAAQAEAAAAAAD+/wUAAQAEAAAAAAD//wUAAQAEAAAAAAAAAAUAAQAEAAAAAAABAAUAAQAEAAAAAAABAAYAAQAEAAAAAAABAAcAAQAEAAAAAAABAAgAAQAEAAAAAAAAAAgAAQAEAAAAAAD//wgAAQAEAAAAAAD+/wgAAQAEAAAAAAD9/wgAAQAEAAAAAAD9/wcAAQAEAAAAAAD9/wYAAQAEAAAAAAD+/wYAAQAEAAAAAAD//wYAAQAEAAAAAAAAAAYAAQAEAAAAAAAAAAcAAQAEAAAAAAD//wcAAQAEAAAAAAD+/wcAAQAEAAAAAAA=")
+tile_set = SubResource("TileSet_foxie")
+
+[node name="LevelLayer" type="TileMapLayer" parent="." unique_id=1886682121]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAD2//7/AAACAAAAAAD4//z/AAACAAAAAAD4//7/AAABAAEAAAD4//3/AAAAAAAAAgD3////AAACAAAAAAD3//3/AAACAAAAAAD4/wAAAAACAAAAAAD5//3/AAACAAAAAAAGAP3/AAACAAAAAAAHAP7/AAACAAAAAAAIAP//AAACAAAAAAAHAAAAAAACAAAAAAAGAAEAAAACAAAAAAAFAAAAAAACAAAAAAAGAP//AAABAAEAAAAGAAAAAAAAAAAAAAD///r/AAABAAIAAAA=")
+tile_set = ExtResource("3_ngqal")
+rendering_quadrant_size = 32
+
+[node name="LevelData" parent="LevelLayer" unique_id=1813487893 instance=ExtResource("4_ctij0")]

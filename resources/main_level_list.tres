@@ -24,9 +24,13 @@
 [ext_resource type="PackedScene" uid="uid://cber4rgqxth8v" path="res://levels/count_controlled_iteration.tscn" id="22_ida2n"]
 [ext_resource type="PackedScene" uid="uid://c0nyv3baw5ydb" path="res://levels/use_button_to_appear.tscn" id="23_ida2n"]
 [ext_resource type="Script" uid="uid://dklmnu6mnxuvf" path="res://resources/definitions/level_list.gd" id="24_u7rwi"]
+[ext_resource type="PackedScene" uid="uid://df2kty5rxjw78" path="res://levels/multiple_buttons.tscn" id="24_wl8bv"]
+[ext_resource type="PackedScene" uid="uid://m0mprkg6q04v" path="res://levels/disrupt_the_pattern.tscn" id="25_b1wo3"]
 [ext_resource type="PackedScene" uid="uid://3mks6yrdf1co" path="res://levels/main_menu_levels/portal_showcase.tscn" id="25_ida2n"]
+[ext_resource type="PackedScene" uid="uid://ckl7y0tdvpsd3" path="res://levels/blinking_blocks.tscn" id="26_mb5e4"]
+[ext_resource type="PackedScene" uid="uid://c4gk1dlg5y36l" path="res://levels/beat_the_river.tscn" id="27_u8bbt"]
 
 [resource]
 script = ExtResource("24_u7rwi")
-levels = Array[PackedScene]([ExtResource("1_qs11q"), ExtResource("2_fcvwk"), ExtResource("3_2rdup"), ExtResource("4_ibqut"), ExtResource("5_u7rwi"), ExtResource("4_yxkpx"), ExtResource("6_ulrhb"), ExtResource("5_fcvwk"), ExtResource("5_tolgq"), ExtResource("6_5o8pe"), ExtResource("7_yxkpx"), ExtResource("7_rq5tk"), ExtResource("8_3lelk"), ExtResource("10_2rdup"), ExtResource("14_rq5tk"), ExtResource("25_ida2n"), ExtResource("15_ulrhb"), ExtResource("14_u627g"), ExtResource("21_u7rwi"), ExtResource("22_i11a6"), ExtResource("23_ida2n"), ExtResource("22_ida2n"), ExtResource("20_8nokc"), ExtResource("18_u627g")])
+levels = Array[PackedScene]([ExtResource("1_qs11q"), ExtResource("2_fcvwk"), ExtResource("3_2rdup"), ExtResource("4_ibqut"), ExtResource("5_u7rwi"), ExtResource("4_yxkpx"), ExtResource("6_ulrhb"), ExtResource("5_fcvwk"), ExtResource("5_tolgq"), ExtResource("6_5o8pe"), ExtResource("7_yxkpx"), ExtResource("7_rq5tk"), ExtResource("8_3lelk"), ExtResource("10_2rdup"), ExtResource("14_rq5tk"), ExtResource("25_ida2n"), ExtResource("15_ulrhb"), ExtResource("14_u627g"), ExtResource("21_u7rwi"), ExtResource("22_i11a6"), ExtResource("23_ida2n"), ExtResource("20_8nokc"), ExtResource("18_u627g"), ExtResource("24_wl8bv"), ExtResource("25_b1wo3"), ExtResource("26_mb5e4"), ExtResource("24_wl8bv"), ExtResource("27_u8bbt")])
 metadata/_custom_type_script = "uid://dklmnu6mnxuvf"
