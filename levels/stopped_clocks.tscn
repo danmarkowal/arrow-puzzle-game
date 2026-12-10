@@ -3,13 +3,35 @@
 [ext_resource type="Script" uid="uid://cloq8scl3f845" path="res://scripts/game/level.gd" id="1_5d56u"]
 [ext_resource type="Script" uid="uid://cqxsxq4qspe8r" path="res://resources/definitions/item_stack.gd" id="2_03cvx"]
 [ext_resource type="Script" uid="uid://dfis2ih8ddkha" path="res://resources/definitions/level_metadata.gd" id="3_5dg72"]
+[ext_resource type="Script" uid="uid://cji7dync5cfox" path="res://resources/definitions/item_stack_data.gd" id="3_ol84c"]
 [ext_resource type="TileSet" uid="uid://8caent6sdiiw" path="res://resources/maze_tile_set.tres" id="4_o2vu0"]
 [ext_resource type="TileSet" uid="uid://c20lnfwn5h4dj" path="res://resources/build_area_tile_set.tres" id="5_96iao"]
 [ext_resource type="PackedScene" uid="uid://bbxpxfyfyekmx" path="res://scenes/game/level_data.tscn" id="6_9u0zx"]
 [ext_resource type="Script" uid="uid://dr1rxp8pig17i" path="res://resources/definitions/block_data.gd" id="7_2swnm"]
+[ext_resource type="Resource" uid="uid://b4bi5okr0k5db" path="res://resources/blocks/splitter.tres" id="8_l790j"]
+[ext_resource type="Resource" uid="uid://c7r6b7fjt6ty1" path="res://resources/blocks/teleporter.tres" id="9_a0det"]
+
+[sub_resource type="Resource" id="Resource_5ocy8"]
+script = ExtResource("3_ol84c")
+interaction_tag = 3
+metadata/_custom_type_script = "uid://cji7dync5cfox"
+
+[sub_resource type="Resource" id="Resource_ic8gp"]
+script = ExtResource("2_03cvx")
+block = ExtResource("9_a0det")
+count = 2
+data = SubResource("Resource_5ocy8")
+metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
+
+[sub_resource type="Resource" id="Resource_sva5w"]
+script = ExtResource("2_03cvx")
+block = ExtResource("8_l790j")
+count = 1
+metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
 
 [sub_resource type="Resource" id="Resource_dycdj"]
 script = ExtResource("3_5dg72")
+item_stacks = Array[ExtResource("2_03cvx")]([SubResource("Resource_ic8gp"), SubResource("Resource_sva5w")])
 notes = "The player must intefere with the \"clocks\" at the correct time to disable all the blocks blocking the path to the goal"
 metadata/_custom_type_script = "uid://dfis2ih8ddkha"
 
