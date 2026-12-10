@@ -1,0 +1,13 @@
+[gd_resource type="TileSet" format=3 uid="uid://c20lnfwn5h4dj"]
+
+[ext_resource type="Texture2D" uid="uid://glti0m8xgc0v" path="res://textures/cells.png" id="1_o44ym"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_q28i6"]
+texture = ExtResource("1_o44ym")
+texture_region_size = Vector2i(32, 32)
+4:0/0 = 0
+4:0/0/modulate = Color(0.5, 1, 0.5, 0.24705882)
+
+[resource]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_q28i6")
