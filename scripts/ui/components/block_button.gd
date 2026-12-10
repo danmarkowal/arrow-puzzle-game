@@ -27,11 +27,8 @@ func _ready() -> void:
 		# The only time when a stack can have unlinked blocks is the dev level creator since we'll be doing the linking ourselves	
 		color = Constants.PORTAL_COLOURS[max(0, item_stack.get_interaction_tag())]
 
-	# I don't know any other way of setting these all at once
-	add_theme_color_override("icon_normal_color", color)
-	add_theme_color_override("icon_hover_color", color)
-	add_theme_color_override("icon_pressed_color", color)
-	add_theme_color_override("icon_hover_pressed_color", color)
+	for key in ["icon_normal_color", "icon_hover_color","icon_pressed_color", "icon_hover_pressed_color"]:
+		add_theme_color_override(key, color)
 	
 	# Set icon texture
 	var icon_texture: AtlasTexture = CELLS_ATLAS.duplicate()
