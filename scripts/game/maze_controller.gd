@@ -237,7 +237,7 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 		imported_build_area = edit_instance.get_node("BuildAreaLayer")
 		imported_level_data = edit_instance.get_node("LevelLayer/LevelData")
 
-		level_saver.init(true, edit_instance.metadata)	
+		level_saver.init(true, edit_instance.metadata)
 	else:
 		level_saver.init(false, null)
 
