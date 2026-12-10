@@ -8,7 +8,7 @@ enum UPDATE {
 	REMOVE
 }
 
-# Persisted to disk and loaded into the maze controller
+# Persisted to disk and loaded into the game controller
 @export var level_cell_data: Dictionary[Vector2i, BlockData]
 
 # In-game, the level can be modified by the user. 

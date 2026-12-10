@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cx4flba2t76wr"]
 
-[ext_resource type="Script" uid="uid://biusobsai88wl" path="res://scripts/game/maze_controller.gd" id="1_q8g6s"]
+[ext_resource type="Script" uid="uid://biusobsai88wl" path="res://scripts/game/game_controller.gd" id="1_q8g6s"]
 [ext_resource type="Texture2D" uid="uid://glti0m8xgc0v" path="res://textures/cells.png" id="2_q8g6s"]
 [ext_resource type="TileSet" uid="uid://8caent6sdiiw" path="res://resources/maze_tile_set.tres" id="3_yohnu"]
 [ext_resource type="PackedScene" uid="uid://k4a7l1jfcc8s" path="res://scenes/game/level_annotations.tscn" id="4_ia5qq"]
@@ -21,7 +21,7 @@ texture_region_size = Vector2i(32, 32)
 tile_size = Vector2i(32, 32)
 sources/0 = SubResource("TileSetAtlasSource_q28i6")
 
-[node name="MazeController" type="Node2D" unique_id=1744428019 node_paths=PackedStringArray("obstacle_layer", "build_area_layer", "user_layer", "interactable_layer", "display_layer", "arrow_layer")]
+[node name="GameController" type="Node2D" unique_id=1744428019 node_paths=PackedStringArray("obstacle_layer", "build_area_layer", "user_layer", "interactable_layer", "display_layer", "arrow_layer")]
 script = ExtResource("1_q8g6s")
 obstacle_layer = NodePath("Layers/ObstacleLayer")
 build_area_layer = NodePath("Layers/BuildAreaLayer")

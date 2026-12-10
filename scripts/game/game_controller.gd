@@ -1,5 +1,5 @@
 extends Node2D
-class_name MazeController
+class_name GameController
 
 signal new_level_loaded(new_metadata: LevelMetadata)
 signal play_state_changed(is_playing: bool)
