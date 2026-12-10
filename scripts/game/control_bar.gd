@@ -13,7 +13,6 @@ signal toggle_linking_mode
 # White: Off, Green: On
 var interaction_colors: Array[Color] = [Color(223, 223, 223), Color(0, 223, 0)]
 var current_tag: int = -1
-var linking_mode: bool = false
 
 # For control hints
 var is_highlighted: bool = false
@@ -56,15 +55,13 @@ func _on_clear_button_pressed() -> void:
 
 func _on_link_mode_button_pressed() -> void:
 	toggle_linking_mode.emit()
+
+
+func update_linking_mode_display(enabled: bool) -> void:
 	# Feedback: Green when enabled, normal colour otherwise
-	if linking_mode: # On -> Off
-		link_mode_button.set("theme_override_colors/font_color", interaction_colors[0])
-		link_mode_button.set("theme_override_colors/font_hover_color", interaction_colors[0])
-		linking_mode = false
-	else: # Off -> On
-		link_mode_button.set("theme_override_colors/font_color", interaction_colors[1])
-		link_mode_button.set("theme_override_colors/font_hover_color", interaction_colors[1])
-		linking_mode = true
+	var colour: Color = interaction_colors[1] if enabled else interaction_colors[0]
+	link_mode_button.set("theme_override_colors/font_color", colour)
+	link_mode_button.set("theme_override_colors/font_hover_color", colour)
 
 
 func on_load_from_scene(new_metadata: LevelMetadata) -> void:

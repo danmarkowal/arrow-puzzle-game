@@ -2,6 +2,7 @@ extends Node2D
 class_name BuildManager
 
 signal link_tag_changed(new_tag: int)
+signal linking_mode_changed(enabled: bool)
 
 
 const BLOCK_REGISTRY: BlockRegistry = preload("res://resources/block_registry.tres")
@@ -49,6 +50,8 @@ enum ActionType {
 
 func on_load_from_scene(new_metadata: LevelMetadata) -> void:
 	link_tag_changed.emit(current_link_tag)
+	linking_mode = false
+	linking_mode_changed.emit(linking_mode)
 	curr_level_dev_only = new_metadata.dev_only
 	editable = true
 	snap_back_selected_cells()
@@ -159,8 +162,7 @@ func clear() -> void:
 
 func toggle_linking_mode() -> void:
 	linking_mode = not linking_mode
-	gui.toolbox.deselect()
-	gui.toolbox.visible = not linking_mode
+	linking_mode_changed.emit(linking_mode)
 	print("Toggled Linking Mode to: ", linking_mode)
 
 

@@ -167,6 +167,8 @@ func setup() -> void:
 	gui.pause_button.pressed.connect(_on_pause_pressed)
 
 	build_manager.link_tag_changed.connect(gui.control_bar.update_tag_display)
+	build_manager.linking_mode_changed.connect(gui.control_bar.update_linking_mode_display)
+	build_manager.linking_mode_changed.connect(gui.toolbox.on_linking_mode_changed)
 
 	universal_setup()
 	restart(true)
