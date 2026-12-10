@@ -1,6 +1,9 @@
 extends Node
 
 
+signal keybind_set(action: String)
+
+
 var config = ConfigFile.new()
 
 
@@ -10,7 +13,7 @@ const CONTROLS_SECTION = "controls"
 
 
 func _ready() -> void:
-	config.load(CONFIG_FILE_PATH)
+	load_config()
 	load_audio_settings()
 	load_keybinds()
 
@@ -57,6 +60,7 @@ func save_keybind(action: String, event: InputEvent) -> void:
 		return
 	config.set_value(CONTROLS_SECTION, action, event)
 	config.save(CONFIG_FILE_PATH)
+	keybind_set.emit(action)
 	
 
 func clear_keybind(action: String) -> void:
@@ -65,3 +69,4 @@ func clear_keybind(action: String) -> void:
 		return
 	config.erase_section_key(CONTROLS_SECTION, action)
 	config.save(CONFIG_FILE_PATH)
+	keybind_set.emit(action)

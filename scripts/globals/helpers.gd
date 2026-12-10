@@ -15,7 +15,7 @@ func get_event_text(event: InputEvent) -> String:
 			code = DisplayServer.keyboard_get_keycode_from_physical(event.physical_keycode)
 		if code == KEY_NONE:
 			return "Unbound"
-		return OS.get_keycode_string(code)
+		return _format_with_modifiers(event, OS.get_keycode_string(code))
 	if event is InputEventMouseButton:
 		return _get_mouse_button_text(event)
 	if event is InputEventMouseMotion:
@@ -50,6 +50,10 @@ func _get_mouse_button_text(event: InputEventMouseButton) -> String:
 	if event.double_click:
 		button_text = "Double %s" % button_text
 
+	return _format_with_modifiers(event, button_text)
+
+
+func _format_with_modifiers(event: InputEventWithModifiers, input_text: String) -> String:
 	var modifiers := PackedStringArray()
 	if event.command_or_control_autoremap:
 		modifiers.append("Command" if OS.get_name() == "macOS" else "Ctrl")
@@ -64,5 +68,5 @@ func _get_mouse_button_text(event: InputEventMouseButton) -> String:
 		modifiers.append("Alt")
 
 	if modifiers.is_empty():
-		return button_text
-	return "%s + %s" % [" + ".join(modifiers), button_text]
+		return input_text
+	return "%s + %s" % [" + ".join(modifiers), input_text]

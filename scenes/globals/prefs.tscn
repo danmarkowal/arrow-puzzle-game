@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dnpf1al43jmyw"]
+
+[ext_resource type="Script" uid="uid://da43sxjmh75h" path="res://scripts/globals/prefs.gd" id="1_06llt"]
+
+[node name="Prefs" type="Node" unique_id=1741272844]
+script = ExtResource("1_06llt")
