@@ -2,12 +2,12 @@
 
 [ext_resource type="Script" uid="uid://cloq8scl3f845" path="res://scripts/game/level.gd" id="1_52vnv"]
 [ext_resource type="Script" uid="uid://cqxsxq4qspe8r" path="res://resources/definitions/item_stack.gd" id="2_d40la"]
-[ext_resource type="Texture2D" uid="uid://glti0m8xgc0v" path="res://textures/cells.png" id="2_ngqal"]
 [ext_resource type="Resource" uid="uid://c7r6b7fjt6ty1" path="res://resources/blocks/teleporter.tres" id="3_be45u"]
 [ext_resource type="TileSet" uid="uid://8caent6sdiiw" path="res://resources/maze_tile_set.tres" id="3_ctij0"]
 [ext_resource type="PackedScene" uid="uid://bbxpxfyfyekmx" path="res://scenes/game/level_data.tscn" id="4_oekw4"]
 [ext_resource type="Script" uid="uid://cji7dync5cfox" path="res://resources/definitions/item_stack_data.gd" id="4_ppawr"]
 [ext_resource type="Resource" uid="uid://668ilnuo8dvi" path="res://resources/blocks/placeable_wall.tres" id="5_wqmj7"]
+[ext_resource type="TileSet" uid="uid://c20lnfwn5h4dj" path="res://resources/build_area_tile_set.tres" id="6_hmyfm"]
 [ext_resource type="Script" uid="uid://dr1rxp8pig17i" path="res://resources/definitions/block_data.gd" id="6_p23se"]
 
 [sub_resource type="Resource" id="Resource_rdcpb"]
@@ -27,16 +27,6 @@ script = ExtResource("2_d40la")
 block = ExtResource("5_wqmj7")
 count = 4
 metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6op4b"]
-texture = ExtResource("2_ngqal")
-texture_region_size = Vector2i(32, 32)
-4:0/0 = 0
-4:0/0/modulate = Color(0.5, 1, 0.5, 0.24705882)
-
-[sub_resource type="TileSet" id="TileSet_foxie"]
-tile_size = Vector2i(32, 32)
-sources/1 = SubResource("TileSetAtlasSource_6op4b")
 
 [sub_resource type="Resource" id="Resource_1la5e"]
 script = ExtResource("6_p23se")
@@ -112,8 +102,8 @@ script = ExtResource("1_52vnv")
 item_stacks = Array[ExtResource("2_d40la")]([SubResource("Resource_n54qt"), SubResource("Resource_kpg8p")])
 
 [node name="BuildAreaLayer" type="TileMapLayer" parent="." unique_id=1283605932]
-tile_map_data = PackedByteArray("AAD8//7/AQAEAAAAAAD8////AQAEAAAAAAD8/wAAAQAEAAAAAAD8/wEAAQAEAAAAAAD8/wIAAQAEAAAAAAD8/wMAAQAEAAAAAAD8/wQAAQAEAAAAAAD8/wUAAQAEAAAAAAD8/wYAAQAEAAAAAAD8/wcAAQAEAAAAAAD8/wgAAQAEAAAAAAD8/wkAAQAEAAAAAAD8/woAAQAEAAAAAAD+/woAAQAEAAAAAAD//woAAQAEAAAAAAD//wEAAQAEAAAAAAD//wAAAQAEAAAAAAD/////AQAEAAAAAAD///7/AQAEAAAAAAD+/wEAAQAEAAAAAAD9/wEAAQAEAAAAAAD9/wAAAQAEAAAAAAD9////AQAEAAAAAAD9//7/AQAEAAAAAAD+//7/AQAEAAAAAAD+////AQAEAAAAAAD+/wAAAQAEAAAAAAD+/wIAAQAEAAAAAAD9/wIAAQAEAAAAAAD//wIAAQAEAAAAAAD//wMAAQAEAAAAAAD//wQAAQAEAAAAAAD//wUAAQAEAAAAAAD//wYAAQAEAAAAAAD+/wUAAQAEAAAAAAD9/wUAAQAEAAAAAAD9/wQAAQAEAAAAAAD9/wMAAQAEAAAAAAD+/wMAAQAEAAAAAAD+/wQAAQAEAAAAAAD+/wYAAQAEAAAAAAD9/wYAAQAEAAAAAAD+/wcAAQAEAAAAAAD+/wgAAQAEAAAAAAD//wgAAQAEAAAAAAD//wcAAQAEAAAAAAD//wkAAQAEAAAAAAD7//7/AQAEAAAAAAD7////AQAEAAAAAAD7/wAAAQAEAAAAAAD7/wEAAQAEAAAAAAD7/wMAAQAEAAAAAAD7/wQAAQAEAAAAAAD7/wUAAQAEAAAAAAD7/wYAAQAEAAAAAAD7/wcAAQAEAAAAAAD7/wgAAQAEAAAAAAD7/wkAAQAEAAAAAAD7/woAAQAEAAAAAAD9/woAAQAEAAAAAAA=")
-tile_set = SubResource("TileSet_foxie")
+tile_map_data = PackedByteArray("AAD8//7/AAAEAAAAAAD8////AAAEAAAAAAD8/wAAAAAEAAAAAAD8/wEAAAAEAAAAAAD8/wIAAAAEAAAAAAD8/wMAAAAEAAAAAAD8/wQAAAAEAAAAAAD8/wUAAAAEAAAAAAD8/wYAAAAEAAAAAAD8/wcAAAAEAAAAAAD8/wgAAAAEAAAAAAD8/wkAAAAEAAAAAAD8/woAAAAEAAAAAAD+/woAAAAEAAAAAAD//woAAAAEAAAAAAD//wEAAAAEAAAAAAD//wAAAAAEAAAAAAD/////AAAEAAAAAAD///7/AAAEAAAAAAD+/wEAAAAEAAAAAAD9/wEAAAAEAAAAAAD9/wAAAAAEAAAAAAD9////AAAEAAAAAAD9//7/AAAEAAAAAAD+//7/AAAEAAAAAAD+////AAAEAAAAAAD+/wAAAAAEAAAAAAD+/wIAAAAEAAAAAAD9/wIAAAAEAAAAAAD//wIAAAAEAAAAAAD//wMAAAAEAAAAAAD//wQAAAAEAAAAAAD//wUAAAAEAAAAAAD//wYAAAAEAAAAAAD+/wUAAAAEAAAAAAD9/wUAAAAEAAAAAAD9/wQAAAAEAAAAAAD9/wMAAAAEAAAAAAD+/wMAAAAEAAAAAAD+/wQAAAAEAAAAAAD+/wYAAAAEAAAAAAD9/wYAAAAEAAAAAAD+/wcAAAAEAAAAAAD+/wgAAAAEAAAAAAD//wgAAAAEAAAAAAD//wcAAAAEAAAAAAD//wkAAAAEAAAAAAD7//7/AAAEAAAAAAD7////AAAEAAAAAAD7/wAAAAAEAAAAAAD7/wEAAAAEAAAAAAD7/wMAAAAEAAAAAAD7/wQAAAAEAAAAAAD7/wUAAAAEAAAAAAD7/wYAAAAEAAAAAAD7/wcAAAAEAAAAAAD7/wgAAAAEAAAAAAD7/wkAAAAEAAAAAAD7/woAAAAEAAAAAAD9/woAAAAEAAAAAAA=")
+tile_set = ExtResource("6_hmyfm")
 
 [node name="LevelLayer" type="TileMapLayer" parent="." unique_id=1886682121]
 texture_filter = 1

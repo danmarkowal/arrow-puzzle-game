@@ -1,20 +1,10 @@
 [gd_scene format=4 uid="uid://3mks6yrdf1co"]
 
 [ext_resource type="Script" uid="uid://cloq8scl3f845" path="res://scripts/game/level.gd" id="1_52vnv"]
-[ext_resource type="Texture2D" uid="uid://glti0m8xgc0v" path="res://textures/cells.png" id="2_ngqal"]
+[ext_resource type="TileSet" uid="uid://c20lnfwn5h4dj" path="res://resources/build_area_tile_set.tres" id="2_pm3df"]
 [ext_resource type="TileSet" uid="uid://8caent6sdiiw" path="res://resources/maze_tile_set.tres" id="3_ctij0"]
 [ext_resource type="PackedScene" uid="uid://bbxpxfyfyekmx" path="res://scenes/game/level_data.tscn" id="4_oekw4"]
 [ext_resource type="Script" uid="uid://dr1rxp8pig17i" path="res://resources/definitions/block_data.gd" id="6_p23se"]
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6op4b"]
-texture = ExtResource("2_ngqal")
-texture_region_size = Vector2i(32, 32)
-4:0/0 = 0
-4:0/0/modulate = Color(0.5, 1, 0.5, 0.24705882)
-
-[sub_resource type="TileSet" id="TileSet_foxie"]
-tile_size = Vector2i(32, 32)
-sources/1 = SubResource("TileSetAtlasSource_6op4b")
 
 [sub_resource type="Resource" id="Resource_u0s5c"]
 script = ExtResource("6_p23se")
@@ -30,7 +20,7 @@ interaction_tag = 1
 script = ExtResource("1_52vnv")
 
 [node name="BuildAreaLayer" type="TileMapLayer" parent="." unique_id=1283605932]
-tile_set = SubResource("TileSet_foxie")
+tile_set = ExtResource("2_pm3df")
 
 [node name="LevelLayer" type="TileMapLayer" parent="." unique_id=1886682121]
 texture_filter = 1

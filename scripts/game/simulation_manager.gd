@@ -103,7 +103,7 @@ func clear_layers() -> void:
 # Applies tile effects to the given arrows. Obstacle tiles are only queued in
 # `destroyed` so that several arrows hitting the same obstacle on one tick all die.
 # Returns the spawned children (cell -> Arrow) from splitters.
-#
+
 # `is_chain` marks arrows spawned by a splitter this tick. A splitter may be
 # triggered by chain-spawned arrows only once per tick (tracked in `chain_fired`),
 # which keeps loops of splitters from chaining forever. Arrows that reached a
@@ -474,7 +474,6 @@ func disable_block(cell: Vector2i) -> void:
 		interactable_layer.erase_cell(cell)
 
 func flip_lever(lever_pos: Vector2i) -> void:
-	print("flipping lever mate")
 	var alternate_id = interactable_layer.get_cell_alternative_tile(lever_pos)
 	# If not flipped, flip it
 	if not alternate_id & TileSetAtlasSource.TRANSFORM_FLIP_V:

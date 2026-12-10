@@ -1,14 +1,14 @@
 [gd_scene format=4 uid="uid://df2kty5rxjw78"]
 
-[ext_resource type="Script" uid="uid://cloq8scl3f845" path="res://scripts/level.gd" id="1_wumn7"]
-[ext_resource type="Script" uid="uid://cqxsxq4qspe8r" path="res://resources/item_stack.gd" id="2_lc2uf"]
+[ext_resource type="Script" uid="uid://cloq8scl3f845" path="res://scripts/game/level.gd" id="1_wumn7"]
+[ext_resource type="Script" uid="uid://cqxsxq4qspe8r" path="res://resources/definitions/item_stack.gd" id="2_lc2uf"]
 [ext_resource type="Resource" uid="uid://c7r6b7fjt6ty1" path="res://resources/blocks/teleporter.tres" id="3_n54qt"]
-[ext_resource type="Script" uid="uid://cji7dync5cfox" path="res://resources/item_stack_data.gd" id="4_lc2uf"]
+[ext_resource type="Script" uid="uid://cji7dync5cfox" path="res://resources/definitions/item_stack_data.gd" id="4_lc2uf"]
 [ext_resource type="Resource" uid="uid://b4bi5okr0k5db" path="res://resources/blocks/splitter.tres" id="4_p46b5"]
-[ext_resource type="Texture2D" uid="uid://glti0m8xgc0v" path="res://textures/cells.png" id="5_rdcpb"]
 [ext_resource type="TileSet" uid="uid://8caent6sdiiw" path="res://resources/maze_tile_set.tres" id="6_kpg8p"]
-[ext_resource type="PackedScene" uid="uid://bbxpxfyfyekmx" path="res://scenes/level_data.tscn" id="7_7c2u4"]
-[ext_resource type="Script" uid="uid://dr1rxp8pig17i" path="res://resources/block_data.gd" id="8_ab3si"]
+[ext_resource type="TileSet" uid="uid://c20lnfwn5h4dj" path="res://resources/build_area_tile_set.tres" id="6_lc2uf"]
+[ext_resource type="PackedScene" uid="uid://bbxpxfyfyekmx" path="res://scenes/game/level_data.tscn" id="7_7c2u4"]
+[ext_resource type="Script" uid="uid://dr1rxp8pig17i" path="res://resources/definitions/block_data.gd" id="8_ab3si"]
 
 [sub_resource type="Resource" id="Resource_ida2n"]
 script = ExtResource("4_lc2uf")
@@ -27,16 +27,6 @@ script = ExtResource("2_lc2uf")
 block = ExtResource("4_p46b5")
 count = 2
 metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
-
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6op4b"]
-texture = ExtResource("5_rdcpb")
-texture_region_size = Vector2i(32, 32)
-4:0/0 = 0
-4:0/0/modulate = Color(0.5, 1, 0.5, 0.24705882)
-
-[sub_resource type="TileSet" id="TileSet_foxie"]
-tile_size = Vector2i(32, 32)
-sources/1 = SubResource("TileSetAtlasSource_6op4b")
 
 [sub_resource type="Resource" id="Resource_8ccqk"]
 script = ExtResource("8_ab3si")
@@ -73,8 +63,8 @@ script = ExtResource("1_wumn7")
 item_stacks = Array[ExtResource("2_lc2uf")]([SubResource("Resource_sx3uo"), SubResource("Resource_i1isw")])
 
 [node name="BuildAreaLayer" type="TileMapLayer" parent="." unique_id=1283605932]
-tile_map_data = PackedByteArray("AAD9/wsAAQAEAAAAAAD+/wsAAQAEAAAAAAD//wsAAQAEAAAAAAAAAAsAAQAEAAAAAAABAAsAAQAEAAAAAAABAAAAAQAEAAAAAAD9/wAAAQAEAAAAAAD+/wAAAQAEAAAAAAD//wAAAQAEAAAAAAAAAAAAAQAEAAAAAAAAAAEAAQAEAAAAAAAAAAIAAQAEAAAAAAAAAAMAAQAEAAAAAAAAAAQAAQAEAAAAAAAAAAUAAQAEAAAAAAAAAAYAAQAEAAAAAAAAAAcAAQAEAAAAAAD//wQAAQAEAAAAAAD//wMAAQAEAAAAAAD//wIAAQAEAAAAAAD+/wEAAQAEAAAAAAD9/wEAAQAEAAAAAAD9/wIAAQAEAAAAAAD9/wMAAQAEAAAAAAD9/wQAAQAEAAAAAAD9/wUAAQAEAAAAAAD9/wYAAQAEAAAAAAD9/wcAAQAEAAAAAAD9/wgAAQAEAAAAAAD9/wkAAQAEAAAAAAD9/woAAQAEAAAAAAD+/woAAQAEAAAAAAD//woAAQAEAAAAAAAAAAoAAQAEAAAAAAABAAoAAQAEAAAAAAABAAkAAQAEAAAAAAAAAAkAAQAEAAAAAAD//wkAAQAEAAAAAAD+/wkAAQAEAAAAAAD+/wgAAQAEAAAAAAD+/wcAAQAEAAAAAAD+/wYAAQAEAAAAAAD+/wUAAQAEAAAAAAD+/wQAAQAEAAAAAAD+/wMAAQAEAAAAAAD+/wIAAQAEAAAAAAD//wEAAQAEAAAAAAD//wcAAQAEAAAAAAD//wYAAQAEAAAAAAD//wUAAQAEAAAAAAABAAcAAQAEAAAAAAABAAYAAQAEAAAAAAABAAUAAQAEAAAAAAABAAQAAQAEAAAAAAABAAMAAQAEAAAAAAABAAIAAQAEAAAAAAABAAEAAQAEAAAAAAABAAgAAQAEAAAAAAAAAAgAAQAEAAAAAAD//wgAAQAEAAAAAAA=")
-tile_set = SubResource("TileSet_foxie")
+tile_map_data = PackedByteArray("AAD9/wsAAAAEAAAAAAD+/wsAAAAEAAAAAAD//wsAAAAEAAAAAAAAAAsAAAAEAAAAAAABAAsAAAAEAAAAAAABAAAAAAAEAAAAAAD9/wAAAAAEAAAAAAD+/wAAAAAEAAAAAAD//wAAAAAEAAAAAAAAAAAAAAAEAAAAAAAAAAEAAAAEAAAAAAAAAAIAAAAEAAAAAAAAAAMAAAAEAAAAAAAAAAQAAAAEAAAAAAAAAAUAAAAEAAAAAAAAAAYAAAAEAAAAAAAAAAcAAAAEAAAAAAD//wQAAAAEAAAAAAD//wMAAAAEAAAAAAD//wIAAAAEAAAAAAD+/wEAAAAEAAAAAAD9/wEAAAAEAAAAAAD9/wIAAAAEAAAAAAD9/wMAAAAEAAAAAAD9/wQAAAAEAAAAAAD9/wUAAAAEAAAAAAD9/wYAAAAEAAAAAAD9/wcAAAAEAAAAAAD9/wgAAAAEAAAAAAD9/wkAAAAEAAAAAAD9/woAAAAEAAAAAAD+/woAAAAEAAAAAAD//woAAAAEAAAAAAAAAAoAAAAEAAAAAAABAAoAAAAEAAAAAAABAAkAAAAEAAAAAAAAAAkAAAAEAAAAAAD//wkAAAAEAAAAAAD+/wkAAAAEAAAAAAD+/wgAAAAEAAAAAAD+/wcAAAAEAAAAAAD+/wYAAAAEAAAAAAD+/wUAAAAEAAAAAAD+/wQAAAAEAAAAAAD+/wMAAAAEAAAAAAD+/wIAAAAEAAAAAAD//wEAAAAEAAAAAAD//wcAAAAEAAAAAAD//wYAAAAEAAAAAAD//wUAAAAEAAAAAAABAAcAAAAEAAAAAAABAAYAAAAEAAAAAAABAAUAAAAEAAAAAAABAAQAAAAEAAAAAAABAAMAAAAEAAAAAAABAAIAAAAEAAAAAAABAAEAAAAEAAAAAAABAAgAAAAEAAAAAAAAAAgAAAAEAAAAAAD//wgAAAAEAAAAAAA=")
+tile_set = ExtResource("6_lc2uf")
 
 [node name="LevelLayer" type="TileMapLayer" parent="." unique_id=1886682121]
 texture_filter = 1

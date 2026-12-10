@@ -1,12 +1,12 @@
 [gd_scene format=4 uid="uid://btgq58w8jme81"]
 
-[ext_resource type="Texture2D" uid="uid://glti0m8xgc0v" path="res://textures/cells.png" id="1_dhnqt"]
 [ext_resource type="TileSet" uid="uid://8caent6sdiiw" path="res://resources/maze_tile_set.tres" id="1_yaabq"]
 [ext_resource type="Script" uid="uid://cqxsxq4qspe8r" path="res://resources/definitions/item_stack.gd" id="2_858gt"]
 [ext_resource type="Script" uid="uid://cloq8scl3f845" path="res://scripts/game/level.gd" id="2_dhnqt"]
 [ext_resource type="Resource" uid="uid://b4bi5okr0k5db" path="res://resources/blocks/splitter.tres" id="3_858gt"]
 [ext_resource type="Resource" uid="uid://668ilnuo8dvi" path="res://resources/blocks/placeable_wall.tres" id="4_4wdxu"]
 [ext_resource type="PackedScene" uid="uid://bbxpxfyfyekmx" path="res://scenes/game/level_data.tscn" id="4_d0ciu"]
+[ext_resource type="TileSet" uid="uid://c20lnfwn5h4dj" path="res://resources/build_area_tile_set.tres" id="5_858gt"]
 
 [sub_resource type="Resource" id="Resource_i5uwj"]
 script = ExtResource("2_858gt")
@@ -20,24 +20,14 @@ block = ExtResource("3_858gt")
 count = 1
 metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_r02ll"]
-texture = ExtResource("1_dhnqt")
-texture_region_size = Vector2i(32, 32)
-4:0/0 = 0
-4:0/0/modulate = Color(0.5, 1, 0.5, 0.24705882)
-
-[sub_resource type="TileSet" id="TileSet_yaabq"]
-tile_size = Vector2i(32, 32)
-sources/1 = SubResource("TileSetAtlasSource_r02ll")
-
 [node name="Level" type="Node2D" unique_id=1237625026]
 script = ExtResource("2_dhnqt")
 item_stacks = Array[ExtResource("2_858gt")]([SubResource("Resource_i5uwj"), SubResource("Resource_uwapk")])
 notes = "The player has already learned how to use the generator to create multiple arrows. In this level the player has to learn to be resourceful with only 1 splitter, using a generator with 2 'beams' to cancel out the beam of arrows going across. "
 
 [node name="BuildAreaLayer" type="TileMapLayer" parent="." unique_id=1159671707]
-tile_map_data = PackedByteArray("AAAFAAIAAQAEAAAAAAAFAAMAAQAEAAAAAAAEAAMAAQAEAAAAAAAEAAIAAQAEAAAAAAAEAAQAAQAEAAAAAAAFAAQAAQAEAAAAAAAGAAQAAQAEAAAAAAAGAAMAAQAEAAAAAAAGAAIAAQAEAAAAAAADAAIAAQAEAAAAAAADAAMAAQAEAAAAAAADAAQAAQAEAAAAAAADAAUAAQAEAAAAAAAEAAUAAQAEAAAAAAAFAAUAAQAEAAAAAAAGAAUAAQAEAAAAAAAHAAUAAQAEAAAAAAAHAAQAAQAEAAAAAAAHAAMAAQAEAAAAAAAHAAIAAQAEAAAAAAADAAYAAQAEAAAAAAAEAAYAAQAEAAAAAAAFAAYAAQAEAAAAAAAGAAYAAQAEAAAAAAAHAAYAAQAEAAAAAAADAAAAAQAEAAAAAAADAAEAAQAEAAAAAAAEAAEAAQAEAAAAAAAFAAEAAQAEAAAAAAAGAAEAAQAEAAAAAAAHAAEAAQAEAAAAAAAHAAAAAQAEAAAAAAAGAAAAAQAEAAAAAAAFAAAAAQAEAAAAAAAEAAAAAQAEAAAAAAAIAAAAAQAEAAAAAAAIAAEAAQAEAAAAAAAIAAIAAQAEAAAAAAAIAAMAAQAEAAAAAAAIAAQAAQAEAAAAAAAIAAUAAQAEAAAAAAAIAAYAAQAEAAAAAAACAAYAAQAEAAAAAAACAAUAAQAEAAAAAAACAAQAAQAEAAAAAAACAAMAAQAEAAAAAAACAAIAAQAEAAAAAAACAAEAAQAEAAAAAAACAAAAAQAEAAAAAAA=")
-tile_set = SubResource("TileSet_yaabq")
+tile_map_data = PackedByteArray("AAAFAAIAAAAEAAAAAAAFAAMAAAAEAAAAAAAEAAMAAAAEAAAAAAAEAAIAAAAEAAAAAAAEAAQAAAAEAAAAAAAFAAQAAAAEAAAAAAAGAAQAAAAEAAAAAAAGAAMAAAAEAAAAAAAGAAIAAAAEAAAAAAADAAIAAAAEAAAAAAADAAMAAAAEAAAAAAADAAQAAAAEAAAAAAADAAUAAAAEAAAAAAAEAAUAAAAEAAAAAAAFAAUAAAAEAAAAAAAGAAUAAAAEAAAAAAAHAAUAAAAEAAAAAAAHAAQAAAAEAAAAAAAHAAMAAAAEAAAAAAAHAAIAAAAEAAAAAAADAAYAAAAEAAAAAAAEAAYAAAAEAAAAAAAFAAYAAAAEAAAAAAAGAAYAAAAEAAAAAAAHAAYAAAAEAAAAAAADAAAAAAAEAAAAAAADAAEAAAAEAAAAAAAEAAEAAAAEAAAAAAAFAAEAAAAEAAAAAAAGAAEAAAAEAAAAAAAHAAEAAAAEAAAAAAAHAAAAAAAEAAAAAAAGAAAAAAAEAAAAAAAFAAAAAAAEAAAAAAAEAAAAAAAEAAAAAAAIAAAAAAAEAAAAAAAIAAEAAAAEAAAAAAAIAAIAAAAEAAAAAAAIAAMAAAAEAAAAAAAIAAQAAAAEAAAAAAAIAAUAAAAEAAAAAAAIAAYAAAAEAAAAAAACAAYAAAAEAAAAAAACAAUAAAAEAAAAAAACAAQAAAAEAAAAAAACAAMAAAAEAAAAAAACAAIAAAAEAAAAAAACAAEAAAAEAAAAAAACAAAAAAAEAAAAAAA=")
+tile_set = ExtResource("5_858gt")
 
 [node name="LevelLayer" type="TileMapLayer" parent="." unique_id=1886682121]
 texture_filter = 1
