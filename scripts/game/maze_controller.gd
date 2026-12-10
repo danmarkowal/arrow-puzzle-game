@@ -196,6 +196,7 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	level.init()
 	var imported_build_area = level.get_node("BuildAreaLayer")
 	var imported_level_layer = level.get_node("LevelLayer")
+	var imported_level_data = level.get_node("LevelLayer/LevelData")
 
 	initialise_game_state()
 
@@ -221,6 +222,15 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 		var tag_display: Button = gui.control_bar.link_mode_button.get_node("TagDisplay")
 		tag_display.set_text("Current Tag: " + str(build_manager.current_link_tag))
 
+
+	# For level creator, load its 'level to load in' for editing instead of the level creator itself.
+	if level.load_level:
+		var edit_level: Level = level.load_level.instantiate()
+		edit_level.init()
+		imported_build_area = edit_level.get_node("BuildAreaLayer")
+		imported_level_layer = edit_level.get_node("LevelLayer")
+		imported_level_data = edit_level.get_node("LevelLayer/LevelData")
+
 	add_tiles(imported_level_layer)
 
 	if first_load:
@@ -235,7 +245,7 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 		# calculated
 		set_camera_position()
 
-		level_data.init_level_data(level)
+		level_data.init_level_data(imported_level_data)
 
 	simulation_manager.disable_disabled_blocks()
 	

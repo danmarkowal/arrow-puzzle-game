@@ -20,9 +20,7 @@ var initial_level_data: Dictionary[Vector2i, BlockData]
 @onready var build_manager := $"../BuildManager"
 
 
-func init_level_data(level:Level) -> void:
-	# Load cell data from level
-	var saved_level_data:LevelData = level.get_node("LevelLayer/LevelData")
+func init_level_data(saved_level_data: LevelData) -> void:
 	level_cell_data = saved_level_data.level_cell_data.duplicate(true)
 	initial_level_data = saved_level_data.level_cell_data.duplicate(true)
 
