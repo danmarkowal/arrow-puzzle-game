@@ -20,7 +20,7 @@ content_margin_bottom = 16.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3xsyx"]
 atlas = ExtResource("2_3xsyx")
-region = Rect2(64, 192, 32, 32)
+region = Rect2(96, 192, 32, 32)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_pj3q8"]
 load_path = "res://.godot/imported/cells.png-5063d6a1bcf2391560f5420d654cbf33.ctex"
