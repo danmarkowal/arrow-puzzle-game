@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://basimrc6dnqgb"]
+
+[ext_resource type="Script" uid="uid://tfc8xgoe70vl" path="res://scripts/game/contextual_help.gd" id="1_iyvby"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iyvby"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[node name="ContextualHelp" type="PanelContainer" unique_id=189070701]
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_iyvby")
+script = ExtResource("1_iyvby")
+
+[node name="HelpLines" type="VBoxContainer" parent="." unique_id=1205285421]
+layout_mode = 2

@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bhk2hxeccnfwi"]
+
+[ext_resource type="Script" uid="uid://cuy5dmyv25gst" path="res://scripts/game/help_line.gd" id="1_aqvtl"]
+
+[node name="HelpLine" type="RichTextLabel" unique_id=1247714114]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+fit_content = true
+autowrap_mode = 0
+script = ExtResource("1_aqvtl")

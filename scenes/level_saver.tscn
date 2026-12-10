@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://diodd6npx526h"]
-
-[ext_resource type="Script" uid="uid://dr1qtrgliaw8a" path="res://scripts/level_saver.gd" id="1_7so1k"]
-
-[node name="LevelSaver" type="Node" unique_id=2026655882]
-script = ExtResource("1_7so1k")

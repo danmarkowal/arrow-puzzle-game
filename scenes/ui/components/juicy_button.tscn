@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://gx8yy30vr5sa"]
+
+[ext_resource type="Texture2D" uid="uid://da6u38br4doxa" path="res://resources/cells_atlas.tres" id="1_d6rxh"]
+[ext_resource type="PackedScene" uid="uid://dhtqqfaj8ptiw" path="res://scenes/components/button_bouncer.tscn" id="3_87skf"]
+[ext_resource type="PackedScene" uid="uid://t2yy2reyo0ut" path="res://scenes/components/button_sfx_player.tscn" id="3_se8b6"]
+
+[node name="JuicyButton" type="Button" unique_id=1290810490]
+offset_right = 43.0
+offset_bottom = 46.0
+offset_transform_enabled = true
+focus_mode = 0
+icon = ExtResource("1_d6rxh")
+
+[node name="ButtonBouncer" parent="." unique_id=612088072 instance=ExtResource("3_87skf")]
+hover_target = 1.025
+pressed_target = 1.05
+
+[node name="ButtonSfxPlayer" parent="." unique_id=1893809549 instance=ExtResource("3_se8b6")]
+play_pressed_sound = true

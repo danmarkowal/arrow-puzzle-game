@@ -13,13 +13,14 @@ const WALL = Vector2i(2, 0)
 const TELEPORTER = Vector2i(0, 1)
 const SPLITTER = Vector2i(1, 1)
 const BUTTON = Vector2i(2, 1)
+const LEVER = Vector2i(2,6)
 const REWIND = Vector2i(0, 2)
 const GOAL = Vector2i(1, 2)
 const DEATH = Vector2i(1, 3)
 const BUILD_AREA = Vector2i(4, 0)
 const DESTROYER = Vector2i(0, 4)
 const ONE_WAY_WALL = Vector2i(2, 3)
-const DISAPPEARING_WALL = Vector2i(-5, -5) #TEMP : Don't know how to create a new block type.
+
 # Placeable variants
 const PLACEABLE_WALL = Vector2i(0, 3)
 const PLACEABLE_ONE_WAY_WALL = Vector2i(3, 4)

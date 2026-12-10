@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://ch61x1vkdmfjj"]
+
+[ext_resource type="PackedScene" uid="uid://gx8yy30vr5sa" path="res://scenes/ui/components/juicy_button.tscn" id="1_x1s4o"]
+[ext_resource type="Script" uid="uid://3wa7vsrejdqa" path="res://scripts/ui/components/tween_ui_button.gd" id="2_mkwxy"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w6hbx"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 80.0
+content_margin_bottom = 8.0
+bg_color = Color(0.3491902, 0.3491902, 0.3491902, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 4
+shadow_color = Color(0, 0, 0, 0.2509804)
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_77ufj"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 80.0
+content_margin_bottom = 8.0
+bg_color = Color(0.16007765, 0.16007765, 0.16007765, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 0.25100002)
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wk4h2"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 80.0
+content_margin_bottom = 8.0
+bg_color = Color(0.2, 0.2, 0.2, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 0.25100002)
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_pj3q8"]
+load_path = "res://.godot/imported/cells.png-5063d6a1bcf2391560f5420d654cbf33.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mkwxy"]
+atlas = SubResource("CompressedTexture2D_pj3q8")
+region = Rect2(96, 0, 32, 32)
+
+[node name="TweenUiButton" unique_id=1290810490 instance=ExtResource("1_x1s4o")]
+custom_minimum_size = Vector2(400, 64)
+offset_right = 400.0
+offset_bottom = 64.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_w6hbx")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_77ufj")
+theme_override_styles/hover = SubResource("StyleBoxFlat_wk4h2")
+text = "Button"
+icon = null
+alignment = 0
+icon_alignment = 2
+script = ExtResource("2_mkwxy")
+is_positive = true
+icon_texture = SubResource("AtlasTexture_mkwxy")
+
+[node name="Icon" type="TextureRect" parent="." index="0" unique_id=676782024]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -56.0
+offset_top = -20.0
+offset_right = -16.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="pressed" from="." to="." method="_on_pressed"]

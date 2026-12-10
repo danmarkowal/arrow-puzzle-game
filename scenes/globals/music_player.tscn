@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://b635nsc28uyhb"]
+
+[ext_resource type="AudioStream" uid="uid://bufssqqmw4bkr" path="res://audio/music/lockstep.mp3" id="1_jxdhu"]
+[ext_resource type="Script" uid="uid://baii4ax7xgb1x" path="res://scripts/globals/music_player.gd" id="1_ql6qh"]
+
+[node name="MusicPlayer" type="Node" unique_id=472292591]
+script = ExtResource("1_ql6qh")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1415802348]
+stream = ExtResource("1_jxdhu")
+bus = &"Music"

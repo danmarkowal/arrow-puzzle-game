@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://i70n8d85k7w5"]
+
+[ext_resource type="PackedScene" uid="uid://dhtqqfaj8ptiw" path="res://scenes/components/button_bouncer.tscn" id="2_pqnsq"]
+[ext_resource type="PackedScene" uid="uid://t2yy2reyo0ut" path="res://scenes/components/button_sfx_player.tscn" id="3_sbxr1"]
+
+[node name="ControlButton" type="Button" unique_id=1290280745]
+offset_transform_enabled = true
+focus_mode = 1
+theme_type_variation = &"FlatButton"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 32
+text = "Button"
+
+[node name="ButtonBouncer" parent="." unique_id=612088072 instance=ExtResource("2_pqnsq")]
+hover_target = 1.025
+pressed_target = 1.05
+
+[node name="ButtonSfxPlayer" parent="." unique_id=1893809549 instance=ExtResource("3_sbxr1")]
