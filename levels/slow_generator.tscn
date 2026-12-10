@@ -1,16 +1,15 @@
 [gd_scene format=4 uid="uid://cber4rgqxth8v"]
 
 [ext_resource type="Script" uid="uid://cloq8scl3f845" path="res://scripts/game/level.gd" id="1_hsw8n"]
+[ext_resource type="Script" uid="uid://dfis2ih8ddkha" path="res://resources/definitions/level_metadata.gd" id="1_lvlmeta"]
 [ext_resource type="Texture2D" uid="uid://glti0m8xgc0v" path="res://textures/cells.png" id="2_c8cw3"]
 [ext_resource type="Script" uid="uid://cqxsxq4qspe8r" path="res://resources/definitions/item_stack.gd" id="2_ft2co"]
 [ext_resource type="TileSet" uid="uid://8caent6sdiiw" path="res://resources/maze_tile_set.tres" id="3_ft2co"]
 [ext_resource type="Resource" uid="uid://668ilnuo8dvi" path="res://resources/blocks/placeable_wall.tres" id="3_xdwk8"]
-[ext_resource type="Resource" uid="uid://bibv1umpk81gg" path="res://resources/blocks/placeable_one_way_wall.tres" id="4_s2cd4"]
 [ext_resource type="PackedScene" uid="uid://bbxpxfyfyekmx" path="res://scenes/game/level_data.tscn" id="4_xdwk8"]
 [ext_resource type="Resource" uid="uid://ec0gtnsgp1so" path="res://resources/blocks/arrow.tres" id="5_aku6x"]
 [ext_resource type="Script" uid="uid://dr1rxp8pig17i" path="res://resources/definitions/block_data.gd" id="5_s2cd4"]
 [ext_resource type="Resource" uid="uid://b4bi5okr0k5db" path="res://resources/blocks/splitter.tres" id="6_aku6x"]
-[ext_resource type="Script" uid="uid://dfis2ih8ddkha" path="res://resources/definitions/level_metadata.gd" id="1_lvlmeta"]
 
 [sub_resource type="Resource" id="Resource_hsw8n"]
 script = ExtResource("2_ft2co")
@@ -18,16 +17,10 @@ block = ExtResource("3_xdwk8")
 count = 10
 metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
 
-[sub_resource type="Resource" id="Resource_s2cd4"]
-script = ExtResource("2_ft2co")
-block = ExtResource("4_s2cd4")
-count = 1
-metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
-
 [sub_resource type="Resource" id="Resource_aku6x"]
 script = ExtResource("2_ft2co")
 block = ExtResource("5_aku6x")
-count = 2
+count = 1
 metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
 
 [sub_resource type="Resource" id="Resource_5l6yj"]
@@ -35,6 +28,12 @@ script = ExtResource("2_ft2co")
 block = ExtResource("6_aku6x")
 count = 1
 metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
+
+[sub_resource type="Resource" id="Resource_lvlmeta1"]
+script = ExtResource("1_lvlmeta")
+item_stacks = Array[ExtResource("2_ft2co")]([SubResource("Resource_hsw8n"), SubResource("Resource_aku6x"), SubResource("Resource_5l6yj")])
+notes = "In this level, the player has to create a low-frequency generator to allow the teleported arrow to pass to the goal without being annihilated by the player's stream."
+metadata/_custom_type_script = "uid://dfis2ih8ddkha"
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6op4b"]
 texture = ExtResource("2_c8cw3")
@@ -68,12 +67,6 @@ script = ExtResource("5_s2cd4")
 cell_type_id = Vector2i(0, 1)
 interaction_tag = 2
 metadata/_custom_type_script = "uid://dr1rxp8pig17i"
-
-[sub_resource type="Resource" id="Resource_lvlmeta1"]
-script = ExtResource("1_lvlmeta")
-item_stacks = Array[ExtResource("2_ft2co")]([SubResource("Resource_hsw8n"), SubResource("Resource_s2cd4"), SubResource("Resource_aku6x"), SubResource("Resource_5l6yj")])
-notes = "In this level, the player has to create a low-frequency generator to allow the teleported arrow to pass to the goal without being annihilated by the player's stream."
-metadata/_custom_type_script = "uid://dfis2ih8ddkha"
 
 [node name="Level" type="Node2D" unique_id=973170473]
 script = ExtResource("1_hsw8n")
