@@ -28,11 +28,6 @@ item_stacks = Array[ExtResource("2_d40la")]([SubResource("Resource_n54qt")])
 notes = "The player must use portals to correctly time when to switch off the \"blinking\" blocks so that certain blocks are enabled or disabled, allowing the goal to be reached"
 metadata/_custom_type_script = "uid://dfis2ih8ddkha"
 
-[sub_resource type="Resource" id="Resource_lvlmeta1"]
-script = ExtResource("1_lvlmeta")
-item_stacks = Array[ExtResource("2_d40la")]([SubResource("Resource_n54qt"), SubResource("Resource_kpg8p")])
-metadata/_custom_type_script = "uid://dfis2ih8ddkha"
-
 [sub_resource type="Resource" id="Resource_1la5e"]
 script = ExtResource("6_p23se")
 cell_type_id = Vector2i(2, 6)
