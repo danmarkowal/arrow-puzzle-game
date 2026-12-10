@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://cvkjw2spol6ux"]
 
+[ext_resource type="Script" uid="uid://dfis2ih8ddkha" path="res://resources/definitions/level_metadata.gd" id="1_lvlmeta"]
 [ext_resource type="PackedScene" uid="uid://bsr5glx0iy7f8" path="res://levels/template.tscn" id="1_suf2y"]
 [ext_resource type="Script" uid="uid://cqxsxq4qspe8r" path="res://resources/definitions/item_stack.gd" id="2_lx6j7"]
 [ext_resource type="Resource" uid="uid://b4bi5okr0k5db" path="res://resources/blocks/splitter.tres" id="4_fpkgs"]
@@ -12,7 +13,6 @@
 [ext_resource type="Resource" uid="uid://82dr1mk7ct6u" path="res://resources/blocks/button.tres" id="11_l1lit"]
 [ext_resource type="Resource" uid="uid://co1w4k7ugfan0" path="res://resources/blocks/breakable_wall.tres" id="12_dycdj"]
 [ext_resource type="Resource" uid="uid://bejnnuq8a10l2" path="res://resources/blocks/lever.tres" id="12_lo2tx"]
-[ext_resource type="Script" uid="uid://dfis2ih8ddkha" path="res://resources/definitions/level_metadata.gd" id="1_lvlmeta"]
 
 [sub_resource type="Resource" id="Resource_0pmbe"]
 script = ExtResource("2_lx6j7")

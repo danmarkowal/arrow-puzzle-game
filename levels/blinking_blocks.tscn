@@ -7,7 +7,6 @@
 [ext_resource type="TileSet" uid="uid://8caent6sdiiw" path="res://resources/maze_tile_set.tres" id="3_ctij0"]
 [ext_resource type="PackedScene" uid="uid://bbxpxfyfyekmx" path="res://scenes/game/level_data.tscn" id="4_oekw4"]
 [ext_resource type="Script" uid="uid://cji7dync5cfox" path="res://resources/definitions/item_stack_data.gd" id="4_ppawr"]
-[ext_resource type="Resource" uid="uid://668ilnuo8dvi" path="res://resources/blocks/placeable_wall.tres" id="5_wqmj7"]
 [ext_resource type="TileSet" uid="uid://c20lnfwn5h4dj" path="res://resources/build_area_tile_set.tres" id="6_hmyfm"]
 [ext_resource type="Script" uid="uid://dr1rxp8pig17i" path="res://resources/definitions/block_data.gd" id="6_p23se"]
 
@@ -23,11 +22,11 @@ count = 2
 data = SubResource("Resource_rdcpb")
 metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
 
-[sub_resource type="Resource" id="Resource_kpg8p"]
-script = ExtResource("2_d40la")
-block = ExtResource("5_wqmj7")
-count = 4
-metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
+[sub_resource type="Resource" id="Resource_lvlmeta1"]
+script = ExtResource("1_lvlmeta")
+item_stacks = Array[ExtResource("2_d40la")]([SubResource("Resource_n54qt")])
+notes = "The player must use portals to correctly time when to switch off the \"blinking\" blocks so that certain blocks are enabled or disabled, allowing the goal to be reached"
+metadata/_custom_type_script = "uid://dfis2ih8ddkha"
 
 [sub_resource type="Resource" id="Resource_lvlmeta1"]
 script = ExtResource("1_lvlmeta")
@@ -103,7 +102,7 @@ script = ExtResource("6_p23se")
 cell_type_id = Vector2i(0, 4)
 interaction_tag = 0
 
-[node name="Level" type="Node2D" unique_id=973170473]
+[node name="Level2" type="Node2D" unique_id=973170473]
 script = ExtResource("1_52vnv")
 metadata = SubResource("Resource_lvlmeta1")
 
