@@ -10,7 +10,7 @@
 [sub_resource type="Resource" id="Resource_5pjn3"]
 script = ExtResource("2_xuxay")
 block = ExtResource("3_xsfje")
-count = 5
+count = 3
 metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6op4b"]

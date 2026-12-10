@@ -4,18 +4,11 @@
 [ext_resource type="Texture2D" uid="uid://glti0m8xgc0v" path="res://textures/cells.png" id="2_ngqal"]
 [ext_resource type="Script" uid="uid://cqxsxq4qspe8r" path="res://resources/item_stack.gd" id="2_o6b6c"]
 [ext_resource type="TileSet" uid="uid://8caent6sdiiw" path="res://resources/maze_tile_set.tres" id="3_ctij0"]
-[ext_resource type="Resource" uid="uid://ec0gtnsgp1so" path="res://resources/blocks/arrow.tres" id="3_p23se"]
 [ext_resource type="Resource" uid="uid://668ilnuo8dvi" path="res://resources/blocks/placeable_wall.tres" id="4_1la5e"]
 [ext_resource type="PackedScene" uid="uid://bbxpxfyfyekmx" path="res://scenes/level_data.tscn" id="4_oekw4"]
 [ext_resource type="Resource" uid="uid://bibv1umpk81gg" path="res://resources/blocks/placeable_one_way_wall.tres" id="5_5jmfa"]
 [ext_resource type="Resource" uid="uid://b4bi5okr0k5db" path="res://resources/blocks/splitter.tres" id="6_0gbik"]
 [ext_resource type="Script" uid="uid://dr1rxp8pig17i" path="res://resources/block_data.gd" id="6_p23se"]
-
-[sub_resource type="Resource" id="Resource_xuxay"]
-script = ExtResource("2_o6b6c")
-block = ExtResource("3_p23se")
-count = 1
-metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
 
 [sub_resource type="Resource" id="Resource_xsfje"]
 script = ExtResource("2_o6b6c")
@@ -45,18 +38,6 @@ texture_region_size = Vector2i(32, 32)
 tile_size = Vector2i(32, 32)
 sources/1 = SubResource("TileSetAtlasSource_6op4b")
 
-[sub_resource type="Resource" id="Resource_u0s5c"]
-script = ExtResource("6_p23se")
-cell_type_id = Vector2i(0, 4)
-interaction_tag = 2
-disabled = true
-
-[sub_resource type="Resource" id="Resource_1la5e"]
-script = ExtResource("6_p23se")
-cell_type_id = Vector2i(0, 4)
-interaction_tag = 1
-disabled = true
-
 [sub_resource type="Resource" id="Resource_y3kg3"]
 script = ExtResource("6_p23se")
 cell_type_id = Vector2i(2, 1)
@@ -69,9 +50,21 @@ cell_type_id = Vector2i(2, 1)
 interaction_tag = 2
 metadata/_custom_type_script = "uid://dr1rxp8pig17i"
 
+[sub_resource type="Resource" id="Resource_u0s5c"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(0, 4)
+interaction_tag = 2
+disabled = true
+
+[sub_resource type="Resource" id="Resource_1la5e"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(0, 4)
+interaction_tag = 1
+disabled = true
+
 [node name="Level" type="Node2D" unique_id=973170473]
 script = ExtResource("1_52vnv")
-item_stacks = Array[ExtResource("2_o6b6c")]([SubResource("Resource_xuxay"), SubResource("Resource_xsfje"), SubResource("Resource_wx4v4"), SubResource("Resource_cx6jd")])
+item_stacks = Array[ExtResource("2_o6b6c")]([SubResource("Resource_xsfje"), SubResource("Resource_wx4v4"), SubResource("Resource_cx6jd")])
 
 [node name="BuildAreaLayer" type="TileMapLayer" parent="." unique_id=1283605932]
 tile_map_data = PackedByteArray("AAABAAcAAQAEAAAAAAABAAYAAQAEAAAAAAABAAUAAQAEAAAAAAABAAQAAQAEAAAAAAABAAMAAQAEAAAAAAD6/wAAAQAEAAAAAAD7/wAAAQAEAAAAAAD8/wAAAQAEAAAAAAD9/wAAAQAEAAAAAAD+/wAAAQAEAAAAAAD//wAAAQAEAAAAAAAAAAAAAQAEAAAAAAABAAAAAQAEAAAAAAABAAEAAQAEAAAAAAABAAIAAQAEAAAAAAAAAAIAAQAEAAAAAAD//wIAAQAEAAAAAAD+/wIAAQAEAAAAAAD9/wIAAQAEAAAAAAD8/wIAAQAEAAAAAAD7/wIAAQAEAAAAAAD6/wIAAQAEAAAAAAD6/wEAAQAEAAAAAAD7/wEAAQAEAAAAAAD8/wEAAQAEAAAAAAD9/wEAAQAEAAAAAAD+/wEAAQAEAAAAAAD//wEAAQAEAAAAAAAAAAEAAQAEAAAAAAAAAAMAAQAEAAAAAAD//wMAAQAEAAAAAAD+/wMAAQAEAAAAAAD9/wMAAQAEAAAAAAD8/wMAAQAEAAAAAAD7/wMAAQAEAAAAAAD6/wMAAQAEAAAAAAD6/wQAAQAEAAAAAAD7/wQAAQAEAAAAAAD8/wQAAQAEAAAAAAD9/wQAAQAEAAAAAAD+/wQAAQAEAAAAAAD//wQAAQAEAAAAAAAAAAQAAQAEAAAAAAAAAAUAAQAEAAAAAAD//wUAAQAEAAAAAAD+/wUAAQAEAAAAAAD9/wUAAQAEAAAAAAD8/wUAAQAEAAAAAAD7/wUAAQAEAAAAAAD6/wUAAQAEAAAAAAD6/wYAAQAEAAAAAAD7/wYAAQAEAAAAAAD8/wYAAQAEAAAAAAD9/wYAAQAEAAAAAAD+/wYAAQAEAAAAAAD//wYAAQAEAAAAAAAAAAYAAQAEAAAAAAD7/wcAAQAEAAAAAAD6/wcAAQAEAAAAAAD8/wcAAQAEAAAAAAD9/wcAAQAEAAAAAAD+/wcAAQAEAAAAAAD//wcAAQAEAAAAAAAAAAcAAQAEAAAAAAACAAAAAQAEAAAAAAACAAEAAQAEAAAAAAACAAIAAQAEAAAAAAACAAMAAQAEAAAAAAACAAQAAQAEAAAAAAACAAUAAQAEAAAAAAACAAYAAQAEAAAAAAACAAcAAQAEAAAAAAA=")
@@ -79,7 +72,7 @@ tile_set = SubResource("TileSet_foxie")
 
 [node name="LevelLayer" type="TileMapLayer" parent="." unique_id=1886682121]
 texture_filter = 1
-tile_map_data = PackedByteArray("AAAGAPn/AAACAAAAAAAHAPr/AAACAAAAAAAIAPv/AAACAAAAAAAHAPz/AAACAAAAAAAGAP3/AAACAAAAAAAGAPv/AAABAAEAAAAFAPr/AAACAAAAAAAGAPr/AAAAAAAAAgD4//z/AAACAAMAAgD3//v/AAACAAAAAAD4//r/AAACAAAAAAD3/wkAAAACAAAAAAD4/woAAAACAAAAAAAGAAoAAAACAAAAAAAHAAkAAAACAAAAAAAFAP7/AAAAAAQAAAAGAP7/AAAAAAQAAAAEAPv/AAAAAAQAAAAEAPz/AAAAAAQAAAD3/wMAAAACAAEAAAD+/woAAAACAAEAAAABAPr/AAABAAIAAAD4/wgAAAACAAMAAgD5/wkAAAACAAMAAQAFAAkAAAACAAMAAQAGAAgAAAACAAMAAAD5//v/AAACAAMAAwA=")
+tile_map_data = PackedByteArray("AAAGAPn/AAACAAAAAAAHAPr/AAACAAAAAAAIAPv/AAACAAAAAAAHAPz/AAACAAAAAAAGAP3/AAACAAAAAAAGAPv/AAABAAEAAAAFAPr/AAACAAAAAAAGAPr/AAAAAAAAAgD4//z/AAACAAMAAgD3//v/AAACAAAAAAD4//r/AAACAAAAAAD3/wkAAAACAAAAAAD4/woAAAACAAAAAAAGAAoAAAACAAAAAAAHAAkAAAACAAAAAAAFAP7/AAAAAAQAAAAGAP7/AAAAAAQAAAAEAPv/AAAAAAQAAAAEAPz/AAAAAAQAAAD3/wMAAAACAAEAAAD+/woAAAACAAEAAAABAPr/AAABAAIAAAD4/wgAAAACAAMAAgD5/wkAAAACAAMAAQAFAAkAAAACAAMAAQAGAAgAAAACAAMAAAD5//v/AAACAAMAAwD7/wYAAAAAAAAAAQA=")
 tile_set = ExtResource("3_ctij0")
 rendering_quadrant_size = 32
 
