@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://oqxosy5qnrah" path="res://scripts/game/level_select.gd" id="1_p0wlc"]
 [ext_resource type="Texture2D" uid="uid://glti0m8xgc0v" path="res://textures/cells.png" id="2_2epne"]
+[ext_resource type="PackedScene" uid="uid://bqm741fotk56t" path="res://scenes/ui/components/ui_hints.tscn" id="2_rif6e"]
+[ext_resource type="PackedScene" uid="uid://byadaoybj52ik" path="res://scenes/control_hints/switch_level_hint.tscn" id="3_chg43"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gcspg"]
 atlas = ExtResource("2_2epne")
@@ -19,6 +21,11 @@ offset_top = -40.0
 offset_right = 40.0
 grow_vertical = 0
 script = ExtResource("1_p0wlc")
+
+[node name="UIHints" parent="." unique_id=1219351319 instance=ExtResource("2_rif6e")]
+main_hints = Dictionary[PackedScene, Vector2]({
+ExtResource("3_chg43"): Vector2(0.1, 0.8)
+})
 
 [node name="PreviousLevel" type="TextureButton" parent="." unique_id=660571083]
 layout_mode = 2

@@ -16,3 +16,4 @@ hover_target = 1.025
 pressed_target = 1.05
 
 [node name="ButtonSfxPlayer" parent="." unique_id=1893809549 instance=ExtResource("3_se8b6")]
+play_pressed_sound = true

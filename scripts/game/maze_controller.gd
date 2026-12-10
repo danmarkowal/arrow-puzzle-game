@@ -11,6 +11,7 @@ const PAUSE_MENU: PackedScene = preload("res://scenes/ui/screens/pause_menu.tscn
 const LEVEL_MENU: PackedScene = preload("res://scenes/ui/screens/level_menu.tscn")
 const LEVEL_COMPLETE_MENU: PackedScene = preload("res://scenes/ui/components/level_complete_menu.tscn")
 const START_MENU_PATH := "res://scenes/ui/screens/start_menu.tscn"
+const FINISHED_LEVELS_MENU: PackedScene = preload("res://scenes/ui/screens/finished_all_levels_menu.tscn")
 
 
 @export var current_level: int = 0
@@ -32,7 +33,9 @@ var steps: int = 0
 var start_time: int = 0
 var overlay: Control
 var should_pause: bool
+var is_level_tutorial: bool
 
+@onready var num_of_levels: int = level_list.levels.size()
 
 @onready var sfx_player: SfxPlayer = $SfxPlayer
 
@@ -97,10 +100,9 @@ func update_level(offset: int) -> void:
 	var next_level_index := current_level + offset
 	if next_level_index < 0 or not SaveData.is_level_unlocked(next_level_index):
 		return
-	if next_level_index >= len(level_list.levels):
+	if next_level_index >= num_of_levels:
 		pause()
 		return
-		
 	current_level += offset
 	restart(true)
 
@@ -119,6 +121,8 @@ func _on_goal_reached() -> void:
 
 func _on_all_arrows_dead() -> void:
 	game_over = true
+	if gui and not in_main_menu:
+		gui.control_bar.glow_restart(true)
 
 
 # Called when the node enters the scene tree for the first time
@@ -173,7 +177,7 @@ func start_showcase() -> void:
 func advance_showcase() -> void:
 	if not is_inside_tree():
 		return
-	current_level = (current_level + 1) % level_list.levels.size()
+	current_level = (current_level + 1) % num_of_levels
 	restart(true)
 	play()
 
@@ -186,7 +190,7 @@ func redraw_arrows() -> void:
 
 
 func _on_level_select_in_menu(scene_index: int) -> void:
-	if scene_index >= level_list.levels.size():
+	if scene_index >= num_of_levels:
 		return
 	update_level(scene_index - current_level)
 
@@ -196,6 +200,7 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	level.init()
 	var imported_build_area = level.get_node("BuildAreaLayer")
 	var imported_level_layer = level.get_node("LevelLayer")
+	is_level_tutorial = level.is_tutorial
 
 	initialise_game_state()
 
@@ -252,6 +257,8 @@ func initialise_game_state() -> void:
 	goal_reached = false
 	game_over = false
 	steps = 0
+	if gui:
+		gui.control_bar.glow_restart(false)
 	pause()
 
 
@@ -293,13 +300,15 @@ func step() -> void:
 		
 		pause()
 		should_pause = false
-		if is_level_tutorial(current_level):
+		if is_level_tutorial:
 			_resume()
 			next_level()
 		elif in_main_menu:
 			advance_showcase()
+		elif current_level + 1 == num_of_levels:
+			show_completed_menu(FINISHED_LEVELS_MENU)
 		else:
-			show_level_complete_menu()
+			show_completed_menu(LEVEL_COMPLETE_MENU)
 		
 	elif game_over:
 		pause()
@@ -311,23 +320,15 @@ func step() -> void:
 	if not game_over:
 		sfx_player.play_sound(SfxPlayer.SoundType.LEVEL, MOVE_SOUND)
 
-
-func is_level_tutorial(index: int) -> bool:
-	var scene := level_list.levels[index]
-	var level := scene.instantiate() as Level
-	var is_tutorial := level.is_tutorial
-	level.free()
-	return is_tutorial
-
-
 # Passes the number of steps and total blocks used; handles buttons on the menu
-func show_level_complete_menu() -> void:
-	var menu := _open(LEVEL_COMPLETE_MENU)
+func show_completed_menu(scene: PackedScene) -> void:
+	var menu := _open(scene)
 	menu.set_steps(steps)
 	menu.set_blocks(user_layer.get_used_cells().size())
-	menu.next.connect(func() -> void:
-		_resume()
-		next_level())
+	if scene == LEVEL_COMPLETE_MENU:
+		menu.next.connect(func() -> void:
+			_resume()
+			next_level())
 	menu.restart.connect(func() -> void:
 		_resume()
 		restart(false))

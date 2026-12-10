@@ -1,11 +1,16 @@
 extends Button
 
+
+@export var is_positive: bool
 @export var icon_texture: AtlasTexture
+
+
 @onready var texture: TextureRect = %Icon
 
-var end_x: float
 
+var end_x: float
 var tween: Tween
+
 
 func _ready() -> void:
 	end_x = texture.position.x
