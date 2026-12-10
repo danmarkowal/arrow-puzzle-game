@@ -212,6 +212,7 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	var imported_level_layer = level.get_node("LevelLayer")
 	var imported_level_data = level.get_node("LevelLayer/LevelData")
 	is_level_tutorial = level.metadata.is_tutorial
+	curr_level_dev_only = level.metadata.dev_only
 
 	initialise_game_state()
 	simulation_manager.on_load_from_scene()
