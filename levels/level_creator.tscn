@@ -2,32 +2,38 @@
 
 [ext_resource type="PackedScene" uid="uid://bsr5glx0iy7f8" path="res://levels/template.tscn" id="1_suf2y"]
 [ext_resource type="Script" uid="uid://cqxsxq4qspe8r" path="res://resources/definitions/item_stack.gd" id="2_lx6j7"]
-[ext_resource type="Resource" uid="uid://668ilnuo8dvi" path="res://resources/blocks/placeable_wall.tres" id="3_d7fkr"]
 [ext_resource type="Resource" uid="uid://b4bi5okr0k5db" path="res://resources/blocks/splitter.tres" id="4_fpkgs"]
-[ext_resource type="Resource" uid="uid://bibv1umpk81gg" path="res://resources/blocks/placeable_one_way_wall.tres" id="5_l1lit"]
+[ext_resource type="Resource" uid="uid://4jr35640yq51" path="res://resources/blocks/one_way_wall.tres" id="4_l1lit"]
 [ext_resource type="Resource" uid="uid://ec0gtnsgp1so" path="res://resources/blocks/arrow.tres" id="6_lo2tx"]
 [ext_resource type="Resource" uid="uid://c7r6b7fjt6ty1" path="res://resources/blocks/teleporter.tres" id="7_dycdj"]
 [ext_resource type="Resource" uid="uid://dubxxabd65x6s" path="res://resources/blocks/wall.tres" id="8_fpkgs"]
 [ext_resource type="Resource" uid="uid://d0aqam2n1gjhn" path="res://resources/blocks/destroyer.tres" id="9_l1lit"]
 [ext_resource type="Resource" uid="uid://1281t43ynnkm" path="res://resources/blocks/goal.tres" id="10_lo2tx"]
 [ext_resource type="Resource" uid="uid://82dr1mk7ct6u" path="res://resources/blocks/button.tres" id="11_l1lit"]
+[ext_resource type="Resource" uid="uid://co1w4k7ugfan0" path="res://resources/blocks/breakable_wall.tres" id="12_dycdj"]
 [ext_resource type="Resource" uid="uid://bejnnuq8a10l2" path="res://resources/blocks/lever.tres" id="12_lo2tx"]
 
-[sub_resource type="Resource" id="Resource_mtwht"]
+[sub_resource type="Resource" id="Resource_0pmbe"]
 script = ExtResource("2_lx6j7")
-block = ExtResource("3_d7fkr")
+block = ExtResource("8_fpkgs")
+count = 999
+metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
+
+[sub_resource type="Resource" id="Resource_pjopm"]
+script = ExtResource("2_lx6j7")
+block = ExtResource("4_l1lit")
+count = 999
+metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
+
+[sub_resource type="Resource" id="Resource_eganq"]
+script = ExtResource("2_lx6j7")
+block = ExtResource("12_dycdj")
 count = 999
 metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
 
 [sub_resource type="Resource" id="Resource_e3hma"]
 script = ExtResource("2_lx6j7")
 block = ExtResource("4_fpkgs")
-count = 999
-metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
-
-[sub_resource type="Resource" id="Resource_ur0ob"]
-script = ExtResource("2_lx6j7")
-block = ExtResource("5_l1lit")
 count = 999
 metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
 
@@ -40,12 +46,6 @@ metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
 [sub_resource type="Resource" id="Resource_ndwlb"]
 script = ExtResource("2_lx6j7")
 block = ExtResource("7_dycdj")
-count = 999
-metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
-
-[sub_resource type="Resource" id="Resource_0pmbe"]
-script = ExtResource("2_lx6j7")
-block = ExtResource("8_fpkgs")
 count = 999
 metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
 
@@ -74,7 +74,7 @@ count = 999
 metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
 
 [node name="Level" unique_id=973170473 instance=ExtResource("1_suf2y")]
-item_stacks = Array[ExtResource("2_lx6j7")]([SubResource("Resource_mtwht"), SubResource("Resource_e3hma"), SubResource("Resource_ur0ob"), SubResource("Resource_s3w8a"), SubResource("Resource_ndwlb"), SubResource("Resource_0pmbe"), SubResource("Resource_lco7e"), SubResource("Resource_b2icv"), SubResource("Resource_lo2tx"), SubResource("Resource_dycdj")])
+item_stacks = Array[ExtResource("2_lx6j7")]([SubResource("Resource_0pmbe"), SubResource("Resource_pjopm"), SubResource("Resource_eganq"), SubResource("Resource_e3hma"), SubResource("Resource_s3w8a"), SubResource("Resource_ndwlb"), SubResource("Resource_lco7e"), SubResource("Resource_b2icv"), SubResource("Resource_lo2tx"), SubResource("Resource_dycdj")])
 notes = "This is a pseudo-level used for testing level ideas and blocks."
 dev_only = true
 

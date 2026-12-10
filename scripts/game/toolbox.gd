@@ -28,7 +28,7 @@ var reset_speed: float = 2.0
 
 @export var buttons_container: PanelContainer
 @export var buttons_parent: HBoxContainer
-@export var help_container: PanelContainer
+@export var contextual_help: ContextualHelp
 
 
 func init(p_item_stacks: Array[ItemStack]) -> void:
@@ -79,7 +79,7 @@ func _process(_delta: float) -> void:
 	var hovered = buttons_container.get_global_rect().has_point(
 		buttons_container.get_global_mouse_position()
 	)
-	help_container.visible = hovered
+	contextual_help.visible = hovered
 
 
 func reset() -> void:
@@ -138,16 +138,17 @@ func change_block_count(block: BlockResource, data: ItemStackData, delta: int) -
 				return false
 			# If both the stack data and block data are null, we have a match (most blocks)
 			# We also match if the stack data is the same (portals and such)
-			
-			# Note this will crash sometimes only on dev because
-			# If you place a block that was not tagged in the toolbox
-			# Then tagged it after, and cleared, 
-			# There is no 'right' stack to restore it to.
-			# Alowing this for now because it is only on dev.
-			return ((not stack.data) and (not data)) or stack.data.equals(data)
+			if not stack.data:
+				return not data
+			return stack.data.equals(data)
 	)
+	# No stacks with the same tag. This only happens for devs who have changed tags after placing, this should then restore to the untagged stack.
 	if index == -1:
-		return
+		index = item_stacks.find_custom(
+			func(stack: ItemStack):
+				return stack.block == block and stack.get_interaction_tag() == -1
+		)
+
 	change_count(index, delta)
 
 

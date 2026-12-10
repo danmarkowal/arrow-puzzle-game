@@ -8,15 +8,21 @@ class_name GUI
 @onready var pause_button := $PauseButton
 @onready var level_select := $LevelSelect
 @onready var link_mode_button := control_bar.link_mode_button
+@onready var toolbox_hints:UIHints = toolbox.get_node("UIHints")
+@onready var control_bar_hints:UIHints = control_bar.get_node("UIHints")
+@onready var level_select_hints:UIHints = level_select.get_node("UIHints")
 
 enum HINT_TYPES {
 	NONE,
 	CONTROL_BAR,
-	BUILD
+	BUILD,
+	LEVEL_SWITCH,
+	ROTATE_BLOCK
 }
 
 
 func trigger_control_hints(level: Level) -> void:
+	clear_guides()
 	match level.control_hints:
 		HINT_TYPES.NONE:
 			set_build_hints(false)
@@ -27,17 +33,42 @@ func trigger_control_hints(level: Level) -> void:
 		HINT_TYPES.CONTROL_BAR:
 			set_control_bar_hints(true)
 			set_build_hints(false)
+		HINT_TYPES.LEVEL_SWITCH:
+			set_level_switch_hints()
+			set_build_hints(false)
+			set_control_bar_hints(false)
+		HINT_TYPES.ROTATE_BLOCK:
+			set_build_hints(false)
+			set_control_bar_hints(false)
+			set_rotate_block_hints()
 		_:
 			pass
 
 
 func set_build_hints(value:bool) -> void:
-	var toolbox_hints:UIHints = toolbox.get_node("UIHints")
 	toolbox_hints.set_highlight(value)
+	if value:
+		toolbox_hints.show_guides(toolbox_hints.main_hints, true)
+	else:
+		toolbox_hints.clear_guides()
 
 
 func set_control_bar_hints(value:bool) -> void:
-	var control_bar_hints:UIHints = control_bar.get_node("UIHints")
 	control_bar_hints.set_highlight(value)
+	if value:
+		control_bar_hints.show_guides(control_bar_hints.main_hints, true)
+	else:
+		control_bar_hints.clear_guides()
 
+
+func set_level_switch_hints() -> void:
+	level_select_hints.show_guides(level_select_hints.main_hints, false)
 	
+func set_rotate_block_hints() -> void:
+	toolbox_hints.show_guides(toolbox_hints.aux_hints, true)
+	print("working")
+
+func clear_guides() -> void:
+	toolbox_hints.clear_guides()
+	control_bar_hints.clear_guides()
+	level_select_hints.clear_guides()

@@ -33,7 +33,7 @@ func _on_viewport_size_changed() -> void:
 
 func _process(delta: float) -> void:
 	if not in_main_menu:
-		if Input.is_action_just_pressed("CameraDragKeyboard") or \
+		if Input.is_action_just_pressed("CameraDragKeyboard", true) or \
 			Input.is_action_just_pressed("CameraDragMouse"):
 			last_mouse_pos = get_local_mouse_position()
 		elif is_dragging():
@@ -41,7 +41,7 @@ func _process(delta: float) -> void:
 			position -= (new_pos - last_mouse_pos)
 			position = position.clamp(min_margin, max_margin)
 			last_mouse_pos = new_pos
-		elif Input.is_action_pressed("CameraReset"):
+		elif Input.is_action_pressed("CameraReset", true):
 			global_position = start_camera_pos
 			last_mouse_pos = get_local_mouse_position()
 			reset_zoom()

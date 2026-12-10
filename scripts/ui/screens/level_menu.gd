@@ -90,8 +90,7 @@ func make_button(index: int) -> Button:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("PauseMenuToggle") \
-		or event.is_action_pressed("LevelSelectMenuToggle"):
+	if event.is_action_pressed("PauseMenuToggle"):
 		closed.emit()
 		get_viewport().set_input_as_handled() # Why???
 	elif event.is_action_pressed("NextLevel"):

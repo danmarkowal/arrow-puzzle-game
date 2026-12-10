@@ -93,18 +93,7 @@ func refresh_label() -> void:
 	if events.is_empty():
 		bind_button.text = "Unbound"
 		return
-	bind_button.text = _get_event_text(events[0])
-
-
-func _get_event_text(event: InputEvent) -> String:
-	if event is InputEventKey:
-		var code: Key = event.keycode
-		if code == KEY_NONE and event.physical_keycode != KEY_NONE:
-			code = DisplayServer.keyboard_get_keycode_from_physical(event.physical_keycode)
-		if code == KEY_NONE:
-			return "Unbound"
-		return OS.get_keycode_string(code)
-	return event.as_text()
+	bind_button.text = Helpers.get_event_text(events[0])
 
 
 func refresh_reset_button() -> void:

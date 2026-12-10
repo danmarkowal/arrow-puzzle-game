@@ -198,8 +198,6 @@ func process_mouse_edit() -> void:
 
 
 func process_selected_blocks() -> void:
-	if selection_layer.is_ghosts_selected():
-		selection_layer.invalid_placement = not can_place_all_ghost_blocks()
 	
 	if Input.is_action_just_pressed("SelectBlocks"):
 		# Deselect currently held block when starting to select blocks
@@ -233,20 +231,22 @@ func process_selected_blocks() -> void:
 			selection_layer.move_selected_cells(get_global_mouse_position())
 		elif Input.is_action_just_released("PlaceBlock", true) and selection_layer.dragging_cells:
 			release_ghost_blocks()
+	
+	if selection_layer.is_ghosts_selected():
+		check_ghost_blocks()
 
 
-func can_place_all_ghost_blocks() -> bool:
-	return selection_layer.ghost_cells.all(
-			(func(cell: Cell): return can_place_block(cell.position)))
-
+# Check which ones are legal to place and which are not
+func check_ghost_blocks() -> void:
+	var result: Dictionary[Vector2i, bool] = {}
+	for cell in selection_layer.ghost_cells:
+		result[cell.position] = can_place_block(cell.position)
+	
+	selection_layer.ghost_cell_placement_validity = result
 
 func release_ghost_blocks() -> void:
 	var added: Array[Cell]
 	var removed: Array[Cell]
-	# Everything must be placeable, otherwise it's a partially illegal place - then we snap back
-	if not can_place_all_ghost_blocks():
-		snap_back_selected_cells()
-		return
 
 	# Clear the data from the old positions of all cells
 	for old_pos in selection_layer.original_cells:
@@ -254,15 +254,26 @@ func release_ghost_blocks() -> void:
 
 	for i in range(len(selection_layer.ghost_cells)):
 		var cell: Cell = selection_layer.ghost_cells[i]
-		delete_block(cell.position)
-		level_data.process_block_move(cell, cell.position)
+		var original_cell: Cell = Cell.new(selection_layer.original_cells[i], cell.atlas_coords, cell.block_rotation, cell.block_data)
 
-		user_layer.set_cell(cell.position, 0, cell.atlas_coords, cell.block_rotation)
-		added.append(cell)
+		# Blocks that can't be released need to be refunded
+		if not can_place_block(cell.position):
+			removed.append(original_cell)
+			
+			# refund player toolbox stack
+			var block: BlockResource = BLOCK_REGISTRY.get_block(cell.atlas_coords)
+			var stack_data: ItemStackData = ItemStackData.new(cell.block_data.interaction_tag) if cell.block_data else null
+			gui.toolbox.change_block_count(block, stack_data, +1)
+		
+		else:
+			delete_block(cell.position)
+			level_data.process_block_move(cell, cell.position)
 
-		var original_cell = Cell.new(selection_layer.original_cells[i], cell.atlas_coords, cell.block_rotation, cell.block_data)
-		removed.append(original_cell)
+			user_layer.set_cell(cell.position, 0, cell.atlas_coords, cell.block_rotation)
+			added.append(cell)
 
+			removed.append(original_cell)
+			
 	ChangeTracker.push_change(ChangeTracker.new(added, removed))
 	selection_layer.stop_moving_cells()
 
