@@ -7,7 +7,7 @@ class_name SfxPlayer
 @onready var ui_sfx_player = $UiSfxPlayer
 
 
-var parent: MazeController
+var parent: GameController
 
 
 enum SoundType {
@@ -18,7 +18,7 @@ enum SoundType {
 
 
 func _ready() -> void:
-	if get_parent() is MazeController:
+	if get_parent() is GameController:
 		parent = get_parent()
 
 

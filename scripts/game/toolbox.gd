@@ -175,6 +175,11 @@ func rotate_block(direction: int) -> void:
 	block_rotation %= 4
 
 
+func on_linking_mode_changed(enabled: bool) -> void:
+	deselect()
+	visible = not enabled and not buttons.is_empty()
+
+
 func _on_stack_selected(index: int) -> void:
 	if selected_stack_index == index:
 		deselect()
