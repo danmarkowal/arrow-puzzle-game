@@ -7,6 +7,7 @@
 [ext_resource type="Resource" uid="uid://668ilnuo8dvi" path="res://resources/blocks/placeable_wall.tres" id="4_4wdxu"]
 [ext_resource type="PackedScene" uid="uid://bbxpxfyfyekmx" path="res://scenes/game/level_data.tscn" id="4_d0ciu"]
 [ext_resource type="TileSet" uid="uid://c20lnfwn5h4dj" path="res://resources/build_area_tile_set.tres" id="5_858gt"]
+[ext_resource type="Script" uid="uid://dfis2ih8ddkha" path="res://resources/definitions/level_metadata.gd" id="1_lvlmeta"]
 
 [sub_resource type="Resource" id="Resource_i5uwj"]
 script = ExtResource("2_858gt")
@@ -20,10 +21,15 @@ block = ExtResource("3_858gt")
 count = 1
 metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
 
-[node name="Level" type="Node2D" unique_id=1237625026]
-script = ExtResource("2_dhnqt")
+[sub_resource type="Resource" id="Resource_lvlmeta1"]
+script = ExtResource("1_lvlmeta")
 item_stacks = Array[ExtResource("2_858gt")]([SubResource("Resource_i5uwj"), SubResource("Resource_uwapk")])
 notes = "The player has already learned how to use the generator to create multiple arrows. In this level the player has to learn to be resourceful with only 1 splitter, using a generator with 2 'beams' to cancel out the beam of arrows going across. "
+metadata/_custom_type_script = "uid://dfis2ih8ddkha"
+
+[node name="Level" type="Node2D" unique_id=1237625026]
+script = ExtResource("2_dhnqt")
+metadata = SubResource("Resource_lvlmeta1")
 
 [node name="BuildAreaLayer" type="TileMapLayer" parent="." unique_id=1159671707]
 tile_map_data = PackedByteArray("AAAFAAIAAAAEAAAAAAAFAAMAAAAEAAAAAAAEAAMAAAAEAAAAAAAEAAIAAAAEAAAAAAAEAAQAAAAEAAAAAAAFAAQAAAAEAAAAAAAGAAQAAAAEAAAAAAAGAAMAAAAEAAAAAAAGAAIAAAAEAAAAAAADAAIAAAAEAAAAAAADAAMAAAAEAAAAAAADAAQAAAAEAAAAAAADAAUAAAAEAAAAAAAEAAUAAAAEAAAAAAAFAAUAAAAEAAAAAAAGAAUAAAAEAAAAAAAHAAUAAAAEAAAAAAAHAAQAAAAEAAAAAAAHAAMAAAAEAAAAAAAHAAIAAAAEAAAAAAADAAYAAAAEAAAAAAAEAAYAAAAEAAAAAAAFAAYAAAAEAAAAAAAGAAYAAAAEAAAAAAAHAAYAAAAEAAAAAAADAAAAAAAEAAAAAAADAAEAAAAEAAAAAAAEAAEAAAAEAAAAAAAFAAEAAAAEAAAAAAAGAAEAAAAEAAAAAAAHAAEAAAAEAAAAAAAHAAAAAAAEAAAAAAAGAAAAAAAEAAAAAAAFAAAAAAAEAAAAAAAEAAAAAAAEAAAAAAAIAAAAAAAEAAAAAAAIAAEAAAAEAAAAAAAIAAIAAAAEAAAAAAAIAAMAAAAEAAAAAAAIAAQAAAAEAAAAAAAIAAUAAAAEAAAAAAAIAAYAAAAEAAAAAAACAAYAAAAEAAAAAAACAAUAAAAEAAAAAAACAAQAAAAEAAAAAAACAAMAAAAEAAAAAAACAAIAAAAEAAAAAAACAAEAAAAEAAAAAAACAAAAAAAEAAAAAAA=")

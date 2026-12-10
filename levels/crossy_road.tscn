@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bsr5glx0iy7f8" path="res://levels/template.tscn" id="1_h5duy"]
 [ext_resource type="Script" uid="uid://cqxsxq4qspe8r" path="res://resources/definitions/item_stack.gd" id="2_4sr0u"]
 [ext_resource type="Resource" uid="uid://668ilnuo8dvi" path="res://resources/blocks/placeable_wall.tres" id="3_p81tv"]
+[ext_resource type="Script" uid="uid://dfis2ih8ddkha" path="res://resources/definitions/level_metadata.gd" id="1_lvlmeta"]
 
 [sub_resource type="Resource" id="Resource_h5duy"]
 script = ExtResource("2_4sr0u")
@@ -10,8 +11,13 @@ block = ExtResource("3_p81tv")
 count = 8
 metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
 
-[node name="Level" unique_id=973170473 instance=ExtResource("1_h5duy")]
+[sub_resource type="Resource" id="Resource_lvlmeta1"]
+script = ExtResource("1_lvlmeta")
 item_stacks = Array[ExtResource("2_4sr0u")]([SubResource("Resource_h5duy")])
+metadata/_custom_type_script = "uid://dfis2ih8ddkha"
+
+[node name="Level" unique_id=973170473 instance=ExtResource("1_h5duy")]
+metadata = SubResource("Resource_lvlmeta1")
 
 [node name="BuildAreaLayer" parent="." index="0" unique_id=1283605932]
 tile_map_data = PackedByteArray("AAD7/wEAAAAEAAAAAAD7/wIAAAAEAAAAAAD8/wEAAAAEAAAAAAD8/wIAAAAEAAAAAAD9/wEAAAAEAAAAAAD9/wIAAAAEAAAAAAD+/wEAAAAEAAAAAAD+/wIAAAAEAAAAAAD//wEAAAAEAAAAAAD//wIAAAAEAAAAAAAAAAEAAAAEAAAAAAAAAAIAAAAEAAAAAAABAAEAAAAEAAAAAAABAAIAAAAEAAAAAAACAAEAAAAEAAAAAAACAAIAAAAEAAAAAAADAAEAAAAEAAAAAAADAAIAAAAEAAAAAAD7//z/AAAEAAAAAAD7//3/AAAEAAAAAAD8//z/AAAEAAAAAAD8//3/AAAEAAAAAAD9//z/AAAEAAAAAAD9//3/AAAEAAAAAAD+//z/AAAEAAAAAAD+//3/AAAEAAAAAAD///z/AAAEAAAAAAD///3/AAAEAAAAAAAAAPz/AAAEAAAAAAAAAP3/AAAEAAAAAAABAPz/AAAEAAAAAAABAP3/AAAEAAAAAAACAPz/AAAEAAAAAAACAP3/AAAEAAAAAAADAPz/AAAEAAAAAAADAP3/AAAEAAAAAAD7//7/AAAEAAAAAAD8//7/AAAEAAAAAAD9//7/AAAEAAAAAAD+//7/AAAEAAAAAAD///7/AAAEAAAAAAAAAP7/AAAEAAAAAAABAP7/AAAEAAAAAAACAP7/AAAEAAAAAAADAP7/AAAEAAAAAAD7/wMAAAAEAAAAAAD8/wMAAAAEAAAAAAD9/wMAAAAEAAAAAAD+/wMAAAAEAAAAAAD//wMAAAAEAAAAAAAAAAMAAAAEAAAAAAABAAMAAAAEAAAAAAACAAMAAAAEAAAAAAADAAMAAAAEAAAAAAA=")

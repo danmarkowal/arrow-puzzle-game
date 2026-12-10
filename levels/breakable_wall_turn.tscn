@@ -1,0 +1,44 @@
+[gd_scene format=4 uid="uid://biba2mbexm3px"]
+
+[ext_resource type="Script" uid="uid://cloq8scl3f845" path="res://scripts/game/level.gd" id="1_tnfvl"]
+[ext_resource type="Script" uid="uid://cqxsxq4qspe8r" path="res://resources/definitions/item_stack.gd" id="2_pifi7"]
+[ext_resource type="Resource" uid="uid://bibv1umpk81gg" path="res://resources/blocks/placeable_one_way_wall.tres" id="3_2q4yb"]
+[ext_resource type="Resource" uid="uid://668ilnuo8dvi" path="res://resources/blocks/placeable_wall.tres" id="4_cawq6"]
+[ext_resource type="TileSet" uid="uid://c20lnfwn5h4dj" path="res://resources/build_area_tile_set.tres" id="5_mjio1"]
+[ext_resource type="TileSet" uid="uid://8caent6sdiiw" path="res://resources/maze_tile_set.tres" id="6_7jy6q"]
+[ext_resource type="PackedScene" uid="uid://bbxpxfyfyekmx" path="res://scenes/game/level_data.tscn" id="7_2a8r4"]
+[ext_resource type="Script" uid="uid://dfis2ih8ddkha" path="res://resources/definitions/level_metadata.gd" id="1_lvlmeta"]
+
+[sub_resource type="Resource" id="Resource_mft1a"]
+script = ExtResource("2_pifi7")
+block = ExtResource("3_2q4yb")
+count = 1
+metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
+
+[sub_resource type="Resource" id="Resource_52vnv"]
+script = ExtResource("2_pifi7")
+block = ExtResource("4_cawq6")
+count = 5
+metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
+
+[sub_resource type="Resource" id="Resource_lvlmeta1"]
+script = ExtResource("1_lvlmeta")
+item_stacks = Array[ExtResource("2_pifi7")]([SubResource("Resource_mft1a"), SubResource("Resource_52vnv")])
+notes = "In this level, the player must use the breakable wall to make the arrow at the bottom turn."
+metadata/_custom_type_script = "uid://dfis2ih8ddkha"
+
+[node name="Level" type="Node2D" unique_id=973170473]
+script = ExtResource("1_tnfvl")
+metadata = SubResource("Resource_lvlmeta1")
+
+[node name="BuildAreaLayer" type="TileMapLayer" parent="." unique_id=1283605932]
+tile_map_data = PackedByteArray("AAD9/wAAAAAEAAAAAAD9/wEAAAAEAAAAAAD9/wIAAAAEAAAAAAD9/wMAAAAEAAAAAAD9/wQAAAAEAAAAAAD+/wQAAAAEAAAAAAD+/wMAAAAEAAAAAAD+/wIAAAAEAAAAAAD+/wEAAAAEAAAAAAD+/wAAAAAEAAAAAAD//wAAAAAEAAAAAAD//wEAAAAEAAAAAAD//wIAAAAEAAAAAAD//wMAAAAEAAAAAAD//wQAAAAEAAAAAAAAAAQAAAAEAAAAAAAAAAMAAAAEAAAAAAAAAAIAAAAEAAAAAAAAAAEAAAAEAAAAAAAAAAAAAAAEAAAAAAABAAAAAAAEAAAAAAABAAEAAAAEAAAAAAABAAIAAAAEAAAAAAABAAMAAAAEAAAAAAABAAQAAAAEAAAAAAA=")
+tile_set = ExtResource("5_mjio1")
+
+[node name="LevelLayer" type="TileMapLayer" parent="." unique_id=1886682121]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAD5/wEAAAACAAAAAAD4/wEAAAACAAAAAAD3/wEAAAACAAAAAAD3/wIAAAACAAAAAAD3/wMAAAACAAAAAAD4/wMAAAACAAAAAAD5/wMAAAACAAAAAAD4/wIAAAABAAIAAAD8/wEAAAAAAAQAAAD8/wMAAAAAAAQAAAD8/wAAAAAAAAQAAAD8////AAAAAAQAAAD8//7/AAAAAAQAAAD8//3/AAAAAAQAAAD9//z/AAAAAAQAAAD+//z/AAAAAAQAAAD///z/AAAAAAQAAAAAAPz/AAAAAAQAAAABAPz/AAAAAAQAAAACAPz/AAAAAAQAAAADAPz/AAAAAAQAAAAEAPz/AAAAAAQAAAAFAPz/AAAAAAQAAAAGAPz/AAAAAAQAAAAHAPz/AAAAAAQAAAAIAP3/AAAAAAQAAAAIAP7/AAAAAAQAAAAIAP//AAAAAAQAAAAIAAAAAAAAAAQAAAAIAAEAAAAAAAQAAAAIAAIAAAAAAAQAAAAIAAMAAAAAAAQAAAAIAAQAAAAAAAQAAAAIAAUAAAAAAAQAAAAIAAYAAAAAAAQAAAAIAAcAAAAAAAQAAAAHAAgAAAAAAAQAAAAGAAgAAAAAAAQAAAAFAAgAAAAAAAQAAAAEAAgAAAAAAAQAAAADAAgAAAAAAAQAAAACAAgAAAAAAAQAAAABAAgAAAAAAAQAAAAAAAgAAAAAAAQAAAD//wgAAAAAAAQAAAD+/wgAAAAAAAQAAAD9/wgAAAAAAAQAAAD8/wgAAAAAAAQAAAD8/wcAAAAAAAQAAAD8/wYAAAAAAAQAAAD8/wUAAAAAAAQAAAD8/wQAAAAAAAQAAAD8//z/AAAAAAQAAAAIAPz/AAAAAAQAAAAIAAgAAAAAAAQAAAD9/wcAAAAAAAAAAAD8/wIAAAABAAAAAAAHAAIAAAAAAAAAAwA=")
+tile_set = ExtResource("6_7jy6q")
+rendering_quadrant_size = 32
+
+[node name="LevelData" parent="LevelLayer" unique_id=1813487893 instance=ExtResource("7_2a8r4")]

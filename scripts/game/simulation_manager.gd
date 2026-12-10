@@ -62,14 +62,12 @@ func process_step() -> void:
 	var batch: Array[Arrow] = moving
 	var is_chain = false
 	while true:
-		var spawned = process_interactions(batch, is_chain, chain_fired, destroyed)
-		drop_spawns_into_fired_splitters(spawned, chain_fired)
-		if spawned.is_empty():
+		var children := process_interactions(batch, is_chain, chain_fired, destroyed)
+		drop_spawns_into_fired_splitters(children, chain_fired)
+		if children.is_empty():
 			break
-		var children: Array[Arrow] = []
-		for child in spawned.values():
+		for child in children:
 			arrows.push_back(child)
-			children.append(child)
 		queue_wall_breaks(children, destroyed)
 		resolve_collisions()
 		batch = children
@@ -102,14 +100,15 @@ func clear_layers() -> void:
 
 # Applies tile effects to the given arrows. Obstacle tiles are only queued in
 # `destroyed` so that several arrows hitting the same obstacle on one tick all die.
-# Returns the spawned children (cell -> Arrow) from splitters.
+# Returns the spawned children from splitters and teleporters. Children that
+# land on the same tile are not merged: they collide in resolve_collisions.
 
 # `is_chain` marks arrows spawned by a splitter this tick. A splitter may be
 # triggered by chain-spawned arrows only once per tick (tracked in `chain_fired`),
 # which keeps loops of splitters from chaining forever. Arrows that reached a
 # splitter by normal movement always split
-func process_interactions(p_arrows: Array[Arrow], is_chain: bool, chain_fired: Dictionary, destroyed: Array[Vector2i]) -> Dictionary:
-	var spawn: Dictionary = {}
+func process_interactions(p_arrows: Array[Arrow], is_chain: bool, chain_fired: Dictionary, destroyed: Array[Vector2i]) -> Array[Arrow]:
+	var spawn: Array[Arrow] = []
 	for arrow in p_arrows:
 		if not arrow.alive:
 			continue
@@ -171,10 +170,8 @@ func is_free(arrow: Arrow, relative_dir: int, spawned: bool = false) -> bool:
 	return false
 
 
-# Arrows sharing a tile collide. Head-on pairs (opposite facings) fight, and the
-# stronger survives with the difference. Any arrows still sharing the tile after
-# that (side-on, same direction, or a survivor meeting a third arrow) are all
-# destroyed, so no two arrows ever end up on the same tile
+# Any two or more arrows sharing a tile (head-on, side-on or same direction)
+# all destroy each other, so no two arrows ever end up on the same tile
 func resolve_collisions() -> void:
 	var by_cell: Dictionary = {}
 	for arrow in arrows:
@@ -184,47 +181,11 @@ func resolve_collisions() -> void:
 	for group in by_cell.values():
 		if len(group) < 2:
 			continue
-		var pair = find_head_on_pair(group)
-		while not pair.is_empty():
-			fight(pair[0], pair[1])
-			pair = find_head_on_pair(group)
-		var remaining: Array[Arrow] = []
 		for arrow in group:
-			if arrow.alive:
-				remaining.append(arrow)
-		if len(remaining) > 1:
-			for arrow in remaining:
-				kill_arrow(arrow)
+			kill_arrow(arrow)
 
 
-func find_head_on_pair(group: Array) -> Array:
-	for i in range(len(group)):
-		var a: Arrow = group[i]
-		if not a.alive:
-			continue
-		for j in range(i + 1, len(group)):
-			var b: Arrow = group[j]
-			if b.alive and b.facing == Arrow.get_opposite(a.facing):
-				return [a, b]
-	return []
-
-
-# Head-on fight: the stronger arrow survives with the absolute difference
-# Equal values destroy both
-func fight(a: Arrow, b: Arrow) -> void:
-	var diff = a.value - b.value
-	if diff > 0:
-		a.value = diff
-		kill_arrow(b)
-	elif diff < 0:
-		b.value = - diff
-		kill_arrow(a)
-	else:
-		kill_arrow(a)
-		kill_arrow(b)
-
-
-# Two arrows about to swap tiles would pass through each other: that's a head-on hit
+# Two arrows about to swap tiles would pass through each other: they destroy each other
 func resolve_swaps(p_arrows: Array[Arrow]) -> void:
 	for i in range(len(p_arrows)):
 		var a = p_arrows[i]
@@ -237,23 +198,18 @@ func resolve_swaps(p_arrows: Array[Arrow]) -> void:
 			if a.position != a.next_position \
 					and a.next_position == b.position \
 					and b.next_position == a.position:
-				fight(a, b)
+				kill_arrow(a)
+				kill_arrow(b)
 
 
 # Removes the splitting arrow and records its children in `spawn`
-# (cell -> Arrow). Children landing on the same tile are combined into one arrow
-# whose value is the sum of theirs. Children inherit the parent's value
-func split_arrow(arrow: Arrow, spawn: Dictionary) -> void:
+func split_arrow(arrow: Arrow, spawn: Array[Arrow]) -> void:
 	var relative_dirs: Array[int] = [Constants.FORWARD, Constants.LEFT, Constants.RIGHT]
 	for relative_dir in relative_dirs:
 		if not is_free(arrow, relative_dir, true):
 			continue
 		var pos = arrow.look(relative_dir)
-		var child = Arrow.new(pos, arrow.relative_to_cardinal(relative_dir), arrow.value)
-		if spawn.has(pos):
-			spawn[pos].absorb(child)
-		else:
-			spawn[pos] = child
+		spawn.append(Arrow.new(pos, arrow.relative_to_cardinal(relative_dir)))
 	kill_arrow(arrow)
 
 
@@ -263,7 +219,7 @@ func kill_arrow(arrow: Arrow) -> void:
 
 
 # Performs similar behaviour to a splitter, except the exit is on the other side of the portal
-func teleport_arrow(arrow: Arrow, spawn: Dictionary) -> void:
+func teleport_arrow(arrow: Arrow, spawn: Array[Arrow]) -> void:
 	# We assume that the arrow is inside the teleporter block
 	var portal_coords := arrow.position
 	var cell_data := level_data.level_cell_data
@@ -287,7 +243,7 @@ func teleport_arrow(arrow: Arrow, spawn: Dictionary) -> void:
 		return
 
 	# Imaginary arrow sitting on the exit portal, facing the same way as the incoming arrow
-	var exit_arrow := Arrow.new(other_portal_coords, arrow.facing, arrow.value)
+	var exit_arrow := Arrow.new(other_portal_coords, arrow.facing)
 
 	var output_block: Vector2i = exit_arrow.look(Constants.FORWARD)
 	var output_facing: int = exit_arrow.facing
@@ -320,14 +276,7 @@ func teleport_arrow(arrow: Arrow, spawn: Dictionary) -> void:
 
 	if can_teleport:
 		# Arrow that will be spawned
-		var child := Arrow.new(output_block, output_facing, arrow.value)
-
-		# Spawn arrow
-		if spawn.has(output_block):
-			spawn[output_block].absorb(child)
-		else:
-			spawn[output_block] = child
-
+		spawn.append(Arrow.new(output_block, output_facing))
 		kill_arrow(arrow)
 
 
@@ -340,14 +289,16 @@ func queue_wall_breaks(p_arrows: Array[Arrow], destroyed: Array[Vector2i]) -> vo
 			destroyed.append(arrow.position)
 
 
-func drop_spawns_into_fired_splitters(spawn: Dictionary, chain_fired: Dictionary) -> void:
-	for cell in spawn.keys():
+func drop_spawns_into_fired_splitters(spawn: Array[Arrow], chain_fired: Dictionary) -> void:
+	# Iterate backwards so erasing doesn't skip elements
+	for i in range(len(spawn) - 1, -1, -1):
+		var cell := spawn[i].position
 		if chain_fired.has(cell) \
 				and interactable_layer.get_cell_atlas_coords(cell) == Constants.SPLITTER:
-			spawn.erase(cell)
+			spawn.remove_at(i)
 
 
-func cell_occupied(cell:Vector2i) -> bool:
+func cell_occupied(cell: Vector2i) -> bool:
 	# Player cannot place blocks in occupied cells
 	# Doesn't check the user layer - players CAN overwrite their own blocks to replace them.
 	var layers = [interactable_layer, obstacle_layer, arrow_layer, disabled_layer]
@@ -358,7 +309,7 @@ func cell_occupied(cell:Vector2i) -> bool:
 	return false
 
 
-func handle_trigger_interaction(arrow: Arrow, cell_type:Vector2i) -> void:
+func handle_trigger_interaction(arrow: Arrow, cell_type: Vector2i) -> void:
 	var trigger_position: Vector2i = arrow.position
 
 	# Need to: Find its corresponding linked block
@@ -371,7 +322,7 @@ func handle_trigger_interaction(arrow: Arrow, cell_type:Vector2i) -> void:
 	# Suppose we want to have 2 buttons linked to the same block
 	# So we clear out other buttons, and also this trigger so it doesnt (always) toggle itself
 	var to_clean: Array[int] # queue of indices to remove (remove right to left)
-	for i in range (len(matching_blocks)):
+	for i in range(len(matching_blocks)):
 		var cell_pos: Vector2i = matching_blocks[i]
 		var matching_cell_type: Vector2i = level_data.get_block_data_at(cell_pos).cell_type_id
 		if matching_cell_type in [Constants.BUTTON, Constants.LEVER]:
@@ -401,7 +352,7 @@ func handle_trigger_interaction(arrow: Arrow, cell_type:Vector2i) -> void:
 
 # If in disabled layer, enable (move back to obstacle or interactable based on cell type)
 # If in enabled layer, disable (move to disabled layer)
-func toggle_block(cell:Vector2i) -> void:
+func toggle_block(cell: Vector2i) -> void:
 	var is_disabled: bool = cell in disabled_layer.get_used_cells()
 	if is_disabled:
 		enable_block(cell)
@@ -428,9 +379,9 @@ func enable_block(cell: Vector2i) -> void:
 	if is_obstacle:
 		Helpers.copy_cell(cell, disabled_layer, obstacle_layer)
 	if is_interactable:
-		Helpers.copy_cell(cell, disabled_layer, interactable_layer)	
+		Helpers.copy_cell(cell, disabled_layer, interactable_layer)
 	
-	Helpers.copy_cell(cell, disabled_layer, display_layer)	
+	Helpers.copy_cell(cell, disabled_layer, display_layer)
 
 
 	# If the wall "pops in" over an arrow, we kill the arrow
@@ -470,7 +421,7 @@ func disable_block(cell: Vector2i) -> void:
 	if is_interactable:
 		if not is_obstacle:
 			# If we already copied it above, don't need to copy it again
-			Helpers.copy_cell(cell, interactable_layer, disabled_layer)	
+			Helpers.copy_cell(cell, interactable_layer, disabled_layer)
 		interactable_layer.erase_cell(cell)
 
 func flip_lever(lever_pos: Vector2i) -> void:

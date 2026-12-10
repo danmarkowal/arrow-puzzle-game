@@ -6,15 +6,13 @@ var position: Vector2i
 var next_position: Vector2i
 # NESW
 var facing: int
-var value: int
 var alive: bool = true
 
 
-func _init(p_position: Vector2i = Vector2i.ZERO, p_facing: int = Constants.NORTH, p_value: int = 1) -> void:
+func _init(p_position: Vector2i = Vector2i.ZERO, p_facing: int = Constants.NORTH) -> void:
 	position = p_position
 	next_position = p_position
 	facing = p_facing
-	value = p_value
 
 
 static func cardinal_to_offset(cardinal_dir: int) -> Vector2i:
@@ -45,11 +43,3 @@ func look(relative_dir: int = Constants.FORWARD) -> Vector2i:
 
 func face(relative_dir: int = Constants.FORWARD) -> void:
 	facing = relative_to_cardinal(relative_dir)
-
-
-# Merge another arrow (spawned onto the same tile) into this one.
-# Values add up; the facing of the stronger contributor wins (ties keep ours)
-func absorb(other: Arrow) -> void:
-	if other.value > value:
-		facing = other.facing
-	value += other.value

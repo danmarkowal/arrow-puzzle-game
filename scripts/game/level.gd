@@ -1,20 +1,15 @@
 extends Node2D
 class_name Level
 
-
-@export var item_stacks: Array[ItemStack]
-@export_multiline var notes: String
-@export var is_tutorial: bool
-@export var dev_only: bool = false
-@export var control_hints: GUI.HINT_TYPES = GUI.HINT_TYPES.NONE
+@export var metadata: LevelMetadata
 
 @export var level_to_edit: PackedScene = null
 
 func init() -> void:
-	for stack in item_stacks:
+	for stack in metadata.item_stacks:
 		if not stack.block.placeable:
 			# Any block is placeable in dev mode
-			if dev_only:
+			if metadata.dev_only:
 				continue
 			push_error("Block '", stack.block.name, "' is not placeable by the player")
 		if not is_count_valid(stack.count):

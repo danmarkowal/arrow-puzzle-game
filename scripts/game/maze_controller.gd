@@ -201,7 +201,7 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	var imported_build_area = level.get_node("BuildAreaLayer")
 	var imported_level_layer = level.get_node("LevelLayer")
 	var imported_level_data = level.get_node("LevelLayer/LevelData")
-	is_level_tutorial = level.is_tutorial
+	is_level_tutorial = level.metadata.is_tutorial
 
 	initialise_game_state()
 
@@ -217,11 +217,11 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	if gui:
 		gui.trigger_control_hints(level)
 
-	curr_level_dev_only = level.dev_only
+	curr_level_dev_only = level.metadata.dev_only
 	build_manager.curr_level_dev_only = curr_level_dev_only
 	level_data.level_annotations.in_dev = curr_level_dev_only
 
-	if (level.dev_only) and gui:
+	if (level.metadata.dev_only) and gui:
 		# Make link mode button visible
 		gui.control_bar.link_mode_button.visible = true
 		# Update interaction tag display (to show current tag)
@@ -237,12 +237,9 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 		imported_build_area = edit_instance.get_node("BuildAreaLayer")
 		imported_level_data = edit_instance.get_node("LevelLayer/LevelData")
 
-		level_saver.editing_existing = true
-		level_saver.save_stacks = edit_instance.item_stacks
-	
+		level_saver.init(true, edit_instance.metadata)
 	else:
-		level_saver.editing_existing = false
-		level_saver.save_stacks = []
+		level_saver.init(false, null)
 
 	add_tiles(imported_level_layer)
 
@@ -256,7 +253,7 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 		for cell in imported_build_area.get_used_cells():
 			build_area_layer.set_cell(cell, 0, Constants.BUILD_AREA)
 		if not in_main_menu:
-			gui.toolbox.init(level.item_stacks)
+			gui.toolbox.init(level.metadata.item_stacks)
 		# This has to be set after cells are copied so the center is correctly
 		# calculated
 		set_camera_position()

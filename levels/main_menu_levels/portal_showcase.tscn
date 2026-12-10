@@ -5,6 +5,7 @@
 [ext_resource type="TileSet" uid="uid://8caent6sdiiw" path="res://resources/maze_tile_set.tres" id="3_ctij0"]
 [ext_resource type="PackedScene" uid="uid://bbxpxfyfyekmx" path="res://scenes/game/level_data.tscn" id="4_oekw4"]
 [ext_resource type="Script" uid="uid://dr1rxp8pig17i" path="res://resources/definitions/block_data.gd" id="6_p23se"]
+[ext_resource type="Script" uid="uid://dfis2ih8ddkha" path="res://resources/definitions/level_metadata.gd" id="1_lvlmeta"]
 
 [sub_resource type="Resource" id="Resource_u0s5c"]
 script = ExtResource("6_p23se")
@@ -16,8 +17,13 @@ script = ExtResource("6_p23se")
 cell_type_id = Vector2i(0, 1)
 interaction_tag = 1
 
+[sub_resource type="Resource" id="Resource_lvlmeta1"]
+script = ExtResource("1_lvlmeta")
+metadata/_custom_type_script = "uid://dfis2ih8ddkha"
+
 [node name="Level" type="Node2D" unique_id=973170473]
 script = ExtResource("1_52vnv")
+metadata = SubResource("Resource_lvlmeta1")
 
 [node name="BuildAreaLayer" type="TileMapLayer" parent="." unique_id=1283605932]
 tile_set = ExtResource("2_pm3df")

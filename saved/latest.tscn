@@ -1,0 +1,35 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://scripts/game/level.gd" id="1_ngqal"]
+[ext_resource type="Script" path="res://resources/definitions/item_stack.gd" id="2_ctij0"]
+[ext_resource type="Script" path="res://resources/definitions/level_metadata.gd" id="3_oekw4"]
+[ext_resource type="TileSet" path="res://resources/build_area_tile_set.tres" id="4_o6b6c"]
+[ext_resource type="TileSet" path="res://resources/maze_tile_set.tres" id="5_p23se"]
+[ext_resource type="PackedScene" path="res://scenes/game/level_data.tscn" id="6_1la5e"]
+[ext_resource type="Script" path="res://scripts/game/level_data.gd" id="7_u0s5c"]
+
+[sub_resource type="Resource" id="Resource_0gbik"]
+script = ExtResource("3_oekw4")
+notes = "Here we introduce the player to the idea that the arrow will travel in its current direction unless there is something blocking it.
+
+We also help them learn that getting to the 'tick' marked cell lets them complete the current level."
+is_tutorial = true
+control_hints = 1
+metadata/_custom_type_script = "uid://dfis2ih8ddkha"
+
+[node name="Level" type="Node2D" unique_id=973170473]
+script = ExtResource("1_ngqal")
+metadata = SubResource("Resource_0gbik")
+
+[node name="BuildAreaLayer" type="TileMapLayer" parent="." unique_id=1283605932]
+tile_set = ExtResource("4_o6b6c")
+
+[node name="LevelLayer" type="TileMapLayer" parent="." unique_id=1886682121]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAABAAQAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAEAAAACAAAAAAAAAAIAAAACAAAAAAAAAAMAAAACAAAAAAAAAAQAAAACAAAAAAAAAAUAAAACAAAAAAABAAUAAAACAAAAAAACAAUAAAACAAAAAAACAAQAAAACAAAAAAACAAMAAAACAAAAAAACAAIAAAACAAAAAAACAAEAAAACAAAAAAACAAAAAAACAAAAAAACAP//AAACAAAAAAACAP7/AAACAAAAAAAAAP7/AAACAAAAAAAAAP3/AAACAAAAAAAAAPz/AAACAAAAAAACAP3/AAACAAAAAAACAPz/AAACAAAAAAACAPv/AAACAAAAAAACAPr/AAACAAAAAAABAPr/AAACAAAAAAAAAPr/AAACAAAAAAAAAP//AAACAAAAAAAAAPv/AAACAAAAAAABAPv/AAABAAIAAAADAAMAAAACAAAAAAADAAQAAAACAAAAAAAEAAQAAAACAAAAAAAFAAQAAAACAAAAAAAFAAMAAAACAAAAAAAFAAIAAAACAAAAAAAFAAEAAAACAAAAAAAEAAEAAAACAAAAAAADAAEAAAACAAAAAAA=")
+tile_set = ExtResource("5_p23se")
+rendering_quadrant_size = 32
+
+[node name="LevelData" type="Node" parent="LevelLayer" unique_id=1813487893 instance=ExtResource("6_1la5e")]
+script = ExtResource("7_u0s5c")
+metadata/_custom_type_script = "uid://du0o2us7uxfu7"

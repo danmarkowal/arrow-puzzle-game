@@ -7,7 +7,12 @@ const BUILD_AREA_TILESET: TileSet = preload("res://resources/build_area_tile_set
 @export var build_manager: BuildManager
 
 var editing_existing: bool
-var save_stacks: Array[ItemStack]
+var save_metadata: LevelMetadata
+
+
+func init(p_editing_existing: bool, p_metadata: LevelMetadata) -> void:
+	editing_existing = p_editing_existing
+	save_metadata = p_metadata
 
 
 func save_current_level(level_data:LevelData) -> void:
@@ -38,8 +43,8 @@ func save_current_level(level_data:LevelData) -> void:
 
 	# Copy level data
 	template_level_data.level_cell_data = cell_data.duplicate(true)
-	if editing_existing and save_stacks:
-		template_level.item_stacks = save_stacks.duplicate(true)
+	if editing_existing:
+		template_level.metadata = save_metadata.duplicate(true)
 
 	# Scene that the layer will be saved into
 	var destination_scene = PackedScene.new()
