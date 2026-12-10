@@ -48,7 +48,7 @@ func trigger_control_hints(level: Level) -> void:
 func set_build_hints(value:bool) -> void:
 	toolbox_hints.set_highlight(value)
 	if value:
-		toolbox_hints.show_guides(toolbox_hints.main_hints)
+		toolbox_hints.show_guides(toolbox_hints.main_hints, true)
 	else:
 		toolbox_hints.clear_guides()
 
@@ -56,16 +56,16 @@ func set_build_hints(value:bool) -> void:
 func set_control_bar_hints(value:bool) -> void:
 	control_bar_hints.set_highlight(value)
 	if value:
-		control_bar_hints.show_guides(control_bar_hints.main_hints)
+		control_bar_hints.show_guides(control_bar_hints.main_hints, true)
 	else:
 		control_bar_hints.clear_guides()
 
 
 func set_level_switch_hints() -> void:
-	level_select_hints.show_guides(level_select_hints.main_hints)
+	level_select_hints.show_guides(level_select_hints.main_hints, false)
 	
 func set_rotate_block_hints() -> void:
-	toolbox_hints.show_guides(toolbox_hints.aux_hints)
+	toolbox_hints.show_guides(toolbox_hints.aux_hints, true)
 	print("working")
 
 func clear_guides() -> void:

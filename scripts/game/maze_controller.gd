@@ -11,7 +11,7 @@ const PAUSE_MENU: PackedScene = preload("res://scenes/ui/screens/pause_menu.tscn
 const LEVEL_MENU: PackedScene = preload("res://scenes/ui/screens/level_menu.tscn")
 const LEVEL_COMPLETE_MENU: PackedScene = preload("res://scenes/ui/components/level_complete_menu.tscn")
 const START_MENU_PATH := "res://scenes/ui/screens/start_menu.tscn"
-const FINISHED_LEVELS_MENU: PackedScene = preload("res://scenes/finished_all_levels_menu.tscn")
+const FINISHED_LEVELS_MENU: PackedScene = preload("res://scenes/ui/screens/finished_all_levels_menu.tscn")
 
 
 @export var current_level: int = 0

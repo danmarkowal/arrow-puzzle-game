@@ -8,6 +8,7 @@ var is_resetting: bool = false
 var guides_visible: bool = false
 var active_hints: Array[Node] 
 var dismissed_hints: Array[Node] # Already interacted
+var shown_hints: Array[Node] # Shown but doesn't may not glow
 
 @export var reset_speed: float = 2.0
 @export var breathe_amplitude: float = 0.4
@@ -21,6 +22,7 @@ var dismissed_hints: Array[Node] # Already interacted
 
 @export var main_hints: Dictionary[PackedScene, Vector2]
 @export var aux_hints: Dictionary[PackedScene, Vector2]
+
 
 
 func _ready() -> void:
@@ -87,7 +89,7 @@ func normalise_position(scale: Vector2) -> Vector2:
 	return get_viewport().get_visible_rect().size * scale
 
 
-func show_guides(dict: Dictionary[PackedScene, Vector2]) -> void:
+func show_guides(dict: Dictionary[PackedScene, Vector2], glow: bool) -> void:
 	clear_guides()
 	guides_visible = true
 	
@@ -95,17 +97,22 @@ func show_guides(dict: Dictionary[PackedScene, Vector2]) -> void:
 		var hint_instance := hint_scene.instantiate()
 		add_child(hint_instance)
 		hint_instance.position = normalise_position(dict[hint_scene])
-		hint_instance.panel.add_theme_stylebox_override("panel", highlighted_panel_style)
-		active_hints.append(hint_instance)
+		shown_hints.append(hint_instance)
+		if glow:
+			hint_instance.panel.add_theme_stylebox_override("panel", highlighted_panel_style)
+			active_hints.append(hint_instance)
+		else:
+			hint_instance.panel.add_theme_stylebox_override("panel", default_panel_style)
 
 
 func clear_guides() -> void:
 	guides_visible = false
 	hint_time = 0.0
-	for hint in active_hints:
+	for hint in shown_hints:
 		hint.queue_free()
 	active_hints.clear()
 	dismissed_hints.clear()
+	shown_hints.clear()
 	
 
 
