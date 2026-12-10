@@ -55,11 +55,6 @@ tile_set = ExtResource("3_yohnu")
 
 [node name="LevelAnnotations" parent="Layers/DisplayLayer" unique_id=1514462791 instance=ExtResource("4_ia5qq")]
 
-[node name="ArrowLayer" type="TileMapLayer" parent="Layers" unique_id=440632675]
-texture_filter = 1
-tile_set = ExtResource("3_yohnu")
-rendering_quadrant_size = 32
-
 [node name="SelectionLayer" type="Node2D" parent="Layers" unique_id=354973762]
 script = ExtResource("5_6157v")
 select_window_colour = Color(0.19999999, 0.73333323, 1, 0.5019608)
@@ -76,6 +71,11 @@ rendering_quadrant_size = 32
 
 [node name="DisabledLayer" type="TileMapLayer" parent="Layers" unique_id=861409426]
 modulate = Color(1, 1, 1, 0.3137255)
+tile_set = ExtResource("3_yohnu")
+rendering_quadrant_size = 32
+
+[node name="ArrowLayer" type="TileMapLayer" parent="Layers" unique_id=440632675]
+texture_filter = 1
 tile_set = ExtResource("3_yohnu")
 rendering_quadrant_size = 32
 
