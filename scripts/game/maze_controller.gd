@@ -1,6 +1,8 @@
 extends Node2D
 class_name MazeController
 
+signal new_level_loaded(new_metadata: LevelMetadata)
+signal play_state_changed(is_playing: bool)
 
 const MOVE_SOUND := preload("res://audio/move.wav")
 const PLAY_SOUND := preload("res://audio/play.wav")
@@ -54,7 +56,7 @@ var is_level_tutorial: bool
 @export var arrow_layer: TileMapLayer
 
 
-func add_tiles(src_layer: TileMapLayer):
+func add_tiles(src_layer: TileMapLayer) -> void:
 	simulation_manager.load_layer(src_layer)
 	redraw_arrows()
 
@@ -72,7 +74,7 @@ func play() -> void:
 	playing = true
 	start_time = Time.get_ticks_usec()
 	sfx_player.play_sound(SfxPlayer.SoundType.UI, PLAY_SOUND)
-	level_data.level_annotations.set_playing(true)
+	play_state_changed.emit(true)
 
 
 func pause() -> void:
@@ -93,7 +95,7 @@ func restart(first_load: bool) -> void:
 	if not first_load:
 		sfx_player.play_sound(SfxPlayer.SoundType.UI, RESTART_SOUND)
 	
-	level_data.level_annotations.set_playing(false)
+	play_state_changed.emit(false)
 
 
 func update_level(offset: int) -> void:
@@ -164,6 +166,8 @@ func setup() -> void:
 	gui.level_select.previous.connect(previous_level)
 	gui.pause_button.pressed.connect(_on_pause_pressed)
 
+	build_manager.link_tag_changed.connect(gui.control_bar.update_tag_display)
+
 	universal_setup()
 	restart(true)
 
@@ -208,30 +212,7 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	is_level_tutorial = level.metadata.is_tutorial
 
 	initialise_game_state()
-
-	if gui:
-		gui.control_bar.on_load_from_scene()
-	
-	if SaveData.save_data == null:
-		SaveData.load_save_data()
-	
 	simulation_manager.on_load_from_scene()
-	build_manager.on_load_from_scene()
-
-	if gui:
-		gui.trigger_control_hints(level)
-
-	curr_level_dev_only = level.metadata.dev_only
-	build_manager.curr_level_dev_only = curr_level_dev_only
-	level_data.level_annotations.in_dev = curr_level_dev_only
-
-	if (level.metadata.dev_only) and gui:
-		# Make link mode button visible
-		gui.control_bar.link_mode_button.visible = true
-		# Update interaction tag display (to show current tag)
-		var tag_display: Button = gui.control_bar.link_mode_button.get_node("TagDisplay")
-		tag_display.set_text("Current Tag: " + str(build_manager.current_link_tag))
-
 
 	# For level creator, load its 'level to load in' for editing instead of the level creator itself.
 	var edit_instance: Level = null
@@ -265,6 +246,8 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 		level_data.init_level_data(imported_level_data)
 
 	simulation_manager.disable_disabled_blocks()
+	
+	new_level_loaded.emit(level.metadata)
 	
 	# The instantiated scene is never added to the tree, so we free it
 	level.free()

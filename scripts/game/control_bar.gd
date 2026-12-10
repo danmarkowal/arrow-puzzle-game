@@ -23,12 +23,11 @@ var is_resetting: bool = false
 var reset_speed: float = 2.0
 var restart_tween: Tween
 
-
-
 @export var default_panel_style: StyleBoxFlat
 @export var highlighted_panel_style: StyleBoxFlat
 
 @export var link_mode_button: Button
+@export var tag_display: Button 
 @export var restart_button: Button
 @export var buttons_container: HBoxContainer
 @export var panel_container: PanelContainer
@@ -68,14 +67,13 @@ func _on_link_mode_button_pressed() -> void:
 		linking_mode = true
 
 
-func on_load_from_scene() -> void:
-	link_mode_button.visible = false
+func on_load_from_scene(new_metadata: LevelMetadata) -> void:
+	link_mode_button.visible = new_metadata.dev_only
 
 
 func update_tag_display(new_tag: int):
 	current_tag = new_tag
 	
-	var tag_display: Button = link_mode_button.get_node("TagDisplay")
 	tag_display.set_text("Current Tag: " + str(current_tag))
 
 

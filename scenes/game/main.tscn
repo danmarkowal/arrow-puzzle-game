@@ -22,3 +22,5 @@ zoom_increment = 0.05
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=848897440]
 
 [node name="GUI" parent="CanvasLayer" unique_id=1948907059 instance=ExtResource("4_jyhfs")]
+
+[connection signal="new_level_loaded" from="MazeController" to="CanvasLayer/GUI" method="on_load_from_scene"]

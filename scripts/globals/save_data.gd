@@ -30,6 +30,9 @@ static func update_save_data(key: String, dict: Dictionary) -> void:
 			MIN_BLOCKS: dict[MIN_BLOCKS]
 		}
 
+static func on_load_from_scene() -> void:
+	if not save_data:
+		load_save_data()
 
 static func load_save_data() -> void:
 	save_data = {}

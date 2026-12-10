@@ -21,9 +21,9 @@ enum HINT_TYPES {
 }
 
 
-func trigger_control_hints(level: Level) -> void:
+func trigger_control_hints(level_metadata: LevelMetadata) -> void:
 	clear_guides()
-	match level.metadata.control_hints:
+	match level_metadata.control_hints:
 		HINT_TYPES.NONE:
 			set_build_hints(false)
 			set_control_bar_hints(false)
@@ -43,6 +43,10 @@ func trigger_control_hints(level: Level) -> void:
 			set_rotate_block_hints()
 		_:
 			pass
+
+func on_load_from_scene(new_metadata: LevelMetadata) -> void:
+	control_bar.on_load_from_scene(new_metadata)
+	trigger_control_hints(new_metadata)
 
 
 func set_build_hints(value:bool) -> void:
