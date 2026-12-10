@@ -14,6 +14,7 @@ const ANNOTATION_SIZE: int = 14
 var tile_set_atlas: TileSetAtlasSource = CELLS_TILE_SET.get_source(0)
 var portal_texture := tile_set_atlas.get_tile_texture_region(Constants.TELEPORTER)
 var in_dev: bool
+var is_playing: bool = false
 
 
 func _draw() -> void:
@@ -21,6 +22,10 @@ func _draw() -> void:
 	if layer == null:
 		return
 	annotate_cells(layer)
+
+func set_playing(val: bool) -> void:
+	is_playing = val
+	queue_redraw()
 
 
 # Draw tag annotations on cells whose tag is not default (-1)
@@ -41,7 +46,7 @@ func annotate_cells(layer: TileMapLayer) -> void:
 
 		# In dev mode, annotate disabled blocks.
 		# In the level creator, disabled blocks wont immediately show as disabled as that only happens when loaded from scene
-		if in_dev and data.disabled:
+		if in_dev and data.disabled and not is_playing:
 			var size: Vector2 = Vector2.ONE * Constants.CELL_SIZE
 			draw_rect(Rect2(center - size / 2, size), Color(0, 0, 0, 0.6))
 
