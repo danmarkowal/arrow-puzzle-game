@@ -7,6 +7,7 @@
 [ext_resource type="TileSet" uid="uid://c20lnfwn5h4dj" path="res://resources/build_area_tile_set.tres" id="4_3028s"]
 [ext_resource type="PackedScene" uid="uid://bbxpxfyfyekmx" path="res://scenes/game/level_data.tscn" id="4_wtj7f"]
 [ext_resource type="Script" uid="uid://dr1rxp8pig17i" path="res://resources/definitions/block_data.gd" id="5_0e7mc"]
+[ext_resource type="Script" uid="uid://dfis2ih8ddkha" path="res://resources/definitions/level_metadata.gd" id="1_lvlmeta"]
 
 [sub_resource type="Resource" id="Resource_m45e1"]
 script = ExtResource("2_3028s")
@@ -25,9 +26,14 @@ cell_type_id = Vector2i(2, 0)
 interaction_tag = 1
 disabled = true
 
+[sub_resource type="Resource" id="Resource_lvlmeta1"]
+script = ExtResource("1_lvlmeta")
+item_stacks = Array[ExtResource("2_3028s")]([SubResource("Resource_m45e1")])
+metadata/_custom_type_script = "uid://dfis2ih8ddkha"
+
 [node name="Level" type="Node2D" unique_id=973170473]
 script = ExtResource("1_vvn8o")
-item_stacks = Array[ExtResource("2_3028s")]([SubResource("Resource_m45e1")])
+metadata = SubResource("Resource_lvlmeta1")
 
 [node name="BuildAreaLayer" type="TileMapLayer" parent="." unique_id=1283605932]
 tile_map_data = PackedByteArray("AAD9/wMAAAAEAAAAAAD9/wIAAAAEAAAAAAD9/wEAAAAEAAAAAAD9/wAAAAAEAAAAAAD9////AAAEAAAAAAD9//7/AAAEAAAAAAD8/wAAAAAEAAAAAAD+//7/AAAEAAAAAAD///7/AAAEAAAAAAAAAP7/AAAEAAAAAAA=")

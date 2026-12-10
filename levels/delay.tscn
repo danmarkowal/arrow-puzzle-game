@@ -8,6 +8,7 @@
 [ext_resource type="Resource" uid="uid://bibv1umpk81gg" path="res://resources/blocks/placeable_one_way_wall.tres" id="4_0s84t"]
 [ext_resource type="PackedScene" uid="uid://bbxpxfyfyekmx" path="res://scenes/game/level_data.tscn" id="4_oekw4"]
 [ext_resource type="Script" uid="uid://dr1rxp8pig17i" path="res://resources/definitions/block_data.gd" id="6_p23se"]
+[ext_resource type="Script" uid="uid://dfis2ih8ddkha" path="res://resources/definitions/level_metadata.gd" id="1_lvlmeta"]
 
 [sub_resource type="Resource" id="Resource_ir85e"]
 script = ExtResource("2_p8f8j")
@@ -95,9 +96,14 @@ script = ExtResource("6_p23se")
 cell_type_id = Vector2i(2, 1)
 interaction_tag = 1
 
+[sub_resource type="Resource" id="Resource_lvlmeta1"]
+script = ExtResource("1_lvlmeta")
+item_stacks = Array[ExtResource("2_p8f8j")]([SubResource("Resource_ir85e"), SubResource("Resource_ir7m5")])
+metadata/_custom_type_script = "uid://dfis2ih8ddkha"
+
 [node name="Level" type="Node2D" unique_id=973170473]
 script = ExtResource("1_52vnv")
-item_stacks = Array[ExtResource("2_p8f8j")]([SubResource("Resource_ir85e"), SubResource("Resource_ir7m5")])
+metadata = SubResource("Resource_lvlmeta1")
 
 [node name="BuildAreaLayer" type="TileMapLayer" parent="." unique_id=1283605932]
 tile_map_data = PackedByteArray("AAD2/wEAAQAEAAAAAAD3/wEAAQAEAAAAAAD4/wEAAQAEAAAAAAD5/wEAAQAEAAAAAAD6/wEAAQAEAAAAAAD7/wEAAQAEAAAAAAD8/wEAAQAEAAAAAAD9/wEAAQAEAAAAAAD+/wEAAQAEAAAAAAD+/wIAAQAEAAAAAAD+/wMAAQAEAAAAAAD+/wQAAQAEAAAAAAD+/wUAAQAEAAAAAAD+/wYAAQAEAAAAAAD+/wcAAQAEAAAAAAD+/wgAAQAEAAAAAAD+/wkAAQAEAAAAAAD+/woAAQAEAAAAAAD9/wgAAQAEAAAAAAD9/wcAAQAEAAAAAAD9/wYAAQAEAAAAAAD8/wYAAQAEAAAAAAD8/wUAAQAEAAAAAAD8/wQAAQAEAAAAAAD8/wMAAQAEAAAAAAD9/wIAAQAEAAAAAAD8/wIAAQAEAAAAAAD7/wIAAQAEAAAAAAD6/wMAAQAEAAAAAAD7/wMAAQAEAAAAAAD9/wQAAQAEAAAAAAD9/wUAAQAEAAAAAAD9/wMAAQAEAAAAAAD6/wIAAQAEAAAAAAD5/wIAAQAEAAAAAAD4/wIAAQAEAAAAAAD3/wIAAQAEAAAAAAD2/wIAAQAEAAAAAAD2/wMAAQAEAAAAAAD3/wMAAQAEAAAAAAD4/wMAAQAEAAAAAAD5/wMAAQAEAAAAAAD7/wQAAQAEAAAAAAD6/wQAAQAEAAAAAAD5/wQAAQAEAAAAAAD4/wQAAQAEAAAAAAD3/wQAAQAEAAAAAAD2/wUAAQAEAAAAAAD2/wQAAQAEAAAAAAD3/wUAAQAEAAAAAAD4/wUAAQAEAAAAAAD5/wUAAQAEAAAAAAD6/wUAAQAEAAAAAAD7/wUAAQAEAAAAAAD6/wYAAQAEAAAAAAD5/wYAAQAEAAAAAAD4/wYAAQAEAAAAAAD3/wYAAQAEAAAAAAD2/wYAAQAEAAAAAAD8/wcAAQAEAAAAAAD7/wcAAQAEAAAAAAD6/wcAAQAEAAAAAAD6/wgAAQAEAAAAAAD5/wgAAQAEAAAAAAD4/wgAAQAEAAAAAAD3/wgAAQAEAAAAAAD2/wcAAQAEAAAAAAD3/wcAAQAEAAAAAAD4/wcAAQAEAAAAAAD5/wcAAQAEAAAAAAD7/wYAAQAEAAAAAAD9/woAAQAEAAAAAAD8/woAAQAEAAAAAAD8/wkAAQAEAAAAAAD7/wkAAQAEAAAAAAD7/wgAAQAEAAAAAAD8/wgAAQAEAAAAAAD9/wkAAQAEAAAAAAD7/woAAQAEAAAAAAD6/woAAQAEAAAAAAD5/woAAQAEAAAAAAD4/woAAQAEAAAAAAD3/woAAQAEAAAAAAD2/woAAQAEAAAAAAD2/wkAAQAEAAAAAAD2/wgAAQAEAAAAAAD3/wkAAQAEAAAAAAD4/wkAAQAEAAAAAAD5/wkAAQAEAAAAAAD6/wkAAQAEAAAAAAA=")

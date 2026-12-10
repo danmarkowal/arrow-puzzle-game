@@ -6,6 +6,7 @@
 [ext_resource type="TileSet" uid="uid://c20lnfwn5h4dj" path="res://resources/build_area_tile_set.tres" id="4_bjo3g"]
 [ext_resource type="Script" uid="uid://cqxsxq4qspe8r" path="res://resources/definitions/item_stack.gd" id="4_q4kkn"]
 [ext_resource type="Resource" uid="uid://668ilnuo8dvi" path="res://resources/blocks/placeable_wall.tres" id="5_bjo3g"]
+[ext_resource type="Script" uid="uid://dfis2ih8ddkha" path="res://resources/definitions/level_metadata.gd" id="1_lvlmeta"]
 
 [sub_resource type="Resource" id="Resource_wqbo2"]
 script = ExtResource("4_q4kkn")
@@ -13,17 +14,16 @@ block = ExtResource("5_bjo3g")
 count = 1
 metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
 
-[sub_resource type="Resource" id="Resource_ejmgw"]
-script = ExtResource("4_q4kkn")
-block = ExtResource("5_bjo3g")
-count = 1
-metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
-
-[node name="Level" type="Node2D" unique_id=973170473]
-script = ExtResource("1_ko688")
+[sub_resource type="Resource" id="Resource_lvlmeta1"]
+script = ExtResource("1_lvlmeta")
 item_stacks = Array[ExtResource("4_q4kkn")]([SubResource("Resource_wqbo2")])
 notes = "Introduces the player to the idea of placing a block to help the arrow reach its target."
 control_hints = 2
+metadata/_custom_type_script = "uid://dfis2ih8ddkha"
+
+[node name="Level" type="Node2D" unique_id=973170473]
+script = ExtResource("1_ko688")
+metadata = SubResource("Resource_lvlmeta1")
 
 [node name="BuildAreaLayer" type="TileMapLayer" parent="." unique_id=1283605932]
 tile_map_data = PackedByteArray("AAAAAP7/AAAEAAAAAAABAP7/AAAEAAAAAAACAP7/AAAEAAAAAAACAP3/AAAEAAAAAAABAP3/AAAEAAAAAAAAAP3/AAAEAAAAAAA=")
@@ -34,7 +34,5 @@ texture_filter = 1
 tile_map_data = PackedByteArray("AAAAAAAAAAACAAAAAAAAAAEAAAACAAAAAAAAAAIAAAACAAAAAAAAAAMAAAACAAAAAAACAAMAAAACAAAAAAACAAIAAAACAAAAAAACAAEAAAACAAAAAAACAAAAAAACAAAAAAACAP//AAACAAAAAAACAP7/AAACAAAAAAAAAP7/AAACAAAAAAAAAP//AAACAAAAAAABAAIAAAABAAIAAAABAAMAAAACAAAAAAABAPz/AAAAAAQAAAABAAAAAAAAAAAAAAA=")
 tile_set = ExtResource("3_bhpb8")
 rendering_quadrant_size = 32
-script = ExtResource("1_ko688")
-item_stacks = Array[ExtResource("4_q4kkn")]([SubResource("Resource_ejmgw")])
 
 [node name="LevelData" parent="LevelLayer" unique_id=1813487893 instance=ExtResource("4_6fmy1")]

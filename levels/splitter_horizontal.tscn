@@ -6,6 +6,7 @@
 [ext_resource type="TileSet" uid="uid://8caent6sdiiw" path="res://resources/maze_tile_set.tres" id="3_rx5yi"]
 [ext_resource type="PackedScene" uid="uid://bbxpxfyfyekmx" path="res://scenes/game/level_data.tscn" id="4_gbi8s"]
 [ext_resource type="TileSet" uid="uid://c20lnfwn5h4dj" path="res://resources/build_area_tile_set.tres" id="4_hxs8i"]
+[ext_resource type="Script" uid="uid://dfis2ih8ddkha" path="res://resources/definitions/level_metadata.gd" id="1_lvlmeta"]
 
 [sub_resource type="Resource" id="Resource_e16g7"]
 script = ExtResource("2_hxs8i")
@@ -13,10 +14,15 @@ block = ExtResource("3_hxs8i")
 count = 1
 metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
 
-[node name="Level" type="Node2D" unique_id=1143280282]
-script = ExtResource("1_bvo6m")
+[sub_resource type="Resource" id="Resource_lvlmeta1"]
+script = ExtResource("1_lvlmeta")
 item_stacks = Array[ExtResource("2_hxs8i")]([SubResource("Resource_e16g7")])
 notes = "Here the player has to use the splitter to change the direction of arrow to get to the goal"
+metadata/_custom_type_script = "uid://dfis2ih8ddkha"
+
+[node name="Level" type="Node2D" unique_id=1143280282]
+script = ExtResource("1_bvo6m")
+metadata = SubResource("Resource_lvlmeta1")
 
 [node name="BuildAreaLayer" type="TileMapLayer" parent="." unique_id=1789393449]
 tile_map_data = PackedByteArray("AAAAAPj/AAAEAAAAAAAAAPn/AAAEAAAAAAAAAPr/AAAEAAAAAAD///r/AAAEAAAAAAD///n/AAAEAAAAAAD///j/AAAEAAAAAAABAPj/AAAEAAAAAAABAPn/AAAEAAAAAAABAPr/AAAEAAAAAAA=")

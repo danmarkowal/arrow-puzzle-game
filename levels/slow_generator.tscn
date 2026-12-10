@@ -10,6 +10,7 @@
 [ext_resource type="Resource" uid="uid://ec0gtnsgp1so" path="res://resources/blocks/arrow.tres" id="5_aku6x"]
 [ext_resource type="Script" uid="uid://dr1rxp8pig17i" path="res://resources/definitions/block_data.gd" id="5_s2cd4"]
 [ext_resource type="Resource" uid="uid://b4bi5okr0k5db" path="res://resources/blocks/splitter.tres" id="6_aku6x"]
+[ext_resource type="Script" uid="uid://dfis2ih8ddkha" path="res://resources/definitions/level_metadata.gd" id="1_lvlmeta"]
 
 [sub_resource type="Resource" id="Resource_hsw8n"]
 script = ExtResource("2_ft2co")
@@ -68,10 +69,15 @@ cell_type_id = Vector2i(0, 1)
 interaction_tag = 2
 metadata/_custom_type_script = "uid://dr1rxp8pig17i"
 
-[node name="Level" type="Node2D" unique_id=973170473]
-script = ExtResource("1_hsw8n")
+[sub_resource type="Resource" id="Resource_lvlmeta1"]
+script = ExtResource("1_lvlmeta")
 item_stacks = Array[ExtResource("2_ft2co")]([SubResource("Resource_hsw8n"), SubResource("Resource_s2cd4"), SubResource("Resource_aku6x"), SubResource("Resource_5l6yj")])
 notes = "In this level, the player has to create a low-frequency generator to allow the teleported arrow to pass to the goal without being annihilated by the player's stream."
+metadata/_custom_type_script = "uid://dfis2ih8ddkha"
+
+[node name="Level" type="Node2D" unique_id=973170473]
+script = ExtResource("1_hsw8n")
+metadata = SubResource("Resource_lvlmeta1")
 
 [node name="BuildAreaLayer" type="TileMapLayer" parent="." unique_id=1283605932]
 tile_map_data = PackedByteArray("AAAGAP3/AQAEAAAAACAGAP7/AQAEAAAAACAGAP//AQAEAAAAACAGAAAAAQAEAAAAACAGAAEAAQAEAAAAACAGAAIAAQAEAAAAAAAHAP3/AQAEAAAAACAHAP7/AQAEAAAAACAHAP//AQAEAAAAACAHAAAAAQAEAAAAACAHAAEAAQAEAAAAACAHAAIAAQAEAAAAAAAIAP3/AQAEAAAAACAIAP7/AQAEAAAAACAIAP//AQAEAAAAACAIAAAAAQAEAAAAACAIAAEAAQAEAAAAACAIAAIAAQAEAAAAAAAJAP3/AQAEAAAAACAJAP7/AQAEAAAAACAJAP//AQAEAAAAACAJAAAAAQAEAAAAACAJAAEAAQAEAAAAACAJAAIAAQAEAAAAAAAKAP3/AQAEAAAAACAKAP7/AQAEAAAAACAKAP//AQAEAAAAACAKAAAAAQAEAAAAACAKAAEAAQAEAAAAACAKAAIAAQAEAAAAAAALAP3/AQAEAAAAACALAP7/AQAEAAAAACALAP//AQAEAAAAACALAAAAAQAEAAAAACALAAEAAQAEAAAAACALAAIAAQAEAAAAAAAMAP3/AQAEAAAAACAMAP7/AQAEAAAAACAMAP//AQAEAAAAACAMAAAAAQAEAAAAACAMAAEAAQAEAAAAACAMAAIAAQAEAAAAAAAGAPz/AQAEAAAAACAHAPz/AQAEAAAAACAIAPz/AQAEAAAAACAJAPz/AQAEAAAAACAKAPz/AQAEAAAAACALAPz/AQAEAAAAACAMAPz/AQAEAAAAACAGAPv/AQAEAAAAACAHAPv/AQAEAAAAACAIAPv/AQAEAAAAACAJAPv/AQAEAAAAACAKAPv/AQAEAAAAACALAPv/AQAEAAAAACAMAPv/AQAEAAAAACAGAPn/AQAEAAAAACAGAPr/AQAEAAAAACAHAPn/AQAEAAAAACAHAPr/AQAEAAAAACAIAPn/AQAEAAAAACAIAPr/AQAEAAAAACAJAPn/AQAEAAAAACAJAPr/AQAEAAAAACAKAPn/AQAEAAAAACAKAPr/AQAEAAAAACALAPn/AQAEAAAAACALAPr/AQAEAAAAACAMAPn/AQAEAAAAACAMAPr/AQAEAAAAACA=")
