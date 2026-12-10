@@ -415,7 +415,7 @@ func enable_block(cell: Vector2i) -> void:
 
 	# If cell is disabled, we can fetch its atlas coords from disabled_layer
 	var cell_type: Vector2i = disabled_layer.get_cell_atlas_coords(cell)
-	var block_resource: BlockResource = BLOCK_REGISTRY._atlas_lookup[cell_type]
+	var block_resource: BlockResource = BLOCK_REGISTRY.get_block(cell_type)
 
 	var is_obstacle: bool = false
 	var is_interactable: bool = false
@@ -451,7 +451,7 @@ func disable_block(cell: Vector2i) -> void:
 	else:
 		return
 
-	var block_resource: BlockResource = BLOCK_REGISTRY._atlas_lookup[cell_type]
+	var block_resource: BlockResource = BLOCK_REGISTRY.get_block(cell_type)
 
 	var is_obstacle: bool = false
 	var is_interactable: bool = false
