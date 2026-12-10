@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://glti0m8xgc0v" path="res://textures/cells.png" id="1_bt44k"]
 [ext_resource type="Script" uid="uid://cloq8scl3f845" path="res://scripts/game/level.gd" id="2_hbghi"]
 [ext_resource type="PackedScene" uid="uid://bbxpxfyfyekmx" path="res://scenes/game/level_data.tscn" id="4_jihek"]
+[ext_resource type="Script" uid="uid://dfis2ih8ddkha" path="res://resources/definitions/level_metadata.gd" id="1_lvlmeta"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kx6l7"]
 texture = ExtResource("1_bt44k")
@@ -15,11 +16,16 @@ texture_region_size = Vector2i(32, 32)
 tile_size = Vector2i(32, 32)
 sources/1 = SubResource("TileSetAtlasSource_kx6l7")
 
-[node name="Level" type="Node2D" unique_id=1517737998]
-script = ExtResource("2_hbghi")
+[sub_resource type="Resource" id="Resource_lvlmeta1"]
+script = ExtResource("1_lvlmeta")
 notes = "Here we introduce the player to how the arrow navigates around corners."
 is_tutorial = true
 control_hints = 3
+metadata/_custom_type_script = "uid://dfis2ih8ddkha"
+
+[node name="Level" type="Node2D" unique_id=1517737998]
+script = ExtResource("2_hbghi")
+metadata = SubResource("Resource_lvlmeta1")
 
 [node name="BuildAreaLayer" type="TileMapLayer" parent="." unique_id=1671702894]
 tile_set = SubResource("TileSet_n46q3")

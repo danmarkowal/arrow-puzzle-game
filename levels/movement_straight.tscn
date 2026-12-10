@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://glti0m8xgc0v" path="res://textures/cells.png" id="1_iss0w"]
 [ext_resource type="Script" uid="uid://cloq8scl3f845" path="res://scripts/game/level.gd" id="2_iss0w"]
 [ext_resource type="PackedScene" uid="uid://bbxpxfyfyekmx" path="res://scenes/game/level_data.tscn" id="4_vsmuf"]
+[ext_resource type="Script" uid="uid://dfis2ih8ddkha" path="res://resources/definitions/level_metadata.gd" id="1_lvlmeta"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yi3jx"]
 texture = ExtResource("1_iss0w")
@@ -15,13 +16,18 @@ texture_region_size = Vector2i(32, 32)
 tile_size = Vector2i(32, 32)
 sources/1 = SubResource("TileSetAtlasSource_yi3jx")
 
-[node name="Level" type="Node2D" unique_id=973170473]
-script = ExtResource("2_iss0w")
+[sub_resource type="Resource" id="Resource_lvlmeta1"]
+script = ExtResource("1_lvlmeta")
 notes = "Here we introduce the player to the idea that the arrow will travel in its current direction unless there is something blocking it.
 
 We also help them learn that getting to the 'tick' marked cell lets them complete the current level."
 is_tutorial = true
 control_hints = 1
+metadata/_custom_type_script = "uid://dfis2ih8ddkha"
+
+[node name="Level" type="Node2D" unique_id=973170473]
+script = ExtResource("2_iss0w")
+metadata = SubResource("Resource_lvlmeta1")
 
 [node name="BuildAreaLayer" type="TileMapLayer" parent="." unique_id=1283605932]
 tile_set = SubResource("TileSet_foxie")

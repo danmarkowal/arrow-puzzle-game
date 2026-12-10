@@ -23,7 +23,7 @@ enum HINT_TYPES {
 
 func trigger_control_hints(level: Level) -> void:
 	clear_guides()
-	match level.control_hints:
+	match level.metadata.control_hints:
 		HINT_TYPES.NONE:
 			set_build_hints(false)
 			set_control_bar_hints(false)

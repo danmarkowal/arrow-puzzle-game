@@ -6,6 +6,7 @@
 [ext_resource type="Resource" uid="uid://b4bi5okr0k5db" path="res://resources/blocks/splitter.tres" id="3_mr5e2"]
 [ext_resource type="TileSet" uid="uid://c20lnfwn5h4dj" path="res://resources/build_area_tile_set.tres" id="4_55eyg"]
 [ext_resource type="PackedScene" uid="uid://bbxpxfyfyekmx" path="res://scenes/game/level_data.tscn" id="4_xwbrk"]
+[ext_resource type="Script" uid="uid://dfis2ih8ddkha" path="res://resources/definitions/level_metadata.gd" id="1_lvlmeta"]
 
 [sub_resource type="Resource" id="Resource_hxs8i"]
 script = ExtResource("2_55eyg")
@@ -13,10 +14,15 @@ block = ExtResource("3_mr5e2")
 count = 1
 metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
 
-[node name="Level" type="Node2D" unique_id=743590558]
-script = ExtResource("2_hbghi")
+[sub_resource type="Resource" id="Resource_lvlmeta1"]
+script = ExtResource("1_lvlmeta")
 item_stacks = Array[ExtResource("2_55eyg")]([SubResource("Resource_hxs8i")])
 notes = "Here we introduce the breakable block, an obstacle the player has to destroy by using the splitter."
+metadata/_custom_type_script = "uid://dfis2ih8ddkha"
+
+[node name="Level" type="Node2D" unique_id=743590558]
+script = ExtResource("2_hbghi")
+metadata = SubResource("Resource_lvlmeta1")
 
 [node name="BuildAreaLayer" type="TileMapLayer" parent="." unique_id=526076150]
 tile_map_data = PackedByteArray("AAABAAMAAAAEAAAAAAABAAIAAAAEAAAAAAABAAEAAAAEAAAAAAABAAAAAAAEAAAAAAABAP//AAAEAAAAAAABAP7/AAAEAAAAAAABAP3/AAAEAAAAAAABAPz/AAAEAAAAAAABAPv/AAAEAAAAAAAAAP//AAAEAAAAAAAAAPv/AAAEAAAAAAD///v/AAAEAAAAAAD///z/AAAEAAAAAAD///3/AAAEAAAAAAD///7/AAAEAAAAAAABAAQAAAAEAAAAAAD/////AAAEAAAAAAA=")

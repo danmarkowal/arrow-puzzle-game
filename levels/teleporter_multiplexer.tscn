@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://cqxsxq4qspe8r" path="res://resources/definitions/item_stack.gd" id="2_xjwvl"]
 [ext_resource type="Resource" uid="uid://c7r6b7fjt6ty1" path="res://resources/blocks/teleporter.tres" id="3_qpr04"]
 [ext_resource type="Script" uid="uid://cji7dync5cfox" path="res://resources/definitions/item_stack_data.gd" id="5_jkwg2"]
+[ext_resource type="Script" uid="uid://dfis2ih8ddkha" path="res://resources/definitions/level_metadata.gd" id="1_lvlmeta"]
 
 [sub_resource type="Resource" id="Resource_t0si5"]
 script = ExtResource("5_jkwg2")
@@ -41,9 +42,14 @@ count = 1
 data = SubResource("Resource_t31wn")
 metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
 
-[node name="Level2" unique_id=973170473 instance=ExtResource("1_yysrb")]
+[sub_resource type="Resource" id="Resource_lvlmeta1"]
+script = ExtResource("1_lvlmeta")
 item_stacks = Array[ExtResource("2_xjwvl")]([SubResource("Resource_yysrb"), SubResource("Resource_jkwg2"), SubResource("Resource_nqvog")])
 notes = "In this level, we reinforce the idea of portals being linked by their interaction tag. The play has to pick the correct portal to get the arrow to the exit."
+metadata/_custom_type_script = "uid://dfis2ih8ddkha"
+
+[node name="Level2" unique_id=973170473 instance=ExtResource("1_yysrb")]
+metadata = SubResource("Resource_lvlmeta1")
 
 [node name="BuildAreaLayer" parent="." index="0" unique_id=1283605932]
 tile_map_data = PackedByteArray("AAD+/wEAAAAEAAAAAAD//wEAAAAEAAAAAAAAAAEAAAAEAAAAAAAAAAIAAAAEAAAAAAD//wIAAAAEAAAAAAD+/wIAAAAEAAAAAAD+/wMAAAAEAAAAAAD//wMAAAAEAAAAAAAAAAMAAAAEAAAAAAD+/wQAAAAEAAAAAAD//wQAAAAEAAAAAAAAAAQAAAAEAAAAAAD+/wUAAAAEAAAAAAD//wUAAAAEAAAAAAAAAAUAAAAEAAAAAAD+/wYAAAAEAAAAAAD//wYAAAAEAAAAAAAAAAYAAAAEAAAAAAA=")
