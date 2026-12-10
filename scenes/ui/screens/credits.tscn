@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dqtf8mep0bnd2" path="res://scripts/ui/screens/credits.gd" id="1_0bpdh"]
 [ext_resource type="PackedScene" uid="uid://gx8yy30vr5sa" path="res://scenes/ui/components/juicy_button.tscn" id="2_2ckv8"]
+[ext_resource type="Texture2D" uid="uid://k1ig2iy4lp3" path="res://textures/credits_background.jpeg" id="3_ti5xr"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2ckv8"]
 bg_color = Color(0.35, 0.35, 0.35, 1)
@@ -71,23 +72,41 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_type_variation = &"UiModal"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1302094697]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer" unique_id=1489814797]
+layout_mode = 2
+
+[node name="BackgroundImage" type="TextureRect" parent="PanelContainer/HBoxContainer" unique_id=1847203561]
+custom_minimum_size = Vector2(410, 410)
+clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("3_ti5xr")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="PanelContainer/HBoxContainer" unique_id=561136518]
+layout_mode = 2
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 48
+text = "Seif Ali Esmael
+Daniel Kowalczyk
+Andrii Halchuk
+Taiyo Brown"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1302094697]
+layout_mode = 2
 theme_override_constants/separation = 140
 alignment = 1
 
 [node name="Label" type="Label" parent="PanelContainer/VBoxContainer" unique_id=430031875]
 layout_mode = 2
+size_flags_vertical = 2
+theme_override_constants/outline_size = 7
 theme_override_font_sizes/font_size = 48
-text = "This game was developed by:
-
-
-Seif Ali Esmael
-Daniel Kowalczyk
-Andrii Halchuk
-Taiyo Brown"
+text = "This game was developed by:"
 horizontal_alignment = 1
 
 [node name="Back" parent="PanelContainer/VBoxContainer" unique_id=1290810490 instance=ExtResource("2_2ckv8")]
