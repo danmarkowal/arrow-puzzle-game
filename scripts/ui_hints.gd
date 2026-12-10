@@ -3,7 +3,11 @@ class_name UIHints
 # For control hints
 var is_highlighted: bool = false
 var breathe_time: float = 0.0
+var hint_time: float = 0.0
 var is_resetting: bool = false
+var guides_visible: bool = false
+var active_hints: Array[Node] 
+var dismissed_hints: Array[Node] # Already interacted
 
 @export var reset_speed: float = 2.0
 @export var breathe_amplitude: float = 0.4
@@ -15,18 +19,23 @@ var is_resetting: bool = false
 
 @export var hover_container: Container
 
+@export var main_hints: Dictionary[PackedScene, Vector2]
+@export var aux_hints: Dictionary[PackedScene, Vector2]
+
 
 func _ready() -> void:
 	# Make sure the container we're scaling scales outwards from its center
-	panel_container.pivot_offset_ratio = Vector2(0.5, 0.5)
+	if panel_container:
+		panel_container.pivot_offset_ratio = Vector2(0.5, 0.5)
 
 
 func _process(delta: float) -> void:
-	var hovered = hover_container.get_global_rect().has_point(
-		hover_container.get_global_mouse_position()
-	)
-	if hovered and is_highlighted:
-		set_highlight(false)
+	if panel_container:
+		var hovered := hover_container.get_global_rect().has_point(
+			hover_container.get_global_mouse_position()
+		)
+		if hovered and is_highlighted:
+			set_highlight(false)
 
 	process_breathing(delta)
 
@@ -44,11 +53,23 @@ func process_breathing(delta: float) -> void:
 		else:
 			reset_highlight_style()
 
+	if not active_hints.is_empty():
+		hint_time += delta
+		var sine_val: float = (sin(breathe_speed * hint_time) * breathe_amplitude) ** 2
+		for hint in active_hints:
+			if hint in dismissed_hints:
+				if hint.panel.scale.x > 1:
+					var scale_val := move_toward(hint.panel.scale.x, 1.0, reset_speed * delta)
+					hint.panel.scale = Vector2(scale_val, scale_val)
+			else:
+				hint.panel.scale = Vector2(1 + sine_val, 1 + sine_val)
+		
+
 
 func set_highlight(new_value:bool) -> void:
 	if new_value:
 		is_highlighted = true
-		panel_container.add_theme_stylebox_override("panel", highlighted_panel_style)	
+		panel_container.add_theme_stylebox_override("panel", highlighted_panel_style)
 	else:
 		is_highlighted = false
 		is_resetting = true
@@ -60,3 +81,38 @@ func reset_highlight_style() -> void:
 	breathe_time = 0.0
 
 	panel_container.add_theme_stylebox_override("panel", default_panel_style)
+
+
+func normalise_position(scale: Vector2) -> Vector2:
+	return get_viewport().get_visible_rect().size * scale
+
+
+func show_guides(dict: Dictionary[PackedScene, Vector2]) -> void:
+	clear_guides()
+	guides_visible = true
+	
+	for hint_scene: PackedScene in dict.keys():
+		var hint_instance := hint_scene.instantiate()
+		add_child(hint_instance)
+		hint_instance.position = normalise_position(dict[hint_scene])
+		hint_instance.panel.add_theme_stylebox_override("panel", highlighted_panel_style)
+		active_hints.append(hint_instance)
+
+
+func clear_guides() -> void:
+	guides_visible = false
+	hint_time = 0.0
+	for hint in active_hints:
+		hint.queue_free()
+	active_hints.clear()
+	dismissed_hints.clear()
+	
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	for hint in active_hints:
+		if hint in dismissed_hints:
+			continue
+		if event.is_action_pressed(hint.action):
+			dismissed_hints.append(hint)
+			hint.panel.add_theme_stylebox_override("panel", default_panel_style)

@@ -4,7 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://gx8yy30vr5sa" path="res://scenes/juicy_button.tscn" id="2_4tmid"]
 [ext_resource type="StyleBox" uid="uid://dv1eb83e7nbuh" path="res://resources/ui/control_bar_border_default.tres" id="2_8bwto"]
 [ext_resource type="StyleBox" uid="uid://4te8340dt22p" path="res://resources/ui/control_bar_border_highlighted.tres" id="2_glv4h"]
+[ext_resource type="PackedScene" uid="uid://b4m25fq2yupa0" path="res://scenes/control_hints/escape_for_pause_hint.tscn" id="5_a76y2"]
 [ext_resource type="PackedScene" uid="uid://c7cmqsints51l" path="res://scenes/hud_button.tscn" id="5_ijuc3"]
+[ext_resource type="PackedScene" uid="uid://fle564nxdw12" path="res://scenes/control_hints/spacebar_pause_hint.tscn" id="6_a76y2"]
 [ext_resource type="PackedScene" uid="uid://bqm741fotk56t" path="res://scenes/ui_hints.tscn" id="7_ijuc3"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_pj3q8"]
@@ -51,6 +53,10 @@ help_container = NodePath("HelpContainer")
 [node name="UIHints" parent="." unique_id=1219351319 node_paths=PackedStringArray("panel_container", "hover_container") instance=ExtResource("7_ijuc3")]
 panel_container = NodePath("../ControlButtonsPanel")
 hover_container = NodePath("../ControlButtonsPanel/ControlButtonsContainer")
+main_hints = Dictionary[PackedScene, Vector2]({
+ExtResource("5_a76y2"): Vector2(0.8, 0.1),
+ExtResource("6_a76y2"): Vector2(0.76, 0.3)
+})
 
 [node name="ControlButtonsPanel" type="PanelContainer" parent="." unique_id=498083277]
 layout_mode = 2

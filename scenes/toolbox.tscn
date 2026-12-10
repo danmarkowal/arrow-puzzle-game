@@ -4,6 +4,9 @@
 [ext_resource type="StyleBox" uid="uid://dv1eb83e7nbuh" path="res://resources/ui/control_bar_border_default.tres" id="2_77ski"]
 [ext_resource type="StyleBox" uid="uid://4te8340dt22p" path="res://resources/ui/control_bar_border_highlighted.tres" id="3_wrd2d"]
 [ext_resource type="PackedScene" uid="uid://bqm741fotk56t" path="res://scenes/ui_hints.tscn" id="4_wrd2d"]
+[ext_resource type="PackedScene" uid="uid://3fbluj8u23gf" path="res://scenes/control_hints/right_click_delete_hint.tscn" id="5_4jtv2"]
+[ext_resource type="PackedScene" uid="uid://cj3fos6a3uefj" path="res://scenes/control_hints/left_click_place_hint.tscn" id="5_rdfgf"]
+[ext_resource type="PackedScene" uid="uid://cyr4ai8lutxc6" path="res://scenes/control_hints/rotate_cw_hint.tscn" id="7_4jtv2"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_i4si1"]
 content_margin_left = 4.0
@@ -39,6 +42,13 @@ help_container = NodePath("HelpContainer")
 [node name="UIHints" parent="." unique_id=1219351319 node_paths=PackedStringArray("panel_container", "hover_container") instance=ExtResource("4_wrd2d")]
 panel_container = NodePath("../ToolboxPanel")
 hover_container = NodePath("../ToolboxPanel/ButtonsContainer")
+main_hints = Dictionary[PackedScene, Vector2]({
+ExtResource("5_4jtv2"): Vector2(0.7, 0.2),
+ExtResource("5_rdfgf"): Vector2(0.7, 0.4)
+})
+aux_hints = Dictionary[PackedScene, Vector2]({
+ExtResource("7_4jtv2"): Vector2(0.7, 0.3)
+})
 
 [node name="HelpContainer" type="PanelContainer" parent="." unique_id=1472209861]
 visible = false
