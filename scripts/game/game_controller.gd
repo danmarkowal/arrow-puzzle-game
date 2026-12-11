@@ -274,6 +274,7 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 
 
 func request_level_change(offset: int) -> void:
+	pause()
 	var target := current_level + offset
 	if target < 0 or target >= num_of_levels or not SaveData.is_level_unlocked(target):
 		return

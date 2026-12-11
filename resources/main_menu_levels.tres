@@ -4,7 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://031fycgfyhyd" path="res://levels/main_menu_levels/generator_blocked_showcase.tscn" id="2_snpbk"]
 [ext_resource type="Script" uid="uid://dklmnu6mnxuvf" path="res://resources/definitions/level_list.gd" id="3_i7oae"]
 [ext_resource type="PackedScene" uid="uid://3mks6yrdf1co" path="res://levels/main_menu_levels/portal_showcase.tscn" id="3_snpbk"]
+[ext_resource type="PackedScene" uid="uid://22n5c71cgial" path="res://levels/main_menu_levels/rainbow_portals.tscn" id="4_i7oae"]
 
 [resource]
 script = ExtResource("3_i7oae")
-levels = Array[PackedScene]([ExtResource("1_vvqso"), ExtResource("2_snpbk"), ExtResource("3_snpbk")])
+levels = Array[PackedScene]([ExtResource("4_i7oae"), ExtResource("1_vvqso"), ExtResource("2_snpbk"), ExtResource("3_snpbk")])
