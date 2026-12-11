@@ -32,6 +32,7 @@ metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
 script = ExtResource("3_oekw4")
 item_stacks = Array[ExtResource("2_ctij0")]([SubResource("Resource_o44ym"), SubResource("Resource_45fmp"), SubResource("Resource_4usht")])
 notes = "The user is required to make a repeater and is shown how they can use the select drag feature to move it"
+control_hints = 5
 metadata/_custom_type_script = "uid://dfis2ih8ddkha"
 
 [node name="Level" type="Node2D" unique_id=973170473]
