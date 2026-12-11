@@ -4,6 +4,10 @@ signal closed
 signal confirmed
 
 
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
+
 func _on_yes_pressed() -> void:
 	confirmed.emit()
 

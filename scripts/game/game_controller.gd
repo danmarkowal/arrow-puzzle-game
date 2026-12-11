@@ -274,21 +274,22 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 
 
 func request_level_change(offset: int) -> void:
-	pause()
+	should_pause = true
 	var target := current_level + offset
-	if target < 0 or target >= num_of_levels or not SaveData.is_level_unlocked(target):
+	if target < 0 or target >= num_of_levels:
+		return
+	if not SaveData.is_level_unlocked(target):
 		return
 	if user_layer.get_used_cells().is_empty():
 		update_level(offset)
 		return
 		
-	var confirm = _open(CONFIRM_DIALOG)
-	confirm.confirmed.connect(func() -> void:
+	_open(CONFIRM_DIALOG)
+	overlay.confirmed.connect(func() -> void:
 		_resume()
 		update_level(offset)
 	)
-	confirm.closed.connect(func() -> void:
-		confirm.queue_free()
+	overlay.closed.connect(func() -> void:
 		_resume()
 	)
 
@@ -365,19 +366,19 @@ func step() -> void:
 
 # Passes the number of steps and total blocks used; handles buttons on the menu
 func show_completed_menu(scene: PackedScene) -> void:
-	var menu := _open(scene)
-	menu.set_steps(steps)
-	menu.set_blocks(user_layer.get_used_cells().size())
+	_open(scene)
+	overlay.set_steps(steps)
+	overlay.set_blocks(user_layer.get_used_cells().size())
 	in_finished_menu = true
 	if scene == LEVEL_COMPLETE_MENU:
-		menu.next.connect(func() -> void:
+		overlay.next.connect(func() -> void:
 			_resume()
 			next_level())
-	menu.restart.connect(func() -> void:
+	overlay.restart.connect(func() -> void:
 		in_finished_menu = false
 		_resume()
 		restart(false))
-	menu.main_menu.connect(func() -> void:
+	overlay.main_menu.connect(func() -> void:
 		in_finished_menu = false
 		get_tree().paused = false
 		get_tree().change_scene_to_packed(load(START_MENU_PATH) as PackedScene))
@@ -423,18 +424,18 @@ func _unhandled_input(event: InputEvent) -> void:
 		print("Saved level to disk.")
 
 
-func _open(packed_scene: PackedScene) -> Control:
+func _open(packed_scene: PackedScene) -> void:
 	build_manager.snap_back_selected_cells()
-	overlay = packed_scene.instantiate()
-	var pause_menu := overlay as PauseMenu
-	if pause_menu:
-		pause_menu.build_manager = build_manager
+	var loaded_overlay: Control = packed_scene.instantiate()
+	if loaded_overlay is PauseMenu:
+		loaded_overlay.build_manager = build_manager
+		
+	overlay = loaded_overlay
 	ui_layer.add_child(overlay)
-	overlay.closed.connect(_resume)
+	loaded_overlay.closed.connect(_resume)
 	if should_pause:
 		get_tree().paused = true
 	get_viewport().set_input_as_handled()
-	return overlay
 
 
 func _resume() -> void:
@@ -442,6 +443,7 @@ func _resume() -> void:
 	if overlay:
 		overlay.queue_free()
 		overlay = null
+		
 
 
 func _on_pause_pressed() -> void:
