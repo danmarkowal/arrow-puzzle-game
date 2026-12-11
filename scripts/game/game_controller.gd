@@ -372,6 +372,7 @@ func show_completed_menu(scene: PackedScene) -> void:
 	in_finished_menu = true
 	if scene == LEVEL_COMPLETE_MENU:
 		overlay.next.connect(func() -> void:
+			in_finished_menu = false
 			_resume()
 			next_level())
 	overlay.restart.connect(func() -> void:
