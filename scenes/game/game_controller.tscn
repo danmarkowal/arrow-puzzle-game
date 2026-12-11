@@ -95,7 +95,7 @@ selection_layer = NodePath("../Layers/SelectionLayer")
 build_area_layer = NodePath("../Layers/BuildAreaLayer")
 user_layer = NodePath("../Layers/UserLayer")
 
-[node name="SimulationManager" parent="." unique_id=982884260 node_paths=PackedStringArray("level_data", "obstacle_layer", "interactable_layer", "display_layer", "arrow_layer", "disabled_layer") instance=ExtResource("9_gppjb")]
+[node name="SimulationManager" parent="." unique_id=982884260 node_paths=PackedStringArray("level_data", "obstacle_layer", "interactable_layer", "display_layer", "arrow_layer", "disabled_layer", "sfx_player") instance=ExtResource("9_gppjb")]
 visible = false
 level_data = NodePath("../LevelData")
 obstacle_layer = NodePath("../Layers/ObstacleLayer")
@@ -103,6 +103,7 @@ interactable_layer = NodePath("../Layers/InteractableLayer")
 display_layer = NodePath("../Layers/DisplayLayer")
 arrow_layer = NodePath("../Layers/ArrowLayer")
 disabled_layer = NodePath("../Layers/DisabledLayer")
+sfx_player = NodePath("../SfxPlayer")
 
 [connection signal="new_level_loaded" from="." to="Layers/DisplayLayer/LevelAnnotations" method="update_dev_flag"]
 [connection signal="new_level_loaded" from="." to="BuildManager" method="on_load_from_scene"]

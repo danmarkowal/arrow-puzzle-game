@@ -1,10 +1,13 @@
 extends Node2D
 class_name GameController
 
+
 signal new_level_loaded(new_metadata: LevelMetadata)
 signal play_state_changed(is_playing: bool)
 
-const MOVE_SOUND := preload("res://audio/move.wav")
+
+const MOVE_SFX := preload("res://resources/level_sfx/move_sfx.tres")
+
 const PLAY_SOUND := preload("res://audio/play.wav")
 const PAUSE_SOUND := preload("res://audio/pause.wav")
 const RESTART_SOUND := preload("res://audio/restart.wav")
@@ -12,8 +15,9 @@ const RESTART_SOUND := preload("res://audio/restart.wav")
 const PAUSE_MENU: PackedScene = preload("res://scenes/ui/screens/pause_menu.tscn")
 const LEVEL_MENU: PackedScene = preload("res://scenes/ui/screens/level_menu.tscn")
 const LEVEL_COMPLETE_MENU: PackedScene = preload("res://scenes/ui/components/level_complete_menu.tscn")
-const START_MENU_PATH := "res://scenes/ui/screens/start_menu.tscn"
 const FINISHED_LEVELS_MENU: PackedScene = preload("res://scenes/ui/screens/finished_all_levels_menu.tscn")
+
+const START_MENU_PATH := "res://scenes/ui/screens/start_menu.tscn"
 
 
 @export var current_level: int = 0
@@ -74,6 +78,8 @@ func play() -> void:
 	playing = true
 	start_time = Time.get_ticks_usec()
 	sfx_player.play_sound(SfxPlayer.SoundType.UI, PLAY_SOUND)
+	# In case we had any SFX queued up from before
+	sfx_player.clear_level_sounds()
 	play_state_changed.emit(true)
 
 
@@ -327,7 +333,9 @@ func step() -> void:
 			pass
 		
 	if not game_over:
-		sfx_player.play_sound(SfxPlayer.SoundType.LEVEL, MOVE_SOUND)
+		sfx_player.queue_level_sound(MOVE_SFX)
+		sfx_player.flush_level_sounds()
+
 
 # Passes the number of steps and total blocks used; handles buttons on the menu
 func show_completed_menu(scene: PackedScene) -> void:

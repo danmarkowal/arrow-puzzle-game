@@ -1,21 +1,41 @@
 extends Node2D
 class_name SimulationManager
 
+
 signal goal_reached
 signal all_arrows_dead
 
+
+const BREAKABLE_WALL_SFX := preload("res://resources/level_sfx/breakable_wall_sfx.tres")
+const BUTTON_SFX := preload("res://resources/level_sfx/button_sfx.tres")
+const PORTAL_SFX := preload("res://resources/level_sfx/portal_sfx.tres")
+const SPLITTER_SFX := preload("res://resources/level_sfx/splitter_sfx.tres")
+const SWITCH_SFX := preload("res://resources/level_sfx/switch_sfx.tres")
+
+
+const LEVEL_SFX: Dictionary[Vector2i, LevelSfx] = {
+	Constants.BREAKABLE_WALL: BREAKABLE_WALL_SFX,
+	Constants.BUTTON: BUTTON_SFX,
+	Constants.TELEPORTER: PORTAL_SFX,
+	Constants.SPLITTER: SPLITTER_SFX,
+	Constants.LEVER: SWITCH_SFX
+}
+
+
 const BLOCK_REGISTRY := preload("res://resources/block_registry.tres") as BlockRegistry
+
 
 var arrows: Array[Arrow] = []
 
+
 # Assigned in inspector
 @export var level_data: LevelData
-
 @export var obstacle_layer: TileMapLayer
 @export var interactable_layer: TileMapLayer
 @export var display_layer: TileMapLayer
 @export var arrow_layer: TileMapLayer
 @export var disabled_layer: TileMapLayer
+@export var sfx_player: SfxPlayer
 
 
 func load_layer(src_layer: TileMapLayer) -> void:
@@ -130,7 +150,15 @@ func process_interactions(p_arrows: Array[Arrow], is_chain: bool, chain_fired: D
 				goal_reached.emit()
 			Constants.BUTTON, Constants.LEVER:
 				handle_trigger_interaction(arrow, cell_type)
+		queue_block_sound(cell_type)
 	return spawn
+
+
+func queue_block_sound(cell_type: Vector2i) -> void:
+	var level_sfx: LevelSfx = LEVEL_SFX.get(cell_type)
+	if level_sfx == null:
+		return
+	sfx_player.queue_level_sound(level_sfx)
 
 
 # Decide facing and destination for this tick. Does not move the arrow yet,
@@ -423,6 +451,7 @@ func disable_block(cell: Vector2i) -> void:
 			# If we already copied it above, don't need to copy it again
 			Helpers.copy_cell(cell, interactable_layer, disabled_layer)
 		interactable_layer.erase_cell(cell)
+
 
 func flip_lever(lever_pos: Vector2i) -> void:
 	var alternate_id = interactable_layer.get_cell_alternative_tile(lever_pos)
