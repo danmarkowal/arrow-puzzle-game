@@ -32,6 +32,7 @@ var curr_level_dev_only: bool = false
 @export var sfx_player: SfxPlayer
 @export var level_data: LevelData
 @export var simulation_manager: SimulationManager
+@export var particle_manager: ParticleManager
 
 @export var selection_layer: SelectionLayer
 @export var build_area_layer: TileMapLayer
@@ -333,6 +334,8 @@ func place_block(cell: Vector2i) -> bool:
 	# Update level data
 	level_data.process_block_place(cell, existing_atlas_coords, gui.toolbox.get_selected_stack())
 
+	particle_manager.spawn_place_particles(cell, selected.atlas_coords)
+
 	return true
 
 
@@ -350,6 +353,9 @@ func delete_block(cell: Vector2i) -> bool:
 
 	# Remove from cell data
 	level_data.process_block_remove(cell)
+	
+	particle_manager.spawn_place_particles(cell, existing_block.atlas_coords)
+	
 	return true
 
 

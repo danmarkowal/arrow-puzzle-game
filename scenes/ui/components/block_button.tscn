@@ -1,23 +1,40 @@
 [gd_scene format=3 uid="uid://bvwsyink0b6hq"]
 
 [ext_resource type="Script" uid="uid://uu5bp2o0qq23" path="res://scripts/ui/components/block_button.gd" id="1_wl4ag"]
+[ext_resource type="PackedScene" uid="uid://dhtqqfaj8ptiw" path="res://scenes/components/button_bouncer.tscn" id="2_a0dbk"]
+[ext_resource type="PackedScene" uid="uid://t2yy2reyo0ut" path="res://scenes/components/button_sfx_player.tscn" id="3_2u3ag"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a0dbk"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.2, 0.2, 0.2, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fyr43"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.14901961, 0.14901961, 0.14901961, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_loqon"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.14901961, 0.14901961, 0.14901961, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wl4ag"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.4, 0.4, 0.4, 1)
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.14901961, 0.14901961, 0.14901961, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
@@ -33,30 +50,42 @@ region = Rect2(0, 0, 32, 32)
 [node name="BlockButton" type="Button" unique_id=1770184773]
 offset_right = 40.0
 offset_bottom = 40.0
+offset_transform_enabled = true
 focus_mode = 0
 theme_override_colors/icon_normal_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_a0dbk")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_fyr43")
+theme_override_styles/hover = SubResource("StyleBoxFlat_loqon")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_wl4ag")
 icon = SubResource("AtlasTexture_cfiec")
 script = ExtResource("1_wl4ag")
 
 [node name="CountLabel" type="RichTextLabel" parent="." unique_id=192759511]
+z_index = 1
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -39.0
-offset_top = -9.0
-offset_right = 4.0
-offset_bottom = 7.0
+offset_left = -40.0
+offset_top = -10.0
+offset_right = 3.0
+offset_bottom = 6.0
 grow_horizontal = 0
 grow_vertical = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
 text = "x0"
 fit_content = true
 scroll_active = false
 autowrap_mode = 0
 horizontal_alignment = 2
+
+[node name="ButtonBouncer" parent="." unique_id=612088072 instance=ExtResource("2_a0dbk")]
+hover_target = 1.025
+pressed_target = 1.075
+
+[node name="ButtonSfxPlayer" parent="." unique_id=1893809549 instance=ExtResource("3_2u3ag")]
 
 [connection signal="pressed" from="." to="." method="_on_pressed"]
