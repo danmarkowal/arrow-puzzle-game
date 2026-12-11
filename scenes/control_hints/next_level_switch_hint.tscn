@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://bse1lrdql88wv"]
+
+[ext_resource type="Script" uid="uid://f3oj65ytaxmd" path="res://scripts/hint.gd" id="1_hdstu"]
+[ext_resource type="PackedScene" uid="uid://b2wlism0uesjk" path="res://scenes/control_hints/key_icon.tscn" id="2_mi5ce"]
+[ext_resource type="PackedScene" uid="uid://bhk2hxeccnfwi" path="res://scenes/game/help_line.tscn" id="3_1ort6"]
+[ext_resource type="Script" uid="uid://djwa8mibb7rbi" path="res://scripts/game/help_line_resource.gd" id="4_mi5ce"]
+
+[sub_resource type="Resource" id="Resource_6diur"]
+script = ExtResource("4_mi5ce")
+template = "%s for next level"
+input_actions = Array[String](["NextLevel"])
+metadata/_custom_type_script = "uid://djwa8mibb7rbi"
+
+[node name="NextLevelSwitchHint" type="Control" unique_id=1593259169 node_paths=PackedStringArray("panel")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hdstu")
+panel = NodePath("PanelContainer")
+action = "NextLevel"
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1731532314]
+layout_mode = 0
+offset_right = 120.0
+offset_bottom = 69.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=121571741]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="KeyIcon" parent="PanelContainer/VBoxContainer" unique_id=1174200632 instance=ExtResource("2_mi5ce")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+input_action = "NextLevel"
+
+[node name="HelpLine" parent="PanelContainer/VBoxContainer" unique_id=1247714114 instance=ExtResource("3_1ort6")]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+autowrap_mode = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+data = SubResource("Resource_6diur")

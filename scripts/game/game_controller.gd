@@ -14,6 +14,7 @@ const LEVEL_MENU: PackedScene = preload("res://scenes/ui/screens/level_menu.tscn
 const LEVEL_COMPLETE_MENU: PackedScene = preload("res://scenes/ui/components/level_complete_menu.tscn")
 const START_MENU_PATH := "res://scenes/ui/screens/start_menu.tscn"
 const FINISHED_LEVELS_MENU: PackedScene = preload("res://scenes/ui/screens/finished_all_levels_menu.tscn")
+const CONFIRM_DIALOG: PackedScene = preload("res://scenes/ui/components/confirmation_message.tscn")
 
 
 @export var current_level: int = 0
@@ -36,6 +37,7 @@ var start_time: int = 0
 var overlay: Control
 var should_pause: bool
 var is_level_tutorial: bool
+var in_finished_menu: bool
 
 @onready var num_of_levels: int = level_list.levels.size()
 
@@ -162,8 +164,8 @@ func setup() -> void:
 	gui.control_bar.clear.connect(build_manager.clear)
 	gui.control_bar.restart.connect(restart.bind(false))
 	gui.control_bar.toggle_linking_mode.connect(build_manager.toggle_linking_mode)
-	gui.level_select.next.connect(next_level)
-	gui.level_select.previous.connect(previous_level)
+	gui.level_select.next.connect(request_level_change.bind(1))
+	gui.level_select.previous.connect(request_level_change.bind(-1))
 	gui.pause_button.pressed.connect(_on_pause_pressed)
 
 	build_manager.link_tag_changed.connect(gui.control_bar.update_tag_display)
@@ -262,6 +264,25 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 		gui.stats.set_arrows(len(simulation_manager.arrows))
 
 
+func request_level_change(offset: int) -> void:
+	var target := current_level + offset
+	if target < 0 or target >= num_of_levels or not SaveData.is_level_unlocked(target):
+		return
+	if user_layer.get_used_cells().is_empty():
+		update_level(offset)
+		return
+		
+	var confirm = _open(CONFIRM_DIALOG)
+	confirm.confirmed.connect(func() -> void:
+		_resume()
+		update_level(offset)
+	)
+	confirm.closed.connect(func() -> void:
+		confirm.queue_free()
+		_resume()
+	)
+
+
 func initialise_game_state() -> void:
 	playing = false
 	goal_reached = false
@@ -335,14 +356,17 @@ func show_completed_menu(scene: PackedScene) -> void:
 	var menu := _open(scene)
 	menu.set_steps(steps)
 	menu.set_blocks(user_layer.get_used_cells().size())
+	in_finished_menu = true
 	if scene == LEVEL_COMPLETE_MENU:
 		menu.next.connect(func() -> void:
 			_resume()
 			next_level())
 	menu.restart.connect(func() -> void:
+		in_finished_menu = false
 		_resume()
 		restart(false))
 	menu.main_menu.connect(func() -> void:
+		in_finished_menu = false
 		get_tree().paused = false
 		get_tree().change_scene_to_packed(load(START_MENU_PATH) as PackedScene))
 
@@ -355,7 +379,7 @@ func _process(_delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if in_main_menu:
+	if in_main_menu or in_finished_menu:
 		return
 	
 	if event.is_action_pressed("PauseToggle"):
@@ -390,6 +414,9 @@ func _unhandled_input(event: InputEvent) -> void:
 func _open(packed_scene: PackedScene) -> Control:
 	build_manager.snap_back_selected_cells()
 	overlay = packed_scene.instantiate()
+	var pause_menu := overlay as PauseMenu
+	if pause_menu:
+		pause_menu.build_manager = build_manager
 	ui_layer.add_child(overlay)
 	overlay.closed.connect(_resume)
 	if should_pause:

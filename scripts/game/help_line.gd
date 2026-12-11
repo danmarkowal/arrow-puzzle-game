@@ -7,7 +7,13 @@ class_name HelpLine
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Prefs.keybind_set.connect(_on_keybind_changed)
 	refresh()
+
+
+func _on_keybind_changed(action: String) -> void:
+	if data and action in data.input_actions:
+		refresh()
 
 
 func refresh() -> void:

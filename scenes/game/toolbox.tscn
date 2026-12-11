@@ -7,8 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://3fbluj8u23gf" path="res://scenes/control_hints/right_click_delete_hint.tscn" id="5_4jtv2"]
 [ext_resource type="Script" uid="uid://djwa8mibb7rbi" path="res://scripts/game/help_line_resource.gd" id="5_4kylx"]
 [ext_resource type="PackedScene" uid="uid://basimrc6dnqgb" path="res://scenes/game/contextual_help.tscn" id="5_67lev"]
-[ext_resource type="PackedScene" uid="uid://cj3fos6a3uefj" path="res://scenes/control_hints/left_click_place_hint.tscn" id="5_rdfgf"]
-[ext_resource type="PackedScene" uid="uid://cyr4ai8lutxc6" path="res://scenes/control_hints/rotate_cw_hint.tscn" id="7_4jtv2"]
+[ext_resource type="PackedScene" uid="uid://cw8mocfoks7w5" path="res://scenes/control_hints/left_click_hint.tscn" id="7_nmjht"]
+[ext_resource type="PackedScene" uid="uid://cjnltpl2dqcg3" path="res://scenes/control_hints/right_click_hint.tscn" id="8_616kj"]
+[ext_resource type="PackedScene" uid="uid://8c38c0tdyxpy" path="res://scenes/control_hints/rotate_hint.tscn" id="9_616kj"]
 
 [sub_resource type="Resource" id="Resource_iyvby"]
 script = ExtResource("5_4kylx")
@@ -95,9 +96,9 @@ follow_viewport_enabled = true
 panel_container = NodePath("../../ToolboxPanel")
 hover_container = NodePath("../../ToolboxPanel/ButtonsContainer")
 main_hints = Dictionary[PackedScene, Vector2]({
-ExtResource("5_4jtv2"): Vector2(0.7, 0.2),
-ExtResource("5_rdfgf"): Vector2(0.7, 0.4)
+ExtResource("7_nmjht"): Vector2(0.7, 0.3),
+ExtResource("8_616kj"): Vector2(0.7, 0.5)
 })
 aux_hints = Dictionary[PackedScene, Vector2]({
-ExtResource("7_4jtv2"): Vector2(0.7, 0.3)
+ExtResource("9_616kj"): Vector2(0.7, 0.3)
 })
