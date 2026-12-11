@@ -1,0 +1,132 @@
+[gd_scene format=4 uid="uid://bbehertc78urj"]
+
+[ext_resource type="Script" uid="uid://cloq8scl3f845" path="res://scripts/game/level.gd" id="1_52vnv"]
+[ext_resource type="Script" uid="uid://dfis2ih8ddkha" path="res://resources/definitions/level_metadata.gd" id="1_lvlmeta"]
+[ext_resource type="Texture2D" uid="uid://glti0m8xgc0v" path="res://textures/cells.png" id="2_ngqal"]
+[ext_resource type="Script" uid="uid://cqxsxq4qspe8r" path="res://resources/definitions/item_stack.gd" id="2_p8f8j"]
+[ext_resource type="TileSet" uid="uid://8caent6sdiiw" path="res://resources/maze_tile_set.tres" id="3_ctij0"]
+[ext_resource type="Resource" uid="uid://668ilnuo8dvi" path="res://resources/blocks/placeable_wall.tres" id="3_wxami"]
+[ext_resource type="Resource" uid="uid://bibv1umpk81gg" path="res://resources/blocks/placeable_one_way_wall.tres" id="4_0s84t"]
+[ext_resource type="PackedScene" uid="uid://bbxpxfyfyekmx" path="res://scenes/game/level_data.tscn" id="4_oekw4"]
+[ext_resource type="Script" uid="uid://dr1rxp8pig17i" path="res://resources/definitions/block_data.gd" id="6_p23se"]
+
+[sub_resource type="Resource" id="Resource_ir85e"]
+script = ExtResource("2_p8f8j")
+block = ExtResource("3_wxami")
+count = 15
+metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
+
+[sub_resource type="Resource" id="Resource_ir7m5"]
+script = ExtResource("2_p8f8j")
+block = ExtResource("4_0s84t")
+count = 10
+metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
+
+[sub_resource type="Resource" id="Resource_lvlmeta1"]
+script = ExtResource("1_lvlmeta")
+item_stacks = Array[ExtResource("2_p8f8j")]([SubResource("Resource_ir85e"), SubResource("Resource_ir7m5")])
+notes = "The player must delay the movement of the arrow so it does not reach the goal until it is accessible, but also fast enough so that it passes the crosses before they are enabled"
+metadata/_custom_type_script = "uid://dfis2ih8ddkha"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6op4b"]
+texture = ExtResource("2_ngqal")
+texture_region_size = Vector2i(32, 32)
+4:0/0 = 0
+4:0/0/modulate = Color(0.5, 1, 0.5, 0.24705882)
+
+[sub_resource type="TileSet" id="TileSet_foxie"]
+tile_size = Vector2i(32, 32)
+sources/1 = SubResource("TileSetAtlasSource_6op4b")
+
+[sub_resource type="Resource" id="Resource_gf3x1"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(0, 4)
+interaction_tag = 1
+disabled = true
+
+[sub_resource type="Resource" id="Resource_ngpx2"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(0, 4)
+interaction_tag = 1
+disabled = true
+
+[sub_resource type="Resource" id="Resource_pvi7e"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(0, 4)
+interaction_tag = 1
+disabled = true
+
+[sub_resource type="Resource" id="Resource_ihmna"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(0, 4)
+interaction_tag = 1
+disabled = true
+
+[sub_resource type="Resource" id="Resource_1la5e"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(2, 0)
+interaction_tag = 1
+
+[sub_resource type="Resource" id="Resource_neraf"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(0, 4)
+interaction_tag = 1
+disabled = true
+
+[sub_resource type="Resource" id="Resource_8ccqk"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(0, 4)
+interaction_tag = 1
+disabled = true
+
+[sub_resource type="Resource" id="Resource_j3sqb"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(0, 4)
+interaction_tag = 1
+disabled = true
+
+[sub_resource type="Resource" id="Resource_0gbik"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(0, 4)
+interaction_tag = 1
+disabled = true
+
+[sub_resource type="Resource" id="Resource_u0s5c"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(0, 4)
+interaction_tag = 1
+disabled = true
+
+[sub_resource type="Resource" id="Resource_yarly"]
+script = ExtResource("6_p23se")
+cell_type_id = Vector2i(2, 1)
+interaction_tag = 1
+
+[node name="Level" type="Node2D" unique_id=973170473]
+script = ExtResource("1_52vnv")
+metadata = SubResource("Resource_lvlmeta1")
+
+[node name="BuildAreaLayer" type="TileMapLayer" parent="." unique_id=1283605932]
+tile_map_data = PackedByteArray("AAD2/wEAAQAEAAAAAAD3/wEAAQAEAAAAAAD4/wEAAQAEAAAAAAD5/wEAAQAEAAAAAAD6/wEAAQAEAAAAAAD7/wEAAQAEAAAAAAD8/wEAAQAEAAAAAAD9/wEAAQAEAAAAAAD+/wEAAQAEAAAAAAD+/wIAAQAEAAAAAAD+/wMAAQAEAAAAAAD+/wQAAQAEAAAAAAD+/wUAAQAEAAAAAAD+/wYAAQAEAAAAAAD+/wcAAQAEAAAAAAD+/wgAAQAEAAAAAAD+/wkAAQAEAAAAAAD+/woAAQAEAAAAAAD9/wgAAQAEAAAAAAD9/wcAAQAEAAAAAAD9/wYAAQAEAAAAAAD8/wYAAQAEAAAAAAD8/wUAAQAEAAAAAAD8/wQAAQAEAAAAAAD8/wMAAQAEAAAAAAD9/wIAAQAEAAAAAAD8/wIAAQAEAAAAAAD7/wIAAQAEAAAAAAD6/wMAAQAEAAAAAAD7/wMAAQAEAAAAAAD9/wQAAQAEAAAAAAD9/wUAAQAEAAAAAAD9/wMAAQAEAAAAAAD6/wIAAQAEAAAAAAD5/wIAAQAEAAAAAAD4/wIAAQAEAAAAAAD3/wIAAQAEAAAAAAD2/wIAAQAEAAAAAAD2/wMAAQAEAAAAAAD3/wMAAQAEAAAAAAD4/wMAAQAEAAAAAAD5/wMAAQAEAAAAAAD7/wQAAQAEAAAAAAD6/wQAAQAEAAAAAAD5/wQAAQAEAAAAAAD4/wQAAQAEAAAAAAD3/wQAAQAEAAAAAAD2/wUAAQAEAAAAAAD2/wQAAQAEAAAAAAD3/wUAAQAEAAAAAAD4/wUAAQAEAAAAAAD5/wUAAQAEAAAAAAD6/wUAAQAEAAAAAAD7/wUAAQAEAAAAAAD6/wYAAQAEAAAAAAD5/wYAAQAEAAAAAAD4/wYAAQAEAAAAAAD3/wYAAQAEAAAAAAD2/wYAAQAEAAAAAAD8/wcAAQAEAAAAAAD7/wcAAQAEAAAAAAD6/wcAAQAEAAAAAAD6/wgAAQAEAAAAAAD5/wgAAQAEAAAAAAD4/wgAAQAEAAAAAAD3/wgAAQAEAAAAAAD2/wcAAQAEAAAAAAD3/wcAAQAEAAAAAAD4/wcAAQAEAAAAAAD5/wcAAQAEAAAAAAD7/wYAAQAEAAAAAAD9/woAAQAEAAAAAAD8/woAAQAEAAAAAAD8/wkAAQAEAAAAAAD7/wkAAQAEAAAAAAD7/wgAAQAEAAAAAAD8/wgAAQAEAAAAAAD9/wkAAQAEAAAAAAD7/woAAQAEAAAAAAD6/woAAQAEAAAAAAD5/woAAQAEAAAAAAD4/woAAQAEAAAAAAD3/woAAQAEAAAAAAD2/woAAQAEAAAAAAD2/wkAAQAEAAAAAAD2/wgAAQAEAAAAAAD3/wkAAQAEAAAAAAD4/wkAAQAEAAAAAAD5/wkAAQAEAAAAAAD6/wkAAQAEAAAAAAA=")
+tile_set = SubResource("TileSet_foxie")
+
+[node name="LevelLayer" type="TileMapLayer" parent="." unique_id=1886682121]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAD5//v/AAACAAAAAAD6//r/AAACAAAAAAD7//v/AAACAAAAAAD6//z/AAACAAAAAAD6//v/AAABAAIAAAD4/wAAAAAAAAQAAAD5/wAAAAAAAAQAAAD6/wAAAAAAAAQAAAD7/wAAAAAAAAQAAAD8/wAAAAAAAAQAAAD9/wAAAAAAAAQAAAD+/wAAAAAAAAQAAAD3/wAAAAAAAAQAAAD2/wAAAAAAAAQAAAACAP7/AAACAAAAAAADAP3/AAACAAAAAAAEAP3/AAACAAAAAAAFAP3/AAACAAAAAAAGAP7/AAACAAAAAAADAP//AAACAAAAAAAFAP//AAACAAAAAAAEAP7/AAABAAEAAAAFAP7/AAAAAAAAAwADAAAAAAACAAAAAAADAAEAAAACAAAAAAADAAIAAAACAAAAAAADAAMAAAACAAAAAAAGAAMAAAACAAAAAAAGAAIAAAACAAAAAAAGAAEAAAACAAAAAAAGAAAAAAACAAAAAAAFAAAAAAAAAAQAAAAFAAEAAAACAAEAAAAFAAIAAAABAAAAAAAEAAAAAAABAAAAAAAEAAEAAAABAAAAAAAEAAIAAAABAAAAAAAEAAMAAAABAAAAAAAEAAQAAAABAAAAAAAEAAUAAAABAAAAAAADAAQAAAACAAAAAAADAAUAAAACAAAAAAAEAAYAAAACAAAAAAAFAAYAAAACAAAAAAAGAAUAAAACAAAAAAAGAAQAAAACAAAAAAAFAAMAAAABAAAAAAD6/wkAAAAAAAAAAAA=")
+tile_set = ExtResource("3_ctij0")
+rendering_quadrant_size = 32
+
+[node name="LevelData" parent="LevelLayer" unique_id=1813487893 instance=ExtResource("4_oekw4")]
+level_cell_data = Dictionary[Vector2i, ExtResource("6_p23se")]({
+Vector2i(-10, 0): SubResource("Resource_gf3x1"),
+Vector2i(-9, 0): SubResource("Resource_ngpx2"),
+Vector2i(-8, 0): SubResource("Resource_pvi7e"),
+Vector2i(-7, 0): SubResource("Resource_ihmna"),
+Vector2i(-6, -4): SubResource("Resource_1la5e"),
+Vector2i(-6, 0): SubResource("Resource_neraf"),
+Vector2i(-5, 0): SubResource("Resource_8ccqk"),
+Vector2i(-4, 0): SubResource("Resource_j3sqb"),
+Vector2i(-3, 0): SubResource("Resource_0gbik"),
+Vector2i(-2, 0): SubResource("Resource_u0s5c"),
+Vector2i(5, 1): SubResource("Resource_yarly")
+})

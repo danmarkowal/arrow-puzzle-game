@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bsr5glx0iy7f8" path="res://levels/template.tscn" id="1_0amkj"]
 [ext_resource type="Script" uid="uid://cqxsxq4qspe8r" path="res://resources/definitions/item_stack.gd" id="2_k5y0w"]
 [ext_resource type="Resource" uid="uid://668ilnuo8dvi" path="res://resources/blocks/placeable_wall.tres" id="3_yrsup"]
+[ext_resource type="Script" uid="uid://dfis2ih8ddkha" path="res://resources/definitions/level_metadata.gd" id="1_lvlmeta"]
 
 [sub_resource type="Resource" id="Resource_mxnhb"]
 script = ExtResource("2_k5y0w")
@@ -10,11 +11,16 @@ block = ExtResource("3_yrsup")
 count = 5
 metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
 
-[node name="Level" unique_id=973170473 instance=ExtResource("1_0amkj")]
+[sub_resource type="Resource" id="Resource_lvlmeta1"]
+script = ExtResource("1_lvlmeta")
 item_stacks = Array[ExtResource("2_k5y0w")]([SubResource("Resource_mxnhb")])
+metadata/_custom_type_script = "uid://dfis2ih8ddkha"
+
+[node name="Level" unique_id=973170473 instance=ExtResource("1_0amkj")]
+metadata = SubResource("Resource_lvlmeta1")
 
 [node name="BuildAreaLayer" parent="." index="0" unique_id=1283605932]
-tile_map_data = PackedByteArray("AAADAPv/AQAEAAAAAAADAPz/AQAEAAAAAAADAP3/AQAEAAAAAAADAP7/AQAEAAAAAAAEAPv/AQAEAAAAAAAEAPz/AQAEAAAAAAAEAP3/AQAEAAAAAAAEAP7/AQAEAAAAAAAFAPv/AQAEAAAAAAAFAPz/AQAEAAAAAAAFAP3/AQAEAAAAAAAFAP7/AQAEAAAAAAADAP//AQAEAAAAAAAEAP//AQAEAAAAAAAFAP//AQAEAAAAAAADAPr/AQAEAAAAAAAEAPr/AQAEAAAAAAAFAPr/AQAEAAAAAAAAAAAAAQAEAAAAAAAAAAEAAQAEAAAAAAABAAEAAQAEAAAAAAABAAAAAQAEAAAAAAACAAAAAQAEAAAAAAACAAEAAQAEAAAAAAACAAIAAQAEAAAAAAABAAIAAQAEAAAAAAAAAAIAAQAEAAAAAAA=")
+tile_map_data = PackedByteArray("AAADAPv/AAAEAAAAAAADAPz/AAAEAAAAAAADAP3/AAAEAAAAAAADAP7/AAAEAAAAAAAEAPv/AAAEAAAAAAAEAPz/AAAEAAAAAAAEAP3/AAAEAAAAAAAEAP7/AAAEAAAAAAAFAPv/AAAEAAAAAAAFAPz/AAAEAAAAAAAFAP3/AAAEAAAAAAAFAP7/AAAEAAAAAAADAP//AAAEAAAAAAAEAP//AAAEAAAAAAAFAP//AAAEAAAAAAADAPr/AAAEAAAAAAAEAPr/AAAEAAAAAAAFAPr/AAAEAAAAAAAAAAAAAAAEAAAAAAAAAAEAAAAEAAAAAAABAAEAAAAEAAAAAAABAAAAAAAEAAAAAAACAAAAAAAEAAAAAAACAAEAAAAEAAAAAAACAAIAAAAEAAAAAAABAAIAAAAEAAAAAAAAAAIAAAAEAAAAAAA=")
 
 [node name="LevelLayer" parent="." index="1" unique_id=1886682121]
 tile_map_data = PackedByteArray("AAAJAP7/AAACAAAAAAAKAP7/AAACAAAAAAAKAPv/AAACAAAAAAAJAPv/AAACAAAAAAAIAPv/AAACAAAAAAAIAP7/AAACAAAAAAAKAP3/AAACAAAAAAAHAPv/AAACAAAAAAAHAP3/AAACAAAAAAAHAP7/AAACAAAAAAAJAP3/AAACAAAAAAAKAPz/AAACAAAAAAAIAPz/AAABAAEAAAAJAPz/AAAAAAAAAwACAPf/AAACAAAAAAACAPj/AAACAAAAAAAAAPf/AAACAAAAAAAAAPj/AAACAAAAAAABAPf/AAACAAAAAAABAPj/AAABAAIAAAAIAAEAAAAAAAAAAwD7//z/AAAAAAQAAAD7/wEAAAAAAAQAAAA=")

@@ -8,9 +8,9 @@ class_name GUI
 @onready var pause_button := $PauseButton
 @onready var level_select := $LevelSelect
 @onready var link_mode_button := control_bar.link_mode_button
-@onready var toolbox_hints:UIHints = toolbox.get_node("UIHints")
-@onready var control_bar_hints:UIHints = control_bar.get_node("UIHints")
-@onready var level_select_hints:UIHints = level_select.get_node("UIHints")
+@onready var toolbox_hints:UIHints = toolbox.get_node("CanvasLayer/UIHints")
+@onready var control_bar_hints:UIHints = control_bar.get_node("CanvasLayer/UIHints")
+@onready var level_select_hints:UIHints = level_select.get_node("CanvasLayer/UIHints")
 
 enum HINT_TYPES {
 	NONE,
@@ -21,9 +21,17 @@ enum HINT_TYPES {
 }
 
 
-func trigger_control_hints(level: Level) -> void:
+func _ready() -> void:
+	var to_world := get_viewport().get_canvas_transform().affine_inverse()
+	
+	toolbox_hints.position = to_world * toolbox_hints.position
+	control_bar_hints.position = to_world * control_bar_hints.position
+	level_select_hints.position = to_world * level_select_hints.position
+
+
+func trigger_control_hints(level_metadata: LevelMetadata) -> void:
 	clear_guides()
-	match level.control_hints:
+	match level_metadata.control_hints:
 		HINT_TYPES.NONE:
 			set_build_hints(false)
 			set_control_bar_hints(false)
@@ -43,6 +51,10 @@ func trigger_control_hints(level: Level) -> void:
 			set_rotate_block_hints()
 		_:
 			pass
+
+func on_load_from_scene(new_metadata: LevelMetadata) -> void:
+	control_bar.on_load_from_scene(new_metadata)
+	trigger_control_hints(new_metadata)
 
 
 func set_build_hints(value:bool) -> void:

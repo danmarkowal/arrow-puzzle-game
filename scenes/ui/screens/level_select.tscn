@@ -39,5 +39,14 @@ layout_mode = 2
 focus_mode = 0
 texture_normal = SubResource("AtlasTexture_dg77c")
 
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=889708959]
+layer = 0
+follow_viewport_enabled = true
+
+[node name="UIHints" parent="CanvasLayer" unique_id=1219351319 instance=ExtResource("2_rif6e")]
+main_hints = Dictionary[PackedScene, Vector2]({
+ExtResource("3_chg43"): Vector2(0.1, 0.8)
+})
+
 [connection signal="pressed" from="PreviousLevel" to="." method="_on_previous_level_pressed"]
 [connection signal="pressed" from="NextLevel" to="." method="_on_next_level_pressed"]

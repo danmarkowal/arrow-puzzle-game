@@ -1,6 +1,8 @@
 extends Node2D
-class_name MazeController
+class_name GameController
 
+signal new_level_loaded(new_metadata: LevelMetadata)
+signal play_state_changed(is_playing: bool)
 
 const MOVE_SOUND := preload("res://audio/move.wav")
 const PLAY_SOUND := preload("res://audio/play.wav")
@@ -56,7 +58,7 @@ var in_finished_menu: bool
 @export var arrow_layer: TileMapLayer
 
 
-func add_tiles(src_layer: TileMapLayer):
+func add_tiles(src_layer: TileMapLayer) -> void:
 	simulation_manager.load_layer(src_layer)
 	redraw_arrows()
 
@@ -74,7 +76,7 @@ func play() -> void:
 	playing = true
 	start_time = Time.get_ticks_usec()
 	sfx_player.play_sound(SfxPlayer.SoundType.UI, PLAY_SOUND)
-	level_data.level_annotations.set_playing(true)
+	play_state_changed.emit(true)
 
 
 func pause() -> void:
@@ -95,7 +97,7 @@ func restart(first_load: bool) -> void:
 	if not first_load:
 		sfx_player.play_sound(SfxPlayer.SoundType.UI, RESTART_SOUND)
 	
-	level_data.level_annotations.set_playing(false)
+	play_state_changed.emit(false)
 
 
 func update_level(offset: int) -> void:
@@ -104,6 +106,10 @@ func update_level(offset: int) -> void:
 		return
 	if next_level_index >= num_of_levels:
 		pause()
+		return
+	if level_list.is_dev_level(next_level_index) and not Constants.DEVELOPER_MODE:
+		# Level we want to go to is a dev level and not in dev mode, skip over it.
+		update_level(offset + 1 if offset > 0 else offset - 1)
 		return
 	current_level += offset
 	restart(true)
@@ -162,6 +168,10 @@ func setup() -> void:
 	gui.level_select.previous.connect(request_level_change.bind(-1))
 	gui.pause_button.pressed.connect(_on_pause_pressed)
 
+	build_manager.link_tag_changed.connect(gui.control_bar.update_tag_display)
+	build_manager.linking_mode_changed.connect(gui.control_bar.update_linking_mode_display)
+	build_manager.linking_mode_changed.connect(gui.toolbox.on_linking_mode_changed)
+
 	universal_setup()
 	restart(true)
 
@@ -202,52 +212,52 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	level.init()
 	var imported_build_area = level.get_node("BuildAreaLayer")
 	var imported_level_layer = level.get_node("LevelLayer")
-	is_level_tutorial = level.is_tutorial
+	var imported_level_data = level.get_node("LevelLayer/LevelData")
+	is_level_tutorial = level.metadata.is_tutorial
+	curr_level_dev_only = level.metadata.dev_only
 
 	initialise_game_state()
-
-	if gui:
-		gui.control_bar.on_load_from_scene()
-	
-	if SaveData.save_data == null:
-		SaveData.load_save_data()
-	
 	simulation_manager.on_load_from_scene()
-	build_manager.on_load_from_scene()
 
-	if gui:
-		gui.trigger_control_hints(level)
+	# For level creator, load its 'level to load in' for editing instead of the level creator itself.
+	var edit_instance: Level = null
+	if level.level_to_edit:
+		edit_instance = level.level_to_edit.instantiate()
+		edit_instance.init()
+		imported_build_area = edit_instance.get_node("BuildAreaLayer")
+		imported_level_data = edit_instance.get_node("LevelLayer/LevelData")
 
-	curr_level_dev_only = level.dev_only
-	level_data.level_annotations.in_dev = curr_level_dev_only
-
-	if (level.dev_only) and gui:
-		# Make link mode button visible
-		gui.control_bar.link_mode_button.visible = true
-		# Update interaction tag display (to show current tag)
-		var tag_display: Button = gui.control_bar.link_mode_button.get_node("TagDisplay")
-		tag_display.set_text("Current Tag: " + str(build_manager.current_link_tag))
+		level_saver.init(true, edit_instance.metadata)
+	else:
+		level_saver.init(false, null)
 
 	add_tiles(imported_level_layer)
 
 	if first_load:
 		# Only clear the user layer if we are starting a fresh level
 		user_layer.clear()
+		if edit_instance:
+			var edit_level_layer: TileMapLayer = edit_instance.get_node("LevelLayer")
+			user_layer.tile_map_data = edit_level_layer.tile_map_data
 		build_area_layer.clear()
 		for cell in imported_build_area.get_used_cells():
 			build_area_layer.set_cell(cell, 0, Constants.BUILD_AREA)
 		if not in_main_menu:
-			gui.toolbox.init(level.item_stacks)
+			gui.toolbox.init(level.metadata.item_stacks)
 		# This has to be set after cells are copied so the center is correctly
 		# calculated
 		set_camera_position()
 
-		level_data.init_level_data(level)
+		level_data.init_level_data(imported_level_data)
 
 	simulation_manager.disable_disabled_blocks()
 	
+	new_level_loaded.emit(level.metadata)
+	
 	# The instantiated scene is never added to the tree, so we free it
 	level.free()
+	if edit_instance:
+		edit_instance.free()
 
 	if gui and gui.stats:
 		gui.stats.set_steps(steps)

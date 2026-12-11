@@ -4,6 +4,7 @@
 [ext_resource type="StyleBox" uid="uid://dv1eb83e7nbuh" path="res://resources/ui/control_bar_border_default.tres" id="2_77ski"]
 [ext_resource type="StyleBox" uid="uid://4te8340dt22p" path="res://resources/ui/control_bar_border_highlighted.tres" id="3_wrd2d"]
 [ext_resource type="PackedScene" uid="uid://bqm741fotk56t" path="res://scenes/ui/components/ui_hints.tscn" id="4_wrd2d"]
+[ext_resource type="PackedScene" uid="uid://3fbluj8u23gf" path="res://scenes/control_hints/right_click_delete_hint.tscn" id="5_4jtv2"]
 [ext_resource type="Script" uid="uid://djwa8mibb7rbi" path="res://scripts/game/help_line_resource.gd" id="5_4kylx"]
 [ext_resource type="PackedScene" uid="uid://basimrc6dnqgb" path="res://scenes/game/contextual_help.tscn" id="5_67lev"]
 [ext_resource type="PackedScene" uid="uid://cw8mocfoks7w5" path="res://scenes/control_hints/left_click_hint.tscn" id="7_nmjht"]
@@ -87,9 +88,13 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_ys8or")
 [node name="Buttons" type="HBoxContainer" parent="ToolboxPanel/ButtonsContainer" unique_id=2097112353]
 layout_mode = 2
 
-[node name="UIHints" parent="." unique_id=1219351319 node_paths=PackedStringArray("panel_container", "hover_container") instance=ExtResource("4_wrd2d")]
-panel_container = NodePath("../ToolboxPanel")
-hover_container = NodePath("../ToolboxPanel/ButtonsContainer")
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=449535399]
+layer = 0
+follow_viewport_enabled = true
+
+[node name="UIHints" parent="CanvasLayer" unique_id=1219351319 node_paths=PackedStringArray("panel_container", "hover_container") instance=ExtResource("4_wrd2d")]
+panel_container = NodePath("../../ToolboxPanel")
+hover_container = NodePath("../../ToolboxPanel/ButtonsContainer")
 main_hints = Dictionary[PackedScene, Vector2]({
 ExtResource("7_nmjht"): Vector2(0.7, 0.3),
 ExtResource("8_616kj"): Vector2(0.7, 0.5)

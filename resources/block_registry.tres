@@ -12,7 +12,7 @@
 [ext_resource type="Resource" uid="uid://b4bi5okr0k5db" path="res://resources/blocks/splitter.tres" id="9_vovpw"]
 [ext_resource type="Resource" uid="uid://dubxxabd65x6s" path="res://resources/blocks/wall.tres" id="10_8a7dj"]
 [ext_resource type="Resource" uid="uid://1281t43ynnkm" path="res://resources/blocks/goal.tres" id="11_nmxxq"]
-[ext_resource type="Resource" uid="uid://c7r6b7fjt6ty1" path="res://resources/blocks/teleporter.tres" id="12_wg1s0"]
+[ext_resource type="Resource" uid="uid://c7r6b7fjt6ty1" path="res://resources/blocks/portal.tres" id="12_wg1s0"]
 [ext_resource type="Resource" uid="uid://bejnnuq8a10l2" path="res://resources/blocks/lever.tres" id="13_gjpc1"]
 
 [resource]

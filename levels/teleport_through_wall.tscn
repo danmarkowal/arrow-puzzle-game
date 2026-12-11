@@ -1,9 +1,10 @@
 [gd_scene format=4 uid="uid://dgrtxn854c50m"]
 
 [ext_resource type="PackedScene" uid="uid://bsr5glx0iy7f8" path="res://levels/template.tscn" id="1_atulj"]
+[ext_resource type="Script" uid="uid://dfis2ih8ddkha" path="res://resources/definitions/level_metadata.gd" id="1_lvlmeta"]
 [ext_resource type="Script" uid="uid://cqxsxq4qspe8r" path="res://resources/definitions/item_stack.gd" id="2_bplsa"]
 [ext_resource type="Script" uid="uid://cji7dync5cfox" path="res://resources/definitions/item_stack_data.gd" id="3_1ib51"]
-[ext_resource type="Resource" uid="uid://c7r6b7fjt6ty1" path="res://resources/blocks/teleporter.tres" id="3_ags2w"]
+[ext_resource type="Resource" uid="uid://c7r6b7fjt6ty1" path="res://resources/blocks/portal.tres" id="3_ags2w"]
 
 [sub_resource type="Resource" id="Resource_1ib51"]
 script = ExtResource("3_1ib51")
@@ -17,12 +18,17 @@ count = 2
 data = SubResource("Resource_1ib51")
 metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
 
-[node name="Level" unique_id=973170473 instance=ExtResource("1_atulj")]
+[sub_resource type="Resource" id="Resource_lvlmeta1"]
+script = ExtResource("1_lvlmeta")
 item_stacks = Array[ExtResource("2_bplsa")]([SubResource("Resource_atulj")])
 notes = "Here the player has to use a portal to teleport through a wall to the goal."
+metadata/_custom_type_script = "uid://dfis2ih8ddkha"
+
+[node name="Level" unique_id=973170473 instance=ExtResource("1_atulj")]
+metadata = SubResource("Resource_lvlmeta1")
 
 [node name="BuildAreaLayer" parent="." index="0" unique_id=1283605932]
-tile_map_data = PackedByteArray("AAD/////AQAEAAAAAAAAAP//AQAEAAAAAAABAP//AQAEAAAAAAAJAP//AQAEAAAAAAAKAP//AQAEAAAAAAALAP//AQAEAAAAAAA=")
+tile_map_data = PackedByteArray("AAD/////AAAEAAAAAAAAAP//AAAEAAAAAAABAP//AAAEAAAAAAAJAP//AAAEAAAAAAAKAP//AAAEAAAAAAALAP//AAAEAAAAAAA=")
 
 [node name="LevelLayer" parent="." index="1" unique_id=1886682121]
 tile_map_data = PackedByteArray("AAAAAAAAAAACAAAAAAABAAAAAAACAAAAAAACAAAAAAACAAAAAAADAAAAAAACAAAAAAADAP//AAAAAAQAAAAAAP7/AAACAAAAAAABAP7/AAACAAAAAAACAP7/AAACAAAAAAADAP7/AAACAAAAAAAEAP7/AAACAAAAAAAEAP//AAACAAAAAAAEAAAAAAACAAAAAAD///7/AAACAAAAAAD//wAAAAACAAAAAAD+/wAAAAACAAAAAAD+//7/AAACAAAAAAD9//7/AAACAAAAAAD9////AAAAAAAAAQD9/wAAAAACAAAAAAD8////AAACAAAAAAD8//7/AAACAAAAAAD8/wAAAAACAAAAAAAGAP7/AAACAAAAAAAGAP//AAACAAAAAAAGAAAAAAACAAAAAAAHAAAAAAACAAAAAAAIAAAAAAACAAAAAAAJAAAAAAACAAAAAAAHAP7/AAACAAAAAAAIAP7/AAACAAAAAAAJAP7/AAACAAAAAAAKAP7/AAACAAAAAAALAP7/AAACAAAAAAALAAAAAAACAAAAAAAKAAAAAAACAAAAAAAMAP7/AAACAAAAAAAMAAAAAAACAAAAAAANAP7/AAACAAAAAAANAP//AAABAAIAAAANAAAAAAACAAAAAAAOAAAAAAACAAAAAAAOAP//AAACAAAAAAAOAP7/AAACAAAAAAA=")

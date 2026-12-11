@@ -18,18 +18,25 @@ const LEVEL_SELECT_BUTTON: PackedScene = preload("res://scenes/ui/components/lev
 @onready var prev_button = $Panel/PrevButton
 @onready var next_button = $Panel/NextButton
 
+var visible_level_indexes: Array[int]
 
 var current_page := 0
 
+func filter_dev_levels() -> void:
+	for i in range(len(LEVEL_LIST.levels)):
+		if Constants.DEVELOPER_MODE or not LEVEL_LIST.is_dev_level(i):
+			visible_level_indexes.append(i)
+	
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	filter_dev_levels()
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	if SaveData.save_data == null:
 		SaveData.load_save_data()
 
-	for i in range(LEVEL_LIST.levels.size()):
-		grid.add_child(make_button(i))
+	for i in range(len(visible_level_indexes)):
+		grid.add_child(make_button(i, visible_level_indexes[i]))
 	
 	grid.custom_minimum_size = Vector2(620, 310)
 	grid.add_theme_constant_override("h_separation", 5)
@@ -65,10 +72,10 @@ func make_style(bg: Color, border: int = 2, radius: int = 16) -> StyleBoxFlat:
 
 # Unlocked if first level, level completed or level before this level was completed
 # Locked otherwise
-func make_button(index: int) -> Button:
+func make_button(visible_index:int, index: int) -> Button:
 	var level_button: LevelSelectButton = LEVEL_SELECT_BUTTON.instantiate()
 	level_button.custom_minimum_size = min_button_size
-	level_button.level_index = index
+	level_button.level_index = visible_index
 
 	var is_unlocked: bool = SaveData.is_level_unlocked(index)
 	var is_completed: bool = str(index) in SaveData.save_data.keys()
