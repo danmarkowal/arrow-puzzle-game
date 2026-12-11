@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://80av1a5li3ol" path="res://scripts/ui/components/ui_button.gd" id="2_wlp0h"]
 
 [node name="UiButton" unique_id=1290810490 instance=ExtResource("1_w6hbx")]
+custom_minimum_size = Vector2(50, 50)
 offset_right = 170.0
 offset_bottom = 64.0
 size_flags_horizontal = 4
