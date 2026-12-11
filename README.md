@@ -25,6 +25,8 @@ but the default controls are:
 - Ctrl/Cmd Z: Undo
 - Left/Right Arrow: Previous/Next Level.
 
+## Additional Notes
+- The intended experience of the game is to use the build rather than running the game in the editor: Some testing levels are intentionally available in the editor for development purposes and not in the exported build.  We would therefore encourage you to run the exported build to have the best experience. 
 
 ## Solutions
 
