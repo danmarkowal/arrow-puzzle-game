@@ -37,20 +37,22 @@ Also note that, while levels have a unique solution _path_, some levels have dif
 | # | Level | Solution |
 |---|-------|----------|
 | 6 | Placeable Wall Intro | [placeable_wall_intro.png](levels/solutions/placeable_wall_intro.png) |
-| 8 | Block Beam With Wall | [block_beam_with_wall.png](levels/solutions/block_beam_with_wall.png) |
+| 9 | Block Beam With Wall | [block_beam_with_wall.png](levels/solutions/block_beam_with_wall.png) |
 | 11 | Splitter Breakable Wall | [splitter_breakable_wall.png](levels/solutions/splitter_breakable_wall.png) |
 | 12 | Crossy Road | [crossy_road.png](levels/solutions/crossy_road.png) |
 | 13 | Generator | [generator.png](levels/solutions/generator.png) |
-| 14 | Multiple Beams | [multiple_beams.png](levels/solutions/multiple_beams.png) |
-| 15 | One Way Wall Intro | [one_way_wall_intro.png](levels/solutions/one_way_wall_intro.png) |
-| 16 | Spiral One Way Splitter | [min steps](levels/solutions/spiral_one_way_splitter_min_steps.png), [min blocks](levels/solutions/spiral_one_way_splitter_min_blocks.png) |
-| 17 | Breakable Wall Turn | [breakable_wall_turn.png](levels/solutions/breakable_wall_turn.png) |
-| 18 | Select Drag Showcase | [select_drag_showcase.png](levels/solutions/select_drag_showcase.png) |
-| 25 | Count Controlled Iteration | [count_controlled_iteration.png](levels/solutions/count_controlled_iteration.png) |
-| 26 | Multiple Buttons | [multiple_buttons.png](levels/solutions/multiple_buttons.png) |
-| 27 | Beat The River | [beat_the_river.png](levels/solutions/beat_the_river.png) |
-| 28 | Roblox Jailbreak | [roblox_jailbreak.png](levels/solutions/roblox_jailbreak.png) |
-| 29 | Delay | [delay.png](levels/solutions/delay.png) |
-| 30 | Blinking Blocks | [blinking_blocks.png](levels/solutions/blinking_blocks.png) |
-| 31 | Slow Generator | [slow_generator.png](levels/solutions/slow_generator.png) |
-| 32 | Stopped Clocks | [stopped_clocks.png](levels/solutions/stopped_clocks.png) |
+| 14 | Select Drag Showcase | [select_drag_showcase.png](levels/solutions/select_drag_showcase.png) |
+| 15 | Multiple Beams | [multiple_beams.png](levels/solutions/multiple_beams.png) |
+| 16 | One Way Wall Intro | [one_way_wall_intro.png](levels/solutions/one_way_wall_intro.png) |
+| 17 | Spiral One Way Splitter | [min steps](levels/solutions/spiral_one_way_splitter_min_steps.png), [min blocks](levels/solutions/spiral_one_way_splitter_min_blocks.png) |
+| 18 | Breakable Wall Turn | [breakable_wall_turn.png](levels/solutions/breakable_wall_turn.png) |
+| 26 | Slow Generator | [slow_generator.png](levels/solutions/slow_generator.png) |
+| 27 | Count Controlled Iteration | [count_controlled_iteration.png](levels/solutions/count_controlled_iteration.png) |
+| 28 | Multiple Buttons | [multiple_buttons.png](levels/solutions/multiple_buttons.png) |
+| 29 | Beat The River | [beat_the_river.png](levels/solutions/beat_the_river.png) |
+| 30 | Roblox Jailbreak | [roblox_jailbreak.png](levels/solutions/roblox_jailbreak.png) |
+| 31 | Delay | [delay.png](levels/solutions/delay.png) |
+| 32 | Blinking Blocks | [blinking_blocks.png](levels/solutions/blinking_blocks.png) |
+| 33 | STAD | [stad.png](levels/solutions/stad.png) |
+| 34 | Stopped Clocks | [stopped_clocks.png](levels/solutions/stopped_clocks.png) |
+

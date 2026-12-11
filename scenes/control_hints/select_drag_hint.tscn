@@ -1,0 +1,116 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/select_drag_hint.gd" id="1_sdh01"]
+[ext_resource type="Texture2D" uid="uid://glti0m8xgc0v" path="res://textures/cells.png" id="2_sdh02"]
+[ext_resource type="PackedScene" uid="uid://b2wlism0uesjk" path="res://scenes/control_hints/key_icon.tscn" id="3_sdh03"]
+[ext_resource type="PackedScene" uid="uid://bhk2hxeccnfwi" path="res://scenes/game/help_line.tscn" id="4_sdh04"]
+[ext_resource type="Script" uid="uid://djwa8mibb7rbi" path="res://scripts/game/help_line_resource.gd" id="5_sdh05"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_block"]
+atlas = ExtResource("2_sdh02")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cursor"]
+atlas = ExtResource("2_sdh02")
+region = Rect2(128, 160, 32, 32)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_select"]
+bg_color = Color(0.2, 0.73333323, 1, 0.25)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2, 0.73333323, 1, 0.9)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="Resource" id="Resource_help"]
+script = ExtResource("5_sdh05")
+template = "Drag to select blocks, then drag them to move"
+input_actions = Array[String]([])
+metadata/_custom_type_script = "uid://djwa8mibb7rbi"
+
+[node name="SelectDragHint" type="Control" unique_id=1593259169 node_paths=PackedStringArray("panel")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_sdh01")
+panel = NodePath("PanelContainer")
+action = "SelectBlocks"
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1731532314]
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 180.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=121571741]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 10
+
+[node name="Stage" type="Control" parent="PanelContainer/VBoxContainer" unique_id=402918377]
+custom_minimum_size = Vector2(160, 88)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="BlockA" type="TextureRect" parent="PanelContainer/VBoxContainer/Stage" unique_id=1880412236]
+unique_name_in_owner = true
+modulate = Color(1, 0.8745098, 0.5019608, 1)
+layout_mode = 0
+offset_left = 16.0
+offset_top = 20.0
+offset_right = 48.0
+offset_bottom = 52.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_block")
+
+[node name="BlockB" type="TextureRect" parent="PanelContainer/VBoxContainer/Stage" unique_id=961527740]
+unique_name_in_owner = true
+modulate = Color(1, 0.8745098, 0.5019608, 1)
+layout_mode = 0
+offset_left = 48.0
+offset_top = 20.0
+offset_right = 80.0
+offset_bottom = 52.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_block")
+
+[node name="SelectRect" type="Panel" parent="PanelContainer/VBoxContainer/Stage" unique_id=1309265118]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 8.0
+offset_bottom = 8.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_select")
+
+[node name="Cursor" type="TextureRect" parent="PanelContainer/VBoxContainer/Stage" unique_id=588127493]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_cursor")
+
+[node name="KeyIcon" parent="PanelContainer/VBoxContainer" unique_id=1174200632 instance=ExtResource("3_sdh03")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+input_action = "SelectBlocks"
+
+[node name="HelpLine" parent="PanelContainer/VBoxContainer" unique_id=1247714114 instance=ExtResource("4_sdh04")]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+autowrap_mode = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+data = SubResource("Resource_help")

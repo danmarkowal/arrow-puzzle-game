@@ -165,4 +165,5 @@ EnableBlock={
 
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
+textures/vram_compression/import_etc2_astc=true
 environment/defaults/default_clear_color=Color(0.075, 0.09375, 0.15, 1)
