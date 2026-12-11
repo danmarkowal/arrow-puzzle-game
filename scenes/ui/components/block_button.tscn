@@ -61,7 +61,6 @@ icon = SubResource("AtlasTexture_cfiec")
 script = ExtResource("1_wl4ag")
 
 [node name="CountLabel" type="RichTextLabel" parent="." unique_id=192759511]
-z_index = 1
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
