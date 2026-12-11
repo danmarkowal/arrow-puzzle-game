@@ -31,6 +31,7 @@ var arrows: Array[Arrow] = []
 # Assigned in inspector
 @export var level_data: LevelData
 @export var sfx_player: SfxPlayer
+@export var particle_manager: ParticleManager
 
 
 @export var obstacle_layer: TileMapLayer
@@ -317,6 +318,7 @@ func queue_wall_breaks(p_arrows: Array[Arrow], destroyed: Array[Vector2i]) -> vo
 		if interactable_layer.get_cell_atlas_coords(arrow.position) == Constants.BREAKABLE_WALL \
 				and not destroyed.has(arrow.position):
 			destroyed.append(arrow.position)
+			particle_manager.spawn_place_particles(arrow.position, Constants.BREAKABLE_WALL)
 
 
 func drop_spawns_into_fired_splitters(spawn: Array[Arrow], chain_fired: Dictionary) -> void:
