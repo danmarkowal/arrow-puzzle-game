@@ -17,7 +17,8 @@ enum HINT_TYPES {
 	CONTROL_BAR,
 	BUILD,
 	LEVEL_SWITCH,
-	ROTATE_BLOCK
+	ROTATE_BLOCK,
+	DRAG
 }
 
 
@@ -49,6 +50,10 @@ func trigger_control_hints(level_metadata: LevelMetadata) -> void:
 			set_build_hints(false)
 			set_control_bar_hints(false)
 			set_rotate_block_hints()
+		HINT_TYPES.DRAG:
+			set_build_hints(false)
+			set_control_bar_hints(false)
+			set_drag_hints()
 		_:
 			pass
 
@@ -75,10 +80,14 @@ func set_control_bar_hints(value:bool) -> void:
 
 func set_level_switch_hints() -> void:
 	level_select_hints.show_guides(level_select_hints.main_hints, true)
-	
-	
+
+
 func set_rotate_block_hints() -> void:
 	toolbox_hints.show_guides(toolbox_hints.aux_hints, true)
+
+
+func set_drag_hints() -> void:
+	control_bar_hints.show_guides(control_bar_hints.aux_hints, true)
 
 
 func clear_guides() -> void:

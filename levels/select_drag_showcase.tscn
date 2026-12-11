@@ -1,0 +1,52 @@
+[gd_scene format=4 uid="uid://bb45h4xkbr70n"]
+
+[ext_resource type="Script" uid="uid://cloq8scl3f845" path="res://scripts/game/level.gd" id="1_ngqal"]
+[ext_resource type="Script" uid="uid://cqxsxq4qspe8r" path="res://resources/definitions/item_stack.gd" id="2_ctij0"]
+[ext_resource type="Script" uid="uid://dfis2ih8ddkha" path="res://resources/definitions/level_metadata.gd" id="3_oekw4"]
+[ext_resource type="Resource" uid="uid://b4bi5okr0k5db" path="res://resources/blocks/splitter.tres" id="3_vcenk"]
+[ext_resource type="TileSet" uid="uid://c20lnfwn5h4dj" path="res://resources/build_area_tile_set.tres" id="4_o6b6c"]
+[ext_resource type="Resource" uid="uid://668ilnuo8dvi" path="res://resources/blocks/placeable_wall.tres" id="4_xt3rc"]
+[ext_resource type="TileSet" uid="uid://8caent6sdiiw" path="res://resources/maze_tile_set.tres" id="5_p23se"]
+[ext_resource type="Resource" uid="uid://ec0gtnsgp1so" path="res://resources/blocks/arrow.tres" id="5_xt3rc"]
+[ext_resource type="PackedScene" uid="uid://bbxpxfyfyekmx" path="res://scenes/game/level_data.tscn" id="6_1la5e"]
+
+[sub_resource type="Resource" id="Resource_o44ym"]
+script = ExtResource("2_ctij0")
+block = ExtResource("3_vcenk")
+count = 3
+metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
+
+[sub_resource type="Resource" id="Resource_45fmp"]
+script = ExtResource("2_ctij0")
+block = ExtResource("4_xt3rc")
+count = 10
+metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
+
+[sub_resource type="Resource" id="Resource_4usht"]
+script = ExtResource("2_ctij0")
+block = ExtResource("5_xt3rc")
+count = 3
+metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
+
+[sub_resource type="Resource" id="Resource_lvlmeta1"]
+script = ExtResource("3_oekw4")
+item_stacks = Array[ExtResource("2_ctij0")]([SubResource("Resource_o44ym"), SubResource("Resource_45fmp"), SubResource("Resource_4usht")])
+notes = "The user is required to make a repeater and is shown how they can use the select drag feature to move it"
+control_hints = 5
+metadata/_custom_type_script = "uid://dfis2ih8ddkha"
+
+[node name="Level" type="Node2D" unique_id=973170473]
+script = ExtResource("1_ngqal")
+metadata = SubResource("Resource_lvlmeta1")
+
+[node name="BuildAreaLayer" type="TileMapLayer" parent="." unique_id=1283605932]
+tile_map_data = PackedByteArray("AAD6/wYAAAAEAAAAAAD7/wYAAAAEAAAAAAD8/wYAAAAEAAAAAAD9/wYAAAAEAAAAAAD+/wYAAAAEAAAAAAD//wYAAAAEAAAAAAAAAAYAAAAEAAAAAAABAAYAAAAEAAAAAAACAAYAAAAEAAAAAAACAAcAAAAEAAAAAAACAAgAAAAEAAAAAAACAAkAAAAEAAAAAAABAAkAAAAEAAAAAAAAAAkAAAAEAAAAAAD//wkAAAAEAAAAAAD+/wkAAAAEAAAAAAD9/wkAAAAEAAAAAAD8/wkAAAAEAAAAAAD7/wkAAAAEAAAAAAD6/wkAAAAEAAAAAAD5/wkAAAAEAAAAAAD5/wgAAAAEAAAAAAD5/wcAAAAEAAAAAAD5/wYAAAAEAAAAAAD6/wcAAAAEAAAAAAD7/wcAAAAEAAAAAAD8/wcAAAAEAAAAAAD9/wcAAAAEAAAAAAD+/wcAAAAEAAAAAAD//wcAAAAEAAAAAAAAAAcAAAAEAAAAAAABAAcAAAAEAAAAAAABAAgAAAAEAAAAAAAAAAgAAAAEAAAAAAD//wgAAAAEAAAAAAD+/wgAAAAEAAAAAAD9/wgAAAAEAAAAAAD8/wgAAAAEAAAAAAD7/wgAAAAEAAAAAAD6/wgAAAAEAAAAAAD5/wUAAAAEAAAAAAD6/wUAAAAEAAAAAAD7/wUAAAAEAAAAAAD8/wUAAAAEAAAAAAD9/wUAAAAEAAAAAAD+/wUAAAAEAAAAAAD//wUAAAAEAAAAAAAAAAUAAAAEAAAAAAABAAUAAAAEAAAAAAACAAUAAAAEAAAAAAD5/woAAAAEAAAAAAD6/woAAAAEAAAAAAD7/woAAAAEAAAAAAD8/woAAAAEAAAAAAD9/woAAAAEAAAAAAD+/woAAAAEAAAAAAD//woAAAAEAAAAAAAAAAoAAAAEAAAAAAABAAoAAAAEAAAAAAACAAoAAAAEAAAAAAA=")
+tile_set = ExtResource("4_o6b6c")
+
+[node name="LevelLayer" type="TileMapLayer" parent="." unique_id=1886682121]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAD6//v/AAACAAAAAAD6//z/AAACAAAAAAD6//7/AAACAAAAAAD6////AAACAAAAAAD7//r/AAACAAAAAAD8//r/AAACAAAAAAD9//r/AAACAAAAAAD+//r/AAACAAAAAAD///r/AAACAAAAAAAAAPv/AAACAAAAAAAAAPz/AAACAAAAAAD8/wAAAAACAAAAAAD9/wAAAAACAAAAAAD+/wAAAAACAAAAAAD//wAAAAACAAAAAAAAAP3/AAACAAAAAAAAAP7/AAACAAAAAAAAAP//AAACAAAAAAD6//3/AAACAAAAAAD7//z/AAACAAMAAAD8//v/AAACAAMAAQD+//v/AAACAAMAAQD///z/AAACAAMAAgD///7/AAACAAMAAgD+////AAACAAMAAwD7////AAACAAMAAAD8//7/AAACAAMAAAD9////AAACAAMAAwD8////AAABAAAAAAD/////AAABAAAAAAD///3/AAABAAAAAAD///v/AAABAAAAAAD9//v/AAABAAAAAAD7//v/AAABAAAAAAD7//3/AAABAAAAAAD8//3/AAABAAAAAAD8//z/AAABAAAAAAD+//z/AAABAAAAAAD+//7/AAABAAAAAAD9//3/AAABAAIAAAD9//z/AAACAAMAAQD+//3/AAACAAMAAgD7//7/AAABAAAAAAA=")
+tile_set = ExtResource("5_p23se")
+rendering_quadrant_size = 32
+
+[node name="LevelData" parent="LevelLayer" unique_id=1813487893 instance=ExtResource("6_1la5e")]

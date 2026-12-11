@@ -25,6 +25,8 @@ but the default controls are:
 - Ctrl/Cmd Z: Undo
 - Left/Right Arrow: Previous/Next Level.
 
+## Additional Notes
+- The intended experience of the game is to use the build rather than running the game in the editor: Some testing levels are intentionally available in the editor for development purposes and not in the exported build.  We would therefore encourage you to run the exported build to have the best experience. 
 
 ## Solutions
 
@@ -43,6 +45,7 @@ Also note that, while levels have a unique solution _path_, some levels have dif
 | 15 | One Way Wall Intro | [one_way_wall_intro.png](levels/solutions/one_way_wall_intro.png) |
 | 16 | Spiral One Way Splitter | [min steps](levels/solutions/spiral_one_way_splitter_min_steps.png), [min blocks](levels/solutions/spiral_one_way_splitter_min_blocks.png) |
 | 17 | Breakable Wall Turn | [breakable_wall_turn.png](levels/solutions/breakable_wall_turn.png) |
+| 18 | Select Drag Showcase | [select_drag_showcase.png](levels/solutions/select_drag_showcase.png) |
 | 25 | Count Controlled Iteration | [count_controlled_iteration.png](levels/solutions/count_controlled_iteration.png) |
 | 26 | Multiple Buttons | [multiple_buttons.png](levels/solutions/multiple_buttons.png) |
 | 27 | Beat The River | [beat_the_river.png](levels/solutions/beat_the_river.png) |

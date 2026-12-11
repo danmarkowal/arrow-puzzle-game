@@ -4,12 +4,13 @@
 [ext_resource type="PackedScene" uid="uid://gx8yy30vr5sa" path="res://scenes/ui/components/juicy_button.tscn" id="2_4tmid"]
 [ext_resource type="StyleBox" uid="uid://dv1eb83e7nbuh" path="res://resources/ui/control_bar_border_default.tres" id="2_8bwto"]
 [ext_resource type="StyleBox" uid="uid://4te8340dt22p" path="res://resources/ui/control_bar_border_highlighted.tres" id="2_glv4h"]
-[ext_resource type="PackedScene" uid="uid://c7cmqsints51l" path="res://scenes/hud_button.tscn" id="5_ijuc3"]
+[ext_resource type="PackedScene" uid="uid://c7cmqsints51l" path="res://scenes/ui/components/hud_button.tscn" id="5_ijuc3"]
 [ext_resource type="PackedScene" uid="uid://basimrc6dnqgb" path="res://scenes/game/contextual_help.tscn" id="6_pjopm"]
 [ext_resource type="PackedScene" uid="uid://bqm741fotk56t" path="res://scenes/ui/components/ui_hints.tscn" id="7_ijuc3"]
 [ext_resource type="Script" uid="uid://djwa8mibb7rbi" path="res://scripts/game/help_line_resource.gd" id="7_kma15"]
 [ext_resource type="PackedScene" uid="uid://dfv3ilxfh3aej" path="res://scenes/control_hints/space_movement_hint.tscn" id="10_7iy11"]
 [ext_resource type="PackedScene" uid="uid://b6sebfn1f2ajp" path="res://scenes/control_hints/escape_to_pause_hint.tscn" id="10_onpg2"]
+[ext_resource type="PackedScene" uid="uid://dia6afk3xk05q" path="res://scenes/control_hints/drag_hint.tscn" id="11_onpg2"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_pj3q8"]
 load_path = "res://.godot/imported/cells.png-5063d6a1bcf2391560f5420d654cbf33.ctex"
@@ -133,6 +134,9 @@ hover_container = NodePath("../../ControlButtonsPanel/ControlButtonsContainer")
 main_hints = Dictionary[PackedScene, Vector2]({
 ExtResource("10_7iy11"): Vector2(0.75, 0.3),
 ExtResource("10_onpg2"): Vector2(0.75, 0.1)
+})
+aux_hints = Dictionary[PackedScene, Vector2]({
+ExtResource("11_onpg2"): Vector2(0.7, 0.2)
 })
 
 [connection signal="pressed" from="ControlButtonsPanel/ControlButtonsContainer/PlayButton" to="." method="_on_play_button_pressed"]
