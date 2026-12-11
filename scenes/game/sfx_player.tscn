@@ -8,8 +8,7 @@ script = ExtResource("1_fiegy")
 [node name="EditorSfxPlayer" type="AudioStreamPlayer" parent="." unique_id=263115004]
 bus = &"SFX"
 
-[node name="LevelSfxPlayer" type="AudioStreamPlayer" parent="." unique_id=1953989928]
-bus = &"SFX"
-
 [node name="UiSfxPlayer" type="AudioStreamPlayer" parent="." unique_id=1244782819]
 bus = &"SFX"
+
+[node name="LevelSfxPlayers" type="Node" parent="." unique_id=512240237]

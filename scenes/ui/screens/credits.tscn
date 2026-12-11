@@ -1,41 +1,8 @@
 [gd_scene format=3 uid="uid://bpqlvbnr2lq4"]
 
 [ext_resource type="Script" uid="uid://dqtf8mep0bnd2" path="res://scripts/ui/screens/credits.gd" id="1_0bpdh"]
-[ext_resource type="PackedScene" uid="uid://gx8yy30vr5sa" path="res://scenes/ui/components/juicy_button.tscn" id="2_2ckv8"]
+[ext_resource type="PackedScene" uid="uid://c7qdx7rhljh6n" path="res://scenes/ui/components/ui_button.tscn" id="2_klj0w"]
 [ext_resource type="Texture2D" uid="uid://k1ig2iy4lp3" path="res://textures/credits_background.jpeg" id="3_ti5xr"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2ckv8"]
-bg_color = Color(0.35, 0.35, 0.35, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0ctdu"]
-bg_color = Color(0.16, 0.16, 0.16, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2fbfq"]
-bg_color = Color(0.21, 0.21, 0.21, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
 
 [node name="Credits" type="Control" unique_id=2061394717]
 layout_mode = 3
@@ -109,18 +76,9 @@ theme_override_font_sizes/font_size = 48
 text = "This game was developed by:"
 horizontal_alignment = 1
 
-[node name="Back" parent="PanelContainer/VBoxContainer" unique_id=1290810490 instance=ExtResource("2_2ckv8")]
-custom_minimum_size = Vector2(200, 50)
-custom_maximum_size = Vector2(200, -1)
+[node name="Back" parent="PanelContainer/VBoxContainer" unique_id=1290810490 instance=ExtResource("2_klj0w")]
 layout_mode = 2
-size_flags_horizontal = 4
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 52
-theme_override_styles/normal = SubResource("StyleBoxFlat_2ckv8")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_0ctdu")
-theme_override_styles/hover = SubResource("StyleBoxFlat_2fbfq")
 text = "Back"
-icon = null
-icon_alignment = 1
+is_positive = false
 
 [connection signal="pressed" from="PanelContainer/VBoxContainer/Back" to="." method="_on_back_pressed"]

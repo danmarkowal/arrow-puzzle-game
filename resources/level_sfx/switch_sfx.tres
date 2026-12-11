@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="LevelSfx" format=3 uid="uid://hn0u0tmrddyw"]
+
+[ext_resource type="Script" uid="uid://7v2og5ytjod3" path="res://resources/definitions/level_sfx.gd" id="1_hoxhn"]
+[ext_resource type="AudioStream" uid="uid://ca48nf0ah064r" path="res://audio/level/switch.wav" id="2_6i1w4"]
+
+[resource]
+script = ExtResource("1_hoxhn")
+stream = ExtResource("2_6i1w4")
+priority = 5
+metadata/_custom_type_script = "uid://7v2og5ytjod3"

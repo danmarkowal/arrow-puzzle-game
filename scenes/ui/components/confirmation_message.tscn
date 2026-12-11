@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bvmpf2ambfn7l"]
 
 [ext_resource type="Script" uid="uid://c52drqkvdlcyr" path="res://scripts/ui/components/confirmation_message.gd" id="1_iexm2"]
-[ext_resource type="PackedScene" uid="uid://gx8yy30vr5sa" path="res://scenes/ui/components/juicy_button.tscn" id="2_trdhe"]
+[ext_resource type="PackedScene" uid="uid://c7qdx7rhljh6n" path="res://scenes/ui/components/ui_button.tscn" id="2_wss8w"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n87rw"]
 content_margin_left = 16.0
@@ -13,39 +13,6 @@ border_width_left = 4
 border_width_top = 4
 border_width_right = 4
 border_width_bottom = 4
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dl0jv"]
-bg_color = Color(0.35, 0.35, 0.35, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_45rvm"]
-bg_color = Color(0.16, 0.16, 0.16, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_klwdf"]
-bg_color = Color(0.21, 0.21, 0.21, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
 
 [node name="ConfirmationMessage" type="Control" unique_id=260101600]
 layout_mode = 3
@@ -110,32 +77,16 @@ layout_mode = 2
 theme_override_constants/separation = 32
 alignment = 1
 
-[node name="Yes" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=1290810490 instance=ExtResource("2_trdhe")]
-custom_minimum_size = Vector2(140, 40)
+[node name="Yes" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=1290810490 instance=ExtResource("2_wss8w")]
+custom_minimum_size = Vector2(128, 0)
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 52
-theme_override_styles/normal = SubResource("StyleBoxFlat_dl0jv")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_45rvm")
-theme_override_styles/hover = SubResource("StyleBoxFlat_klwdf")
 text = "Yes"
-icon = null
-hover_target = 1.025
-pressed_target = 1.075
 
-[node name="No" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=1090056934 instance=ExtResource("2_trdhe")]
-custom_minimum_size = Vector2(140, 50)
+[node name="No" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=312235356 instance=ExtResource("2_wss8w")]
+custom_minimum_size = Vector2(128, 0)
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 52
-theme_override_styles/normal = SubResource("StyleBoxFlat_dl0jv")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_45rvm")
-theme_override_styles/hover = SubResource("StyleBoxFlat_klwdf")
-text = "No
-"
-icon = null
-hover_target = 1.025
-pressed_target = 1.075
+text = "No"
+is_positive = false
 
 [connection signal="pressed" from="PanelContainer/VBoxContainer/HBoxContainer/Yes" to="." method="_on_yes_pressed"]
 [connection signal="pressed" from="PanelContainer/VBoxContainer/HBoxContainer/No" to="." method="_on_no_pressed"]

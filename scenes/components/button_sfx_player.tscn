@@ -4,6 +4,3 @@
 
 [node name="ButtonSfxPlayer" type="Node" unique_id=1893809549]
 script = ExtResource("1_oi6tx")
-
-[node name="SfxPlayer" type="AudioStreamPlayer" parent="." unique_id=678050280]
-bus = &"SFX"

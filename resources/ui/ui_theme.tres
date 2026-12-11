@@ -36,10 +36,10 @@ border_width_right = 4
 border_width_bottom = 4
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ahhjq"]
-content_margin_left = 8.0
-content_margin_top = 4.0
-content_margin_right = 8.0
-content_margin_bottom = 4.0
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
 bg_color = Color(0.2, 0.2, 0.2, 1)
 border_width_left = 4
 border_width_top = 4
@@ -51,10 +51,10 @@ corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3kpod"]
-content_margin_left = 8.0
-content_margin_top = 4.0
-content_margin_right = 8.0
-content_margin_bottom = 4.0
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
 bg_color = Color(0.34901962, 0.34901962, 0.34901962, 1)
 border_width_left = 4
 border_width_top = 4
@@ -66,10 +66,10 @@ corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_or52n"]
-content_margin_left = 8.0
-content_margin_top = 4.0
-content_margin_right = 8.0
-content_margin_bottom = 4.0
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
 bg_color = Color(0.15, 0.15, 0.15, 1)
 border_width_left = 4
 border_width_top = 4
@@ -110,8 +110,9 @@ FlatButton/styles/normal = SubResource("StyleBoxFlat_4fj6o")
 FlatButton/styles/pressed = SubResource("StyleBoxFlat_t4ep0")
 FlatPanel/base_type = &"PanelContainer"
 FlatPanel/styles/panel = SubResource("StyleBoxFlat_gvafx")
-UiButton/base_type = &"FlatButton"
+UiButton/base_type = &"Button"
 UiButton/colors/font_color = Color(1, 1, 1, 1)
+UiButton/font_sizes/font_size = 48
 UiButton/styles/hover = SubResource("StyleBoxFlat_ahhjq")
 UiButton/styles/normal = SubResource("StyleBoxFlat_3kpod")
 UiButton/styles/pressed = SubResource("StyleBoxFlat_or52n")

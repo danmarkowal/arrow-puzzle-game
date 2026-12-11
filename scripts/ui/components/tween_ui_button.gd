@@ -1,7 +1,6 @@
-extends Button
+extends "res://scripts/ui/components/ui_button.gd"
 
 
-@export var is_positive: bool
 @export var icon_texture: AtlasTexture
 
 
@@ -13,6 +12,7 @@ var tween: Tween
 
 
 func _ready() -> void:
+	super._ready()
 	end_x = texture.position.x
 	texture.texture = icon_texture
 	texture.modulate.a = 0 #opacity

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ch61x1vkdmfjj"]
 
-[ext_resource type="PackedScene" uid="uid://gx8yy30vr5sa" path="res://scenes/ui/components/juicy_button.tscn" id="1_x1s4o"]
+[ext_resource type="PackedScene" uid="uid://c7qdx7rhljh6n" path="res://scenes/ui/components/ui_button.tscn" id="1_x1s4o"]
 [ext_resource type="Script" uid="uid://3wa7vsrejdqa" path="res://scripts/ui/components/tween_ui_button.gd" id="2_mkwxy"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w6hbx"]
