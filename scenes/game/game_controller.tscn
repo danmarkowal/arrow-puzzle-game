@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://bbxpxfyfyekmx" path="res://scenes/game/level_data.tscn" id="7_jadns"]
 [ext_resource type="PackedScene" uid="uid://lgas0654dkhj" path="res://scenes/game/build_manager.tscn" id="8_6157v"]
 [ext_resource type="PackedScene" uid="uid://dqjph5b2nac71" path="res://scenes/game/simulation_manager.tscn" id="9_gppjb"]
+[ext_resource type="PackedScene" uid="uid://c0db006d37836" path="res://scenes/game/particle_manager.tscn" id="11_qr02v"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_q28i6"]
 texture = ExtResource("2_q8g6s")
@@ -90,23 +91,26 @@ build_manager = NodePath("../BuildManager")
 
 [node name="LevelData" parent="." unique_id=2049980690 instance=ExtResource("7_jadns")]
 
-[node name="BuildManager" parent="." unique_id=1305614211 node_paths=PackedStringArray("sfx_player", "level_data", "simulation_manager", "selection_layer", "build_area_layer", "user_layer") instance=ExtResource("8_6157v")]
+[node name="BuildManager" parent="." unique_id=1305614211 node_paths=PackedStringArray("sfx_player", "level_data", "simulation_manager", "particle_manager", "selection_layer", "build_area_layer", "user_layer") instance=ExtResource("8_6157v")]
 sfx_player = NodePath("../SfxPlayer")
 level_data = NodePath("../LevelData")
 simulation_manager = NodePath("../SimulationManager")
+particle_manager = NodePath("../ParticleManager")
 selection_layer = NodePath("../Layers/SelectionLayer")
 build_area_layer = NodePath("../Layers/BuildAreaLayer")
 user_layer = NodePath("../Layers/UserLayer")
 
-[node name="SimulationManager" parent="." unique_id=982884260 node_paths=PackedStringArray("level_data", "obstacle_layer", "interactable_layer", "display_layer", "arrow_layer", "disabled_layer", "sfx_player") instance=ExtResource("9_gppjb")]
+[node name="SimulationManager" parent="." unique_id=982884260 node_paths=PackedStringArray("level_data", "sfx_player", "obstacle_layer", "interactable_layer", "display_layer", "arrow_layer", "disabled_layer") instance=ExtResource("9_gppjb")]
 visible = false
 level_data = NodePath("../LevelData")
+sfx_player = NodePath("../SfxPlayer")
 obstacle_layer = NodePath("../Layers/ObstacleLayer")
 interactable_layer = NodePath("../Layers/InteractableLayer")
 display_layer = NodePath("../Layers/DisplayLayer")
 arrow_layer = NodePath("../Layers/ArrowLayer")
 disabled_layer = NodePath("../Layers/DisabledLayer")
-sfx_player = NodePath("../SfxPlayer")
+
+[node name="ParticleManager" parent="." unique_id=772242409 instance=ExtResource("11_qr02v")]
 
 [connection signal="new_level_loaded" from="." to="Layers/DisplayLayer/LevelAnnotations" method="update_dev_flag"]
 [connection signal="new_level_loaded" from="." to="BuildManager" method="on_load_from_scene"]

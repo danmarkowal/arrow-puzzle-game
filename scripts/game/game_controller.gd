@@ -51,6 +51,8 @@ var in_finished_menu: bool
 @onready var level_saver: LevelSaver = $LevelSaver
 @onready var build_manager: BuildManager = $BuildManager
 @onready var simulation_manager: SimulationManager = $SimulationManager
+@onready var particle_manager: ParticleManager = $ParticleManager
+
 
 # Assigned in inspector
 @export var obstacle_layer: TileMapLayer
@@ -240,6 +242,7 @@ func load_level_from_scene(scene: PackedScene, first_load: bool) -> void:
 	add_tiles(imported_level_layer)
 
 	if first_load:
+		particle_manager.clear_particles()
 		# Only clear the user layer if we are starting a fresh level
 		user_layer.clear()
 		if edit_instance:

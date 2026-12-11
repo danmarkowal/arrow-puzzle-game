@@ -30,12 +30,14 @@ var arrows: Array[Arrow] = []
 
 # Assigned in inspector
 @export var level_data: LevelData
+@export var sfx_player: SfxPlayer
+
+
 @export var obstacle_layer: TileMapLayer
 @export var interactable_layer: TileMapLayer
 @export var display_layer: TileMapLayer
 @export var arrow_layer: TileMapLayer
 @export var disabled_layer: TileMapLayer
-@export var sfx_player: SfxPlayer
 
 
 func load_layer(src_layer: TileMapLayer) -> void:

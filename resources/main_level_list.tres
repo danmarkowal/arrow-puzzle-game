@@ -25,7 +25,7 @@
 [ext_resource type="PackedScene" uid="uid://dm8d1fxyffhhl" path="res://levels/button_demo.tscn" id="21_u7rwi"]
 [ext_resource type="PackedScene" uid="uid://c3hece3iimcnh" path="res://levels/use_button_to_disappear.tscn" id="22_i11a6"]
 [ext_resource type="PackedScene" uid="uid://f77h72jntfw0" path="res://levels/count_controlled_iteration.tscn" id="22_ida2n"]
-[ext_resource type="PackedScene" uid="uid://cber4rgqxth8v" path="res://levels/slow_generator.tscn" id="23_b1wo3"]
+[ext_resource type="PackedScene" uid="uid://clurwigko02em" path="res://levels/slow_generator.tscn" id="23_b1wo3"]
 [ext_resource type="PackedScene" uid="uid://c0nyv3baw5ydb" path="res://levels/use_button_to_appear.tscn" id="23_ida2n"]
 [ext_resource type="Script" uid="uid://dklmnu6mnxuvf" path="res://resources/definitions/level_list.gd" id="24_u7rwi"]
 [ext_resource type="PackedScene" uid="uid://df2kty5rxjw78" path="res://levels/multiple_buttons.tscn" id="24_wl8bv"]
