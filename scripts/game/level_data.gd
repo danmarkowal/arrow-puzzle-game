@@ -110,8 +110,8 @@ func process_block_place(cell:Vector2i, old_block_type:Vector2i, selected_stack:
 	var selected_block_type = selected_stack.block.atlas_coords
 	var selected_tag = selected_stack.get_interaction_tag()
 
-	# If block type is unchanged, do nothing
-	if (old_block_type == selected_block_type):
+	# If block type and tag are unchanged, do nothing
+	if (old_block_type == selected_block_type) and (get_tag_at(cell) == selected_tag):
 		return
 
 	# If old cell was in the level data, remove it

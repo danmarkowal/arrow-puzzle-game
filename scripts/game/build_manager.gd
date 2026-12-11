@@ -184,8 +184,12 @@ func process_mouse_edit() -> void:
 	match action:
 		ActionType.PLACE_BLOCK:
 			if can_place_block(cell) and place_block(cell):
+				var placed_cell := Cell.new(cell, user_layer.get_cell_atlas_coords(cell), user_layer.get_cell_alternative_tile(cell), level_data.get_block_data_at(cell))
+				var removed_cells: Array[Cell] = []
+				if process_cell.atlas_coords != Constants.EMPTY:
+					removed_cells.append(process_cell)
 				ChangeTracker.push_change(
-					ChangeTracker.new([process_cell], [])
+					ChangeTracker.new([placed_cell], removed_cells)
 				)
 
 				sfx_player.play_sound(SfxPlayer.SoundType.EDITOR, PLACE_BLOCK_SOUND, 0.2)
@@ -322,7 +326,8 @@ func place_block(cell: Vector2i) -> bool:
 		var existing_block = BLOCK_REGISTRY.get_block(existing_atlas_coords)
 		var existing_rotation = user_layer.get_cell_alternative_tile(cell)
 		# Do not replace with the same block as useless
-		if existing_block == selected and existing_rotation == gui.toolbox.block_rotation:
+		if existing_block == selected and existing_rotation == gui.toolbox.block_rotation \
+			and gui.toolbox.get_selected_stack().get_interaction_tag() == level_data.get_tag_at(cell):
 			return false
 		# Put back the existing block when replacing it
 		var placed_stack_data: ItemStackData = level_data.get_stack_data_at(cell)
