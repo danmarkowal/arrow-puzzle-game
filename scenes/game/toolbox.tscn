@@ -99,5 +99,5 @@ ExtResource("7_nmjht"): Vector2(0.7, 0.3),
 ExtResource("8_616kj"): Vector2(0.7, 0.5)
 })
 aux_hints = Dictionary[PackedScene, Vector2]({
-ExtResource("9_616kj"): Vector2(0.7, 0.3)
+ExtResource("9_616kj"): Vector2(0.8, 0.3)
 })
