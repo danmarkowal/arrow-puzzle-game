@@ -20,18 +20,15 @@ func _ready() -> void:
 	var data := src.get_tile_data(item_stack.block.atlas_coords, 0)
 	var color := data.modulate
 
-	if item_stack.block.atlas_coords == Constants.TELEPORTER:
+	if item_stack.block.atlas_coords == Constants.PORTAL:
 		# For portals, their colour depends on their interaction tag.
 		
 		# We take the max of 0 and the tag since unlinked blocks have tag -1, and portal_colors[-1] will just go to the last colour.
 		# The only time when a stack can have unlinked blocks is the dev level creator since we'll be doing the linking ourselves	
 		color = Constants.PORTAL_COLOURS[max(0, item_stack.get_interaction_tag())]
 
-	# I don't know any other way of setting these all at once
-	add_theme_color_override("icon_normal_color", color)
-	add_theme_color_override("icon_hover_color", color)
-	add_theme_color_override("icon_pressed_color", color)
-	add_theme_color_override("icon_hover_pressed_color", color)
+	for key in ["icon_normal_color", "icon_hover_color","icon_pressed_color", "icon_hover_pressed_color"]:
+		add_theme_color_override(key, color)
 	
 	# Set icon texture
 	var icon_texture: AtlasTexture = CELLS_ATLAS.duplicate()

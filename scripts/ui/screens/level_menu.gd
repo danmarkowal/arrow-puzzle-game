@@ -94,10 +94,10 @@ func make_button(visible_index:int, index: int) -> Button:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("PauseMenuToggle"):
 		closed.emit()
-		get_viewport().set_input_as_handled() # Why???
-	elif event.is_action_pressed("NextLevel"):
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("NextLevel") or event.is_action_pressed("CameraZoomOutScroll"):
 		change_page(+1)
-	elif event.is_action_pressed("PrevLevel"):
+	elif event.is_action_pressed("PrevLevel") or event.is_action_pressed("CameraZoomInScroll"):
 		change_page(-1)
 
 

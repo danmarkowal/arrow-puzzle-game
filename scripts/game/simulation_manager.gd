@@ -16,7 +16,7 @@ const SWITCH_SFX := preload("res://resources/level_sfx/switch_sfx.tres")
 const LEVEL_SFX: Dictionary[Vector2i, LevelSfx] = {
 	Constants.BREAKABLE_WALL: BREAKABLE_WALL_SFX,
 	Constants.BUTTON: BUTTON_SFX,
-	Constants.TELEPORTER: PORTAL_SFX,
+	Constants.PORTAL: PORTAL_SFX,
 	Constants.SPLITTER: SPLITTER_SFX,
 	Constants.LEVER: SWITCH_SFX
 }
@@ -82,7 +82,7 @@ func process_step() -> void:
 	var batch: Array[Arrow] = moving
 	var is_chain = false
 	while true:
-		var children := process_interactions(batch, is_chain, chain_fired, destroyed)
+		var children := process_interactions(batch, is_chain, chain_fired)
 		drop_spawns_into_fired_splitters(children, chain_fired)
 		if children.is_empty():
 			break
@@ -127,7 +127,7 @@ func clear_layers() -> void:
 # triggered by chain-spawned arrows only once per tick (tracked in `chain_fired`),
 # which keeps loops of splitters from chaining forever. Arrows that reached a
 # splitter by normal movement always split
-func process_interactions(p_arrows: Array[Arrow], is_chain: bool, chain_fired: Dictionary, destroyed: Array[Vector2i]) -> Array[Arrow]:
+func process_interactions(p_arrows: Array[Arrow], is_chain: bool, chain_fired: Dictionary) -> Array[Arrow]:
 	var spawn: Array[Arrow] = []
 	for arrow in p_arrows:
 		if not arrow.alive:
@@ -144,7 +144,7 @@ func process_interactions(p_arrows: Array[Arrow], is_chain: bool, chain_fired: D
 			# Whether breakable walls should be destroyed is checked in queue wall breaks
 			Constants.BREAKABLE_WALL, Constants.DESTROYER:
 				kill_arrow(arrow)
-			Constants.TELEPORTER:
+			Constants.PORTAL:
 				teleport_arrow(arrow, spawn)
 			Constants.GOAL:
 				goal_reached.emit()
@@ -258,7 +258,7 @@ func teleport_arrow(arrow: Arrow, spawn: Array[Arrow]) -> void:
 	var other_portal_coords = null
 
 	for key in cell_data.keys():
-		if cell_data[key].cell_type_id == Constants.TELEPORTER:
+		if cell_data[key].cell_type_id == Constants.PORTAL:
 			if cell_data[key].interaction_tag == tag and key != portal_coords:
 				# If other portal has already been found, then we have more than 2 portals on the same tag
 				if other_portal_coords != null:
@@ -299,7 +299,7 @@ func teleport_arrow(arrow: Arrow, spawn: Array[Arrow]) -> void:
 			output_block = exit_arrow.look(Constants.RIGHT)
 			output_facing = exit_arrow.relative_to_cardinal(Constants.RIGHT)
 		else:
-			# Teleporter is surrounded
+			# Portal is surrounded
 			can_teleport = false
 
 	if can_teleport:

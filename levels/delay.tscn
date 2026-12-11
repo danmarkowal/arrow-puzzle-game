@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://bbehertc78urj"]
 
 [ext_resource type="Script" uid="uid://cloq8scl3f845" path="res://scripts/game/level.gd" id="1_52vnv"]
+[ext_resource type="Script" uid="uid://dfis2ih8ddkha" path="res://resources/definitions/level_metadata.gd" id="1_lvlmeta"]
 [ext_resource type="Texture2D" uid="uid://glti0m8xgc0v" path="res://textures/cells.png" id="2_ngqal"]
 [ext_resource type="Script" uid="uid://cqxsxq4qspe8r" path="res://resources/definitions/item_stack.gd" id="2_p8f8j"]
 [ext_resource type="TileSet" uid="uid://8caent6sdiiw" path="res://resources/maze_tile_set.tres" id="3_ctij0"]
@@ -8,7 +9,6 @@
 [ext_resource type="Resource" uid="uid://bibv1umpk81gg" path="res://resources/blocks/placeable_one_way_wall.tres" id="4_0s84t"]
 [ext_resource type="PackedScene" uid="uid://bbxpxfyfyekmx" path="res://scenes/game/level_data.tscn" id="4_oekw4"]
 [ext_resource type="Script" uid="uid://dr1rxp8pig17i" path="res://resources/definitions/block_data.gd" id="6_p23se"]
-[ext_resource type="Script" uid="uid://dfis2ih8ddkha" path="res://resources/definitions/level_metadata.gd" id="1_lvlmeta"]
 
 [sub_resource type="Resource" id="Resource_ir85e"]
 script = ExtResource("2_p8f8j")
@@ -21,6 +21,12 @@ script = ExtResource("2_p8f8j")
 block = ExtResource("4_0s84t")
 count = 10
 metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
+
+[sub_resource type="Resource" id="Resource_lvlmeta1"]
+script = ExtResource("1_lvlmeta")
+item_stacks = Array[ExtResource("2_p8f8j")]([SubResource("Resource_ir85e"), SubResource("Resource_ir7m5")])
+notes = "The player must delay the movement of the arrow so it does not reach the goal until it is accessible, but also fast enough so that it passes the crosses before they are enabled"
+metadata/_custom_type_script = "uid://dfis2ih8ddkha"
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6op4b"]
 texture = ExtResource("2_ngqal")
@@ -95,11 +101,6 @@ disabled = true
 script = ExtResource("6_p23se")
 cell_type_id = Vector2i(2, 1)
 interaction_tag = 1
-
-[sub_resource type="Resource" id="Resource_lvlmeta1"]
-script = ExtResource("1_lvlmeta")
-item_stacks = Array[ExtResource("2_p8f8j")]([SubResource("Resource_ir85e"), SubResource("Resource_ir7m5")])
-metadata/_custom_type_script = "uid://dfis2ih8ddkha"
 
 [node name="Level" type="Node2D" unique_id=973170473]
 script = ExtResource("1_52vnv")

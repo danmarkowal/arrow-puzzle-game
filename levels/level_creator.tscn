@@ -1,18 +1,18 @@
 [gd_scene format=4 uid="uid://cvkjw2spol6ux"]
 
+[ext_resource type="Script" uid="uid://dfis2ih8ddkha" path="res://resources/definitions/level_metadata.gd" id="1_lvlmeta"]
 [ext_resource type="PackedScene" uid="uid://bsr5glx0iy7f8" path="res://levels/template.tscn" id="1_suf2y"]
 [ext_resource type="Script" uid="uid://cqxsxq4qspe8r" path="res://resources/definitions/item_stack.gd" id="2_lx6j7"]
 [ext_resource type="Resource" uid="uid://b4bi5okr0k5db" path="res://resources/blocks/splitter.tres" id="4_fpkgs"]
 [ext_resource type="Resource" uid="uid://4jr35640yq51" path="res://resources/blocks/one_way_wall.tres" id="4_l1lit"]
 [ext_resource type="Resource" uid="uid://ec0gtnsgp1so" path="res://resources/blocks/arrow.tres" id="6_lo2tx"]
-[ext_resource type="Resource" uid="uid://c7r6b7fjt6ty1" path="res://resources/blocks/teleporter.tres" id="7_dycdj"]
+[ext_resource type="Resource" uid="uid://c7r6b7fjt6ty1" path="res://resources/blocks/portal.tres" id="7_dycdj"]
 [ext_resource type="Resource" uid="uid://dubxxabd65x6s" path="res://resources/blocks/wall.tres" id="8_fpkgs"]
 [ext_resource type="Resource" uid="uid://d0aqam2n1gjhn" path="res://resources/blocks/destroyer.tres" id="9_l1lit"]
 [ext_resource type="Resource" uid="uid://1281t43ynnkm" path="res://resources/blocks/goal.tres" id="10_lo2tx"]
 [ext_resource type="Resource" uid="uid://82dr1mk7ct6u" path="res://resources/blocks/button.tres" id="11_l1lit"]
 [ext_resource type="Resource" uid="uid://co1w4k7ugfan0" path="res://resources/blocks/breakable_wall.tres" id="12_dycdj"]
 [ext_resource type="Resource" uid="uid://bejnnuq8a10l2" path="res://resources/blocks/lever.tres" id="12_lo2tx"]
-[ext_resource type="Script" uid="uid://dfis2ih8ddkha" path="res://resources/definitions/level_metadata.gd" id="1_lvlmeta"]
 
 [sub_resource type="Resource" id="Resource_0pmbe"]
 script = ExtResource("2_lx6j7")

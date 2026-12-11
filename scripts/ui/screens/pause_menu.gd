@@ -1,5 +1,7 @@
 extends Control
 
+class_name PauseMenu
+
 signal closed
 
 
@@ -12,6 +14,9 @@ const START_MENU_PATH := "res://scenes/ui/screens/start_menu.tscn"
 
 @onready var overlays: Control = $Overlays
 @onready var button_container = $Panel/VBoxContainer/Container
+
+
+var build_manager: BuildManager
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -30,6 +35,9 @@ func _on_level_select_pressed() -> void:
 
 
 func _on_level_chosen(index: int) -> void:
+	if build_manager.user_layer.get_used_cells().is_empty():
+		_level_confirmed(index)
+		return
 	var confirm = _open(CONFIRM_DIALOG)
 	confirm.confirmed.connect(_level_confirmed.bind(index))
 

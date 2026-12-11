@@ -52,5 +52,6 @@ func save_current_level(level_data:LevelData) -> void:
 	# Pack the user level into the file
 	destination_scene.pack(template_level)
 	
+	template_level.free()
 	# Persist to disk
 	ResourceSaver.save(destination_scene, "res://saved/latest.tscn")

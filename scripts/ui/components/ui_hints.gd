@@ -1,5 +1,8 @@
-extends Node
+extends Node2D
 class_name UIHints
+
+
+signal stopped
 
 
 # For control hints
@@ -124,4 +127,5 @@ func _unhandled_input(event: InputEvent) -> void:
 			continue
 		if event.is_action_pressed(hint.action):
 			dismissed_hints.append(hint)
+			stopped.emit()
 			hint.panel.add_theme_stylebox_override("panel", default_panel_style)

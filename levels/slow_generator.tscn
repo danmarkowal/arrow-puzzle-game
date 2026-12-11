@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://cber4rgqxth8v"]
+[gd_scene format=4 uid="uid://clurwigko02em"]
 
 [ext_resource type="Script" uid="uid://cloq8scl3f845" path="res://scripts/game/level.gd" id="1_hsw8n"]
 [ext_resource type="Script" uid="uid://dfis2ih8ddkha" path="res://resources/definitions/level_metadata.gd" id="1_lvlmeta"]
