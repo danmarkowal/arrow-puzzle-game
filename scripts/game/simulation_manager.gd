@@ -62,7 +62,7 @@ func process_step() -> void:
 	var batch: Array[Arrow] = moving
 	var is_chain = false
 	while true:
-		var children := process_interactions(batch, is_chain, chain_fired, destroyed)
+		var children := process_interactions(batch, is_chain, chain_fired)
 		drop_spawns_into_fired_splitters(children, chain_fired)
 		if children.is_empty():
 			break
@@ -107,7 +107,7 @@ func clear_layers() -> void:
 # triggered by chain-spawned arrows only once per tick (tracked in `chain_fired`),
 # which keeps loops of splitters from chaining forever. Arrows that reached a
 # splitter by normal movement always split
-func process_interactions(p_arrows: Array[Arrow], is_chain: bool, chain_fired: Dictionary, destroyed: Array[Vector2i]) -> Array[Arrow]:
+func process_interactions(p_arrows: Array[Arrow], is_chain: bool, chain_fired: Dictionary) -> Array[Arrow]:
 	var spawn: Array[Arrow] = []
 	for arrow in p_arrows:
 		if not arrow.alive:
