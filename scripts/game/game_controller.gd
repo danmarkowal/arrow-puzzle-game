@@ -397,10 +397,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		restart(false)
 
 	elif event.is_action_pressed("NextLevel"):
-		next_level()
+		request_level_change(1)
 
 	elif event.is_action_pressed("PrevLevel"):
-		previous_level()
+		request_level_change(-1)
 
 	# Dev levels - level creator, keybind to save level to disk
 	elif event.is_action_pressed("SaveLayer_Dev"):
