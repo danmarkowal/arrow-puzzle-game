@@ -11,7 +11,7 @@ func spawn_place_particles(cell: Vector2i, block_id: Vector2i) -> void:
 	if source == null or not source.has_tile(block_id):
 		return
 	var data: TileData = source.get_tile_data(block_id, 0)
-	var tile_color: Color = data.modulate
+	var tile_color: Color = data.modulate.lerp(Color.BLACK, 0.25)
 	
 	var particles := PLACE_PARTICLES.instantiate()
 	var cell_center := Vector2(cell) + Vector2(0.5, 0.5)
