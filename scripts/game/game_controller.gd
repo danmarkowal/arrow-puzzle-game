@@ -368,6 +368,7 @@ func show_completed_menu(scene: PackedScene) -> void:
 	in_finished_menu = true
 	if scene == LEVEL_COMPLETE_MENU:
 		menu.next.connect(func() -> void:
+			in_finished_menu = false
 			_resume()
 			next_level())
 	menu.restart.connect(func() -> void:
