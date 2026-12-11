@@ -62,11 +62,12 @@ func set_control_bar_hints(value:bool) -> void:
 
 
 func set_level_switch_hints() -> void:
-	level_select_hints.show_guides(level_select_hints.main_hints, false)
+	level_select_hints.show_guides(level_select_hints.main_hints, true)
+	
 	
 func set_rotate_block_hints() -> void:
 	toolbox_hints.show_guides(toolbox_hints.aux_hints, true)
-	print("working")
+
 
 func clear_guides() -> void:
 	toolbox_hints.clear_guides()

@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://dfv3ilxfh3aej"]
+
+[ext_resource type="Script" uid="uid://f3oj65ytaxmd" path="res://scripts/hint.gd" id="1_cornm"]
+[ext_resource type="PackedScene" uid="uid://b2wlism0uesjk" path="res://scenes/control_hints/key_icon.tscn" id="2_tnds7"]
+[ext_resource type="PackedScene" uid="uid://bhk2hxeccnfwi" path="res://scenes/game/help_line.tscn" id="3_o0igt"]
+[ext_resource type="Script" uid="uid://djwa8mibb7rbi" path="res://scripts/game/help_line_resource.gd" id="4_tnds7"]
+
+[sub_resource type="Resource" id="Resource_fhc4b"]
+script = ExtResource("4_tnds7")
+template = "Press %s to pause / resume arrow movement"
+input_actions = Array[String](["PauseToggle"])
+metadata/_custom_type_script = "uid://djwa8mibb7rbi"
+
+[node name="SpaceMovementHint" type="Control" unique_id=1593259169 node_paths=PackedStringArray("panel")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cornm")
+panel = NodePath("PanelContainer")
+action = "PauseToggle"
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1731532314]
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 69.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=121571741]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="KeyIcon" parent="PanelContainer/VBoxContainer" unique_id=1174200632 instance=ExtResource("2_tnds7")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+input_action = "PauseToggle"
+
+[node name="HelpLine" parent="PanelContainer/VBoxContainer" unique_id=1247714114 instance=ExtResource("3_o0igt")]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+autowrap_mode = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+data = SubResource("Resource_fhc4b")

@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://cw8mocfoks7w5"]
+
+[ext_resource type="Script" uid="uid://f3oj65ytaxmd" path="res://scripts/hint.gd" id="1_cgues"]
+[ext_resource type="Texture2D" uid="uid://glti0m8xgc0v" path="res://textures/cells.png" id="2_hs7qi"]
+[ext_resource type="PackedScene" uid="uid://bhk2hxeccnfwi" path="res://scenes/game/help_line.tscn" id="3_iw3s2"]
+[ext_resource type="Script" uid="uid://djwa8mibb7rbi" path="res://scripts/game/help_line_resource.gd" id="4_kcqqj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4axdy"]
+atlas = ExtResource("2_hs7qi")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kp6kx"]
+atlas = ExtResource("2_hs7qi")
+region = Rect2(128, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_trjsp"]
+atlas = ExtResource("2_hs7qi")
+region = Rect2(0, 192, 32, 32)
+
+[sub_resource type="Resource" id="Resource_xc7ix"]
+script = ExtResource("4_kcqqj")
+template = "%s to place block"
+input_actions = Array[String](["PlaceBlock"])
+metadata/_custom_type_script = "uid://djwa8mibb7rbi"
+
+[node name="LeftrClickHint" type="Control" unique_id=1593259169 node_paths=PackedStringArray("panel")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cgues")
+panel = NodePath("PanelContainer")
+action = "PlaceBlock"
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1731532314]
+layout_mode = 0
+offset_right = 180.0
+offset_bottom = 69.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=121571741]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 20
+
+[node name="PanelContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=1822910187]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 0
+
+[node name="Block" type="TextureRect" parent="PanelContainer/VBoxContainer/PanelContainer" unique_id=1723215566]
+modulate = Color(1, 0.8745098, 0.5019608, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture = SubResource("AtlasTexture_4axdy")
+
+[node name="Pointer" type="TextureRect" parent="PanelContainer/VBoxContainer/PanelContainer" unique_id=75786856]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-20, 20)
+texture = SubResource("AtlasTexture_kp6kx")
+
+[node name="Mouse" type="TextureRect" parent="PanelContainer/VBoxContainer/PanelContainer" unique_id=650373279]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+offset_transform_position = Vector2(-10, 10)
+texture = SubResource("AtlasTexture_trjsp")
+
+[node name="HelpLine" parent="PanelContainer/VBoxContainer" unique_id=1247714114 instance=ExtResource("3_iw3s2")]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+autowrap_mode = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+data = SubResource("Resource_xc7ix")

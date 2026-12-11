@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://8c38c0tdyxpy"]
+
+[ext_resource type="Script" uid="uid://chnv3etr54owc" path="res://scripts/rotate_hint.gd" id="1_p671f"]
+[ext_resource type="PackedScene" uid="uid://b2wlism0uesjk" path="res://scenes/control_hints/key_icon.tscn" id="2_634cs"]
+[ext_resource type="Texture2D" uid="uid://glti0m8xgc0v" path="res://textures/cells.png" id="2_p671f"]
+[ext_resource type="PackedScene" uid="uid://bhk2hxeccnfwi" path="res://scenes/game/help_line.tscn" id="3_p671f"]
+[ext_resource type="Script" uid="uid://djwa8mibb7rbi" path="res://scripts/game/help_line_resource.gd" id="4_634cs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u6x3p"]
+atlas = ExtResource("2_p671f")
+region = Rect2(64, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p671f"]
+atlas = ExtResource("2_p671f")
+region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="Resource" id="Resource_u6x3p"]
+script = ExtResource("4_634cs")
+template = "%s to rotate block"
+input_actions = Array[String](["RotateBlockCW"])
+metadata/_custom_type_script = "uid://djwa8mibb7rbi"
+
+[node name="RotateHint" type="Control" unique_id=1593259169 node_paths=PackedStringArray("panel")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_p671f")
+panel = NodePath("PanelContainer")
+action = "RotateBlockCW"
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1731532314]
+layout_mode = 0
+offset_right = 180.0
+offset_bottom = 73.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer" unique_id=1061783339]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_constants/separation = 30
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/HBoxContainer" unique_id=1976505045]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Block" type="TextureRect" parent="PanelContainer/HBoxContainer/HBoxContainer" unique_id=917714060]
+unique_name_in_owner = true
+modulate = Color(1, 0.8745098, 0.5019608, 1)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+texture = SubResource("AtlasTexture_u6x3p")
+
+[node name="Rotation" type="TextureRect" parent="PanelContainer/HBoxContainer/HBoxContainer" unique_id=1999081363]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+texture = SubResource("AtlasTexture_p671f")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/HBoxContainer" unique_id=121571741]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 10
+
+[node name="KeyIcon" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=1174200632 instance=ExtResource("2_634cs")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+input_action = "RotateBlockCW"
+
+[node name="HelpLine" parent="PanelContainer" unique_id=1247714114 instance=ExtResource("3_p671f")]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+autowrap_mode = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+data = SubResource("Resource_u6x3p")
