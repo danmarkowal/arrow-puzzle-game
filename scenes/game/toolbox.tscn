@@ -4,7 +4,6 @@
 [ext_resource type="StyleBox" uid="uid://dv1eb83e7nbuh" path="res://resources/ui/control_bar_border_default.tres" id="2_77ski"]
 [ext_resource type="StyleBox" uid="uid://4te8340dt22p" path="res://resources/ui/control_bar_border_highlighted.tres" id="3_wrd2d"]
 [ext_resource type="PackedScene" uid="uid://bqm741fotk56t" path="res://scenes/ui/components/ui_hints.tscn" id="4_wrd2d"]
-[ext_resource type="PackedScene" uid="uid://3fbluj8u23gf" path="res://scenes/control_hints/right_click_delete_hint.tscn" id="5_4jtv2"]
 [ext_resource type="Script" uid="uid://djwa8mibb7rbi" path="res://scripts/game/help_line_resource.gd" id="5_4kylx"]
 [ext_resource type="PackedScene" uid="uid://basimrc6dnqgb" path="res://scenes/game/contextual_help.tscn" id="5_67lev"]
 [ext_resource type="PackedScene" uid="uid://cw8mocfoks7w5" path="res://scenes/control_hints/left_click_hint.tscn" id="7_nmjht"]

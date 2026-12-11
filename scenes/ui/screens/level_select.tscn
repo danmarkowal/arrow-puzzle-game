@@ -23,12 +23,6 @@ offset_right = 40.0
 grow_vertical = 0
 script = ExtResource("1_p0wlc")
 
-[node name="UIHints" parent="." unique_id=1219351319 instance=ExtResource("2_rif6e")]
-main_hints = Dictionary[PackedScene, Vector2]({
-ExtResource("3_y6rnf"): Vector2(0.1, 0.7),
-ExtResource("4_vqsd0"): Vector2(0.25, 0.7)
-})
-
 [node name="PreviousLevel" type="TextureButton" parent="." unique_id=660571083]
 layout_mode = 2
 focus_mode = 0
@@ -45,7 +39,8 @@ follow_viewport_enabled = true
 
 [node name="UIHints" parent="CanvasLayer" unique_id=1219351319 instance=ExtResource("2_rif6e")]
 main_hints = Dictionary[PackedScene, Vector2]({
-ExtResource("3_chg43"): Vector2(0.1, 0.8)
+ExtResource("3_y6rnf"): Vector2(0.1, 0.7),
+ExtResource("4_vqsd0"): Vector2(0.25, 0.7)
 })
 
 [connection signal="pressed" from="PreviousLevel" to="." method="_on_previous_level_pressed"]
