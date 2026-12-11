@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://dia6afk3xk05q"]
+
+[ext_resource type="Script" uid="uid://f3oj65ytaxmd" path="res://scripts/hint.gd" id="1_7xr2p"]
+[ext_resource type="PackedScene" uid="uid://b2wlism0uesjk" path="res://scenes/control_hints/key_icon.tscn" id="2_2f3d5"]
+[ext_resource type="Texture2D" uid="uid://glti0m8xgc0v" path="res://textures/cells.png" id="3_2f3d5"]
+[ext_resource type="PackedScene" uid="uid://bhk2hxeccnfwi" path="res://scenes/game/help_line.tscn" id="3_fgjsk"]
+[ext_resource type="Script" uid="uid://djwa8mibb7rbi" path="res://scripts/game/help_line_resource.gd" id="5_fgjsk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ntegx"]
+content_margin_left = 18.0
+content_margin_top = 18.0
+content_margin_right = 18.0
+content_margin_bottom = 18.0
+bg_color = Color(0.2, 0.73333335, 1, 0.5019608)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.2, 0.73333335, 1, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fgjsk"]
+atlas = ExtResource("3_2f3d5")
+region = Rect2(0, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pkqkf"]
+atlas = ExtResource("3_2f3d5")
+region = Rect2(128, 160, 32, 32)
+
+[sub_resource type="Resource" id="Resource_fgjsk"]
+script = ExtResource("5_fgjsk")
+template = "Press %s and drag to select"
+input_actions = Array[String](["SelectBlocks"])
+metadata/_custom_type_script = "uid://djwa8mibb7rbi"
+
+[node name="DragHint" type="Control" unique_id=1593259169 node_paths=PackedStringArray("panel")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7xr2p")
+panel = NodePath("PanelContainer")
+action = "SelectBlocks"
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1731532314]
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 145.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=121571741]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 18
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=449981291]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(-8, 0)
+
+[node name="TextureRect" type="PanelContainer" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=1663945744]
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(128, 128)
+clip_contents = true
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ntegx")
+
+[node name="Block" type="TextureRect" parent="PanelContainer/VBoxContainer/HBoxContainer/TextureRect" unique_id=2094185841]
+modulate = Color(1, 0.8745098, 0.5019608, 1)
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(70, 70)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture = SubResource("AtlasTexture_fgjsk")
+stretch_mode = 1
+
+[node name="Pointer" type="TextureRect" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=505195578]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+offset_transform_enabled = true
+offset_transform_position = Vector2(-20, 20)
+texture = SubResource("AtlasTexture_pkqkf")
+
+[node name="KeyIcon" parent="PanelContainer/VBoxContainer" unique_id=1174200632 instance=ExtResource("2_2f3d5")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+input_action = "SelectBlocks"
+
+[node name="HelpLine" parent="PanelContainer/VBoxContainer" unique_id=1247714114 instance=ExtResource("3_fgjsk")]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+autowrap_mode = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+data = SubResource("Resource_fgjsk")

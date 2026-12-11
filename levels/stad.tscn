@@ -1,95 +1,102 @@
-[gd_scene format=4 uid="uid://hbfbop08wedi"]
+[gd_scene format=4 uid="uid://c3br3q2d1f33v"]
 
-[ext_resource type="Script" uid="uid://cloq8scl3f845" path="res://scripts/game/level.gd" id="1_53tuk"]
-[ext_resource type="Script" uid="uid://cqxsxq4qspe8r" path="res://resources/definitions/item_stack.gd" id="2_qgtuf"]
-[ext_resource type="Resource" uid="uid://668ilnuo8dvi" path="res://resources/blocks/placeable_wall.tres" id="3_sxq27"]
-[ext_resource type="Resource" uid="uid://b4bi5okr0k5db" path="res://resources/blocks/splitter.tres" id="4_p05io"]
-[ext_resource type="Resource" uid="uid://bibv1umpk81gg" path="res://resources/blocks/placeable_one_way_wall.tres" id="5_3ex0d"]
-[ext_resource type="Script" uid="uid://dfis2ih8ddkha" path="res://resources/definitions/level_metadata.gd" id="6_igiws"]
-[ext_resource type="TileSet" uid="uid://c20lnfwn5h4dj" path="res://resources/build_area_tile_set.tres" id="7_tyj4e"]
-[ext_resource type="TileSet" uid="uid://8caent6sdiiw" path="res://resources/maze_tile_set.tres" id="8_am0b7"]
-[ext_resource type="PackedScene" uid="uid://bbxpxfyfyekmx" path="res://scenes/game/level_data.tscn" id="9_22dhv"]
-[ext_resource type="Script" uid="uid://dr1rxp8pig17i" path="res://resources/definitions/block_data.gd" id="10_1f4c3"]
+[ext_resource type="Script" uid="uid://cloq8scl3f845" path="res://scripts/game/level.gd" id="1_p23se"]
+[ext_resource type="Script" uid="uid://cqxsxq4qspe8r" path="res://resources/definitions/item_stack.gd" id="2_1la5e"]
+[ext_resource type="Resource" uid="uid://668ilnuo8dvi" path="res://resources/blocks/placeable_wall.tres" id="3_u0s5c"]
+[ext_resource type="Resource" uid="uid://b4bi5okr0k5db" path="res://resources/blocks/splitter.tres" id="4_0gbik"]
+[ext_resource type="Resource" uid="uid://bibv1umpk81gg" path="res://resources/blocks/placeable_one_way_wall.tres" id="5_j3sqb"]
+[ext_resource type="Script" uid="uid://dfis2ih8ddkha" path="res://resources/definitions/level_metadata.gd" id="6_8ccqk"]
+[ext_resource type="TileSet" uid="uid://c20lnfwn5h4dj" path="res://resources/build_area_tile_set.tres" id="7_neraf"]
+[ext_resource type="TileSet" uid="uid://8caent6sdiiw" path="res://resources/maze_tile_set.tres" id="8_ihmna"]
+[ext_resource type="PackedScene" uid="uid://bbxpxfyfyekmx" path="res://scenes/game/level_data.tscn" id="9_pvi7e"]
+[ext_resource type="Script" uid="uid://dr1rxp8pig17i" path="res://resources/definitions/block_data.gd" id="11_gf3x1"]
 
-[sub_resource type="Resource" id="Resource_o44ym"]
-script = ExtResource("2_qgtuf")
-block = ExtResource("3_sxq27")
+[sub_resource type="Resource" id="Resource_1bb50"]
+script = ExtResource("2_1la5e")
+block = ExtResource("3_u0s5c")
 count = 5
 metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
 
-[sub_resource type="Resource" id="Resource_45fmp"]
-script = ExtResource("2_qgtuf")
-block = ExtResource("4_p05io")
+[sub_resource type="Resource" id="Resource_pm6no"]
+script = ExtResource("2_1la5e")
+block = ExtResource("4_0gbik")
 count = 3
 metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
 
-[sub_resource type="Resource" id="Resource_htt7b"]
-script = ExtResource("2_qgtuf")
-block = ExtResource("5_3ex0d")
+[sub_resource type="Resource" id="Resource_aasqa"]
+script = ExtResource("2_1la5e")
+block = ExtResource("5_j3sqb")
 count = 1
 metadata/_custom_type_script = "uid://cqxsxq4qspe8r"
 
-[sub_resource type="Resource" id="Resource_lvlmeta1"]
-script = ExtResource("6_igiws")
-item_stacks = Array[ExtResource("2_qgtuf")]([SubResource("Resource_o44ym"), SubResource("Resource_45fmp"), SubResource("Resource_htt7b")])
+[sub_resource type="Resource" id="Resource_kdigy"]
+script = ExtResource("6_8ccqk")
+item_stacks = Array[ExtResource("2_1la5e")]([SubResource("Resource_1bb50"), SubResource("Resource_pm6no"), SubResource("Resource_aasqa")])
 metadata/_custom_type_script = "uid://dfis2ih8ddkha"
 
 [sub_resource type="Resource" id="Resource_ngpx2"]
-script = ExtResource("10_1f4c3")
+script = ExtResource("11_gf3x1")
 cell_type_id = Vector2i(0, 1)
-interaction_tag = 3
+interaction_tag = 6
 
 [sub_resource type="Resource" id="Resource_pvi7e"]
-script = ExtResource("10_1f4c3")
+script = ExtResource("11_gf3x1")
 cell_type_id = Vector2i(2, 1)
 interaction_tag = 2
 
 [sub_resource type="Resource" id="Resource_neraf"]
-script = ExtResource("10_1f4c3")
+script = ExtResource("11_gf3x1")
 cell_type_id = Vector2i(2, 0)
 interaction_tag = 1
 
 [sub_resource type="Resource" id="Resource_8ccqk"]
-script = ExtResource("10_1f4c3")
+script = ExtResource("11_gf3x1")
 cell_type_id = Vector2i(2, 6)
 interaction_tag = 1
 
 [sub_resource type="Resource" id="Resource_ihmna"]
-script = ExtResource("10_1f4c3")
+script = ExtResource("11_gf3x1")
 cell_type_id = Vector2i(2, 0)
 interaction_tag = 2
 
 [sub_resource type="Resource" id="Resource_gf3x1"]
-script = ExtResource("10_1f4c3")
+script = ExtResource("11_gf3x1")
 cell_type_id = Vector2i(2, 1)
 interaction_tag = 3
 
-[sub_resource type="Resource" id="Resource_yarly"]
-script = ExtResource("10_1f4c3")
-cell_type_id = Vector2i(0, 1)
+[sub_resource type="Resource" id="Resource_m47sq"]
+script = ExtResource("11_gf3x1")
+cell_type_id = Vector2i(1, 2)
 interaction_tag = 3
+disabled = true
+
+[sub_resource type="Resource" id="Resource_yarly"]
+script = ExtResource("11_gf3x1")
+cell_type_id = Vector2i(0, 1)
+interaction_tag = 6
 
 [node name="Level" type="Node2D" unique_id=973170473]
-script = ExtResource("1_53tuk")
-metadata = SubResource("Resource_lvlmeta1")
+script = ExtResource("1_p23se")
+metadata = SubResource("Resource_kdigy")
 
 [node name="BuildAreaLayer" type="TileMapLayer" parent="." unique_id=1283605932]
 tile_map_data = PackedByteArray("AAD1////AAAEAAAAAAD1/wAAAAAEAAAAAAD3/wAAAAAEAAAAAAD3////AAAEAAAAAAD2////AAAEAAAAAAD5////AAAEAAAAAAD6////AAAEAAAAAAD7////AAAEAAAAAAD9////AAAEAAAAAAD+////AAAEAAAAAAD/////AAAEAAAAAAAAAP//AAAEAAAAAAD5/wAAAAAEAAAAAAD6/wAAAAAEAAAAAAD7/wAAAAAEAAAAAAD9/wAAAAAEAAAAAAD//wAAAAAEAAAAAAD+/wAAAAAEAAAAAAD1/wIAAAAEAAAAAAD2/wMAAAAEAAAAAAD2/wIAAAAEAAAAAAD3/wIAAAAEAAAAAAD5/wMAAAAEAAAAAAD5/wIAAAAEAAAAAAD6/wIAAAAEAAAAAAD6/wMAAAAEAAAAAAD7/wMAAAAEAAAAAAD7/wIAAAAEAAAAAAD9/wIAAAAEAAAAAAD9/wMAAAAEAAAAAAD+/wMAAAAEAAAAAAD//wMAAAAEAAAAAAD+/wIAAAAEAAAAAAD//wIAAAAEAAAAAAABAAMAAAAEAAAAAAACAAMAAAAEAAAAAAADAAMAAAAEAAAAAAADAAIAAAAEAAAAAAACAAIAAAAEAAAAAAABAAIAAAAEAAAAAAABAAAAAAAEAAAAAAACAP//AAAEAAAAAAADAAAAAAAEAAAAAAAHAAAAAAAEAAAAAAAIAAAAAAAEAAAAAAAJAAAAAAAEAAAAAAAIAP//AAAEAAAAAAAHAP//AAAEAAAAAAAHAAIAAAAEAAAAAAAHAAMAAAAEAAAAAAAIAAMAAAAEAAAAAAAIAAIAAAAEAAAAAAAJAAIAAAAEAAAAAAAEAP//AAAEAAAAAAAFAP//AAAEAAAAAAAFAAAAAAAEAAAAAAAFAAIAAAAEAAAAAAAFAAMAAAAEAAAAAAD4/wAAAAAEAAAAAAA=")
-tile_set = ExtResource("7_tyj4e")
+tile_set = ExtResource("7_neraf")
 
 [node name="LevelLayer" type="TileMapLayer" parent="." unique_id=1886682121]
 texture_filter = 1
 tile_map_data = PackedByteArray("AAAGAP7/AAACAAAAAAAGAP//AAACAAAAAAAGAAAAAAACAAAAAAAGAAEAAAACAAAAAAAGAAIAAAACAAAAAAAGAAMAAAACAAAAAAAGAAQAAAACAAAAAAAHAP7/AAACAAAAAAAIAP7/AAACAAAAAAAJAP//AAACAAAAAAAKAAAAAAACAAAAAAAKAAEAAAACAAAAAAAKAAIAAAACAAAAAAAJAAMAAAACAAAAAAAIAAQAAAACAAAAAAAHAAQAAAACAAAAAAAAAAQAAAACAAAAAAAAAAMAAAACAAAAAAAAAAIAAAACAAAAAAAAAAEAAAACAAAAAAABAP//AAACAAAAAAACAP7/AAACAAAAAAAEAAQAAAACAAAAAAAEAAMAAAACAAAAAAAEAAIAAAACAAAAAAAAAAAAAAACAAAAAAAEAAEAAAACAAAAAAAEAAAAAAACAAAAAAADAP//AAACAAAAAAADAAEAAAACAAAAAAACAAEAAAACAAAAAAABAAEAAAACAAAAAAD8/wIAAAACAAAAAAD6//7/AAACAAAAAAD7//7/AAACAAAAAAD8//7/AAACAAAAAAD9//7/AAACAAAAAAD+//7/AAACAAAAAAD8////AAACAAAAAAD8/wAAAAABAAAAAAD8/wEAAAACAAAAAAD8/wQAAAACAAAAAAD0////AAACAAAAAAD0/wAAAAACAAAAAAD1/wEAAAACAAAAAAD2/wEAAAACAAAAAAD2/wQAAAACAAAAAAD1/wQAAAACAAAAAAD0/wMAAAACAAAAAAD4////AAACAAAAAAD3//7/AAACAAAAAAD2//7/AAACAAAAAAD1//7/AAACAAAAAAD3/wEAAAACAAAAAAD4/wIAAAACAAAAAAD3/wQAAAACAAAAAAD2/wAAAAAAAAAAAQACAAAAAAACAAEAAAD8/wMAAAACAAYAAAD4/wMAAAACAAAAAAD3/wMAAAACAAEAAAD1/wMAAAAAAAEAAAAHAAEAAAABAAIAAAAIAAEAAAAAAAEAAAA=")
-tile_set = ExtResource("8_am0b7")
+tile_set = ExtResource("8_ihmna")
 rendering_quadrant_size = 32
 
-[node name="LevelData" parent="LevelLayer" unique_id=1813487893 instance=ExtResource("9_22dhv")]
-level_cell_data = Dictionary[Vector2i, ExtResource("10_1f4c3")]({
+[node name="LevelData" parent="LevelLayer" unique_id=1813487893 instance=ExtResource("9_pvi7e")]
+level_cell_data = Dictionary[Vector2i, ExtResource("11_gf3x1")]({
 Vector2i(-11, 3): SubResource("Resource_ngpx2"),
 Vector2i(-9, 3): SubResource("Resource_pvi7e"),
 Vector2i(-8, 3): SubResource("Resource_neraf"),
 Vector2i(-4, 3): SubResource("Resource_8ccqk"),
 Vector2i(0, 0): SubResource("Resource_ihmna"),
 Vector2i(2, 0): SubResource("Resource_gf3x1"),
+Vector2i(7, 1): SubResource("Resource_m47sq"),
 Vector2i(8, 1): SubResource("Resource_yarly")
 })
