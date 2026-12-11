@@ -1,0 +1,4 @@
+[gd_scene format=3 uid="uid://bkxsvc88pgrc2"]
+
+[node name="LevelSfxPlayer" type="AudioStreamPlayer" unique_id=858980965]
+bus = &"SFX"

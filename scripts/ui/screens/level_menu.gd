@@ -11,10 +11,10 @@ const LEVEL_SELECT_BUTTON: PackedScene = preload("res://scenes/ui/components/lev
 
 
 @export var min_button_size := Vector2(120, 100)
-@export var levels_per_page := 15
+@export var levels_per_page := 12
 
 
-@onready var grid = $Panel/VBoxContainer2/MarginContainer/GridContainer
+@onready var grid = $Panel/Content/LevelsContainer/Levels
 @onready var prev_button = $Panel/PrevButton
 @onready var next_button = $Panel/NextButton
 
@@ -37,10 +37,6 @@ func _ready() -> void:
 
 	for i in range(len(visible_level_indexes)):
 		grid.add_child(make_button(i, visible_level_indexes[i]))
-	
-	grid.custom_minimum_size = Vector2(620, 310)
-	grid.add_theme_constant_override("h_separation", 5)
-	grid.add_theme_constant_override("v_separation", 5)
 	
 	prev_button.pressed.connect(func(): change_page(-1))
 	next_button.pressed.connect(func(): change_page(+1))
@@ -74,7 +70,6 @@ func make_style(bg: Color, border: int = 2, radius: int = 16) -> StyleBoxFlat:
 # Locked otherwise
 func make_button(visible_index:int, index: int) -> Button:
 	var level_button: LevelSelectButton = LEVEL_SELECT_BUTTON.instantiate()
-	level_button.custom_minimum_size = min_button_size
 	level_button.level_index = visible_index
 
 	var is_unlocked: bool = SaveData.is_level_unlocked(index)

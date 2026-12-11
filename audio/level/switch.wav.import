@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://b31s7yp5e3q38"
-path="res://.godot/imported/move.wav-0c00f3234de2387f29d981fbd9c7aa85.sample"
+uid="uid://ca48nf0ah064r"
+path="res://.godot/imported/switch.wav-7e3af2d6dcc5fa407efad03324d9f74d.sample"
 
 [deps]
 
-source_file="res://audio/move.wav"
-dest_files=["res://.godot/imported/move.wav-0c00f3234de2387f29d981fbd9c7aa85.sample"]
+source_file="res://audio/level/switch.wav"
+dest_files=["res://.godot/imported/switch.wav-7e3af2d6dcc5fa407efad03324d9f74d.sample"]
 
 [params]
 

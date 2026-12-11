@@ -14,7 +14,7 @@ focus_mode = 0
 theme_type_variation = &"UiButton"
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 32
-text = "Level 11"
+text = "Level 1"
 script = ExtResource("1_a04ps")
 padlock_anim_decay = 3.0
 
@@ -35,3 +35,4 @@ hover_target = 1.025
 pressed_target = 1.05
 
 [node name="ButtonSfxPlayer" parent="." unique_id=1893809549 instance=ExtResource("3_a04ps")]
+play_pressed_sound = true

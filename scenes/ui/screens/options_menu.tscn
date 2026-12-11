@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cbh7c0b1cpnpe" path="res://scripts/ui/screens/options_menu.gd" id="1_ijpji"]
 [ext_resource type="Texture2D" uid="uid://glti0m8xgc0v" path="res://textures/cells.png" id="2_3xsyx"]
 [ext_resource type="PackedScene" uid="uid://bk2tbigcgj5bl" path="res://scenes/ui/components/audio_options.tscn" id="2_hm4m4"]
-[ext_resource type="PackedScene" uid="uid://gx8yy30vr5sa" path="res://scenes/ui/components/juicy_button.tscn" id="3_hm4m4"]
+[ext_resource type="PackedScene" uid="uid://c7qdx7rhljh6n" path="res://scenes/ui/components/ui_button.tscn" id="3_hm4m4"]
 [ext_resource type="PackedScene" uid="uid://cfgc0q6bwh7df" path="res://scenes/ui/components/control_options.tscn" id="3_lfjc7"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hm4m4"]
@@ -28,39 +28,6 @@ load_path = "res://.godot/imported/cells.png-5063d6a1bcf2391560f5420d654cbf33.ct
 [sub_resource type="AtlasTexture" id="AtlasTexture_lfjc7"]
 atlas = SubResource("CompressedTexture2D_pj3q8")
 region = Rect2(32, 160, 32, 32)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3xsyx"]
-bg_color = Color(0.35, 0.35, 0.35, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dhn0l"]
-bg_color = Color(0.16, 0.16, 0.16, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k61yy"]
-bg_color = Color(0.21, 0.21, 0.21, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
 
 [node name="OptionsMenu" type="Control" unique_id=325307531]
 layout_mode = 3
@@ -131,17 +98,9 @@ visible = false
 layout_mode = 2
 
 [node name="Back" parent="PanelContainer/VBoxContainer" unique_id=1290810490 instance=ExtResource("3_hm4m4")]
-custom_minimum_size = Vector2(200, 50)
-custom_maximum_size = Vector2(200, -1)
 layout_mode = 2
-size_flags_horizontal = 4
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 52
-theme_override_styles/normal = SubResource("StyleBoxFlat_3xsyx")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_dhn0l")
-theme_override_styles/hover = SubResource("StyleBoxFlat_k61yy")
 text = "Back"
-icon = null
 icon_alignment = 1
+is_positive = false
 
 [connection signal="pressed" from="PanelContainer/VBoxContainer/Back" to="." method="_on_back_pressed"]

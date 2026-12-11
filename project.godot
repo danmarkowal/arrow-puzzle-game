@@ -27,6 +27,7 @@ GameState="*uid://bfywkvvn40g5a"
 MusicPlayer="*uid://b635nsc28uyhb"
 Helpers="*uid://ddhxvk7qor54e"
 Prefs="*uid://dnpf1al43jmyw"
+UiSfxPlayer="*uid://w2uk4b6o7n44"
 
 [display]
 

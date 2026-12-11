@@ -3,15 +3,12 @@ extends Node
 
 const UI_HOVER_SOUND := preload("res://audio/ui_hover.wav")
 const POS_SOUND := preload("res://audio/play.wav")
-const NEG_SOUND := preload("res://audio/pause.wav")
+const NEG_SOUND := preload("res://audio/negative.wav")
 
 
 @export var play_hover_sound: bool = true
 @export var play_pressed_sound: bool = false
 @export var is_positive: bool = true
-
-
-@onready var sfx_player: AudioStreamPlayer = $SfxPlayer
 
 
 var parent: Control
@@ -29,17 +26,15 @@ func _ready() -> void:
 func _on_parent_mouse_entered() -> void:
 	if (parent is Button and parent.disabled) or not play_hover_sound:
 		return
-	sfx_player.stream = UI_HOVER_SOUND
-	sfx_player.play()
+	UiSfxPlayer.play(UI_HOVER_SOUND)
 	
 	
 func _on_pressed() -> void:
 	if not play_pressed_sound:
 		return
+	var stream: AudioStream
 	if is_positive:
-		sfx_player.stream = POS_SOUND
+		stream = POS_SOUND
 	else:
-		sfx_player.stream = NEG_SOUND
-	if not is_inside_tree():
-		return
-	sfx_player.play()
+		stream = NEG_SOUND
+	UiSfxPlayer.play(stream)

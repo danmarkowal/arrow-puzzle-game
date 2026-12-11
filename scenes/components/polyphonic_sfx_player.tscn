@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://w2uk4b6o7n44"]
+
+[ext_resource type="Script" uid="uid://bg3f8hf66710" path="res://scripts/components/polyphonic_sfx_player.gd" id="1_oio2j"]
+
+[node name="PolyponicSfxPlayer" type="Node" unique_id=241087068]
+script = ExtResource("1_oio2j")

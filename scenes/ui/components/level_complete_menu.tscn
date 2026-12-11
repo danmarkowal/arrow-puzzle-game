@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bvcd450x2oiwk"]
 
 [ext_resource type="Script" uid="uid://crgvhn47narcj" path="res://scripts/ui/screens/level_complete_menu.gd" id="1_a3dvx"]
-[ext_resource type="PackedScene" uid="uid://gx8yy30vr5sa" path="res://scenes/ui/components/juicy_button.tscn" id="1_ubb64"]
+[ext_resource type="PackedScene" uid="uid://c7qdx7rhljh6n" path="res://scenes/ui/components/ui_button.tscn" id="1_ubb64"]
 [ext_resource type="Texture2D" uid="uid://glti0m8xgc0v" path="res://textures/cells.png" id="2_a3dvx"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_24ygs"]
@@ -123,7 +123,7 @@ theme_override_constants/separation = 32
 alignment = 1
 
 [node name="MainMenu" parent="PanelContainer/Body/Controls" unique_id=1290810490 instance=ExtResource("1_ubb64")]
-custom_minimum_size = Vector2(300, 50)
+custom_minimum_size = Vector2(300, 70)
 layout_mode = 2
 tooltip_text = "Return to the main menu"
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -132,10 +132,9 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_xqvnh")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_h6htj")
 theme_override_styles/hover = SubResource("StyleBoxFlat_rww2m")
 text = "Main menu"
-icon = null
 
 [node name="Restart" parent="PanelContainer/Body/Controls" unique_id=11776549 instance=ExtResource("1_ubb64")]
-custom_minimum_size = Vector2(70, 0)
+custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
 tooltip_text = "Retry"
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -143,11 +142,12 @@ theme_override_font_sizes/font_size = 52
 theme_override_styles/normal = SubResource("StyleBoxFlat_xqvnh")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_h6htj")
 theme_override_styles/hover = SubResource("StyleBoxFlat_rww2m")
+text = ""
 icon = SubResource("AtlasTexture_wk4h2")
 icon_alignment = 1
 
 [node name="NextLevel" parent="PanelContainer/Body/Controls" unique_id=387742274 instance=ExtResource("1_ubb64")]
-custom_minimum_size = Vector2(150, 50)
+custom_minimum_size = Vector2(150, 70)
 layout_mode = 2
 tooltip_text = "Go to the next level"
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -156,7 +156,6 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_xqvnh")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_h6htj")
 theme_override_styles/hover = SubResource("StyleBoxFlat_rww2m")
 text = "Next"
-icon = null
 
 [connection signal="pressed" from="PanelContainer/Body/Controls/MainMenu" to="." method="_on_main_menu_pressed"]
 [connection signal="pressed" from="PanelContainer/Body/Controls/Restart" to="." method="_on_restart_pressed"]
