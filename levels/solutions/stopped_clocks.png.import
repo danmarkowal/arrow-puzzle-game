@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://daajru7lxyxqv"
-path="res://.godot/imported/stopped_clocks_solution.png-31526030462e92437fa2d3b2b988869d.ctex"
+uid="uid://ct1okoerhimhq"
+path="res://.godot/imported/stopped_clocks.png-d4db151e89b640d9282aa6e786d03f5d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://levels/solutions/stopped_clocks_solution.png"
-dest_files=["res://.godot/imported/stopped_clocks_solution.png-31526030462e92437fa2d3b2b988869d.ctex"]
+source_file="res://levels/solutions/stopped_clocks.png"
+dest_files=["res://.godot/imported/stopped_clocks.png-d4db151e89b640d9282aa6e786d03f5d.ctex"]
 
 [params]
 
