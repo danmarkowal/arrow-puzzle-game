@@ -28,6 +28,9 @@ but the default controls are:
 ## Additional Notes
 - The intended experience of the game is to use the build rather than running the game in the editor: Some testing levels are intentionally available in the editor for development purposes and not in the exported build.  We would therefore encourage you to run the exported build to have the best experience. 
 
+## Build (Export)
+The exported build is available in `build/` with builds for Windows, Linux and MacOS.
+
 ## Solutions
 
 Solutions to all the non-trivial levels we made can be found in the `levels/solutions`. Non-trivial levels are where the player is asked to come up with their own solution rather than complete an obvious solution as part of a tutorial.
