@@ -97,7 +97,7 @@ script = ExtResource("6_p23se")
 cell_type_id = Vector2i(0, 4)
 interaction_tag = 0
 
-[node name="Level2" type="Node2D" unique_id=973170473]
+[node name="Level" type="Node2D" unique_id=973170473]
 script = ExtResource("1_52vnv")
 metadata = SubResource("Resource_lvlmeta1")
 

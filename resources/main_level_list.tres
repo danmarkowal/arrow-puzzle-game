@@ -35,7 +35,7 @@
 [ext_resource type="PackedScene" uid="uid://c4gk1dlg5y36l" path="res://levels/beat_the_river.tscn" id="27_u8bbt"]
 [ext_resource type="PackedScene" uid="uid://bbehertc78urj" path="res://levels/delay.tscn" id="28_b1wo3"]
 [ext_resource type="PackedScene" uid="uid://67cuo0v1u4g6" path="res://levels/stopped_clocks.tscn" id="30_ij01i"]
-[ext_resource type="PackedScene" uid="uid://hbfbop08wedi" path="res://levels/stad.tscn" id="35_5ocy8"]
+[ext_resource type="PackedScene" uid="uid://c3br3q2d1f33v" path="res://levels/stad.tscn" id="35_5ocy8"]
 [ext_resource type="PackedScene" uid="uid://bb45h4xkbr70n" path="res://levels/select_drag_showcase.tscn" id="36_sva5w"]
 
 [resource]
