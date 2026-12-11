@@ -1,4 +1,30 @@
-# Arrow Puzzle Game (Lockstep)
+# Lockstep
+## Group Members
+1. Seif Ali Esmael
+2. Daniel Kowalczyk
+3. Andrii Halcuk
+4. Taiyo Brown
+
+## Game Description
+Lockstep is a game based on a cellular-automaton designed to challenge you and encourage you to combine ideas, to learn and to experiment.  
+The first few minutes of the game are designed to implicitly guide you through the basic mechanics, to set you up for later levels that require more and more creativity and problem-solving,
+but which we feel enhances the joy you experience in solving a tricky level.  
+We would like for you to attempt as many as levels as you can, and try to 'optimise' your solutions: Reduce the number of arrow steps taken, or the number of blocks used where you can.  
+Each level has a unique solution path, but solutions implementing this path may have varying levels of efficiency.  
+We therefore implore you to strive to get the best implementation of the solution.  
+Most importantly, we intend for you to have **fun**.
+
+## Control Scheme
+The game features customisable keybinds, through the options menu accessed either from the main menu screen or the pause menu,  
+but the default controls are:
+- Spacebar: Play/Pause simulation
+- Left/Right Click: Place/Remove Block
+- R: Rotate Block
+- X: Restart Simulation
+- C: Clear Build Area
+- Ctrl/Cmd Z: Undo
+- Left/Right Arrow: Previous/Next Level.
+
 
 ## Solutions
 
