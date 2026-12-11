@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="LevelSfx" format=3 uid="uid://c2qrjn51t8qld"]
 
 [ext_resource type="Script" uid="uid://7v2og5ytjod3" path="res://resources/definitions/level_sfx.gd" id="1_mk3my"]
-[ext_resource type="AudioStream" uid="uid://kniwbe1gd7wp" path="res://audio/level/splitter.wav" id="2_udbpf"]
+[ext_resource type="AudioStream" uid="uid://bvuqtjfh81xj" path="res://audio/splitter.wav" id="2_udbpf"]
 
 [resource]
 script = ExtResource("1_mk3my")
