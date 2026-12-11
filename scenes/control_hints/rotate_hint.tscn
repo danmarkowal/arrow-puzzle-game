@@ -10,10 +10,6 @@
 atlas = ExtResource("2_p671f")
 region = Rect2(64, 96, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_p671f"]
-atlas = ExtResource("2_p671f")
-region = Rect2(96, 64, 32, 32)
-
 [sub_resource type="Resource" id="Resource_u6x3p"]
 script = ExtResource("4_634cs")
 template = "%s to rotate block"
@@ -43,23 +39,13 @@ size_flags_horizontal = 4
 size_flags_vertical = 0
 theme_override_constants/separation = 30
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/HBoxContainer" unique_id=1976505045]
-layout_mode = 2
-theme_override_constants/separation = 4
-
-[node name="Block" type="TextureRect" parent="PanelContainer/HBoxContainer/HBoxContainer" unique_id=917714060]
+[node name="Block" type="TextureRect" parent="PanelContainer/HBoxContainer" unique_id=917714060]
 unique_name_in_owner = true
 modulate = Color(1, 0.8745098, 0.5019608, 1)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 texture = SubResource("AtlasTexture_u6x3p")
-
-[node name="Rotation" type="TextureRect" parent="PanelContainer/HBoxContainer/HBoxContainer" unique_id=1999081363]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 0
-texture = SubResource("AtlasTexture_p671f")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/HBoxContainer" unique_id=121571741]
 layout_mode = 2

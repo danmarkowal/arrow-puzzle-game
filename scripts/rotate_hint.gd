@@ -8,9 +8,6 @@ extends Control
 @onready var block := %Block
 
 
-const ui := preload("res://scenes/ui/components/ui_hints.tscn")
-
-
 var rotation_tween: Tween
 var start_rotation: float
 
