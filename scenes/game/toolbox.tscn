@@ -10,18 +10,6 @@
 [ext_resource type="PackedScene" uid="uid://cjnltpl2dqcg3" path="res://scenes/control_hints/right_click_hint.tscn" id="8_616kj"]
 [ext_resource type="PackedScene" uid="uid://8c38c0tdyxpy" path="res://scenes/control_hints/rotate_hint.tscn" id="9_616kj"]
 
-[sub_resource type="Resource" id="Resource_iyvby"]
-script = ExtResource("5_4kylx")
-template = "%s/%s to place/delete blocks"
-input_actions = Array[String](["PlaceBlock", "DeleteBlock"])
-metadata/_custom_type_script = "uid://djwa8mibb7rbi"
-
-[sub_resource type="Resource" id="Resource_jlyd0"]
-script = ExtResource("5_4kylx")
-template = "%s to rotate rotatable blocks"
-input_actions = Array[String](["RotateBlockCW"])
-metadata/_custom_type_script = "uid://djwa8mibb7rbi"
-
 [sub_resource type="Resource" id="Resource_2i410"]
 script = ExtResource("5_4kylx")
 template = "%s to select blocks"
@@ -59,6 +47,7 @@ border_width_bottom = 2
 [node name="Toolbox" type="VBoxContainer" unique_id=545963321 node_paths=PackedStringArray("panel_container", "buttons_container", "buttons_parent", "contextual_help")]
 offset_right = 32.0
 offset_bottom = 32.0
+rotation = 0.00022181188
 pivot_offset_ratio = Vector2(0.5, 0.5)
 accessibility_region = true
 script = ExtResource("1_ys8or")
@@ -72,7 +61,7 @@ contextual_help = NodePath("ContextualHelp")
 [node name="ContextualHelp" parent="." unique_id=189070701 instance=ExtResource("5_67lev")]
 visible = false
 layout_mode = 2
-lines = Array[ExtResource("5_4kylx")]([SubResource("Resource_iyvby"), SubResource("Resource_jlyd0"), SubResource("Resource_2i410"), SubResource("Resource_4kylx"), SubResource("Resource_616kj"), SubResource("Resource_nmjht")])
+lines = Array[ExtResource("5_4kylx")]([SubResource("Resource_2i410"), SubResource("Resource_4kylx"), SubResource("Resource_616kj"), SubResource("Resource_nmjht")])
 
 [node name="ToolboxPanel" type="PanelContainer" parent="." unique_id=1309320071]
 layout_mode = 2
