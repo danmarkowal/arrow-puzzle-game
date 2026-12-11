@@ -35,14 +35,15 @@ input_actions = Array[String](["CameraReset"])
 metadata/_custom_type_script = "uid://djwa8mibb7rbi"
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ys8or"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.34901962, 0.34901962, 0.34901962, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
 
 [node name="Toolbox" type="VBoxContainer" unique_id=545963321 node_paths=PackedStringArray("panel_container", "buttons_container", "buttons_parent", "contextual_help")]
 offset_right = 32.0
