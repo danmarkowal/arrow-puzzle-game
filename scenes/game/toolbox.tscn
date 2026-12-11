@@ -88,6 +88,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_ys8or")
 layout_mode = 2
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=449535399]
+layer = 0
 follow_viewport_enabled = true
 
 [node name="UIHints" parent="CanvasLayer" unique_id=1219351319 node_paths=PackedStringArray("panel_container", "hover_container") instance=ExtResource("4_wrd2d")]

@@ -124,6 +124,7 @@ layout_mode = 2
 lines = Array[ExtResource("7_kma15")]([SubResource("Resource_4kylx"), SubResource("Resource_pjopm"), SubResource("Resource_kma15"), SubResource("Resource_7iy11")])
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1036528496]
+layer = 0
 follow_viewport_enabled = true
 
 [node name="UIHints" parent="CanvasLayer" unique_id=1219351319 node_paths=PackedStringArray("panel_container", "hover_container") instance=ExtResource("7_ijuc3")]
