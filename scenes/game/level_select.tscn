@@ -22,11 +22,6 @@ offset_right = 40.0
 grow_vertical = 0
 script = ExtResource("1_p0wlc")
 
-[node name="UIHints" parent="." unique_id=1219351319 instance=ExtResource("2_rif6e")]
-main_hints = Dictionary[PackedScene, Vector2]({
-ExtResource("3_chg43"): Vector2(0.1, 0.8)
-})
-
 [node name="PreviousLevel" type="TextureButton" parent="." unique_id=660571083]
 layout_mode = 2
 focus_mode = 0
@@ -36,6 +31,11 @@ texture_normal = SubResource("AtlasTexture_gcspg")
 layout_mode = 2
 focus_mode = 0
 texture_normal = SubResource("AtlasTexture_dg77c")
+
+[node name="UIHints" parent="." unique_id=1219351319 instance=ExtResource("2_rif6e")]
+main_hints = Dictionary[PackedScene, Vector2]({
+ExtResource("3_chg43"): Vector2(0.1, 0.8)
+})
 
 [connection signal="pressed" from="PreviousLevel" to="." method="_on_previous_level_pressed"]
 [connection signal="pressed" from="NextLevel" to="." method="_on_next_level_pressed"]

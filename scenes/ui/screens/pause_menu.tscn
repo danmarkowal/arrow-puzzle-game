@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://roefymh81lgg" path="res://scripts/ui/screens/pause_menu.gd" id="1_n87rw"]
 [ext_resource type="Shader" uid="uid://dg1jedmtg84ti" path="res://shaders/background_blur.gdshader" id="2_kukqi"]
-[ext_resource type="PackedScene" uid="uid://gx8yy30vr5sa" path="res://scenes/ui/components/juicy_button.tscn" id="2_myx47"]
+[ext_resource type="PackedScene" uid="uid://c7qdx7rhljh6n" path="res://scenes/ui/components/ui_button.tscn" id="2_myx47"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5d2l8"]
 shader = ExtResource("2_kukqi")
@@ -99,7 +99,7 @@ layout_mode = 2
 theme_override_constants/separation = 10
 
 [node name="Continue" parent="Panel/VBoxContainer/Container" unique_id=1290810490 instance=ExtResource("2_myx47")]
-custom_minimum_size = Vector2(100, 50)
+custom_minimum_size = Vector2(400, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 52
@@ -107,10 +107,9 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_kukqi")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_5d2l8")
 theme_override_styles/hover = SubResource("StyleBoxFlat_7l7mv")
 text = "Continue"
-icon = null
 
 [node name="SelectLevel" parent="Panel/VBoxContainer/Container" unique_id=1610693977 instance=ExtResource("2_myx47")]
-custom_minimum_size = Vector2(100, 50)
+custom_minimum_size = Vector2(400, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 52
@@ -118,10 +117,9 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_kukqi")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_5d2l8")
 theme_override_styles/hover = SubResource("StyleBoxFlat_7l7mv")
 text = "Select Level"
-icon = null
 
 [node name="Options" parent="Panel/VBoxContainer/Container" unique_id=1364644756 instance=ExtResource("2_myx47")]
-custom_minimum_size = Vector2(100, 50)
+custom_minimum_size = Vector2(400, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 52
@@ -129,10 +127,9 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_kukqi")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_5d2l8")
 theme_override_styles/hover = SubResource("StyleBoxFlat_7l7mv")
 text = "Options"
-icon = null
 
 [node name="MainMenu" parent="Panel/VBoxContainer/Container" unique_id=1100570927 instance=ExtResource("2_myx47")]
-custom_minimum_size = Vector2(100, 50)
+custom_minimum_size = Vector2(400, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 52
@@ -140,7 +137,6 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_kukqi")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_5d2l8")
 theme_override_styles/hover = SubResource("StyleBoxFlat_7l7mv")
 text = "Main Menu"
-icon = null
 
 [node name="Overlays" type="Control" parent="." unique_id=903203574]
 layout_mode = 1
