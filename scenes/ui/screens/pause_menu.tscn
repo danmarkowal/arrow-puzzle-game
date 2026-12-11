@@ -2,45 +2,29 @@
 
 [ext_resource type="Script" uid="uid://roefymh81lgg" path="res://scripts/ui/screens/pause_menu.gd" id="1_n87rw"]
 [ext_resource type="Shader" uid="uid://dg1jedmtg84ti" path="res://shaders/background_blur.gdshader" id="2_kukqi"]
-[ext_resource type="PackedScene" uid="uid://c7qdx7rhljh6n" path="res://scenes/ui/components/ui_button.tscn" id="2_myx47"]
+[ext_resource type="PackedScene" uid="uid://ch61x1vkdmfjj" path="res://scenes/ui/components/tween_ui_button.tscn" id="2_myx47"]
+[ext_resource type="Texture2D" uid="uid://glti0m8xgc0v" path="res://textures/cells.png" id="3_cells"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5d2l8"]
 shader = ExtResource("2_kukqi")
 shader_parameter/blur_amount = 2.0
 shader_parameter/tint = Color(0, 0, 0, 0.3)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kukqi"]
-bg_color = Color(0.35, 0.35, 0.35, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
+[sub_resource type="AtlasTexture" id="AtlasTexture_continue"]
+atlas = ExtResource("3_cells")
+region = Rect2(96, 0, 32, 32)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5d2l8"]
-bg_color = Color(0.16, 0.16, 0.16, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
+[sub_resource type="AtlasTexture" id="AtlasTexture_level"]
+atlas = ExtResource("3_cells")
+region = Rect2(128, 160, 32, 32)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7l7mv"]
-bg_color = Color(0.21, 0.21, 0.21, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
+[sub_resource type="AtlasTexture" id="AtlasTexture_options"]
+atlas = ExtResource("3_cells")
+region = Rect2(64, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_menu"]
+atlas = ExtResource("3_cells")
+region = Rect2(128, 96, 32, 32)
 
 [node name="PauseMenu" type="Control" unique_id=510545403]
 process_mode = 3
@@ -99,44 +83,24 @@ layout_mode = 2
 theme_override_constants/separation = 10
 
 [node name="Continue" parent="Panel/VBoxContainer/Container" unique_id=1290810490 instance=ExtResource("2_myx47")]
-custom_minimum_size = Vector2(400, 50)
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 52
-theme_override_styles/normal = SubResource("StyleBoxFlat_kukqi")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_5d2l8")
-theme_override_styles/hover = SubResource("StyleBoxFlat_7l7mv")
 text = "Continue"
+icon_texture = SubResource("AtlasTexture_continue")
 
 [node name="SelectLevel" parent="Panel/VBoxContainer/Container" unique_id=1610693977 instance=ExtResource("2_myx47")]
-custom_minimum_size = Vector2(400, 50)
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 52
-theme_override_styles/normal = SubResource("StyleBoxFlat_kukqi")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_5d2l8")
-theme_override_styles/hover = SubResource("StyleBoxFlat_7l7mv")
 text = "Select Level"
+icon_texture = SubResource("AtlasTexture_level")
 
 [node name="Options" parent="Panel/VBoxContainer/Container" unique_id=1364644756 instance=ExtResource("2_myx47")]
-custom_minimum_size = Vector2(400, 50)
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 52
-theme_override_styles/normal = SubResource("StyleBoxFlat_kukqi")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_5d2l8")
-theme_override_styles/hover = SubResource("StyleBoxFlat_7l7mv")
 text = "Options"
+icon_texture = SubResource("AtlasTexture_options")
 
 [node name="MainMenu" parent="Panel/VBoxContainer/Container" unique_id=1100570927 instance=ExtResource("2_myx47")]
-custom_minimum_size = Vector2(400, 50)
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 52
-theme_override_styles/normal = SubResource("StyleBoxFlat_kukqi")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_5d2l8")
-theme_override_styles/hover = SubResource("StyleBoxFlat_7l7mv")
 text = "Main Menu"
+icon_texture = SubResource("AtlasTexture_menu")
 
 [node name="Overlays" type="Control" parent="." unique_id=903203574]
 layout_mode = 1
